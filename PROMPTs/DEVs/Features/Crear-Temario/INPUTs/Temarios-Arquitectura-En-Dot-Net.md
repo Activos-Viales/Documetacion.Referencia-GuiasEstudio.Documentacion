@@ -357,4 +357,4 @@ MySolution/
 - Blazor Web App.
 - Blazor Interactive Server.
 - Blazor WebAssembly.
--
+- Blazor Interactive Server frente a Blazor WebAssembly: dónde corre cada uno y cómo llega a los datos (EF Core en el servidor; desde el navegador, por la API).
