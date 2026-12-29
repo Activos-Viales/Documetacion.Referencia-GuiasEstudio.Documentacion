@@ -1,0 +1,1195 @@
+{
+ "lamina": "LG-ENT",
+ "titulo": "Entorno, contenedores, Git y CI: el mismo repositorio, el mismo sistema",
+ "version": "1.1",
+ "fecha": "2026-12-08",
+ "estado": "borrador para la revisión de quien pidió",
+ "fuentes": [
+  "BR/Guias/Complemento-Entorno/Trazado.md §6 (concepto de la lámina), §1 y §2",
+  "LC/LEEME.md y LC/Generadores (método, paleta y tipografía)"
+ ],
+ "lienzo": {
+  "ancho": 4961,
+  "alto": 3508,
+  "fondo": "fondo",
+  "ppp": 300,
+  "formato": "A3 apaisado",
+  "marco": 60,
+  "png_impresion": 4961,
+  "png_pantalla": 2400
+ },
+ "niveles": {
+  "T0": 200,
+  "T1": 83,
+  "T2": 67,
+  "T3": 58,
+  "T4": 50,
+  "T5": 46,
+  "TN": 167,
+  "TT": 104
+ },
+ "minimo_px": 46,
+ "paleta": {
+  "tinta": "#1F2328",
+  "secundario": "#3B4150",
+  "fondo": "#FAF7F0",
+  "blanco": "#FFFFFF",
+  "ciudad": "#EDEBE6",
+  "ciudadBorde": "#3A3A3A",
+  "barrioBorde": "#BDB8AE",
+  "zonaBorde": "#BDB8AE",
+  "preg": "#2D6A4F",
+  "poste": "#3B4150",
+  "etiqueta": "#FFF4C7",
+  "etiquetaBorde": "#C99700",
+  "amarillo": "#F2C230",
+  "rl1": "#B03A2E",
+  "rl2": "#E3A33B",
+  "rl3": "#4A8FD6",
+  "parador": "#1D3F6E",
+  "ia": "#009E73",
+  "iaFondo": "#E6F5EF",
+  "carrilB": "#8A5A12",
+  "carrilC": "#0072B2",
+  "asfalto": "#3A3A3A",
+  "senalE": "#9C3D26",
+  "capa1": "#3A3A3A",
+  "capa2": "#5F5F5F",
+  "capa3": "#A8A39A",
+  "capa4": "#D9D3C7",
+  "banquina": "#E4DED2",
+  "barra": "#E7E4DD",
+  "rl6": "#6A3D9A",
+  "franja1": "#F3ECDD",
+  "franja1Borde": "#C9B48A",
+  "franja2": "#E3EEF7",
+  "franja2Borde": "#8DB3D6",
+  "franja3": "#E6F5EF",
+  "franja3Borde": "#7FC4A6",
+  "pantalla": "#DCEBF6"
+ },
+ "tipos": {
+  "grupo": {
+   "pad": 0,
+   "gap": 12
+  },
+  "texto": {
+   "pad": 0
+  },
+  "cartel": {
+   "fill": "preg",
+   "rx": 14,
+   "pad": 16,
+   "pie": 0,
+   "txt": {
+    "color": "blanco",
+    "fam": "cond"
+   }
+  },
+  "pastilla": {
+   "fill": "tinta",
+   "rx": 24,
+   "pad": 16,
+   "min_alto": 100,
+   "valign": "middle",
+   "txt": {
+    "n": "T3",
+    "color": "blanco",
+    "peso": "b",
+    "fam": "cond",
+    "align": "middle"
+   }
+  },
+  "icono": {},
+  "rotulo": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "pad": 12,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "franja": {
+   "sw": 4,
+   "rx": 24,
+   "pad": 24,
+   "gap": 30
+  },
+  "cabeza_franja": {
+   "pad": 0,
+   "sep": 4,
+   "txt": {
+    "n": "T3",
+    "peso": "b",
+    "fam": "cond"
+   }
+  },
+  "columna": {
+   "pad": 0,
+   "gap": 160
+  },
+  "paso": {
+   "fill": "blanco",
+   "stroke": "ciudadBorde",
+   "sw": 5,
+   "rx": 24,
+   "pad": 20,
+   "gap": 16,
+   "sangria": 140,
+   "min_alto": 580,
+   "badge_w": 120,
+   "badge_h": 80,
+   "txt": {
+    "n": "T3",
+    "peso": "b",
+    "fam": "cond"
+   }
+  },
+  "artefacto": {
+   "pad": 0,
+   "gap": 10,
+   "disp": "fila",
+   "centrar": false
+  },
+  "flechita": {
+   "pad": 0,
+   "valign": "middle",
+   "txt": {
+    "n": "T2",
+    "peso": "b",
+    "align": "middle"
+   }
+  },
+  "pastilla_opc": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 4,
+   "dash": "16 10",
+   "rx": 24,
+   "pad": 16,
+   "min_alto": 100,
+   "valign": "middle",
+   "txt": {
+    "n": "T3",
+    "color": "tinta",
+    "peso": "b",
+    "fam": "cond",
+    "align": "middle"
+   }
+  },
+  "etiqueta_u": {
+   "pad": 0,
+   "txt": {
+    "n": "T5",
+    "fam": "cond",
+    "color": "secundario"
+   }
+  },
+  "destino": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 14,
+   "rx": 30,
+   "pad": 44,
+   "gap": 40
+  },
+  "monitor": {
+   "fill": "pantalla",
+   "pie": 110
+  },
+  "nota": {
+   "fill": "blanco",
+   "stroke": "secundario",
+   "sw": 4,
+   "dash": "16 10",
+   "rx": 12,
+   "pad": 14,
+   "valign": "middle",
+   "txt": {
+    "n": "T4",
+    "fam": "cond"
+   }
+  },
+  "leyenda": {
+   "pad": 16,
+   "gap": 18,
+   "stroke": "zonaBorde",
+   "sw": 3,
+   "rx": 24
+  },
+  "fila_ley": {
+   "pad": 0,
+   "gap": 14,
+   "disp": "fila",
+   "alto": 64
+  },
+  "item_ley": {
+   "pad": 0,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond"
+   }
+  }
+ },
+ "trazos": {
+  "eje": {
+   "color": "tinta",
+   "ancho": 8,
+   "flecha": true
+  },
+  "opcional": {
+   "color": "secundario",
+   "ancho": 6,
+   "dash": "18 12",
+   "flecha": true
+  }
+ },
+ "zonas": [
+  {
+   "id": "Z0",
+   "tipo": "grupo",
+   "rect": [
+    120,
+    110,
+    4841,
+    420
+   ],
+   "gap": 8,
+   "hijos": [
+    {
+     "id": "Z0-SUP-F",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 20,
+     "hijos": [
+      {
+       "id": "Z0-N6",
+       "tipo": "icono",
+       "icono": "servicio",
+       "rotulo": "N6",
+       "ancho": 90
+      },
+      {
+       "id": "Z0-SUP",
+       "tipo": "texto",
+       "texto": [
+        {
+         "t": "Guías de estudio · Activos viales · Complemento de entorno (N6)",
+         "n": "T3",
+         "peso": "b",
+         "color": "secundario"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "TITULO",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "Entorno, contenedores, Git y CI: el mismo repositorio, el mismo sistema",
+       "n": "TT",
+       "peso": "b"
+      }
+     ]
+    },
+    {
+     "id": "Z0-SUB",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "6 unidades · 20 temas · la guía se lee en tres tramos: antes de la guía 1, después de la guía 1 y con la guía 2",
+       "n": "T4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "APERTURA",
+   "tipo": "cartel",
+   "rect": [
+    120,
+    440,
+    4841,
+    600
+   ],
+   "valign": "middle",
+   "texto": [
+    [
+     {
+      "t": "La pregunta que abre:  ",
+      "n": "T3"
+     },
+     {
+      "t": "¿Cómo levanta el sistema en una computadora que nunca lo tuvo?",
+      "n": "T1",
+      "peso": "b"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "F1",
+   "tipo": "franja",
+   "fill": "franja1",
+   "stroke": "franja1Borde",
+   "rect": [
+    120,
+    640,
+    1980,
+    2900
+   ],
+   "hijos": [
+    {
+     "id": "F1-T",
+     "tipo": "cabeza_franja",
+     "alto": 270,
+     "texto": [
+      {
+       "t": "Antes de la guía 1",
+       "n": "T2"
+      },
+      {
+       "t": "Parte 1 · el repositorio, la base y el entorno",
+       "n": "T4",
+       "peso": "r"
+      }
+     ]
+    },
+    {
+     "id": "F1-C",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 80,
+     "hijos": [
+      {
+       "id": "F1-C1",
+       "tipo": "columna",
+       "hijos": [
+        {
+         "id": "C3",
+         "tipo": "paso",
+         "badge": "1·2",
+         "texto": [
+          "¿Quién cambió qué y cómo entra mi cambio?"
+         ],
+         "hijos": [
+          {
+           "id": "C3-A",
+           "tipo": "artefacto",
+           "hijos": [
+            {
+             "id": "C3-F",
+             "tipo": "flechita",
+             "ancho": 70,
+             "texto": [
+              "→"
+             ]
+            },
+            {
+             "id": "C3-P",
+             "tipo": "pastilla",
+             "texto": [
+              "Repositorio, rama corta y PR (pedido de integración) revisado"
+             ]
+            }
+           ]
+          },
+          {
+           "id": "C3-U",
+           "tipo": "etiqueta_u",
+           "texto": [
+            "U-N6.1 · T-N6.1.1 y T-N6.1.2"
+           ]
+          }
+         ],
+         "alto": 590
+        },
+        {
+         "id": "C4",
+         "tipo": "paso",
+         "badge": "3",
+         "texto": [
+          "¿Qué no viaja con el clon?"
+         ],
+         "hijos": [
+          {
+           "id": "C4-A",
+           "tipo": "artefacto",
+           "hijos": [
+            {
+             "id": "C4-F",
+             "tipo": "flechita",
+             "ancho": 70,
+             "texto": [
+              "→"
+             ]
+            },
+            {
+             "id": "C4-P",
+             "tipo": "pastilla",
+             "texto": [
+              "`.gitignore` y `.env.example`"
+             ]
+            }
+           ]
+          },
+          {
+           "id": "C4-U",
+           "tipo": "etiqueta_u",
+           "texto": [
+            "T-N6.1.3"
+           ]
+          }
+         ],
+         "alto": 470
+        },
+        {
+         "id": "C5",
+         "tipo": "paso",
+         "badge": "4",
+         "texto": [
+          "¿De quién es cada parte?"
+         ],
+         "hijos": [
+          {
+           "id": "C5-A",
+           "tipo": "artefacto",
+           "hijos": [
+            {
+             "id": "C5-F",
+             "tipo": "flechita",
+             "ancho": 70,
+             "texto": [
+              "→"
+             ]
+            },
+            {
+             "id": "C5-P",
+             "tipo": "pastilla",
+             "texto": [
+              "Licencia y avisos de terceros"
+             ]
+            }
+           ]
+          },
+          {
+           "id": "C5-U",
+           "tipo": "etiqueta_u",
+           "texto": [
+            "T-N6.1.4"
+           ]
+          }
+         ],
+         "alto": 530
+        }
+       ]
+      },
+      {
+       "id": "F1-C2",
+       "tipo": "columna",
+       "hijos": [
+        {
+         "id": "C6",
+         "tipo": "paso",
+         "badge": "5",
+         "texto": [
+          "¿Cómo corre la base sin instalarla?"
+         ],
+         "hijos": [
+          {
+           "id": "C6-A",
+           "tipo": "artefacto",
+           "hijos": [
+            {
+             "id": "C6-F",
+             "tipo": "flechita",
+             "ancho": 70,
+             "texto": [
+              "→"
+             ]
+            },
+            {
+             "id": "C6-P",
+             "tipo": "pastilla",
+             "texto": [
+              "PostGIS en un contenedor"
+             ]
+            }
+           ]
+          },
+          {
+           "id": "C6-U",
+           "tipo": "etiqueta_u",
+           "texto": [
+            "U-N6.2 · T-N6.2.1 y T-N6.2.2"
+           ]
+          }
+         ],
+         "alto": 590
+        },
+        {
+         "id": "C7",
+         "tipo": "paso",
+         "badge": "6",
+         "texto": [
+          "¿Y si lo borro?"
+         ],
+         "hijos": [
+          {
+           "id": "C7-A",
+           "tipo": "artefacto",
+           "hijos": [
+            {
+             "id": "C7-F",
+             "tipo": "flechita",
+             "ancho": 70,
+             "texto": [
+              "→"
+             ]
+            },
+            {
+             "id": "C7-P",
+             "tipo": "pastilla",
+             "texto": [
+              "Volumen: los datos sobreviven"
+             ]
+            }
+           ]
+          },
+          {
+           "id": "C7-U",
+           "tipo": "etiqueta_u",
+           "texto": [
+            "T-N6.2.3"
+           ]
+          }
+         ],
+         "alto": 470
+        },
+        {
+         "id": "C8",
+         "tipo": "paso",
+         "badge": "7",
+         "texto": [
+          "¿Compilamos todos con lo mismo?"
+         ],
+         "hijos": [
+          {
+           "id": "C8-A",
+           "tipo": "artefacto",
+           "hijos": [
+            {
+             "id": "C8-F",
+             "tipo": "flechita",
+             "ancho": 70,
+             "texto": [
+              "→"
+             ]
+            },
+            {
+             "id": "C8-P",
+             "tipo": "pastilla",
+             "texto": [
+              "`global.json`, etiquetas, `.gitattributes`"
+             ]
+            }
+           ]
+          },
+          {
+           "id": "C8-U",
+           "tipo": "etiqueta_u",
+           "texto": [
+            "U-N6.3 · T-N6.3.2"
+           ]
+          }
+         ],
+         "alto": 530
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F2",
+   "tipo": "franja",
+   "fill": "franja2",
+   "stroke": "franja2Borde",
+   "rect": [
+    2040,
+    640,
+    2980,
+    2900
+   ],
+   "hijos": [
+    {
+     "id": "F2-T",
+     "tipo": "cabeza_franja",
+     "alto": 270,
+     "texto": [
+      {
+       "t": "Después de la guía 1",
+       "n": "T2"
+      },
+      {
+       "t": "Parte 2 · el sistema en contenedores",
+       "n": "T4",
+       "peso": "r"
+      }
+     ]
+    },
+    {
+     "id": "F2-C",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 80,
+     "hijos": [
+      {
+       "id": "F2-C1",
+       "tipo": "columna",
+       "hijos": [
+        {
+         "id": "C9",
+         "tipo": "paso",
+         "badge": "8",
+         "texto": [
+          "¿Cómo corre donde no hay SDK?"
+         ],
+         "hijos": [
+          {
+           "id": "C9-A",
+           "tipo": "artefacto",
+           "hijos": [
+            {
+             "id": "C9-F",
+             "tipo": "flechita",
+             "ancho": 70,
+             "texto": [
+              "→"
+             ]
+            },
+            {
+             "id": "C9-P",
+             "tipo": "pastilla",
+             "texto": [
+              "Imagen de la API y del panel"
+             ]
+            }
+           ]
+          },
+          {
+           "id": "C9-U",
+           "tipo": "etiqueta_u",
+           "texto": [
+            "U-N6.4 · T-N6.4.1"
+           ]
+          }
+         ],
+         "alto": 590
+        },
+        {
+         "id": "C10",
+         "tipo": "paso",
+         "badge": "9",
+         "texto": [
+          "¿Todo con un comando y en orden?"
+         ],
+         "hijos": [
+          {
+           "id": "C10-A",
+           "tipo": "artefacto",
+           "hijos": [
+            {
+             "id": "C10-F",
+             "tipo": "flechita",
+             "ancho": 70,
+             "texto": [
+              "→"
+             ]
+            },
+            {
+             "id": "C10-P",
+             "tipo": "pastilla",
+             "texto": [
+              "`compose.yaml`: base → API → panel"
+             ]
+            }
+           ]
+          },
+          {
+           "id": "C10-U",
+           "tipo": "etiqueta_u",
+           "texto": [
+            "U-N6.5 · T-N6.5.1 y T-N6.5.2"
+           ]
+          }
+         ],
+         "alto": 470
+        },
+        {
+         "id": "C11",
+         "tipo": "paso",
+         "badge": "10",
+         "texto": [
+          "¿Qué lee quien instala sin nosotros?"
+         ],
+         "hijos": [
+          {
+           "id": "C11-A",
+           "tipo": "artefacto",
+           "hijos": [
+            {
+             "id": "C11-F",
+             "tipo": "flechita",
+             "ancho": 70,
+             "texto": [
+              "→"
+             ]
+            },
+            {
+             "id": "C11-P",
+             "tipo": "pastilla",
+             "texto": [
+              "Guía de instalación"
+             ]
+            }
+           ]
+          },
+          {
+           "id": "C11-U",
+           "tipo": "etiqueta_u",
+           "texto": [
+            "T-N6.5.4"
+           ]
+          }
+         ],
+         "alto": 530
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F3",
+   "tipo": "franja",
+   "fill": "franja3",
+   "stroke": "franja3Borde",
+   "rect": [
+    3040,
+    640,
+    3700,
+    1760
+   ],
+   "hijos": [
+    {
+     "id": "F3-T",
+     "tipo": "cabeza_franja",
+     "alto": 270,
+     "texto": [
+      {
+       "t": "Con la guía 2",
+       "n": "T2"
+      },
+      {
+       "t": "Parte 3 · la CI, después de la integración contra PostGIS real (U-N5.4)",
+       "n": "T4",
+       "peso": "r"
+      }
+     ]
+    },
+    {
+     "id": "F3-C",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 80,
+     "hijos": [
+      {
+       "id": "F3-C1",
+       "tipo": "columna",
+       "hijos": [
+        {
+         "id": "C13",
+         "tipo": "paso",
+         "badge": "11",
+         "texto": [
+          "¿Quién comprueba cada cambio?"
+         ],
+         "dash": "30 18",
+         "hijos": [
+          {
+           "id": "C13-A",
+           "tipo": "artefacto",
+           "hijos": [
+            {
+             "id": "C13-F",
+             "tipo": "flechita",
+             "ancho": 70,
+             "texto": [
+              "→"
+             ]
+            },
+            {
+             "id": "C13-P",
+             "tipo": "pastilla_opc",
+             "texto": [
+              "CI (integración continua): cada PR, en verde o en rojo (opcional)"
+             ]
+            }
+           ]
+          },
+          {
+           "id": "C13-U",
+           "tipo": "etiqueta_u",
+           "texto": [
+            "U-N6.6 · T-N6.6.1 · opcional"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D12",
+   "tipo": "destino",
+   "rect": [
+    3780,
+    640,
+    4841,
+    2900
+   ],
+   "hijos": [
+    {
+     "id": "D12-E1",
+     "tipo": "grupo",
+     "estirar": true,
+     "alto": 0
+    },
+    {
+     "id": "D12-T",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "Otra computadora: sistema desde cero (E4)",
+       "n": "T1",
+       "peso": "b",
+       "align": "middle"
+      }
+     ]
+    },
+    {
+     "id": "D12-M",
+     "tipo": "monitor",
+     "hijos": [],
+     "alto": 700
+    },
+    {
+     "id": "D12-Q",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "E4, en el cierre del compromiso: «Desde otra computadora, sistema levantado con contenedores desde cero»",
+       "n": "T3",
+       "fam": "cond"
+      }
+     ]
+    },
+    {
+     "id": "D12-P",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "Se ensaya entre pares: otra persona lo levanta sólo con la guía de instalación.",
+       "n": "T3",
+       "fam": "cond"
+      }
+     ]
+    },
+    {
+     "id": "D12-E2",
+     "tipo": "grupo",
+     "estirar": true,
+     "alto": 0
+    }
+   ]
+  },
+  {
+   "id": "ZL",
+   "tipo": "leyenda",
+   "rect": [
+    120,
+    2950,
+    3700,
+    3398
+   ],
+   "hijos": [
+    {
+     "id": "NOTA",
+     "tipo": "nota",
+     "texto": [
+      [
+       {
+        "t": "Nota: ",
+        "peso": "b"
+       },
+       "Mismo SDK no es misma imagen: eso pide digest (opcional)"
+      ]
+     ]
+    },
+    {
+     "id": "LEY-FRANJAS",
+     "tipo": "fila_ley",
+     "hijos": [
+      {
+       "id": "LEY-T",
+       "tipo": "item_ley",
+       "ancho": 470,
+       "texto": [
+        "**Leyenda** · franjas:"
+       ]
+      },
+      {
+       "id": "LEY-I1",
+       "tipo": "icono",
+       "icono": "franja1",
+       "ancho": 80
+      },
+      {
+       "id": "LEY-F1",
+       "tipo": "item_ley",
+       "ancho": 470,
+       "texto": [
+        "Antes de la guía 1"
+       ]
+      },
+      {
+       "id": "LEY-I2",
+       "tipo": "icono",
+       "icono": "franja2",
+       "ancho": 80
+      },
+      {
+       "id": "LEY-F2",
+       "tipo": "item_ley",
+       "ancho": 530,
+       "texto": [
+        "Después de la guía 1"
+       ]
+      },
+      {
+       "id": "LEY-I3",
+       "tipo": "icono",
+       "icono": "franja3",
+       "ancho": 80
+      },
+      {
+       "id": "LEY-F3",
+       "tipo": "item_ley",
+       "texto": [
+        "Con la guía 2"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "LEY-SIMB",
+     "tipo": "fila_ley",
+     "hijos": [
+      {
+       "id": "LEY-I4",
+       "tipo": "icono",
+       "icono": "paso",
+       "ancho": 110
+      },
+      {
+       "id": "LEY-S1",
+       "tipo": "item_ley",
+       "ancho": 1200,
+       "texto": [
+        "caja = pregunta → artefacto (pastilla oscura)"
+       ]
+      },
+      {
+       "id": "LEY-I5",
+       "tipo": "icono",
+       "icono": "siguiente",
+       "ancho": 110
+      },
+      {
+       "id": "LEY-S2",
+       "tipo": "item_ley",
+       "ancho": 400,
+       "texto": [
+        "el paso siguiente"
+       ]
+      },
+      {
+       "id": "LEY-I6",
+       "tipo": "icono",
+       "icono": "opcional",
+       "ancho": 110
+      },
+      {
+       "id": "LEY-S3",
+       "tipo": "item_ley",
+       "texto": [
+        "punteado = opcional"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "SIGLAS",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "**Siglas:** **PR** pedido de integración · **CI** integración continua · **SDK** kit de desarrollo · **API** interfaz de programación · **E4** escenario del caso: el sistema desde cero · **N6** núcleo del complemento · **U** unidad · **T** tema",
+       "n": "T5",
+       "fam": "cond"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ROTULO",
+   "tipo": "rotulo",
+   "rect": [
+    3780,
+    2950,
+    4841,
+    3398
+   ],
+   "texto": [
+    {
+     "t": "LG-ENT · borrador para la revisión de quien pidió · 2026-12-08",
+     "n": "T4",
+     "peso": "b"
+    },
+    {
+     "t": "Complemento de entorno · A3 apaisado · generada desde `LG-ENT.def.json`",
+     "n": "T5"
+    }
+   ]
+  }
+ ],
+ "conexiones": [
+  {
+   "id": "K5-6",
+   "de": "C5",
+   "a": "C6",
+   "estilo": "eje",
+   "puntos": [
+    [
+     "C5.x1",
+     "C5.cy"
+    ],
+    [
+     "C5.x1+40",
+     "C5.cy"
+    ],
+    [
+     "C5.x1+40",
+     "C6-F.cy"
+    ],
+    [
+     "C6.x0",
+     "C6-F.cy"
+    ]
+   ]
+  },
+  {
+   "id": "K8-9",
+   "de": "C8",
+   "a": "C9",
+   "estilo": "eje",
+   "puntos": [
+    [
+     "C8.x1",
+     "C8.cy"
+    ],
+    [
+     "C8.x1+54",
+     "C8.cy"
+    ],
+    [
+     "C8.x1+54",
+     "C9-F.cy"
+    ],
+    [
+     "C9.x0",
+     "C9-F.cy"
+    ]
+   ]
+  },
+  {
+   "id": "K11-12",
+   "de": "C11",
+   "a": "D12",
+   "estilo": "eje",
+   "puntos": [
+    [
+     "C11.x1",
+     "C11.cy"
+    ],
+    [
+     "D12.x0",
+     "C11.cy"
+    ]
+   ]
+  },
+  {
+   "id": "K13-12",
+   "de": "C13",
+   "a": "D12",
+   "estilo": "opcional",
+   "puntos": [
+    [
+     "C13.x1",
+     "C13.cy"
+    ],
+    [
+     "D12.x0",
+     "C13.cy"
+    ]
+   ]
+  }
+ ],
+ "cadenas": [
+  {
+   "estilo": "eje",
+   "ids": [
+    "C3",
+    "C4",
+    "C5"
+   ]
+  },
+  {
+   "estilo": "eje",
+   "ids": [
+    "C6",
+    "C7",
+    "C8"
+   ]
+  },
+  {
+   "estilo": "eje",
+   "ids": [
+    "C9",
+    "C10",
+    "C11"
+   ]
+  }
+ ]
+}

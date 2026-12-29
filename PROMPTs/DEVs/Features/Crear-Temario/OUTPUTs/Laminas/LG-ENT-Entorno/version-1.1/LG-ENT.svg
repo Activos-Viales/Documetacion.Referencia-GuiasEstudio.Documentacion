@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="4961" height="3508" viewBox="0 0 4961 3508">
+<!-- LG-ENT · generado por Generadores/lgent.py desde LG-ENT.def.json; no editar a mano -->
+<defs><pattern id="rayaB" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="24" height="24" fill="#F3E6D0"/><rect width="12" height="24" fill="#8A5A12"/></pattern><pattern id="puntosC" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#DCEBF6"/><circle cx="12" cy="12" r="7" fill="#0072B2"/></pattern><pattern id="obra" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="56" height="56" fill="#F2C230"/><rect width="28" height="56" fill="#1F2328"/></pattern><pattern id="barrera" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="40" height="40" fill="#FFFFFF"/><rect width="20" height="40" fill="#B03A2E"/></pattern><marker id="flecha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2328"/></marker></defs>
+<rect x="0" y="0" width="4961" height="3508" rx="0" fill="#FAF7F0"/>
+<rect x="60" y="60" width="4841" height="3388" rx="0" fill="none" stroke="#1F2328" stroke-width="4"/>
+<rect x="121" y="111" width="88" height="67.6" rx="6" fill="#1D3F6E" stroke="#1F2328" stroke-width="2"/>
+<rect x="120" y="440" width="4721" height="160" rx="14" fill="#2D6A4F"/>
+<rect x="128" y="448" width="4705" height="144" rx="8" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+<rect x="120" y="640" width="1860" height="2260" rx="24" fill="#F3ECDD" stroke="#C9B48A" stroke-width="4"/>
+<rect x="144" y="964" width="866" height="590" rx="24" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="5"/>
+<rect x="164" y="984" width="120" height="80" rx="40" fill="#1F2328"/>
+<rect x="244" y="1208.8" width="746" height="240.8" rx="24" fill="#1F2328"/>
+<rect x="144" y="1714" width="866" height="470" rx="24" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="5"/>
+<rect x="164" y="1734" width="120" height="80" rx="40" fill="#1F2328"/>
+<rect x="244" y="1889.2" width="746" height="171.2" rx="24" fill="#1F2328"/>
+<rect x="144" y="2344" width="866" height="530" rx="24" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="5"/>
+<rect x="164" y="2364" width="120" height="80" rx="40" fill="#1F2328"/>
+<rect x="244" y="2519.2" width="746" height="171.2" rx="24" fill="#1F2328"/>
+<rect x="1090" y="964" width="866" height="590" rx="24" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="5"/>
+<rect x="1110" y="984" width="120" height="80" rx="40" fill="#1F2328"/>
+<rect x="1190" y="1139.2" width="746" height="171.2" rx="24" fill="#1F2328"/>
+<rect x="1090" y="1714" width="866" height="470" rx="24" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="5"/>
+<rect x="1110" y="1734" width="120" height="80" rx="40" fill="#1F2328"/>
+<rect x="1190" y="1819.6" width="746" height="171.2" rx="24" fill="#1F2328"/>
+<rect x="1090" y="2344" width="866" height="530" rx="24" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="5"/>
+<rect x="1110" y="2364" width="120" height="80" rx="40" fill="#1F2328"/>
+<rect x="1190" y="2519.2" width="746" height="240.8" rx="24" fill="#1F2328"/>
+<rect x="2040" y="640" width="940" height="2260" rx="24" fill="#E3EEF7" stroke="#8DB3D6" stroke-width="4"/>
+<rect x="2064" y="964" width="892" height="590" rx="24" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="5"/>
+<rect x="2084" y="984" width="120" height="80" rx="40" fill="#1F2328"/>
+<rect x="2164" y="1139.2" width="772" height="171.2" rx="24" fill="#1F2328"/>
+<rect x="2064" y="1714" width="892" height="470" rx="24" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="5"/>
+<rect x="2084" y="1734" width="120" height="80" rx="40" fill="#1F2328"/>
+<rect x="2164" y="1889.2" width="772" height="171.2" rx="24" fill="#1F2328"/>
+<rect x="2064" y="2344" width="892" height="530" rx="24" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="5"/>
+<rect x="2084" y="2364" width="120" height="80" rx="40" fill="#1F2328"/>
+<rect x="2164" y="2519.2" width="772" height="101.6" rx="24" fill="#1F2328"/>
+<rect x="3040" y="640" width="660" height="1120" rx="24" fill="#E6F5EF" stroke="#7FC4A6" stroke-width="4"/>
+<rect x="3064" y="964" width="612" height="771.2" rx="24" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="5" stroke-dasharray="30 18"/>
+<rect x="3084" y="984" width="120" height="80" rx="40" fill="#1F2328"/>
+<rect x="3164" y="1208.8" width="492" height="380" rx="24" fill="#FFFFFF" stroke="#1F2328" stroke-width="4" stroke-dasharray="16 10"/>
+<rect x="3780" y="640" width="1061" height="2260" rx="30" fill="#FFFFFF" stroke="#1F2328" stroke-width="14"/>
+<rect x="3824" y="1305.8" width="973" height="590" rx="18" fill="#1F2328"/>
+<rect x="3846" y="1327.8" width="929" height="546" rx="6" fill="#DCEBF6"/>
+<path d="M4260.5 1895.8 L4360.5 1895.8 L4390.5 1987.8 L4230.5 1987.8 Z" fill="#1F2328"/>
+<rect x="4140.5" y="1987.8" width="340" height="18" rx="6" fill="#1F2328"/>
+<circle cx="4310.5" cy="1600.8" r="165.2" fill="#2D6A4F"/>
+<path d="M4236.2 1604.1 L4294 1660.3 L4393.1 1544.6" fill="none" stroke="#FFFFFF" stroke-width="26.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="120" y="2950" width="3580" height="448" rx="24" fill="none" stroke="#BDB8AE" stroke-width="3"/>
+<rect x="136" y="2966" width="3548" height="88" rx="12" fill="#FFFFFF" stroke="#3B4150" stroke-width="4" stroke-dasharray="16 10"/>
+<rect x="624" y="3073.6" width="72" height="52" rx="8" fill="#F3ECDD" stroke="#C9B48A" stroke-width="4"/>
+<rect x="1202" y="3073.6" width="72" height="52" rx="8" fill="#E3EEF7" stroke="#8DB3D6" stroke-width="4"/>
+<rect x="1840" y="3073.6" width="72" height="52" rx="8" fill="#E6F5EF" stroke="#7FC4A6" stroke-width="4"/>
+<rect x="138" y="3142.8" width="106" height="60" rx="10" fill="#FFFFFF" stroke="#3A3A3A" stroke-width="4"/>
+<rect x="158" y="3170.8" width="78" height="22" rx="10" fill="#1F2328"/>
+<rect x="146" y="3150.8" width="24" height="14" rx="7" fill="#1F2328"/>
+<path d="M1478 3172.8 H1570" stroke="#1F2328" stroke-width="8" marker-end="url(#flecha)"/>
+<rect x="2016" y="3146.8" width="102" height="52" rx="12" fill="#FFFFFF" stroke="#1F2328" stroke-width="4" stroke-dasharray="14 8"/>
+<rect x="3780" y="2950" width="1061" height="448" rx="0" fill="#FFFFFF" stroke="#1F2328" stroke-width="3"/>
+<path d="M1010 2609 L1050 2609 L1050 1224.8 L1090 1224.8" fill="none" stroke="#1F2328" stroke-width="8" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M1956 2609 L2010 2609 L2010 1224.8 L2064 1224.8" fill="none" stroke="#1F2328" stroke-width="8" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M2956 2609 L3780 2609" fill="none" stroke="#1F2328" stroke-width="8" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M3676 1349.6 L3780 1349.6" fill="none" stroke="#3B4150" stroke-width="6" stroke-linejoin="round" stroke-dasharray="18 12" marker-end="url(#flecha)"/>
+<path d="M577 1554 L577 1714" fill="none" stroke="#1F2328" stroke-width="8" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M577 2184 L577 2344" fill="none" stroke="#1F2328" stroke-width="8" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M1523 1554 L1523 1714" fill="none" stroke="#1F2328" stroke-width="8" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M1523 2184 L1523 2344" fill="none" stroke="#1F2328" stroke-width="8" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M2510 1554 L2510 1714" fill="none" stroke="#1F2328" stroke-width="8" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M2510 2184 L2510 2344" fill="none" stroke="#1F2328" stroke-width="8" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<text x="165" y="161.6" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">N6</tspan></text>
+<text x="230" y="164.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="58" fill="#3B4150" font-weight="bold">Guías de estudio · Activos viales · Complemento de entorno (N6)</tspan></text>
+<text x="120" y="286" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="104" fill="#1F2328" font-weight="bold">Entorno, contenedores, Git y CI: el mismo repositorio, el mismo sistema</tspan></text>
+<text x="120" y="367.7" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="50" fill="#1F2328">6 unidades · 20 temas · la guía se lee en tres tramos: antes de la guía 1, después de la guía 1 y con la guía 2</tspan></text>
+<text x="136" y="548.7" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#FFFFFF" font-stretch="condensed">La pregunta que abre: </tspan><tspan font-family="DejaVu Sans Condensed" font-size="83" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">¿Cómo levanta el sistema en una computadora que nunca lo tuvo?</tspan></text>
+<text x="144" y="727.4" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="67" fill="#1F2328" font-weight="bold" font-stretch="condensed">Antes de la guía 1</tspan></text>
+<text x="144" y="795.7" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#1F2328" font-stretch="condensed">Parte 1 · el repositorio, la base y el entorno</tspan></text>
+<text x="304" y="1038.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">¿Quién cambió qué y</tspan></text>
+<text x="304" y="1108.5" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">cómo entra mi</tspan></text>
+<text x="304" y="1178.1" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">cambio?</tspan></text>
+<text x="224" y="1042.2" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="50" fill="#FFFFFF" font-weight="bold">1·2</tspan></text>
+<text x="199" y="1352.4" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="67" fill="#1F2328" font-weight="bold">→</tspan></text>
+<text x="617" y="1279.7" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">Repositorio, rama</tspan></text>
+<text x="617" y="1349.3" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">corta y PR (pedido de</tspan></text>
+<text x="617" y="1418.9" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">integración) revisado</tspan></text>
+<text x="164" y="1509.1" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#3B4150" font-stretch="condensed">U-N6.1 · T-N6.1.1 y T-N6.1.2</tspan></text>
+<text x="304" y="1788.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">¿Qué no viaja con el</tspan></text>
+<text x="304" y="1858.5" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">clon?</tspan></text>
+<text x="224" y="1792.2" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="50" fill="#FFFFFF" font-weight="bold">3</tspan></text>
+<text x="199" y="1998" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="67" fill="#1F2328" font-weight="bold">→</tspan></text>
+<text x="617" y="1960.1" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="58" fill="#FFFFFF" font-weight="bold">.gitignore</tspan><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#FFFFFF" font-weight="bold" font-stretch="condensed"> y</tspan></text>
+<text x="617" y="2029.7" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="58" fill="#FFFFFF" font-weight="bold">.env.example</tspan></text>
+<text x="164" y="2119.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#3B4150" font-stretch="condensed">T-N6.1.3</tspan></text>
+<text x="304" y="2418.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">¿De quién es cada</tspan></text>
+<text x="304" y="2488.5" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">parte?</tspan></text>
+<text x="224" y="2422.2" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="50" fill="#FFFFFF" font-weight="bold">4</tspan></text>
+<text x="199" y="2628" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="67" fill="#1F2328" font-weight="bold">→</tspan></text>
+<text x="617" y="2590.1" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">Licencia y avisos de</tspan></text>
+<text x="617" y="2659.7" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">terceros</tspan></text>
+<text x="164" y="2749.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#3B4150" font-stretch="condensed">T-N6.1.4</tspan></text>
+<text x="1250" y="1038.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">¿Cómo corre la base</tspan></text>
+<text x="1250" y="1108.5" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">sin instalarla?</tspan></text>
+<text x="1170" y="1042.2" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="50" fill="#FFFFFF" font-weight="bold">5</tspan></text>
+<text x="1145" y="1248" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="67" fill="#1F2328" font-weight="bold">→</tspan></text>
+<text x="1563" y="1210.1" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">PostGIS en un</tspan></text>
+<text x="1563" y="1279.7" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">contenedor</tspan></text>
+<text x="1110" y="1369.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#3B4150" font-stretch="condensed">U-N6.2 · T-N6.2.1 y T-N6.2.2</tspan></text>
+<text x="1250" y="1788.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">¿Y si lo borro?</tspan></text>
+<text x="1170" y="1792.2" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="50" fill="#FFFFFF" font-weight="bold">6</tspan></text>
+<text x="1145" y="1928.4" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="67" fill="#1F2328" font-weight="bold">→</tspan></text>
+<text x="1563" y="1890.5" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">Volumen: los datos</tspan></text>
+<text x="1563" y="1960.1" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">sobreviven</tspan></text>
+<text x="1110" y="2050.3" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#3B4150" font-stretch="condensed">T-N6.2.3</tspan></text>
+<text x="1250" y="2418.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">¿Compilamos todos</tspan></text>
+<text x="1250" y="2488.5" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">con lo mismo?</tspan></text>
+<text x="1170" y="2422.2" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="50" fill="#FFFFFF" font-weight="bold">7</tspan></text>
+<text x="1145" y="2662.8" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="67" fill="#1F2328" font-weight="bold">→</tspan></text>
+<text x="1563" y="2590.1" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="58" fill="#FFFFFF" font-weight="bold">global.json</tspan><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">,</tspan></text>
+<text x="1563" y="2659.7" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">etiquetas,</tspan></text>
+<text x="1563" y="2729.3" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="58" fill="#FFFFFF" font-weight="bold">.gitattributes</tspan></text>
+<text x="1110" y="2819.5" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#3B4150" font-stretch="condensed">U-N6.3 · T-N6.3.2</tspan></text>
+<text x="2064" y="727.4" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="67" fill="#1F2328" font-weight="bold" font-stretch="condensed">Después de la guía 1</tspan></text>
+<text x="2064" y="795.7" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#1F2328" font-stretch="condensed">Parte 2 · el sistema en contenedores</tspan></text>
+<text x="2224" y="1038.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">¿Cómo corre donde no</tspan></text>
+<text x="2224" y="1108.5" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">hay SDK?</tspan></text>
+<text x="2144" y="1042.2" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="50" fill="#FFFFFF" font-weight="bold">8</tspan></text>
+<text x="2119" y="1248" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="67" fill="#1F2328" font-weight="bold">→</tspan></text>
+<text x="2550" y="1210.1" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">Imagen de la API y del</tspan></text>
+<text x="2550" y="1279.7" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">panel</tspan></text>
+<text x="2084" y="1369.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#3B4150" font-stretch="condensed">U-N6.4 · T-N6.4.1</tspan></text>
+<text x="2224" y="1788.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">¿Todo con un comando</tspan></text>
+<text x="2224" y="1858.5" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">y en orden?</tspan></text>
+<text x="2144" y="1792.2" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="50" fill="#FFFFFF" font-weight="bold">9</tspan></text>
+<text x="2119" y="1998" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="67" fill="#1F2328" font-weight="bold">→</tspan></text>
+<text x="2550" y="1960.1" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Mono" font-size="58" fill="#FFFFFF" font-weight="bold">compose.yaml</tspan><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">: base →</tspan></text>
+<text x="2550" y="2029.7" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">API → panel</tspan></text>
+<text x="2084" y="2119.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#3B4150" font-stretch="condensed">U-N6.5 · T-N6.5.1 y T-N6.5.2</tspan></text>
+<text x="2224" y="2418.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">¿Qué lee quien instala</tspan></text>
+<text x="2224" y="2488.5" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">sin nosotros?</tspan></text>
+<text x="2144" y="2422.2" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="50" fill="#FFFFFF" font-weight="bold">10</tspan></text>
+<text x="2119" y="2593.2" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="67" fill="#1F2328" font-weight="bold">→</tspan></text>
+<text x="2550" y="2590.1" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">Guía de instalación</tspan></text>
+<text x="2084" y="2680.3" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#3B4150" font-stretch="condensed">T-N6.5.4</tspan></text>
+<text x="3064" y="727.4" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="67" fill="#1F2328" font-weight="bold" font-stretch="condensed">Con la guía 2</tspan></text>
+<text x="3064" y="795.7" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#1F2328" font-stretch="condensed">Parte 3 · la CI, después de</tspan></text>
+<text x="3064" y="855.7" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#1F2328" font-stretch="condensed">la integración contra</tspan></text>
+<text x="3064" y="915.7" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#1F2328" font-stretch="condensed">PostGIS real (U-N5.4)</tspan></text>
+<text x="3224" y="1038.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">¿Quién</tspan></text>
+<text x="3224" y="1108.5" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">comprueba</tspan></text>
+<text x="3224" y="1178.1" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">cada cambio?</tspan></text>
+<text x="3144" y="1042.2" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="50" fill="#FFFFFF" font-weight="bold">11</tspan></text>
+<text x="3119" y="1422" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="67" fill="#1F2328" font-weight="bold">→</tspan></text>
+<text x="3410" y="1279.7" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">CI (integración</tspan></text>
+<text x="3410" y="1349.3" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">continua):</tspan></text>
+<text x="3410" y="1418.9" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">cada PR, en</tspan></text>
+<text x="3410" y="1488.5" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">verde o en rojo</tspan></text>
+<text x="3410" y="1558.1" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">(opcional)</tspan></text>
+<text x="3084" y="1648.3" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#3B4150" font-stretch="condensed">U-N6.6 · T-N6.6.1 ·</tspan></text>
+<text x="3084" y="1703.5" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#3B4150" font-stretch="condensed">opcional</tspan></text>
+<text x="4310.5" y="1045.5" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="83" fill="#1F2328" font-weight="bold">Otra computadora:</tspan></text>
+<text x="4310.5" y="1145.1" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="83" fill="#1F2328" font-weight="bold">sistema desde cero</tspan></text>
+<text x="4310.5" y="1244.7" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="83" fill="#1F2328" font-weight="bold">(E4)</tspan></text>
+<text x="3824" y="2100.7" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">E4, en el cierre del compromiso:</tspan></text>
+<text x="3824" y="2170.3" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">«Desde otra computadora, sistema</tspan></text>
+<text x="3824" y="2239.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">levantado con contenedores desde</tspan></text>
+<text x="3824" y="2309.5" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">cero»</tspan></text>
+<text x="3824" y="2419.1" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">Se ensaya entre pares: otra</tspan></text>
+<text x="3824" y="2488.7" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">persona lo levanta sólo con la guía</tspan></text>
+<text x="3824" y="2558.3" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">de instalación.</tspan></text>
+<text x="150" y="3027.3" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#1F2328" font-weight="bold" font-stretch="condensed">Nota: </tspan><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#1F2328" font-stretch="condensed">Mismo SDK no es misma imagen: eso pide digest (opcional)</tspan></text>
+<text x="136" y="3115.5" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-weight="bold" font-stretch="condensed">Leyenda</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed"> · franjas:</tspan></text>
+<text x="714" y="3115.5" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed">Antes de la guía 1</tspan></text>
+<text x="1292" y="3115.5" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed">Después de la guía 1</tspan></text>
+<text x="1930" y="3115.5" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed">Con la guía 2</tspan></text>
+<text x="260" y="3188.7" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed">caja = pregunta → artefacto (pastilla oscura)</tspan></text>
+<text x="1598" y="3188.7" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed">el paso siguiente</tspan></text>
+<text x="2136" y="3188.7" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed">punteado = opcional</tspan></text>
+<text x="136" y="3261.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-weight="bold" font-stretch="condensed">Siglas:</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed"> </tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-weight="bold" font-stretch="condensed">PR</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed"> pedido de integración · </tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-weight="bold" font-stretch="condensed">CI</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed"> integración continua · </tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-weight="bold" font-stretch="condensed">SDK</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed"> kit de desarrollo · </tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-weight="bold" font-stretch="condensed">API</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed"> interfaz de programación · </tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-weight="bold" font-stretch="condensed">E4</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed"> escenario del caso: el sistema desde cero · </tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-weight="bold" font-stretch="condensed">N6</tspan></text>
+<text x="136" y="3317.1" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed">núcleo del complemento · </tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-weight="bold" font-stretch="condensed">U</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed"> unidad · </tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-weight="bold" font-stretch="condensed">T</tspan><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed"> tema</tspan></text>
+<text x="3792" y="3101.1" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#1F2328" font-weight="bold" font-stretch="condensed">LG-ENT · borrador para la revisión de</tspan></text>
+<text x="3792" y="3161.1" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#1F2328" font-weight="bold" font-stretch="condensed">quien pidió · 2026-12-08</tspan></text>
+<text x="3792" y="3227.3" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed">Complemento de entorno · A3 apaisado ·</tspan></text>
+<text x="3792" y="3282.5" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed">generada desde </tspan><tspan font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">LG-ENT.def.json</tspan></text>
+</svg>

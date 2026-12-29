@@ -1,0 +1,8 @@
+$ bash -c /vm_ext/workspaces/workspace-dev/Infra/Infra/herramientas/infra-db/infra-db.sh -At -c "select estado from infra.turno where id=2660"; set -a; . /vm/wt/pdc9/entrega/viales.env; echo "imagenes tramos-* con ETIQUETA_ID1: $(docker image ls -q "tramos-*:$ETIQUETA_ID1" | wc -l)"; echo "volumenes guias-pdc9/guias-id1-cero: $(docker volume ls -q | grep -cE "guias-pdc9|guias-id1-cero")"
+inicio: 2026-12-22 12:55:06 -0300
+fin: 2026-12-22 12:55:06 -0300
+--- últimas 40 líneas ---
+activo
+imagenes tramos-* con ETIQUETA_ID1: 0
+volumenes guias-pdc9/guias-id1-cero: 0
+rc=0

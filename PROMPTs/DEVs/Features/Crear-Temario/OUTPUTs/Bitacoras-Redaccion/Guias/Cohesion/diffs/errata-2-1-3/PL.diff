@@ -1,0 +1,30 @@
+--- a/BR/00-Forma/Plantilla-Capitulo.md
++++ b/BR/00-Forma/Plantilla-Capitulo.md
+@@ -79,7 +79,7 @@
+ sdk_validado: "<cada entorno que produjo una salida capturada, con su versión: el SDK de global.json, Python, Node.js, imágenes, motor de contenedores, Compose, navegador, emulador, QGIS, servidor Ollama local y modelo, asistente de código; con dos SDK, por ejemplo «SDK 10.0.400 (capturas L); SDK 10.0.403 (EJ-N1.1, 2026-12-08)»>"
+ traces: [<ids del temario que la guía cubre: U-…, T-…, EJ-…>]
+ related: [<otras guías, la carpeta de ejemplos y, si la guía depende de uno, el framework externo por commit, por ejemplo «UICascaron en e63fe48»>]
+-guia: <número de la guía, de 1 a 7; en los complementos, complemento-entorno o complemento-mapas>
++guia: <número de la guía, de 1 a 8; en los complementos, complemento-entorno o complemento-mapas>
+ nucleos: [<N1, N2, …>]
+ escenarios: [<E1, …, E7 que la guía toca>]
+ ---
+@@ -343,6 +343,13 @@
+ 
+ Dos trazados piden cosas distintas: `TR-ENT` la quiere «sin `<a id>` de tema» y `TR-G1` no dice. Se elige un ancla `h-<n>`, que no es de tema: `ART` §4.5 y el incremento I5 nombran H-1 y H-2, y la remisión necesita un ancla estable; con `h-` no se confunde con un tema. Va con `###` porque es parte del capítulo dueño, y sin las siete partes.
+ 
++### 11.5 Lo que pide la guía 8 (2.1.3)
++
++Lo pide `TR8` §10 (PL-2 a PL-4), y entra con `ART` 2.1.3 (`CT/OUTPUTs/Bitacoras/Integracion-2/Errata-2-1-3.md` §1, «La forma»):
++- **PL-2.** La línea de cabecera de una sección admite «Paso: EQ-n», como la de la guía 5 admite el paso de Spec Kit (`TR5` §10, PL-7).
++- **PL-3.** Los rótulos fijos de `TR8` §3 (inferencia, convención de la guía, autopublicado, proveedor) valen como marcas, junto a ILUSTRATIVO.
++- **PL-4.** El ejemplo que espera a la publicación lleva «A CONSTRUIR: se captura con la publicación» (EJ-N14.7).
++
+ ## Control de cambios
+ 
+ | Versión | Fecha | Quién | Cambio |
+@@ -351,3 +358,4 @@
+ | 0.2 | 2026-12-08 | Aplicador (fase 1136) | Refutación 0a: suscripción (H2), ancla explícita (H3), esqueleto de la parte 3 y de la parte 2 (H7, H10), campos del ejemplo (H8), CTX-EXISTENTE (H9), integraciones A CONSTRUIR en G2 (H11), regla de versiones (H12), siglas, archivos de trabajo e índice en G1 (H15). Detalle en `Aplicacion-0a.md` |
+ | 0.3 | 2026-12-08 | Aplicador (fase 1141) | Molde del piloto (M1 a M14): siglas `ARQ`, `LAB`, `LAB/capturas` y lista de fuentes (M1), estado por tramo (M2), «Dónde» en `RG/` y código escrito a mano en la parte 4 (M3, M4), «No predecir la salida» (M5), ancla a la línea y calificativos (M6), remisiones como enlace (M7), filas «No aplica» juntas (M8), términos de apoyo y glosario (M9), «se da por sabido» (M10), concepto del título tratado en otro lado (M11), `sdk_validado` con dos SDK (M12), medida del largo sin rango (M13), casilla G2 (M14). Decisiones de la presidencia: un agente por capítulo (§7) y guía 1 en cuatro documentos con índice común (§2, §3). Detalle en `Piloto/Molde-Aplicado.md` |
+ | 0.4 | 2026-12-09 | Aplicador (carta 022); presidencia (regla del Plan, 02:1x) | Los §10 de los nueve trazados y la carta 019 §5, sin tocar el molde: `ART` 2.1.2 y sigla `TR-…` (§1); archivos de trabajo en `BR/Guias/` y complementos (§2); partes sin id (§2); frontmatter por parte de la guía 1, `guia: complemento-*`, `sdk_validado` ampliado y `related` por commit (§3); «De qué va», prerrequisito invertido y ejemplo base (§4); enlace a otra guía, Ext pendiente, variantes de la marca, ejemplo de otra guía o en dos secciones (§5.1); glosario en `RG/Anexos/Glosario.md`, como `PLAN` §5.3 y §5.4, sección sin pregunta propia y secciones de marco (§5.2); ejemplo sin código y corrida no determinista (parte 4); fuentes en la parte 7; Plan de Trabajo sin anclas, sistema de referencia sin nombre, `ENM-F` F-1, fuentes en borrador y anexo (§7); sin «hogareño» (§8); casillas (§9); formas especiales: capítulo partido, tema alias, bloque de aplicación y ficha de hueco (§11). Detalle en `Aplicacion-PL-0.4-MR-0.3.md` |
++| 0.5 | 2026-12-10 | Aplicador de la errata (carta 037 §3.4; fase 1163) | Con `ART` 2.1.3: `guia` admite 8 (§3; `TR8` §10, PL-1) y §11.5 con PL-2 a PL-4 de la guía 8 |

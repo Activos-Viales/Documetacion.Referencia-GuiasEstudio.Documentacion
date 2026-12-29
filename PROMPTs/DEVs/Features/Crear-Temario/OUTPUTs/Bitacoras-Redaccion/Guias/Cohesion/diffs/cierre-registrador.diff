@@ -1,0 +1,41 @@
+diff --git a/Visibilidad-Fuentes.md b/Visibilidad-Fuentes.md
+index 1eedda5..9b85eb1 100644
+--- a/Visibilidad-Fuentes.md
++++ b/Visibilidad-Fuentes.md
+@@ -20,8 +20,35 @@ La presidencia midió antes (2026-12-08 23:57): `PV/` privado, `LE/` público; e
+ | `SK` (Spec Kit, guía 5; EJ-N8.16, Ext) | clon de trabajo en el scratchpad de la fase 1153, sin ruta estable (`TR5` §0) | github/spec-kit | público (`ls-remote refs/tags/v1.4.9` responde; la etiqueta apunta al commit `37ab63b`) | 2026-12-09 (fase 1153: escritura de U-N8.2) |
+ | Fuente de T-N14.6.4 (guía 8): los rulesets ya armados de GitHub | sin clon local (se leyó por `raw.githubusercontent.com`) | github/ruleset-recipes | público (`HEAD` `82adf89`) | 2026-12-09 (fase 1350: escritura de U-N14.6) |
+ | Fuente de U-N14.6 (guía 8): la guía de revisión de código de Google | sin clon local (se leyó por `raw.githubusercontent.com`) | google/eng-practices | público (`HEAD` `3bb3ec2`) | 2026-12-09 (fase 1350: escritura de U-N14.6) |
++| BMAD (BMAD Method; U-N11.5 y guía 5) | sin clon local | bmad-code-org/BMAD-METHOD | público (`HEAD` `5b9138e`) | 2026-12-10 (cierre de la cohesión: registrador) |
++| BMAD, sitio de la documentación (U-N11.5) | sin clon local; se abrió https://docs.bmad-method.org/ | sitio web (sin repo) | público (abre: «Build Software with BMad», de BMad Code, LLC) | 2026-12-10 (cierre de la cohesión: registrador) |
++| Kiro (U-N8.0, U-N8.1) | sin clon local; se abrió https://kiro.dev/docs/specs/, https://kiro.dev/docs/specs/best-practices/ y https://kiro.dev/case-studies/bedrock/ | sitio web (sin repo) | público (abren las tres: specs con `requirements.md`, `design.md` y `tasks.md`; buenas prácticas; caso de Bedrock) | 2026-12-10 (cierre de la cohesión: registrador) |
++| Kiro, artículo de AWS (U-N14.1) | sin clon local; se abrió https://aws.amazon.com/blogs/architecture/how-dynata-scaled-ai-across-the-development-lifecycle-with-ai-dlc-and-kiro-ide/ | sitio web (sin repo) | público (abre: AWS Architecture Blog, 2026-10-15; se leyeron título, fecha y autores del HTML) | 2026-12-10 (cierre de la cohesión: registrador) |
++| Kiro, artículo de AWS Community Builders (trazados) | sin clon local; se abrió https://dev.to/aws-builders/aws-how-to-do-team-development-with-kiro-spec-spec-division-external-implementation-1aan | sitio web (sin repo) | público (abre: 2025-07-27, división de una SPEC de Kiro en equipo) | 2026-12-10 (cierre de la cohesión: registrador) |
++| Uvik (U-N8.0, U-N14.7) | sin clon local; se abrió https://uvik.net/blog/spec-driven-development-benchmark/ | sitio web (sin repo) | público (abre: «Spec-Driven Development Benchmark 2026», Uvik Software, actualizada el 2026-12-02) | 2026-12-10 (cierre de la cohesión: registrador) |
++| Panaversity (U-N8.1) | sin clon local; se abrió https://agentfactory1.panaversity.org/docs/spec-driven-development-crash-course | sitio web (sin repo) | público (abre: «Spec-Driven Development: A Crash Course», The AI Agent Factory) | 2026-12-10 (cierre de la cohesión: registrador) |
++| MoureDev (U-N8.1; LG-05E) | sin clon local; se abrió https://www.youtube.com/watch?v=5HaOxAAA5qI (por oEmbed) | sitio web (sin repo) | público (título «El fin del Vibe Coding: Crea software robusto con este método», canal «MoureDev by Brais Moure»; el video no se miró) | 2026-12-10 (cierre de la cohesión: registrador) |
++| Asana (U-N8.3, U-N14.5, U-N14.7) | sin clon local; se abrió https://asana.com/inside-asana/spec-driven-development | sitio web (sin repo) | público (abre: «Spec-driven development: The Good Parts…», 2026-09-16) | 2026-12-10 (cierre de la cohesión: registrador) |
++| Microsoft Learn (Ext; guías 1 a 8 y complementos, unas 130 URL) | sin clon local; se abrió https://learn.microsoft.com/en-us/ef/core/saving/transactions y …/training/modules/spec-driven-development-github-spec-kit-enterprise-developers/10-scale-spec-driven-development-team-collaboration, las dos más citadas | sitio web (sin repo) | público (abren; las demás URL no se abrieron una por una: su contenido lo mide V5) | 2026-12-10 (cierre de la cohesión: registrador) |
++| Ext citado y no registrado (V2; primera cita en `V2.json`) | sin clon local | actions/checkout | público (`HEAD` `f548e57`) | 2026-12-10 (cierre de la cohesión: registrador) |
++| Ext citado y no registrado (V2; primera cita en `V2.json`) | sin clon local | actions/runner-images | público (`HEAD` `787e97c`) | 2026-12-10 (cierre de la cohesión: registrador) |
++| Ext citado y no registrado (V2; primera cita en `V2.json`) | sin clon local | agentskills/agentskills | público (`HEAD` `83021e2`) | 2026-12-10 (cierre de la cohesión: registrador) |
++| Ext citado y no registrado (V2; primera cita en `V2.json`) | sin clon local | buildermethods/agent-os | público (`HEAD` `e892e61`) | 2026-12-10 (cierre de la cohesión: registrador) |
++| Ext citado y no registrado (V2; primera cita en `V2.json`) | sin clon local | docker-library/docs | público (`HEAD` `cd62268`) | 2026-12-10 (cierre de la cohesión: registrador) |
++| Ext citado y no registrado (V2; primera cita en `V2.json`) | sin clon local | docker-library/postgres | público (`HEAD` `b488f03`) | 2026-12-10 (cierre de la cohesión: registrador) |
++| Ext citado y no registrado (V2; primera cita en `V2.json`) | sin clon local | docker/compose | público (`HEAD` `de0b7f7`) | 2026-12-10 (cierre de la cohesión: registrador) |
++| Ext citado y no registrado (V2; primera cita en `V2.json`) | sin clon local | dotnet/aspnetcore | público (`HEAD` `4fd8241`) | 2026-12-10 (cierre de la cohesión: registrador) |
++| Ext citado y no registrado (V2; primera cita en `V2.json`) | sin clon local | github/gitignore | público (`HEAD` `34e7fdd`) | 2026-12-10 (cierre de la cohesión: registrador) |
++| Ext citado y no registrado (V2; primera cita en `V2.json`) | sin clon local | Leaflet/Leaflet | público (`HEAD` `d2ca577`) | 2026-12-10 (cierre de la cohesión: registrador) |
++| Ext citado y no registrado (V2; primera cita en `V2.json`) | sin clon local | maplibre/maplibre-gl-js | público (`HEAD` `f612605`) | 2026-12-10 (cierre de la cohesión: registrador) |
++| Ext citado y no registrado (V2; primera cita en `V2.json`) | sin clon local | microsoft/playwright | público (`HEAD` `1ae6ed1`) | 2026-12-10 (cierre de la cohesión: registrador) |
++| Ext citado y no registrado (V2; primera cita en `V2.json`) | sin clon local | microsoft/vstest | público (`HEAD` `7ab575f`) | 2026-12-10 (cierre de la cohesión: registrador) |
++| Ext citado y no registrado (V2; primera cita en `V2.json`) | sin clon local | nodejs/Release | público (`HEAD` `6065a83`) | 2026-12-10 (cierre de la cohesión: registrador) |
++| Ext citado y no registrado (V2; primera cita en `V2.json`) | sin clon local | npm/cli | público (`HEAD` `6233734`) | 2026-12-10 (cierre de la cohesión: registrador) |
++| Ext citado y no registrado (V2; primera cita en `V2.json`) | sin clon local | open-webui/open-webui | público (`HEAD` `f8e9e6c`) | 2026-12-10 (cierre de la cohesión: registrador) |
++| Ext citado y no registrado (V2; primera cita en `V2.json`) | sin clon local | postgis/docker-postgis | público (`HEAD` `75d915b`) | 2026-12-10 (cierre de la cohesión: registrador) |
+ 
+-Notas: todas las siglas de `LD/` comparten un solo repo (se midió una vez). `KB/` sólo lo nombra un trazado (07, L253, de paso, para decir que no se cita); su privacidad vale igual para las siglas `KB-*` de `ART` §0. Ningún repo quedó sin remoto.
++Notas: el 2026-12-10 (cierre de la cohesión, decisión D2) el registrador sumó BMAD, Kiro, Uvik, Panaversity, MoureDev, Asana, Microsoft Learn y los 17 repos que V2 daba como citados y no registrados; abrieron todas. Todas las siglas de `LD/` comparten un solo repo (se midió una vez). `KB/` sólo lo nombra un trazado (07, L253, de paso, para decir que no se cita); su privacidad vale igual para las siglas `KB-*` de `ART` §0. Ningún repo quedó sin remoto.
+ 
+ ## Privados: quién los cita (trazado:línea, capítulos o ejemplos)
+ 

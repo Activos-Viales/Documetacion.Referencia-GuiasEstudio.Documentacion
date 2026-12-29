@@ -1,0 +1,126 @@
+--- U-N2.5.md (antes, fase 1236)
++++ U-N2.5.md (después, fase 1236)
+@@ -5,7 +5,7 @@
+ 
+ **Qué es.** El organismo quiere saber quién dio de alta cada tramo, quién lo cambió por última vez y cuándo, sin que nadie pueda firmar a nombre de otro; y quiere retirar un tramo sin perder que existió. Las dos cosas tienen un problema en común: al tramo no sólo le escribe la aplicación, también le escribe QGIS, directo en la base. Este capítulo enseña dónde tiene que vivir cada regla para que la cumplan las dos vías, y cómo se prueba una vía por vez. La identidad de la persona que usa la aplicación, de donde sale el autor, no se trata aquí: es de [U-N3.6](#u-n3-6)<!-- etapa 6 -->, en la parte 3 de esta guía.
+ 
+-**Para quién.** El practicante del perfil C del Plan (acceso y trazabilidad), que escribe la fecha y el autor de toda escritura (escenarios E1 y E2), y el del perfil A (red, mapa y respaldo), que retira tramos y deja que el técnico los corrija desde QGIS con su propia cuenta (E3). Sirve en el compromiso para la vía de la aplicación y en los Bloques para QGIS (contexto C3), y vale también para filas cargadas a medias (contexto C5).
++**Para quién.** El practicante del perfil C del Plan (acceso y trazabilidad), que escribe la fecha y el autor de toda escritura (escenarios E1 y E2: el alta del tramo y la del bacheo), y el del perfil A (red, mapa y respaldo), que retira tramos y deja que el técnico los corrija desde QGIS con su propia cuenta (E3). Sirve en el compromiso para la vía de la aplicación y en los Bloques para QGIS (contexto C3), y vale también para filas cargadas a medias (contexto C5). Los escenarios (E1 a E7) y los contextos (C1 a C5) son los del marco de referencia: [escenarios](#mr-escenarios)<!-- etapa 6 --> y [contextos](#mr-contextos)<!-- etapa 6 -->.
+ 
+ **Qué deja.** Diseñar las columnas de fecha y autor y la marca de baja de una tabla, escribir la regla que las protege donde la cumplan las dos vías, y mostrar con una prueba por vía, contra una base PostgreSQL real, que se cumplen. Se comprueba reproduciendo los pasos 3, 7 y 8 de EJ-N2.11 contra su `SALIDA.md`, y con el punto 5 de la definición de terminado del Plan (Anexo B): «Toda escritura que produce queda con fecha y autor».
+ 
+@@ -61,25 +61,25 @@
+ 
+ **Respuesta: la del reloj de la base, `now()`, que la base pone en cada alta y en cada modificación, aunque la fila traiga otra.**
+ 
+-Resuelve que nadie pueda fechar un cambio a gusto, ni por error (el reloj de una computadora atrasada) ni a propósito. `now()` es la hora del comienzo de la transacción: la documentación lo describe como «Current date and time (start of current transaction)» ([*Date/Time Functions and Operators*](https://www.postgresql.org/docs/current/functions-datetime.html), PostgreSQL 19, consultada el 2026-12-09). Y en EF Core, «all changes in a single call to `SaveChanges` are applied in a transaction» ([*Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions), `updated_at` 2026-08-31, consultada el 2026-12-09). Por eso los tramos que se guardan en un mismo `SaveChanges` comparten el instante: se deduce de las dos páginas, no se midió. El Plan dice «La fecha la pone el servidor»; en EJ-N2.11 ese servidor es el de la base, porque es el único que ven las dos vías (criterio de esta guía: el servidor de la aplicación no ve las escrituras de QGIS). **Qué no es:** el valor por defecto de la columna. `DEFAULT (now())` sólo actúa cuando la fila llega sin ese dato: si QGIS manda `2000-01-01`, el valor por defecto no se usa. Lo que pisa la fecha que mandaron es otra pieza, la siguiente.
++Resuelve que nadie pueda fechar un cambio a gusto, ni por error (el reloj de una computadora atrasada) ni a propósito. `now()` es la hora del comienzo de la transacción: la documentación lo describe como «Current date and time (start of current transaction)» ([*Date/Time Functions and Operators*](https://www.postgresql.org/docs/current/functions-datetime.html), PostgreSQL 19). Y en EF Core, «all changes in a single call to `SaveChanges` are applied in a transaction» ([*Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions)). Por eso los tramos que se guardan en un mismo `SaveChanges` comparten el instante: se deduce de las dos páginas, no se midió. El Plan dice «La fecha la pone el servidor»; en EJ-N2.11 ese servidor es el de la base, porque es el único que ven las dos vías (criterio de esta guía: el servidor de la aplicación no ve las escrituras de QGIS). **Qué no es:** el valor por defecto de la columna. `DEFAULT (now())` sólo actúa cuando la fila llega sin ese dato: si QGIS manda `2000-01-01`, el valor por defecto no se usa. Lo que pisa la fecha que mandaron es otra pieza, la siguiente.
+ 
+ **¿Qué pieza corrige cada fila que entra en una tabla antes de guardarla, venga del programa que venga?**
+ 
+ **Respuesta: un disparador (*trigger*), una función que la base ejecuta sola antes de guardar cada fila que se inserta o se modifica, y que puede cambiar la fila antes de guardarla.**
+ 
+-Resuelve llevar la regla al único lugar por donde pasan las dos vías. La documentación de PostgreSQL lo dice para los disparadores de fila que corren antes (`BEFORE`): «Returning a row value different from the original value of `NEW` alters the row that will be inserted or updated» ([*Trigger Functions*](https://www.postgresql.org/docs/current/plpgsql-trigger.html), PostgreSQL 19, consultada el 2026-12-09; el ejemplo corre PostgreSQL 18). `NEW` es la fila que está por guardarse y `OLD`, la que estaba. **Qué no es:** un interceptor de EF Core (abajo). El interceptor sólo ve lo que pasa por `SaveChanges` de la aplicación; el disparador ve también el `INSERT` que manda QGIS. Y no es una restricción `CHECK` ([T-N2.1.4](#t-n2-1-4)): la restricción rechaza una fila, y el disparador la corrige.
++Resuelve llevar la regla al único lugar por donde pasan las dos vías. La documentación de PostgreSQL lo dice para los disparadores de fila que corren antes (`BEFORE`): «Returning a row value different from the original value of `NEW` alters the row that will be inserted or updated» ([*Trigger Functions*](https://www.postgresql.org/docs/current/plpgsql-trigger.html), PostgreSQL 19; el ejemplo corre PostgreSQL 18). `NEW` es la fila que está por guardarse y `OLD`, la que estaba. **Qué no es:** un interceptor de EF Core (abajo). El interceptor sólo ve lo que pasa por `SaveChanges` de la aplicación; el disparador ve también el `INSERT` que manda QGIS. Y no es una restricción `CHECK` ([T-N2.1.4](#t-n2-1-4)): la restricción rechaza una fila, y el disparador la corrige.
+ 
+ **¿Cómo sabe la base si el autor que llega es de confiar, si la aplicación firma por muchas personas con una sola cuenta?**
+ 
+ **Respuesta: por el rol de la cuenta con que se abrió la sesión: si pertenece al rol de la aplicación, la base guarda el autor que manda; si no, guarda el nombre de esa cuenta.**
+ 
+-Resuelve la mitad de «sin suplantación» que puede resolver la base. Todas las personas que usan el panel escriben con la cuenta de la aplicación ([T-N2.2.2](#t-n2-2-2)), así que la base no las distingue: tiene que creerle a la aplicación, que toma el autor de la identidad. Al técnico de QGIS, en cambio, la base lo conoce por su cuenta y no necesita creerle nada. En PostgreSQL, un **rol** es un usuario o un grupo de usuarios; `pg_has_role(usuario, rol, 'MEMBER')` responde si el usuario pertenece al rol, y `MEMBER` «denotes direct or indirect membership in the role»; `session_user` «Returns the session user's name», la cuenta con que se abrió la conexión ([*System Information Functions*](https://www.postgresql.org/docs/current/functions-info.html), PostgreSQL 19, consultada el 2026-12-09). **Qué no es:** la autorización de la aplicación (los niveles 1 y 2, [U-N3.4](#u-n3-4)<!-- etapa 6 -->), que la base no ve. Tampoco es `current_user`, que la misma página describe como el usuario «of the current execution context» y que puede cambiar dentro de una sesión; si en este caso daría lo mismo, no se corrió: SIN VERIFICAR.
++Resuelve la mitad de «sin suplantación» que puede resolver la base. Todas las personas que usan el panel escriben con la cuenta de la aplicación ([T-N2.2.2](#t-n2-2-2)), así que la base no las distingue: tiene que creerle a la aplicación, que toma el autor de la identidad. Al técnico de QGIS, en cambio, la base lo conoce por su cuenta y no necesita creerle nada. En PostgreSQL, un **rol** es un usuario o un grupo de usuarios; `pg_has_role(usuario, rol, 'MEMBER')` responde si el usuario pertenece al rol, y `MEMBER` «denotes direct or indirect membership in the role»; `session_user` «Returns the session user's name», la cuenta con que se abrió la conexión ([*System Information Functions*](https://www.postgresql.org/docs/current/functions-info.html), PostgreSQL 19). **Qué no es:** la autorización de la aplicación (los niveles 1 y 2, [U-N3.4](#u-n3-4)<!-- etapa 6 -->), que la base no ve. Tampoco es `current_user`, que la misma página describe como el usuario «of the current execution context» y que puede cambiar dentro de una sesión; si en este caso daría lo mismo, no se corrió: SIN VERIFICAR.
+ 
+ **¿Cómo consigue la aplicación que toda escritura lleve el autor sin que cada caso de uso tenga que acordarse?**
+ 
+ **Respuesta: con un interceptor de EF Core que, antes de cada `SaveChanges`, escribe el autor en los tramos que se dan de alta o se modifican, y lo toma de un puerto que da la identidad (`IAutorActual`).**
+ 
+-Un **interceptor** es una clase que EF Core llama en momentos fijos de su trabajo: «EF Core interceptors enable interception, modification, and/or suppression of EF Core operations. This includes … higher-level operations, such as calls to SaveChanges» ([*Interceptors*](https://learn.microsoft.com/en-us/ef/core/logging-events-diagnostics/interceptors), `updated_at` 2026-10-16, consultada el 2026-12-09). Resuelve que el autor no dependa de la memoria de quien escribe un caso de uso nuevo. El puerto `IAutorActual` está en Application, como `IUnidadDeTrabajo` ([T-N2.1.3](#t-n2-1-3)): Infrastructure lo usa, y quien conoce la identidad lo implementa. **Qué no es:** un campo del pedido ni una propiedad de `Tramo`. Si el autor viniera en el cuerpo del pedido, cualquiera podría firmar por otro; eso lo prueba EJ-N3.15, con la identidad de [T-N3.6.1](#t-n3-6-1)<!-- etapa 6 --> (la parte 4 lo cita). Tampoco alcanza a toda escritura de la aplicación, sólo a la que pasa por `SaveChanges`: `ExecuteUpdate` guarda «without using EF's traditional change tracking and `SaveChanges()` method» ([*ExecuteUpdate and ExecuteDelete*](https://learn.microsoft.com/en-us/ef/core/saving/execute-insert-update-delete), `updated_at` 2026-06-24, consultada el 2026-12-09), y lo mismo pasa con el SQL propio. Como la cuenta de la aplicación está en `tramos_aplicacion`, el disparador tampoco le pone autor a ese `UPDATE`, y la fila queda firmada por el autor anterior, sin error; la fecha sí cambia, porque la pone la base. Lo mide la prueba `Limite_ExecuteUpdate_no_pasa_por_el_interceptor_y_queda_el_autor_anterior` (parte 4). Cómo se cubre esa escritura es una decisión del ADR de la tarea 3 ([T-N1.7.2](#t-n1-7-2)<!-- etapa 6 -->). Y `Tramo` no tiene las cuatro columnas: son propiedades en la sombra ([T-N2.1.1](#t-n2-1-1)), porque quién escribió no es una regla del tramo sino un dato de la persistencia. Quien viene de Spring conoce la misma idea en Spring Data: «`@CreatedBy` and `@LastModifiedBy` to capture the user who created or modified the entity», con una interfaz `AuditorAware<T>` «to tell the infrastructure who the current user or system interacting with the application is» ([*Auditing*](https://docs.spring.io/spring-data/jpa/reference/auditing.html), Spring Data JPA 4.2.0, consultada el 2026-12-09); `IAutorActual` cumple el papel de `AuditorAware`.
++Un **interceptor** es una clase que EF Core llama en momentos fijos de su trabajo: «EF Core interceptors enable interception, modification, and/or suppression of EF Core operations. This includes … higher-level operations, such as calls to SaveChanges» ([*Interceptors*](https://learn.microsoft.com/en-us/ef/core/logging-events-diagnostics/interceptors)). Resuelve que el autor no dependa de la memoria de quien escribe un caso de uso nuevo. El puerto `IAutorActual` está en Application, como `IUnidadDeTrabajo` ([T-N2.1.3](#t-n2-1-3)): Infrastructure lo usa, y quien conoce la identidad lo implementa. **Qué no es:** un campo del pedido ni una propiedad de `Tramo`. Si el autor viniera en el cuerpo del pedido, cualquiera podría firmar por otro; eso lo prueba EJ-N3.15, con la identidad de [T-N3.6.1](#t-n3-6-1)<!-- etapa 6 --> (la parte 4 lo cita). Tampoco alcanza a toda escritura de la aplicación, sólo a la que pasa por `SaveChanges`: `ExecuteUpdate` guarda «without using EF's traditional change tracking and `SaveChanges()` method» ([*ExecuteUpdate and ExecuteDelete*](https://learn.microsoft.com/en-us/ef/core/saving/execute-insert-update-delete)), y lo mismo pasa con el SQL propio. Como la cuenta de la aplicación está en `tramos_aplicacion`, el disparador tampoco le pone autor a ese `UPDATE`, y la fila queda firmada por el autor anterior, sin error; la fecha sí cambia, porque la pone la base. Lo mide la prueba `Limite_ExecuteUpdate_no_pasa_por_el_interceptor_y_queda_el_autor_anterior` (parte 4). Cómo se cubre esa escritura es una decisión del ADR de la tarea 3 ([T-N1.7.2](#t-n1-7-2)<!-- etapa 6 -->). Y `Tramo` no tiene las cuatro columnas: son propiedades en la sombra ([T-N2.1.1](#t-n2-1-1)), porque quién escribió no es una regla del tramo sino un dato de la persistencia. Quien viene de Spring conoce la misma idea en Spring Data: «`@CreatedBy` and `@LastModifiedBy` to capture the user who created or modified the entity», con una interfaz `AuditorAware<T>` «to tell the infrastructure who the current user or system interacting with the application is» ([*Auditing*](https://docs.spring.io/spring-data/jpa/reference/auditing.html), Spring Data JPA 4.2.0); `IAutorActual` cumple el papel de `AuditorAware`.
+ 
+ El artefacto que deja esta sección, la tabla del tramo con sus cuatro columnas protegidas, es el que usa la pregunta siguiente: si ninguna vía puede borrar una fila, ¿cómo se retira un tramo? ([T-N2.5.2](#t-n2-5-2)).
+ 
+@@ -100,6 +100,43 @@
+ 
+ **EJ-N2.11, la trazabilidad (AC; ver la apertura).** Precondiciones: las de la apertura, y la base migrada con `Inicial` y `Trazabilidad`. Las cuentas `app_tramos` (en el rol `tramos_aplicacion`) y `carla_qgis` (en el rol `tramos_qgis`), su clave y los autores `ana.carga` y `beto.carga` son ILUSTRATIVOS: los crea la preparación de las pruebas. La vía QGIS se prueba con SQL directo y la cuenta `carla_qgis`, como lo mandaría QGIS al guardar una capa; QGIS mismo no se corrió.
+ 
++**Cómo se corre** (los pasos 3, 7 y 8 que pide «Qué deja», con las órdenes de `SALIDA.md`: «Qué se corrió» y la línea `$` de cada paso). Los dos contenedores, desde la raíz del repositorio de guías; la base deja los datos en memoria (se borran al pararla), y el usuario y la clave son ILUSTRATIVOS:
++
++```bash
++# la base: sin puertos publicados y con los datos en memoria (se borran al pararla)
++docker run -d --rm --name ej-n2-11-pg -e POSTGRES_PASSWORD=guias \
++  --tmpfs /var/lib/postgresql postgis/postgis:18-3.7
++
++# el SDK, en la red de la base: la ve en localhost:5432
++docker run --rm -it --network container:ej-n2-11-pg -v "$PWD":/repo \
++  -w /repo/Ejemplos/01-Clean/EJ-N2.11-Fecha-Autor-Baja \
++  --user "$(id -u):$(id -g)" -e HOME=/tmp -e DOTNET_NOLOGO=1 -e DOTNET_CLI_TELEMETRY_OPTOUT=1 \
++  -e "ConnectionStrings__Tramos=Host=localhost;Port=5432;Database=tramos;Username=postgres;Password=guias" \
++  -e "ConnectionStrings__TramosPruebas=Host=localhost;Port=5432;Database=tramos_pruebas;Username=postgres;Password=guias" \
++  mcr.microsoft.com/dotnet/sdk:10.0.403 bash
++
++# al terminar
++docker stop ej-n2-11-pg
++```
++
++En el contenedor del SDK, en la carpeta del ejemplo. `SALIDA.md` muestra las órdenes sin las comillas del filtro y del registrador; se escriben con ellas:
++
++```bash
++dotnet tool restore
++dotnet build
++# paso 3: el SQL de Trazabilidad, leído antes de aplicarlo
++dotnet ef migrations script Inicial Trazabilidad --project src/EJ-N2.11.Tramos.Infrastructure \
++  --startup-project src/EJ-N2.11.Tramos.WebAPI --no-build
++# paso 7: las pruebas de Infrastructure que no piden base, con su salida
++dotnet test tests/EJ-N2.11.Tramos.Infrastructure.Tests --no-build --filter "FullyQualifiedName~Migracion" \
++  --logger "console;verbosity=detailed" -nologo
++# paso 8: las pruebas de la trazabilidad, con base y con su salida
++dotnet test tests/EJ-N2.11.Tramos.Infrastructure.Tests --no-build --filter "FullyQualifiedName~TrazabilidadTests" \
++  --logger "console;verbosity=detailed" -nologo
++```
++
++La base `tramos` de las precondiciones se crea y se migra con `dotnet ef database update --project src/EJ-N2.11.Tramos.Infrastructure --startup-project src/EJ-N2.11.Tramos.WebAPI` (paso 5, orden del `README.md` del ejemplo); las pruebas del paso 8 no la usan: cada una crea y borra `tramos_pruebas`.
++
+ **1. Las columnas, en la configuración del tramo.** Lo que se suma a `TramoConfiguration.cs` de EJ-N2.7, en `src/EJ-N2.11.Tramos.Infrastructure/Persistence/Configurations/`:
+ 
+ ```csharp
+@@ -506,10 +543,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué fecha vale, la del cliente o la del servidor? Y si el servidor de la aplicación y el de la base no tienen la misma hora, ¿cuál elegís, y qué vía no ve la otra?
++  - *Pista:* el segundo bloque de [T-N2.5.1, parte 2](#t-n2-5-1) y la prueba de QGIS de la parte 4 (paso 8).
+ - ¿Qué prueba muestra que nadie firma por otro? Nombrá una por vía, y la falla provocada que demuestra que la regla está donde decís.
++  - *Pista:* «4. Las pruebas, una por vía» y «Las fallas provocadas», en [T-N2.5.1, parte 4](#t-n2-5-1) (paso 8).
+ - Te pasan una base donde la aplicación se conecta como `postgres`. ¿Qué garantiza todavía la trazabilidad, y qué no?
++  - *Pista:* el aviso ⚠ «El superusuario cuenta como la aplicación», en [T-N2.5.1, parte 4](#t-n2-5-1), y la fila de administración del anexo (parte 7).
+ - Un compañero agrega un caso de uso nuevo que modifica tramos. ¿Qué tiene que hacer para que lleve el autor? ¿Y si escribe con SQL propio, sin `SaveChanges`?
++  - *Pista:* el último bloque de [T-N2.5.1, parte 2](#t-n2-5-1) (el interceptor) y «Límite: una escritura sin `SaveChanges`» en la parte 4 (paso 13).
+ - ¿Cuándo no aplica? Cuando a la tabla le escribe una sola vía, la aplicación: entonces la regla puede vivir sólo en el interceptor, y el disparador no aporta. Y cuando lo que se necesita es saber qué decía antes cada dato: eso es un historial, que esta sección no construye.
++  - *Pista:* el primer bloque de [T-N2.5.1, parte 2](#t-n2-5-1), la parte 3 y los puntos clave de la parte 6.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -593,7 +635,7 @@
+ 
+ **Respuesta: con un filtro global de EF Core, `HasQueryFilter`, que agrega la condición a toda consulta sobre la entidad y que una consulta puede apagar con `IgnoreQueryFilters`.**
+ 
+-Microsoft lo describe para este caso: «Global query filters can be used to filter out soft-deleted rows by default, while still allowing you to access them in specific places by disabling the filter for a specific query», y «Filters may be disabled for individual LINQ queries by using the IgnoreQueryFilters operator» ([*Global Query Filters*](https://learn.microsoft.com/en-us/ef/core/querying/filters), `updated_at` 2026-06-24, consultada el 2026-12-09). *Soft deletion* es el nombre en inglés de la baja lógica. Resuelve el olvido: con el filtro, una consulta nueva ya nace sin los retirados. **Qué no es:** una regla de la base. El filtro vive en el modelo de EF Core y aparece como un `WHERE` en el SQL que arma EF; en la base no queda nada (el anexo de mapeos, fila 12, lo midió con el bacheo de EJ-N2.15). Quien lee la tabla sin EF Core, como QGIS, ve todas las filas. Tampoco es una consulta de sólo lectura ([T-N2.1.5](#t-n2-1-5)): `AsNoTracking` cambia el seguimiento, no qué filas vuelven.
++Microsoft lo describe para este caso: «Global query filters can be used to filter out soft-deleted rows by default, while still allowing you to access them in specific places by disabling the filter for a specific query», y «Filters may be disabled for individual LINQ queries by using the IgnoreQueryFilters operator» ([*Global Query Filters*](https://learn.microsoft.com/en-us/ef/core/querying/filters)). *Soft deletion* es el nombre en inglés de la baja lógica. Resuelve el olvido: con el filtro, una consulta nueva ya nace sin los retirados. **Qué no es:** una regla de la base. El filtro vive en el modelo de EF Core y aparece como un `WHERE` en el SQL que arma EF; en la base no queda nada (el anexo de mapeos, fila 12, lo midió con el bacheo de EJ-N2.15). Quien lee la tabla sin EF Core, como QGIS, ve todas las filas. Tampoco es una consulta de sólo lectura ([T-N2.1.5](#t-n2-1-5)): `AsNoTracking` cambia el seguimiento, no qué filas vuelven.
+ 
+ El artefacto que deja esta sección, la lista de qué consultas usan el filtro y cuáles lo apagan, es el que usa la pregunta de la capa publicada: ¿qué abre en QGIS quien sólo consulta, para ver lo mismo que la aplicación? ([T-N9.3.3](#t-n9-3-3)<!-- etapa 6 -->).
+ 
+@@ -703,10 +745,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué consulta todavía ve el tramo dado de baja, y por qué? Nombrá una de la aplicación y una de afuera.
++  - *Pista:* el segundo bloque de [T-N2.5.2, parte 2](#t-n2-5-2), «La baja contra la base» (parte 4, paso 8) y el anexo de [T-N2.5.1](#t-n2-5-1) para QGIS.
+ - ¿Qué cuenta no puede borrar físicamente, y con qué salida lo mostrás?
++  - *Pista:* «Falla provocada: la aplicación intenta borrar», en [T-N2.5.2, parte 4](#t-n2-5-2), y la columna «¿Puede borrar?» del anexo de [T-N2.5.1](#t-n2-5-1).
+ - Agregás una consulta «tramos de una ruta»: ¿tenés que acordarte de la baja? ¿Y en una que pregunta si un código está libre?
++  - *Pista:* la lista de consultas del anexo de [T-N2.5.2](#t-n2-5-2) (parte 7) y el comentario de `IgnoreQueryFilters` en la parte 4.
+ - Un tramo se dio de baja por error. ¿Qué le falta a EJ-N2.11 para volver atrás, y quién debería poder hacerlo?
++  - *Pista:* la guía no construye la vuelta atrás: se razona con el dominio de «EJ-N2.11, la baja» ([T-N2.5.2, parte 4](#t-n2-5-2)) y la columna «¿Puede revertir la baja?» del anexo de [T-N2.5.1](#t-n2-5-1).
+ - ¿Cuándo no aplica? Cuando el dato no tiene valor después de retirado y la ley o el organismo no piden conservarlo (un borrador, una fila de prueba): ahí el borrado es más simple. Y cuando la tabla la leen sobre todo otras herramientas sin EF Core: el filtro no las alcanza, y hace falta otra pieza en la base, como la capa publicada.
++  - *Pista:* el primer bloque de [T-N2.5.2, parte 2](#t-n2-5-2) y la parte 3.
+ 
+ #### 6. Criterios de calidad
+ 

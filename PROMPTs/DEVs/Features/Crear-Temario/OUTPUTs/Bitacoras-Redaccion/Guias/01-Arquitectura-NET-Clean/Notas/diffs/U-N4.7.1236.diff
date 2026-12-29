@@ -1,0 +1,207 @@
+--- /vm/claude-tmp/claude-1000/-vm-ext-workspaces-workspace-dev/84068e68-0478-4c86-8e08-d96bc3fd8af3/scratchpad/g12/orig/U-N4.7.md	2026-12-09 11:38:01.219086135 -0300
++++ /vm_ext/workspaces/workspace-dev/GROUPs/Activo-Viales/Documentacion-Referencia/Documetacion.Referencia-GuiasEstudio.Documentacion/PROMPTs/DEVs/Features/Crear-Temario/OUTPUTs/Bitacoras-Redaccion/Guias/01-Arquitectura-NET-Clean/U-N4.7.md	2026-12-09 11:43:35.520201049 -0300
+@@ -1,13 +1,13 @@
+ <a id="u-n4-7"></a>
+ ## U-N4.7 Usabilidad breve y accesibilidad
+ 
+-Marca PPS: esencial (la prueba con un usuario y su tasa de éxito) · complementario (heurísticas, tiempo en tarea y accesibilidad) · opcional (SUS) (`ART:L850`)
++Marca PPS: esencial (la prueba con un usuario y su tasa de éxito) · complementario (heurísticas, tiempo en tarea y accesibilidad) · opcional (SUS)<!-- etapa 6: ART:L850 -->
+ 
+-**Qué es.** La pantalla del alta de un tramo ya está especificada ([U-N4.2](#u-n4-2)) y construida ([U-N4.3](#u-n4-3)), y sus pruebas automáticas dicen que hace lo que el flujo pide. Ninguna de esas pruebas dice si una persona de carga, sentada frente a la pantalla por primera vez, la puede usar. Esta unidad enseña a averiguarlo con cuatro instrumentos que miden cosas distintas: la revisión de un especialista contra una lista, sin participantes ([T-N4.7.1](#t-n4-7-1)); la prueba de una tarea con una persona real, que da la tasa de éxito ([T-N4.7.2](#t-n4-7-2)); el tiempo en tarea y el cuestionario SUS, que sirven para comparar dos versiones ([T-N4.7.3](#t-n4-7-3)); y los requisitos de accesibilidad escritos de modo que una prueba los pueda hacer fallar ([T-N4.7.4](#t-n4-7-4)). Es la «usabilidad breve» que pide el Plan de Trabajo de la PPS: «Usabilidad de una sola tarea (alta de tramo y bacheo) con un usuario de carga» (tarea T8, `PA:L309`).
++**Qué es.** La pantalla del alta de un tramo ya está especificada ([U-N4.2](#u-n4-2)) y construida ([U-N4.3](#u-n4-3)), y sus pruebas automáticas dicen que hace lo que el flujo pide. Ninguna de esas pruebas dice si una persona de carga, sentada frente a la pantalla por primera vez, la puede usar. Esta unidad enseña a averiguarlo con cuatro instrumentos que miden cosas distintas: la revisión de un especialista contra una lista, sin participantes ([T-N4.7.1](#t-n4-7-1)); la prueba de una tarea con una persona real, que da la tasa de éxito ([T-N4.7.2](#t-n4-7-2)); el tiempo en tarea y el cuestionario SUS, que sirven para comparar dos versiones ([T-N4.7.3](#t-n4-7-3)); y los requisitos de accesibilidad escritos de modo que una prueba los pueda hacer fallar ([T-N4.7.4](#t-n4-7-4)). Es la «usabilidad breve» que pide el Plan de Trabajo de la PPS: «Usabilidad de una sola tarea (alta de tramo y bacheo) con un usuario de carga» (tarea T8)<!-- etapa 6: PA:L309 -->.
+ 
+-**Para quién.** El practicante (perfiles A, B y C) que cierra el panel del caso: el alta del tramo (E1, el escenario conducido del [marco de referencia](#mr-escenarios)<!-- etapa 6 -->) y, con el mismo guion, la del bacheo (E2). El actor que se observa es un usuario de carga, el nivel 2 del caso. La unidad entra en el incremento I5, el cierre, antes de [U-N5.7](#u-n5-7)<!-- etapa 6 --> de la guía 2 (`ART:L473`). Allí, [T-N5.7.2](#t-n5-7-2)<!-- etapa 6 -->, «Usabilidad breve», hace la misma pregunta que esta unidad, con las dos tareas: «¿Puede una persona dar de alta un tramo y un bacheo sin ayuda?» (`ART:L937`). Esta unidad enseña a conducir y medir la prueba; U-N5.7 la pone en el plan de pruebas y registra los defectos que deja.
++**Para quién.** El practicante (perfiles A, B y C) que cierra el panel del caso: el alta del tramo (E1, el escenario conducido del [marco de referencia](#mr-escenarios)<!-- etapa 6 -->) y, con el mismo guion, la del bacheo (E2). Las tablas de la parte 3 nombran también los otros [escenarios](#mr-escenarios)<!-- etapa 6 --> (E3, la edición de geometría desde QGIS; E4, el sistema levantado desde cero en otra computadora; E5, la captura sin señal de la guía 7; E6, la revisión en oficina; E7, el paso del problema a la lista de tareas) y los [contextos](#mr-contextos)<!-- etapa 6 --> C1 a C5, que cambian la respuesta dentro de un escenario (C1, el método, tradicional B o SDD C; C2, el cliente, web o captura sin conexión; C3, el alcance; C4, la superficie del tramo; C5, el dato cargado a medias). El actor que se observa es un usuario de carga, el nivel 2 del caso. La unidad entra en el incremento I5, el cierre, antes de [U-N5.7](#u-n5-7)<!-- etapa 6 --> de la guía 2<!-- etapa 6: ART:L473 -->. Allí, [T-N5.7.2](#t-n5-7-2)<!-- etapa 6 -->, «Usabilidad breve», hace la misma pregunta que esta unidad, con las dos tareas: «¿Puede una persona dar de alta un tramo y un bacheo sin ayuda?»<!-- etapa 6: ART:L937 -->. Esta unidad enseña a conducir y medir la prueba; U-N5.7 la pone en el plan de pruebas y registra los defectos que deja.
+ 
+-**Qué deja.** Un guion y una planilla para la prueba de una tarea, una sesión conducida por un practicante y observada por otro, con su registro (tarea, resultado y hallazgos), y dos requisitos de accesibilidad con su identificador, su criterio de WCAG 2.2 y una prueba que falla cuando el requisito no se cumple. Se comprueba con el registro de la sesión (la evaluación que fija la unidad, `ART:L850`) y con el punto 1 de la definición de terminado del Plan de Trabajo, «criterios de aceptación demostrados ante un compañero» (`PA:L239`): el compañero que observa es quien da fe del resultado.
++**Qué deja.** Un guion y una planilla para la prueba de una tarea, una sesión conducida por un practicante y observada por otro, con su registro (tarea, resultado y hallazgos), y dos requisitos de accesibilidad con su identificador, su criterio de WCAG 2.2 y una prueba que falla cuando el requisito no se cumple. Se comprueba con el registro de la sesión (la evaluación que fija la unidad<!-- etapa 6: ART:L850 -->) y con el punto 1 de la definición de terminado del Plan de Trabajo, «criterios de aceptación demostrados ante un compañero»<!-- etapa 6: PA:L239 -->: el compañero que observa es quien da fe del resultado.
+ 
+ **Qué hay que saber antes.**
+ - [U-N4.2](#u-n4-2) (guía 1, «Flujo e inventario de estados»): el flujo `FLU-ALTA-TRAMO`, la tabla de estados y el texto de cada error. La pantalla que se evalúa aquí es esa.
+@@ -30,7 +30,7 @@
+ <a id="t-n4-7-1"></a>
+ ### T-N4.7.1 Heurísticas de Nielsen
+ 
+-Marca PPS: complementario (`ART:L850`) · Escenarios: E1, E2 · C2, C4, C5 · Ejemplos: EJ-N4.14 (AC, ver la [apertura](#u-n4-7); aquí, `USABILIDAD/Revision-Heuristica.md`)
++Marca PPS: complementario<!-- etapa 6: ART:L850 --> · Escenarios: E1, E2 · C2, C4, C5 · Ejemplos: EJ-N4.14 (AC, ver la [apertura](#u-n4-7); aquí, `USABILIDAD/Revision-Heuristica.md`)
+ 
+ #### 1. Resumen ejecutivo
+ 
+@@ -101,11 +101,16 @@
+ 
+ #### 5. Preguntas guía
+ 
+-- ¿Qué heurística falla si el alta no informa que espera al servidor?; ¿cuál, si un rechazo del Core se muestra sólo como «Error»? *Pista:* la parte 2, el último párrafo, y la fila 9 de la tabla de la parte 4.
+-- Tomá la pantalla del alta del bacheo de [U-N4.3](#u-n4-3) y revisala con la misma tabla: ¿qué heurística aprovecha que el tipo de bacheo salga del catálogo? *Pista:* la fila 6 de la tabla, y cómo el ejemplo trata la superficie.
+-- ¿Qué hallazgo de la tabla puede ser un falso positivo, y qué tendría que pasar en la prueba con un usuario para descartarlo? *Pista:* la cita de `DOC-UX:L117` en la parte 2 y el párrafo «Lo que sigue» del ejemplo.
+-- ¿Por qué conviene que la revise alguien que no construyó la pantalla? *Pista:* el primer párrafo de la parte 4.
+-- ¿Cuándo no aplica? Cuando no hay pantalla que una persona use (una API sin interfaz, un proceso nocturno): ahí no hay estado que mostrar ni error que leer. Tampoco reemplaza la prueba con un usuario cuando lo que se quiere saber es si la tarea se completa. *Pista:* la parte 2, «Qué no es».
++- ¿Qué heurística falla si el alta no informa que espera al servidor?; ¿cuál, si un rechazo del Core se muestra sólo como «Error»?
++  *Pista:* [T-N4.7.1](#t-n4-7-1): la parte 2, el último párrafo, y la tabla de la parte 4.
++- Tomá la pantalla del alta del bacheo de [U-N4.3](#u-n4-3) y revisala con la misma tabla: ¿qué heurística aprovecha que el tipo de bacheo salga del catálogo?
++  *Pista:* [T-N4.7.1](#t-n4-7-1): la tabla de la parte 4, y cómo el ejemplo trata la superficie.
++- ¿Qué hallazgo de la tabla puede ser un falso positivo, y qué tendría que pasar en la prueba con un usuario para descartarlo?
++  *Pista:* [T-N4.7.1](#t-n4-7-1): la cita de `DOC-UX:L117` en la parte 2 y el párrafo «Lo que sigue» del ejemplo.
++- ¿Por qué conviene que la revise alguien que no construyó la pantalla?
++  *Pista:* [T-N4.7.1](#t-n4-7-1): el primer párrafo de la parte 4.
++- ¿Cuándo no aplica? Cuando no hay pantalla que una persona use (una API sin interfaz, un proceso nocturno): ahí no hay estado que mostrar ni error que leer. Tampoco reemplaza la prueba con un usuario cuando lo que se quiere saber es si la tarea se completa.
++  *Pista:* [T-N4.7.1](#t-n4-7-1): la parte 2, «Qué no es».
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -152,7 +157,7 @@
+ <a id="t-n4-7-2"></a>
+ ### T-N4.7.2 Tasa de éxito de tarea
+ 
+-Marca PPS: esencial (`ART:L850`; `PA:L309`) · Escenarios: E1, E2 · C1, C2 · Ejemplos: EJ-N4.14 (AC, ver la [apertura](#u-n4-7); aquí, `USABILIDAD/Guion.md` y `USABILIDAD/Registro.md`; la sesión, sin conducir)
++Marca PPS: esencial<!-- etapa 6: PA:L309; ART:L850 --> · Escenarios: E1, E2 · C1, C2 · Ejemplos: EJ-N4.14 (AC, ver la [apertura](#u-n4-7); aquí, `USABILIDAD/Guion.md` y `USABILIDAD/Registro.md`; la sesión, sin conducir)
+ 
+ #### 1. Resumen ejecutivo
+ 
+@@ -160,7 +165,7 @@
+ 
+ **Qué se necesita.** El panel y la API corriendo sobre la base sembrada (EJ-N4.14), un navegador, una persona de carga que no haya visto la pantalla y dos practicantes: uno conduce y otro observa.
+ 
+-Las pruebas automáticas de [U-N4.2](#u-n4-2) dicen que la pantalla pasa al estado correcto cuando la API responde. No dicen si la persona encuentra dónde se da de alta un tramo, si entiende «progresiva de origen» o si sabe qué hacer después de un rechazo. Eso sólo se ve mirando a alguien que lo intenta. La tasa de éxito es el número que sale de mirar: cuántos de los que lo intentaron lo completaron sin ayuda. El Plan de Trabajo pide la prueba de una tarea (`PA:L309`); la tasa es la medida que la guía de UX da para aceptar un flujo (`DOC-UX:L125`). Las dos juntas son la parte esencial de esta unidad.
++Las pruebas automáticas de [U-N4.2](#u-n4-2) dicen que la pantalla pasa al estado correcto cuando la API responde. No dicen si la persona encuentra dónde se da de alta un tramo, si entiende «progresiva de origen» o si sabe qué hacer después de un rechazo. Eso sólo se ve mirando a alguien que lo intenta. La tasa de éxito es el número que sale de mirar: cuántos de los que lo intentaron lo completaron sin ayuda. El Plan de Trabajo pide la prueba de una tarea<!-- etapa 6: PA:L309 -->; la tasa es la medida que la guía de UX da para aceptar un flujo (`DOC-UX:L125`). Las dos juntas son la parte esencial de esta unidad.
+ 
+ #### 2. Definición
+ 
+@@ -185,7 +190,7 @@
+ 
+ **Respuesta: si esa persona pudo, no cuántas podrían; por eso la tasa se informa con el número de participantes al lado, «1 de 1» o «3 de 5», y nunca como porcentaje solo.**
+ 
+-Resuelve que un número chico no se lea como una medida del público entero. Con un participante la tasa es 0 o 1; con cinco, un participante cambia el resultado en veinte puntos. **Qué no es:** una estadística de la población de usuarios. La prueba breve del Plan de Trabajo es de un usuario de carga (`PA:L309`): sirve para encontrar dónde se traba una persona real, no para decir qué porcentaje de las personas de carga completa el alta.
++Resuelve que un número chico no se lea como una medida del público entero. Con un participante la tasa es 0 o 1; con cinco, un participante cambia el resultado en veinte puntos. **Qué no es:** una estadística de la población de usuarios. La prueba breve del Plan de Trabajo es de un usuario de carga<!-- etapa 6: PA:L309 -->: sirve para encontrar dónde se traba una persona real, no para decir qué porcentaje de las personas de carga completa el alta.
+ 
+ El artefacto que deja la sección es el registro de la sesión: tarea, resultado, lo observado con la hora y los hallazgos. Con él, la guía 2 planifica la prueba y registra los defectos ([T-N5.7.2](#t-n5-7-2)<!-- etapa 6 -->), y la sección siguiente pregunta qué medir si se quiere comparar con otra versión.
+ 
+@@ -277,7 +282,7 @@
+ 
+ Cuatro decisiones del guion, para mirar con cuidado. La consigna da los datos de la historia HC-2 («del kilómetro 20 al 31,5») y no nombra ni un botón: si dijera «tocá Nuevo tramo», la prueba mediría si la persona sabe seguir instrucciones. Los umbrales (dos minutos trabada, dos pedidos de ayuda, diez minutos en total) se escriben antes y no se cambian en la sesión. El participante no tiene nombre en el registro: es «P1», sin datos personales. Y el éxito se comprueba en la pantalla, con el texto que muestra el panel sólo cuando la API dijo que sí («Tramo RN99990040 guardado.», el acuse de [T-N4.3.5](#t-n4-3-5)), no con lo que la persona cree.
+ 
+-**La otra mitad de T8: el alta del bacheo.** El Plan pide la prueba con las dos altas, «alta de tramo y bacheo» (`PA:L309`). El guion de EJ-N4.14 trae sólo la del tramo, porque la pantalla del bacheo es la de EJ-N4.11 ([U-N4.3](#u-n4-3)). Para el bacheo se usa el mismo guion con otra consigna, armada con los datos de la historia HC-5 del caso (ILUSTRATIVOS) y, otra vez, sin nombrar botones ni menús:
++**La otra mitad de T8: el alta del bacheo.** El Plan pide la prueba con las dos altas, «alta de tramo y bacheo»<!-- etapa 6: PA:L309 -->. El guion de EJ-N4.14 trae sólo la del tramo, porque la pantalla del bacheo es la de EJ-N4.11 ([U-N4.3](#u-n4-3)). Para el bacheo se usa el mismo guion con otra consigna, armada con los datos de la historia HC-5 del caso (ILUSTRATIVOS) y, otra vez, sin nombrar botones ni menús:
+ 
+ > Se detectó un bacheo en el tramo RN99990020, en el kilómetro 3,25, de 1,80 metros cuadrados. Cargalo en el panel. Avisá cuando creas que terminaste.
+ 
+@@ -335,12 +340,18 @@
+ 
+ #### 5. Preguntas guía
+ 
+-- ¿Qué cuenta como «sin ayuda»? Si la persona pregunta «¿la progresiva va con coma?» y quien conduce dice «probá», ¿fue ayuda? *Pista:* el segundo bloque de la parte 2 y el §4 del guion.
+-- «¿Se midió algo antes de rediseñar?» (`DOC-UX:L388`): si después de la sesión se cambia la ayuda de las progresivas, ¿qué hay que hacer para saber si mejoró? *Pista:* el tercer bloque de la parte 2, y [T-N4.7.3](#t-n4-7-3).
+-- La persona dice «listo» con el formulario todavía abierto y un mensaje de error debajo del código. ¿Qué resultado se anota? *Pista:* el §5 del guion.
+-- ¿Por qué la consigna no dice «tocá Nuevo tramo»? *Pista:* el párrafo «Cuatro decisiones del guion».
+-- ¿Qué hallazgos de la revisión heurística de [T-N4.7.1](#t-n4-7-1) hay que mirar durante la sesión? *Pista:* el párrafo «Lo que sigue» de `Revision-Heuristica.md`.
+-- ¿Cuándo no aplica? Cuando no hay una tarea que una persona haga en la pantalla (un servicio sin interfaz), o cuando no se consigue ninguna persona que haga ese trabajo: una sesión con un compañero que construyó el panel no mide lo mismo, y si se hace, se dice. *Pista:* la parte 2, «Qué no es», y el §1 del guion, «El participante».
++- ¿Qué cuenta como «sin ayuda»? Si la persona pregunta «¿la progresiva va con coma?» y quien conduce dice «probá», ¿fue ayuda?
++  *Pista:* [T-N4.7.2](#t-n4-7-2): el segundo bloque de la parte 2 y el §4 del guion.
++- «¿Se midió algo antes de rediseñar?» (`DOC-UX:L388`): si después de la sesión se cambia la ayuda de las progresivas, ¿qué hay que hacer para saber si mejoró?
++  *Pista:* [T-N4.7.2](#t-n4-7-2): el tercer bloque de la parte 2, y [T-N4.7.3](#t-n4-7-3).
++- La persona dice «listo» con el formulario todavía abierto y un mensaje de error debajo del código. ¿Qué resultado se anota?
++  *Pista:* [T-N4.7.2](#t-n4-7-2): el §5 del guion.
++- ¿Por qué la consigna no dice «tocá Nuevo tramo»?
++  *Pista:* [T-N4.7.2](#t-n4-7-2): el párrafo «Cuatro decisiones del guion».
++- ¿Qué hallazgos de la revisión heurística de [T-N4.7.1](#t-n4-7-1) hay que mirar durante la sesión?
++  *Pista:* [T-N4.7.2](#t-n4-7-2): el párrafo «Lo que sigue» de `Revision-Heuristica.md`.
++- ¿Cuándo no aplica? Cuando no hay una tarea que una persona haga en la pantalla (un servicio sin interfaz), o cuando no se consigue ninguna persona que haga ese trabajo: una sesión con un compañero que construyó el panel no mide lo mismo, y si se hace, se dice.
++  *Pista:* [T-N4.7.2](#t-n4-7-2): la parte 2, «Qué no es», y el §1 del guion, «El participante».
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -394,7 +405,7 @@
+ <a id="t-n4-7-3"></a>
+ ### T-N4.7.3 Tiempo en tarea y SUS
+ 
+-Marca PPS: complementario (tiempo en tarea) · opcional (SUS) (`ART:L850`) · Escenarios: E1, E2 · Ejemplos: EJ-N4.14 (AC, ver la [apertura](#u-n4-7); aquí, la medición del tiempo en el guion y la columna de la planilla; sin medición)
++Marca PPS: complementario (tiempo en tarea) · opcional (SUS)<!-- etapa 6: ART:L850 --> · Escenarios: E1, E2 · Ejemplos: EJ-N4.14 (AC, ver la [apertura](#u-n4-7); aquí, la medición del tiempo en el guion y la columna de la planilla; sin medición)
+ 
+ #### 1. Resumen ejecutivo
+ 
+@@ -430,7 +441,7 @@
+ | --- | --- | --- |
+ | E1 | Comparar el alta del tramo antes y después de un cambio (por ejemplo, la ayuda de las progresivas, H4 de [T-N4.7.1](#t-n4-7-1)) | C2: un tiempo medido en el navegador de escritorio no se compara con uno medido en el teléfono |
+ | E2 | Lo mismo con el alta del bacheo | C5: si la consigna trae un dato que la API rechaza, el tiempo incluye la recuperación; las dos versiones tienen que tener la misma consigna |
+-| E3 a E7 · No aplica | E3 se trabaja desde QGIS; E4 levanta el sistema; E5 es de la guía 7; E6 queda fuera; en E7 el Plan pide la prueba de una tarea (`PA:L309`), que se acepta con la tasa (`DOC-UX:L125`), no con el tiempo | — |
++| E3 a E7 · No aplica | E3 se trabaja desde QGIS; E4 levanta el sistema; E5 es de la guía 7; E6 queda fuera; en E7 el Plan pide la prueba de una tarea<!-- etapa 6: PA:L309 -->, que se acepta con la tasa (`DOC-UX:L125`), no con el tiempo | — |
+ 
+ La fuente nombra otro uso del tiempo en tarea, la comparación «entre origen y destino» en un escenario de su propio ejemplo (`DOC-UX:L126`). En el caso no se mide: el sistema de referencia es contraste, no requisito.
+ 
+@@ -442,11 +453,16 @@
+ 
+ #### 5. Preguntas guía
+ 
+-- ¿Contra qué versión se compara? Si sólo hay una, ¿qué se hace con el tiempo medido? *Pista:* el primer bloque de la parte 2 y el primer párrafo de la parte 4.
+-- ¿Por qué el puntaje SUS no se lee como porcentaje? *Pista:* el segundo bloque de la parte 2, las dos citas.
+-- En el cálculo de la parte 2, ¿qué cambia si se usa el promedio en vez de la mediana, y qué se hace con quien tardó 9:50? *Pista:* el cálculo ILUSTRATIVO de la parte 2.
+-- ¿Se puede comparar el tiempo de quien no completó la tarea? *Pista:* la definición de `DOC-UX:L126` y lo que esta guía lee de ella.
+-- ¿Cuándo no aplica? Cuando hay una sola versión y nada con qué compararla: medir el tiempo no da información, y la prueba breve del Plan es de una tarea (`PA:L309`), que se acepta con la tasa (`DOC-UX:L125`). Tampoco cuando las dos versiones se probaron con tareas o personas distintas. *Pista:* el «Qué no es» del primer bloque de la parte 2.
++- ¿Contra qué versión se compara? Si sólo hay una, ¿qué se hace con el tiempo medido?
++  *Pista:* [T-N4.7.3](#t-n4-7-3): el primer bloque de la parte 2 y el primer párrafo de la parte 4.
++- ¿Por qué el puntaje SUS no se lee como porcentaje?
++  *Pista:* [T-N4.7.3](#t-n4-7-3): el segundo bloque de la parte 2, las dos citas.
++- En el cálculo de la parte 2, ¿qué cambia si se usa el promedio en vez de la mediana, y qué se hace con quien tardó 9:50?
++  *Pista:* [T-N4.7.3](#t-n4-7-3): el cálculo ILUSTRATIVO de la parte 2.
++- ¿Se puede comparar el tiempo de quien no completó la tarea?
++  *Pista:* [T-N4.7.3](#t-n4-7-3): la definición de `DOC-UX:L126` y lo que esta guía lee de ella.
++- ¿Cuándo no aplica? Cuando hay una sola versión y nada con qué compararla: medir el tiempo no da información, y la prueba breve del Plan es de una tarea<!-- etapa 6: PA:L309 -->, que se acepta con la tasa (`DOC-UX:L125`). Tampoco cuando las dos versiones se probaron con tareas o personas distintas.
++  *Pista:* [T-N4.7.3](#t-n4-7-3): el «Qué no es» del primer bloque de la parte 2.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -495,7 +511,7 @@
+ <a id="t-n4-7-4"></a>
+ ### T-N4.7.4 Accesibilidad verificable
+ 
+-Marca PPS: complementario (`ART:L850`) · Escenarios: E1, E2 · C1, C2, C5 · Ejemplos: EJ-N4.14 (AC, ver la [apertura](#u-n4-7); aquí, `ACCESIBILIDAD.md`, el cambio de la pantalla, las pruebas de `Accesibilidad/` y las dos fallas provocadas)
++Marca PPS: complementario<!-- etapa 6: ART:L850 --> · Escenarios: E1, E2 · C1, C2, C5 · Ejemplos: EJ-N4.14 (AC, ver la [apertura](#u-n4-7); aquí, `ACCESIBILIDAD.md`, el cambio de la pantalla, las pruebas de `Accesibilidad/` y las dos fallas provocadas)
+ 
+ #### 1. Resumen ejecutivo
+ 
+@@ -503,7 +519,7 @@
+ 
+ **Qué se necesita.** La pantalla del alta (EJ-N4.10, [U-N4.2](#u-n4-2)), leer una prueba de bUnit ([T-N5.5.2](#t-n5-5-2)<!-- etapa 6 -->) y el SDK o la imagen de la [apertura](#u-n4-7).
+ 
+-«El panel es accesible» no se puede comprobar: no dice para quién, con qué criterio ni cómo se sabría que no lo es. Esta sección escribe dos requisitos que sí se pueden comprobar, para el alta del tramo: que se complete sólo con teclado (criterio 2.1.1 de WCAG 2.2) y que un dato rechazado quede identificado y descrito en texto (criterio 3.3.1). Cada uno tiene su prueba, y cada prueba tiene una falla provocada: un cambio de una línea que no altera lo que se ve y que la prueba del flujo no detecta, pero la de accesibilidad sí. El Plan de Trabajo de la PPS no pide accesibilidad de la interfaz: buscada la raíz «accesib» en su texto completo, aparece cuatro veces, y las cuatro hablan de acceso: «accesible desde cualquier equipo» (`FPT:L135`), «accesible desde cualquier máquina» (`FPT:L203`) y dos veces accesible «desde QGIS» (`FPT:L991`, `L1980`); WCAG no aparece. El tema es complementario, con dos criterios de nivel A.
++«El panel es accesible» no se puede comprobar: no dice para quién, con qué criterio ni cómo se sabría que no lo es. Esta sección escribe dos requisitos que sí se pueden comprobar, para el alta del tramo: que se complete sólo con teclado (criterio 2.1.1 de WCAG 2.2) y que un dato rechazado quede identificado y descrito en texto (criterio 3.3.1). Cada uno tiene su prueba, y cada prueba tiene una falla provocada: un cambio de una línea que no altera lo que se ve y que la prueba del flujo no detecta, pero la de accesibilidad sí. El Plan de Trabajo de la PPS no pide accesibilidad de la interfaz: buscada la raíz «accesib» en su texto completo, aparece cuatro veces, y las cuatro hablan de acceso: «accesible desde cualquier equipo»<!-- etapa 6: FPT:L135 -->, «accesible desde cualquier máquina»<!-- etapa 6: FPT:L203 --> y dos veces accesible «desde QGIS»<!-- etapa 6: FPT:L991, L1980 -->; WCAG no aparece. El tema es complementario, con dos criterios de nivel A.
+ 
+ #### 2. Definición
+ 
+@@ -529,7 +545,7 @@
+ **Respuesta: que el campo con error quede identificado y el error se describa en texto (3.3.1, nivel A); en la pantalla del alta, el texto de la regla debajo del campo y asociado a él, para que un lector de pantalla lo lea al llegar.**
+ 
+ El criterio dice: «If an input error is automatically detected, the item that is in error is identified and the error is described to the user in text» (`WCAG22`, 3.3.1). Su intención es que la persona sepa que hubo un error y pueda determinar qué está mal (`WCAG22-ERROR`, «Intent»). Entre sus técnicas suficientes está «G85: Providing a text description when user input falls outside the required format or values» (`WCAG22-ERROR`): el texto de la regla, que la pantalla del alta ya muestra desde [T-N4.2.3](#t-n4-2-3). Resuelve que el error no dependa del color: el borde rojo solo no lo ve quien no distingue el rojo ni quien no ve la pantalla. **Qué no es:**
+-- **Sólo `aria-invalid`.** La marca dice que el campo tiene un error, no cuál. La página del criterio no lista el uso de `aria-invalid` entre sus técnicas suficientes (`WCAG22-ERROR`, consultada el 2026-12-09): lo que cumple el criterio es el texto.
++- **Sólo `aria-invalid`.** La marca dice que el campo tiene un error, no cuál. La página del criterio no lista el uso de `aria-invalid` entre sus técnicas suficientes (`WCAG22-ERROR`): lo que cumple el criterio es el texto.
+ - **El texto suelto.** El mensaje debajo del campo se ve, pero un lector de pantalla que llega al campo no sabe que ese párrafo le corresponde. EJ-N4.14 lo asocia con `aria-describedby`. Esa asociación es criterio de esta guía, para que la descripción llegue a quien usa lector de pantalla; la página de 3.3.1 no la exige.
+ 
+ El artefacto que deja la sección, `ACCESIBILIDAD.md` con sus dos requisitos y sus pruebas, cierra el capítulo: con la revisión, el guion, la planilla y los requisitos, la pantalla del alta tiene su evaluación entera, y la guía 2 la toma para su plan de pruebas ([U-N5.7](#u-n5-7)<!-- etapa 6 -->).
+@@ -1140,13 +1156,20 @@
+ 
+ #### 5. Preguntas guía
+ 
+-- «¿Los criterios de accesibilidad citan un criterio de éxito concreto de `WCAG 2.2` y un nivel?» (`DOC-UX:L383`). ¿Los de `ACCESIBILIDAD.md`? *Pista:* el primer bloque de la parte 2 y el campo «Criterio» de cada requisito.
+-- ¿Se completa el alta del tramo sólo con teclado? ¿Qué parte de esa pregunta responde la prueba y qué parte queda para un navegador? *Pista:* el segundo bloque de la parte 2 y «Lo que no comprueba» de A11Y-ALTA-1.
+-- En la falla provocada 1, ¿por qué las 15 pruebas del flujo siguen en verde? *Pista:* el párrafo después de la salida de la falla 1.
+-- ¿Por qué `aria-invalid` solo no cumple 3.3.1, y qué hace que el ejemplo lo cumpla? *Pista:* el tercer bloque de la parte 2, «Qué no es».
+-- El diálogo de confirmación de [T-N4.4.2](#t-n4-4-2) no se cierra con Escape ni lleva el foco al abrirse. ¿Cómo escribirías su requisito de teclado, con ID, criterio y prueba? *Pista:* la plantilla de la parte 7 y A11Y-ALTA-1 como modelo.
+-- ¿Por qué la comprobación de teclado no marca los `onkeydown` de la barra? *Pista:* las tres decisiones de `Requisitos.cs`, en la parte 4.
+-- ¿Cuándo no aplica? Cuando no hay interfaz que una persona opere (una API sin pantalla), o cuando el requisito no se puede comprobar con ninguna prueba ni recorrido: ahí no se escribe como requisito sino como deuda, con lo que faltaría para verificarlo. *Pista:* la parte 2, «Qué no es» del primer bloque.
++- «¿Los criterios de accesibilidad citan un criterio de éxito concreto de `WCAG 2.2` y un nivel?» (`DOC-UX:L383`). ¿Los de `ACCESIBILIDAD.md`?
++  *Pista:* [T-N4.7.4](#t-n4-7-4): el primer bloque de la parte 2 y el campo «Criterio» de cada requisito.
++- ¿Se completa el alta del tramo sólo con teclado? ¿Qué parte de esa pregunta responde la prueba y qué parte queda para un navegador?
++  *Pista:* [T-N4.7.4](#t-n4-7-4): el segundo bloque de la parte 2 y «Lo que no comprueba» de A11Y-ALTA-1.
++- En la falla provocada 1, ¿por qué las 15 pruebas del flujo siguen en verde?
++  *Pista:* [T-N4.7.4](#t-n4-7-4): el párrafo después de la salida de la falla 1.
++- ¿Por qué `aria-invalid` solo no cumple 3.3.1, y qué hace que el ejemplo lo cumpla?
++  *Pista:* [T-N4.7.4](#t-n4-7-4): el tercer bloque de la parte 2, «Qué no es».
++- El diálogo de confirmación de [T-N4.4.2](#t-n4-4-2) no se cierra con Escape ni lleva el foco al abrirse. ¿Cómo escribirías su requisito de teclado, con ID, criterio y prueba?
++  *Pista:* [T-N4.7.4](#t-n4-7-4): la plantilla de la parte 7 y A11Y-ALTA-1 como modelo.
++- ¿Por qué la comprobación de teclado no marca los `onkeydown` de la barra?
++  *Pista:* [T-N4.7.4](#t-n4-7-4): las tres decisiones de `Requisitos.cs`, en la parte 4.
++- ¿Cuándo no aplica? Cuando no hay interfaz que una persona opere (una API sin pantalla), o cuando el requisito no se puede comprobar con ninguna prueba ni recorrido: ahí no se escribe como requisito sino como deuda, con lo que faltaría para verificarlo.
++  *Pista:* [T-N4.7.4](#t-n4-7-4): la parte 2, «Qué no es» del primer bloque.
+ 
+ #### 6. Criterios de calidad
+ 

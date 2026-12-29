@@ -1,0 +1,1790 @@
+{
+ "documentos": 642,
+ "cuenta": {
+  "ok-id": 12041,
+  "ok-titulo": 354,
+  "sin-archivo": 0,
+  "sin-ancla": 0,
+  "fuera": 0,
+  "externo": 861
+ },
+ "rotos_por_zona": {},
+ "rotos": [],
+ "repetidas": [],
+ "repetidas_entre_documentos": [],
+ "solo_por_titulo": [
+  {
+   "archivo": "01-Marco-De-Referencia/Marco-De-Referencia.md",
+   "L": 168,
+   "destino": "../02-Mapa-Conceptual/Rutas-De-Lectura.md#10-rl-8--recibo-un-sistema-hecho"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Mapa-De-La-Estructura-SDD.md",
+   "L": 9,
+   "destino": "#1-las-capas-de-la-estructura"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Mapa-De-La-Estructura-SDD.md",
+   "L": 10,
+   "destino": "#2-quién-orquesta-las-variantes"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Mapa-De-La-Estructura-SDD.md",
+   "L": 11,
+   "destino": "#3-el-ciclo-en-un-solo-nivel"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Mapa-De-La-Estructura-SDD.md",
+   "L": 12,
+   "destino": "#4-ubicarse-qué-paso-aplico"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Mapa-De-La-Estructura-SDD.md",
+   "L": 13,
+   "destino": "#5-ejercicio-cinco-artefactos-de-e1-sobre-el-mapa"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Mapa-De-La-Estructura-SDD.md",
+   "L": 14,
+   "destino": "#6-dónde-se-ve-con-e1"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Mapa-De-La-Estructura-SDD.md",
+   "L": 15,
+   "destino": "#7-respuestas-del-ejercicio"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Mapa-De-La-Estructura-SDD.md",
+   "L": 16,
+   "destino": "#8-fuentes"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Preguntas-De-Consulta.md",
+   "L": 7,
+   "destino": "#1-cómo-se-usa"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Preguntas-De-Consulta.md",
+   "L": 8,
+   "destino": "#2-el-criterio-las-preguntas-que-las-guías-tienen-que-responder"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Preguntas-De-Consulta.md",
+   "L": 9,
+   "destino": "#3-con-1--cómo-diseño-la-capa-de-aplicación"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Preguntas-De-Consulta.md",
+   "L": 10,
+   "destino": "#4-con-2--cómo-traduzco-el-backlog-funcional-en-clases-c-en-qué-capa-van"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Preguntas-De-Consulta.md",
+   "L": 11,
+   "destino": "#5-las-candidatas-con-4-a-con-17"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Preguntas-De-Consulta.md",
+   "L": 12,
+   "destino": "#6-si-tu-pregunta-no-está"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Preguntas-De-Consulta.md",
+   "L": 13,
+   "destino": "#7-fuentes"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Preguntas-De-Consulta.md",
+   "L": 88,
+   "destino": "Rutas-De-Lectura.md#10-rl-8--recibo-un-sistema-hecho"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Preguntas-De-Consulta.md",
+   "L": 110,
+   "destino": "Mapa-De-La-Estructura-SDD.md#4-ubicarse-qué-paso-aplico"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Rutas-De-Lectura.md",
+   "L": 7,
+   "destino": "#1-cómo-se-lee-este-documento"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Rutas-De-Lectura.md",
+   "L": 8,
+   "destino": "#2-qué-ruta-me-toca"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Rutas-De-Lectura.md",
+   "L": 9,
+   "destino": "#3-rl-1--empiezo-de-cero"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Rutas-De-Lectura.md",
+   "L": 10,
+   "destino": "#4-rl-2--del-ciclo-tradicional-a-sdd"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Rutas-De-Lectura.md",
+   "L": 11,
+   "destino": "#5-rl-3--ia-dentro-de-la-aplicación"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Rutas-De-Lectura.md",
+   "L": 12,
+   "destino": "#6-rl-4--la-ruta-de-la-pps"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Rutas-De-Lectura.md",
+   "L": 13,
+   "destino": "#7-rl-5--tengo-una-pregunta-puntual"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Rutas-De-Lectura.md",
+   "L": 14,
+   "destino": "#8-rl-6--la-aplicación-de-captura"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Rutas-De-Lectura.md",
+   "L": 15,
+   "destino": "#9-rl-7--entity-framework-y-clean"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Rutas-De-Lectura.md",
+   "L": 16,
+   "destino": "#10-rl-8--recibo-un-sistema-hecho"
+  },
+  {
+   "archivo": "02-Mapa-Conceptual/Rutas-De-Lectura.md",
+   "L": 17,
+   "destino": "#11-fuentes"
+  },
+  {
+   "archivo": "03-Metodos-Y-Marcos/Historia-Clase-Capa-Pregunta.md",
+   "L": 9,
+   "destino": "#1-la-historia"
+  },
+  {
+   "archivo": "03-Metodos-Y-Marcos/Historia-Clase-Capa-Pregunta.md",
+   "L": 10,
+   "destino": "#2-las-preguntas-que-ubican-cada-pieza"
+  },
+  {
+   "archivo": "03-Metodos-Y-Marcos/Historia-Clase-Capa-Pregunta.md",
+   "L": 11,
+   "destino": "#3-historia--clase--capa--pregunta"
+  },
+  {
+   "archivo": "03-Metodos-Y-Marcos/Historia-Clase-Capa-Pregunta.md",
+   "L": 12,
+   "destino": "#4-la-traducción-de-nombres-de-ej-n117-a-ej-n111-112-y-113"
+  },
+  {
+   "archivo": "03-Metodos-Y-Marcos/Historia-Clase-Capa-Pregunta.md",
+   "L": 13,
+   "destino": "#5-cómo-se-usa-con-una-historia-nueva"
+  },
+  {
+   "archivo": "03-Metodos-Y-Marcos/README.md",
+   "L": 7,
+   "destino": "#1-las-tres-líneas"
+  },
+  {
+   "archivo": "03-Metodos-Y-Marcos/README.md",
+   "L": 8,
+   "destino": "#2-clean-frente-al-esquema-vista-servicio-y-dal"
+  },
+  {
+   "archivo": "03-Metodos-Y-Marcos/README.md",
+   "L": 9,
+   "destino": "#3-tradicional-frente-a-sdd"
+  },
+  {
+   "archivo": "03-Metodos-Y-Marcos/README.md",
+   "L": 10,
+   "destino": "#4-qué-hay-en-esta-carpeta"
+  },
+  {
+   "archivo": "03-Metodos-Y-Marcos/Tradicional-Frente-A-SDD.md",
+   "L": 11,
+   "destino": "#1-la-tabla"
+  },
+  {
+   "archivo": "03-Metodos-Y-Marcos/Tradicional-Frente-A-SDD.md",
+   "L": 12,
+   "destino": "#2-las-anclas-de-cada-fila"
+  },
+  {
+   "archivo": "03-Metodos-Y-Marcos/Tradicional-Frente-A-SDD.md",
+   "L": 13,
+   "destino": "#3-lo-que-la-tabla-no-dice"
+  },
+  {
+   "archivo": "Anexos/Glosario.md",
+   "L": 9,
+   "destino": "#a"
+  },
+  {
+   "archivo": "Anexos/Glosario.md",
+   "L": 9,
+   "destino": "#b"
+  },
+  {
+   "archivo": "Anexos/Glosario.md",
+   "L": 9,
+   "destino": "#c"
+  },
+  {
+   "archivo": "Anexos/Glosario.md",
+   "L": 9,
+   "destino": "#d"
+  },
+  {
+   "archivo": "Anexos/Glosario.md",
+   "L": 9,
+   "destino": "#e"
+  },
+  {
+   "archivo": "Anexos/Glosario.md",
+   "L": 9,
+   "destino": "#f"
+  },
+  {
+   "archivo": "Anexos/Glosario.md",
+   "L": 9,
+   "destino": "#g"
+  },
+  {
+   "archivo": "Anexos/Glosario.md",
+   "L": 9,
+   "destino": "#h"
+  },
+  {
+   "archivo": "Anexos/Glosario.md",
+   "L": 9,
+   "destino": "#i"
+  },
+  {
+   "archivo": "Anexos/Glosario.md",
+   "L": 9,
+   "destino": "#l"
+  },
+  {
+   "archivo": "Anexos/Glosario.md",
+   "L": 9,
+   "destino": "#m"
+  },
+  {
+   "archivo": "Anexos/Glosario.md",
+   "L": 9,
+   "destino": "#n"
+  },
+  {
+   "archivo": "Anexos/Glosario.md",
+   "L": 9,
+   "destino": "#o"
+  },
+  {
+   "archivo": "Anexos/Glosario.md",
+   "L": 9,
+   "destino": "#p"
+  },
+  {
+   "archivo": "Anexos/Glosario.md",
+   "L": 9,
+   "destino": "#r"
+  },
+  {
+   "archivo": "Anexos/Glosario.md",
+   "L": 9,
+   "destino": "#s"
+  },
+  {
+   "archivo": "Anexos/Glosario.md",
+   "L": 9,
+   "destino": "#t"
+  },
+  {
+   "archivo": "CHANGELOG.md",
+   "L": 37,
+   "destino": "02-Mapa-Conceptual/Rutas-De-Lectura.md#10-rl-8--recibo-un-sistema-hecho"
+  },
+  {
+   "archivo": "CHANGELOG.md",
+   "L": 37,
+   "destino": "02-Mapa-Conceptual/Preguntas-De-Consulta.md#5-las-candidatas-con-4-a-con-17"
+  },
+  {
+   "archivo": "CHANGELOG.md",
+   "L": 48,
+   "destino": "02-Mapa-Conceptual/Preguntas-De-Consulta.md#5-las-candidatas-con-4-a-con-17"
+  },
+  {
+   "archivo": "CHANGELOG.md",
+   "L": 61,
+   "destino": "02-Mapa-Conceptual/Preguntas-De-Consulta.md#5-las-candidatas-con-4-a-con-17"
+  },
+  {
+   "archivo": "CHANGELOG.md",
+   "L": 62,
+   "destino": "02-Mapa-Conceptual/Rutas-De-Lectura.md#9-rl-7--entity-framework-y-clean"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.10-Gantt-Encuentros/Plan-Por-Horas-Porcion-B.md",
+   "L": 9,
+   "destino": "#1-la-unidad-del-plan-horas-acumuladas"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.10-Gantt-Encuentros/Plan-Por-Horas-Porcion-B.md",
+   "L": 10,
+   "destino": "#2-las-horas-del-compromiso"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.10-Gantt-Encuentros/Plan-Por-Horas-Porcion-B.md",
+   "L": 11,
+   "destino": "#3-el-gantt-de-la-porción-b"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.10-Gantt-Encuentros/Plan-Por-Horas-Porcion-B.md",
+   "L": 12,
+   "destino": "#4-los-hitos"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.10-Gantt-Encuentros/Plan-Por-Horas-Porcion-B.md",
+   "L": 13,
+   "destino": "#5-las-dependencias-y-los-riesgos"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.10-Gantt-Encuentros/Plan-Por-Horas-Porcion-B.md",
+   "L": 14,
+   "destino": "#6-el-seguimiento-a-las-41-horas-ilustrativo"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.10-Gantt-Encuentros/Plan-Por-Horas-Porcion-B.md",
+   "L": 15,
+   "destino": "#7-cómo-se-arma-el-de-otra-porción"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.5-Idea-Y-Descubrimiento/Idea-Inicial.md",
+   "L": 9,
+   "destino": "#1-el-problema"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.5-Idea-Y-Descubrimiento/Idea-Inicial.md",
+   "L": 10,
+   "destino": "#2-quiénes-participan"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.5-Idea-Y-Descubrimiento/Idea-Inicial.md",
+   "L": 11,
+   "destino": "#3-el-producto-que-imaginamos"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.5-Idea-Y-Descubrimiento/Idea-Inicial.md",
+   "L": 12,
+   "destino": "#4-lo-que-pide-cada-usuario"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.5-Idea-Y-Descubrimiento/Idea-Inicial.md",
+   "L": 13,
+   "destino": "#5-lo-que-la-idea-no-dice"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.6-Descenso-Vial/Descenso-Vial.md",
+   "L": 11,
+   "destino": "#cómo-se-lee-cada-paso"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.6-Descenso-Vial/Descenso-Vial.md",
+   "L": 12,
+   "destino": "#el-recorrido-en-una-tabla"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.6-Descenso-Vial/Descenso-Vial.md",
+   "L": 13,
+   "destino": "#paso-1--problema"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.6-Descenso-Vial/Descenso-Vial.md",
+   "L": 14,
+   "destino": "#paso-2--visión"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.6-Descenso-Vial/Descenso-Vial.md",
+   "L": 15,
+   "destino": "#paso-3--product-goal"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.6-Descenso-Vial/Descenso-Vial.md",
+   "L": 16,
+   "destino": "#paso-4--épicas"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.6-Descenso-Vial/Descenso-Vial.md",
+   "L": 17,
+   "destino": "#pasos-5-y-6--funcionalidades-descubiertas-e-historias-con-criterios"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.6-Descenso-Vial/Descenso-Vial.md",
+   "L": 18,
+   "destino": "#paso-7--tareas-por-capa"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.6-Descenso-Vial/Descenso-Vial.md",
+   "L": 19,
+   "destino": "#paso-8--product-backlog"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.6-Descenso-Vial/Descenso-Vial.md",
+   "L": 20,
+   "destino": "#pasos-9-a-12--el-período"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.6-Descenso-Vial/Descenso-Vial.md",
+   "L": 21,
+   "destino": "#paso-13--casos-y-plan-de-pruebas"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.6-Descenso-Vial/Descenso-Vial.md",
+   "L": 22,
+   "destino": "#paso-14--incremento"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.6-Descenso-Vial/Descenso-Vial.md",
+   "L": 23,
+   "destino": "#paso-15--compromiso-validado"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.6-Descenso-Vial/Descenso-Vial.md",
+   "L": 24,
+   "destino": "#fuentes"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.7-Historias-Tramo-Bacheo/Historias-Tramo-Bacheo.md",
+   "L": 9,
+   "destino": "#cómo-se-lee-cada-historia"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.7-Historias-Tramo-Bacheo/Historias-Tramo-Bacheo.md",
+   "L": 10,
+   "destino": "#las-épicas-y-sus-historias"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.7-Historias-Tramo-Bacheo/README.md",
+   "L": 13,
+   "destino": "#qué-hay-en-la-carpeta"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.7-Historias-Tramo-Bacheo/README.md",
+   "L": 14,
+   "destino": "#precondiciones"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.7-Historias-Tramo-Bacheo/README.md",
+   "L": 15,
+   "destino": "#cómo-se-usa"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.7-Historias-Tramo-Bacheo/README.md",
+   "L": 16,
+   "destino": "#cómo-se-verifica"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.7-Historias-Tramo-Bacheo/README.md",
+   "L": 17,
+   "destino": "#resultado-esperado"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.7-Historias-Tramo-Bacheo/README.md",
+   "L": 18,
+   "destino": "#quién-lo-usa-después"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.7-Historias-Tramo-Bacheo/SALIDA.md",
+   "L": 7,
+   "destino": "#qué-se-verificó"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.7-Historias-Tramo-Bacheo/SALIDA.md",
+   "L": 8,
+   "destino": "#la-orden"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.7-Historias-Tramo-Bacheo/SALIDA.md",
+   "L": 9,
+   "destino": "#la-salida"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.7-Historias-Tramo-Bacheo/SALIDA.md",
+   "L": 10,
+   "destino": "#falla-provocada-a-una-palabra-cambiada-en-un-criterio"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.7-Historias-Tramo-Bacheo/SALIDA.md",
+   "L": 11,
+   "destino": "#falla-provocada-b-una-historia-mal-escrita"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.7-Historias-Tramo-Bacheo/SALIDA.md",
+   "L": 12,
+   "destino": "#una-historia-vaga-la-orden-marca-pero-no-juzga"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.7-Historias-Tramo-Bacheo/SALIDA.md",
+   "L": 13,
+   "destino": "#lo-que-mostró-la-verificación"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.7-Historias-Tramo-Bacheo/SALIDA.md",
+   "L": 14,
+   "destino": "#lo-que-no-se-verificó"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.8-Backlog-Priorizado/Backlog-Priorizado.md",
+   "L": 9,
+   "destino": "#la-lista"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.8-Backlog-Priorizado/Backlog-Priorizado.md",
+   "L": 10,
+   "destino": "#qué-demuestra-cada-incremento"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.8-Backlog-Priorizado/Backlog-Priorizado.md",
+   "L": 11,
+   "destino": "#dónde-el-orden-no-es-por-valor"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.8-Backlog-Priorizado/Backlog-Priorizado.md",
+   "L": 12,
+   "destino": "#si-las-horas-no-alcanzan"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.9-Tareas-Por-Capa/TAREAS-HC-2.md",
+   "L": 7,
+   "destino": "#1-la-historia"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.9-Tareas-Por-Capa/TAREAS-HC-2.md",
+   "L": 8,
+   "destino": "#2-el-análisis-que-corre-en-paralelo"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.9-Tareas-Por-Capa/TAREAS-HC-2.md",
+   "L": 9,
+   "destino": "#3-las-tareas-por-capa"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.9-Tareas-Por-Capa/TAREAS-HC-2.md",
+   "L": 10,
+   "destino": "#4-la-porción-vertical"
+  },
+  {
+   "archivo": "Ejemplos/03-Tradicional/EJ-N7.9-Tareas-Por-Capa/TAREAS-HC-2.md",
+   "L": 11,
+   "destino": "#5-lista-de-verificación"
+  },
+  {
+   "archivo": "Ejemplos/05-SDD/EJ-N8.17-E2E-Desde-La-Spec/b/specs/001-alta-tramo/research.md",
+   "L": 277,
+   "destino": "plan.md#cobertura-de-criterios"
+  },
+  {
+   "archivo": "Ejemplos/05-SDD/EJ-N8.17-E2E-Desde-La-Spec/b/specs/002-pruebas-e2e-nuevo-tramo/plan.md",
+   "L": 11,
+   "destino": "#desvíos-de-la-spec"
+  },
+  {
+   "archivo": "Ejemplos/05-SDD/EJ-N8.17-E2E-Desde-La-Spec/b/specs/002-pruebas-e2e-nuevo-tramo/plan.md",
+   "L": 73,
+   "destino": "research.md#pila-fijada-por-el-pedido-sin-cambios"
+  },
+  {
+   "archivo": "Ejemplos/05-SDD/EJ-N8.17-E2E-Desde-La-Spec/b/specs/002-pruebas-e2e-nuevo-tramo/plan.md",
+   "L": 82,
+   "destino": "#complexity-tracking"
+  },
+  {
+   "archivo": "Ejemplos/05-SDD/EJ-N8.17-E2E-Desde-La-Spec/b/specs/002-pruebas-e2e-nuevo-tramo/research.md",
+   "L": 7,
+   "destino": "plan.md#desvíos-de-la-spec"
+  },
+  {
+   "archivo": "Ejemplos/05-SDD/EJ-N8.17-E2E-Desde-La-Spec/b/specs/002-pruebas-e2e-nuevo-tramo/research.md",
+   "L": 31,
+   "destino": "plan.md#complexity-tracking"
+  },
+  {
+   "archivo": "Ejemplos/05-SDD/EJ-N8.8-Plan-Y-Tareas-E1/specs/001-alta-tramo/research.md",
+   "L": 277,
+   "destino": "plan.md#cobertura-de-criterios"
+  },
+  {
+   "archivo": "Ejemplos/05-SDD/EJ-N8.9-Converge-Y-Matriz-E1/specs/001-alta-tramo/research.md",
+   "L": 277,
+   "destino": "plan.md#cobertura-de-criterios"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.21-Diseno-Conversacional/Mapa-Conversacional-Asistente-Vial.md",
+   "L": 16,
+   "destino": "#1-inventario-de-tareas-y-pantallas"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.21-Diseno-Conversacional/Mapa-Conversacional-Asistente-Vial.md",
+   "L": 17,
+   "destino": "#2-mapa-de-anillos"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.21-Diseno-Conversacional/Mapa-Conversacional-Asistente-Vial.md",
+   "L": 18,
+   "destino": "#3-glosario-y-sinónimos"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.21-Diseno-Conversacional/Mapa-Conversacional-Asistente-Vial.md",
+   "L": 19,
+   "destino": "#4-catálogo-de-destinos-y-herramientas"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.21-Diseno-Conversacional/Mapa-Conversacional-Asistente-Vial.md",
+   "L": 20,
+   "destino": "#5-batería-inicial"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.21-Diseno-Conversacional/Plantilla-Mapa-Conversacional.md",
+   "L": 23,
+   "destino": "#1-inventario-de-tareas-y-pantallas"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.21-Diseno-Conversacional/Plantilla-Mapa-Conversacional.md",
+   "L": 24,
+   "destino": "#2-mapa-de-anillos"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.21-Diseno-Conversacional/Plantilla-Mapa-Conversacional.md",
+   "L": 25,
+   "destino": "#3-glosario-y-sinónimos"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.21-Diseno-Conversacional/Plantilla-Mapa-Conversacional.md",
+   "L": 26,
+   "destino": "#4-catálogo-de-destinos-y-herramientas"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.21-Diseno-Conversacional/Plantilla-Mapa-Conversacional.md",
+   "L": 27,
+   "destino": "#5-batería-inicial"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.21-Diseno-Conversacional/README.md",
+   "L": 18,
+   "destino": "#qué-hay-en-la-carpeta"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.21-Diseno-Conversacional/README.md",
+   "L": 19,
+   "destino": "#precondiciones"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.21-Diseno-Conversacional/README.md",
+   "L": 20,
+   "destino": "#cómo-se-usa"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.21-Diseno-Conversacional/README.md",
+   "L": 21,
+   "destino": "#cómo-se-verifica"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.21-Diseno-Conversacional/README.md",
+   "L": 22,
+   "destino": "#resultado-esperado"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.21-Diseno-Conversacional/README.md",
+   "L": 23,
+   "destino": "#quién-lo-usa-después"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.21-Diseno-Conversacional/README.md",
+   "L": 24,
+   "destino": "#fuentes"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.21-Diseno-Conversacional/SALIDA.md",
+   "L": 7,
+   "destino": "#qué-se-verificó"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.21-Diseno-Conversacional/SALIDA.md",
+   "L": 8,
+   "destino": "#la-orden"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.21-Diseno-Conversacional/SALIDA.md",
+   "L": 9,
+   "destino": "#la-salida"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.21-Diseno-Conversacional/SALIDA.md",
+   "L": 10,
+   "destino": "#las-fallas-provocadas"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.21-Diseno-Conversacional/SALIDA.md",
+   "L": 11,
+   "destino": "#la-revisión-de-un-compañero"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.21-Diseno-Conversacional/SALIDA.md",
+   "L": 12,
+   "destino": "#lo-que-mostró-la-verificación"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.21-Diseno-Conversacional/SALIDA.md",
+   "L": 13,
+   "destino": "#lo-que-no-se-verificó"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.23-Bateria-Vial/Bateria-Vial.md",
+   "L": 11,
+   "destino": "#1-las-preguntas"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.23-Bateria-Vial/Bateria-Vial.md",
+   "L": 12,
+   "destino": "#2-el-criterio-firmado"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.23-Bateria-Vial/Bateria-Vial.md",
+   "L": 13,
+   "destino": "#3-el-rótulo-de-cada-corrida"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.23-Bateria-Vial/Bateria-Vial.md",
+   "L": 14,
+   "destino": "#4-el-resultado"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.23-Bateria-Vial/Plantilla-Bateria-De-Aceptacion.md",
+   "L": 9,
+   "destino": "#1-las-preguntas"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.23-Bateria-Vial/Plantilla-Bateria-De-Aceptacion.md",
+   "L": 10,
+   "destino": "#2-el-criterio-firmado"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.23-Bateria-Vial/Plantilla-Bateria-De-Aceptacion.md",
+   "L": 11,
+   "destino": "#3-el-rótulo-de-cada-corrida"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.23-Bateria-Vial/Plantilla-Bateria-De-Aceptacion.md",
+   "L": 12,
+   "destino": "#4-el-resultado-3"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.23-Bateria-Vial/Plantilla-Bateria-De-Aceptacion.md",
+   "L": 13,
+   "destino": "#terminado-cuando"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.23-Bateria-Vial/README.md",
+   "L": 15,
+   "destino": "#qué-hay-en-la-carpeta"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.23-Bateria-Vial/README.md",
+   "L": 16,
+   "destino": "#cómo-funciona"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.23-Bateria-Vial/README.md",
+   "L": 17,
+   "destino": "#precondiciones"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.23-Bateria-Vial/README.md",
+   "L": 18,
+   "destino": "#cómo-se-corre-sin-modelo"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.23-Bateria-Vial/README.md",
+   "L": 19,
+   "destino": "#resultado-esperado-sin-modelo"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.23-Bateria-Vial/README.md",
+   "L": 20,
+   "destino": "#cómo-se-corre-con-el-servidor-ollama-local"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.23-Bateria-Vial/README.md",
+   "L": 21,
+   "destino": "#qué-afirma-cada-corrida-y-qué-no"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.23-Bateria-Vial/README.md",
+   "L": 22,
+   "destino": "#fuentes"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/Plantilla-Ficha-De-Riesgo.md",
+   "L": 9,
+   "destino": "#cómo-se-llena"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/Plantilla-Ficha-De-Riesgo.md",
+   "L": 10,
+   "destino": "#los-campos"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/Plantilla-Ficha-De-Riesgo.md",
+   "L": 11,
+   "destino": "#la-lista-de-owasp-que-usa-el-campo-riesgo-owasp"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/Plantilla-Ficha-De-Riesgo.md",
+   "L": 12,
+   "destino": "#la-ficha-vacía"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/Plantilla-Ficha-De-Riesgo.md",
+   "L": 13,
+   "destino": "#lista-de-verificación"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/Plantilla-Ficha-De-Riesgo.md",
+   "L": 14,
+   "destino": "#fuentes"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/README.md",
+   "L": 15,
+   "destino": "#qué-hay-en-la-carpeta"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/README.md",
+   "L": 16,
+   "destino": "#precondiciones"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/README.md",
+   "L": 17,
+   "destino": "#cómo-se-usa"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/README.md",
+   "L": 18,
+   "destino": "#cómo-se-verifica"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/README.md",
+   "L": 19,
+   "destino": "#resultado-esperado"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/README.md",
+   "L": 20,
+   "destino": "#fuentes"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/SALIDA.md",
+   "L": 7,
+   "destino": "#qué-se-verificó"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/SALIDA.md",
+   "L": 8,
+   "destino": "#la-orden"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/SALIDA.md",
+   "L": 9,
+   "destino": "#la-salida"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/SALIDA.md",
+   "L": 10,
+   "destino": "#las-fallas-provocadas"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/SALIDA.md",
+   "L": 11,
+   "destino": "#lo-que-mostró-la-verificación"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/SALIDA.md",
+   "L": 12,
+   "destino": "#lo-que-no-se-verificó"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/SALIDA.md",
+   "L": 13,
+   "destino": "#la-revisión-de-un-compañero"
+  },
+  {
+   "archivo": "Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/SALIDA.md",
+   "L": 18,
+   "destino": "#la-revisión-de-un-compañero"
+  },
+  {
+   "archivo": "Ejemplos/07-Movil/EJ-N13.12-Un-Toque/SALIDA.md",
+   "L": 5,
+   "destino": "#1-qué-se-corrió"
+  },
+  {
+   "archivo": "Ejemplos/07-Movil/EJ-N13.12-Un-Toque/SALIDA.md",
+   "L": 6,
+   "destino": "#2-resultado-paso-por-paso"
+  },
+  {
+   "archivo": "Ejemplos/07-Movil/EJ-N13.12-Un-Toque/SALIDA.md",
+   "L": 7,
+   "destino": "#3-las-órdenes"
+  },
+  {
+   "archivo": "Ejemplos/07-Movil/EJ-N13.12-Un-Toque/SALIDA.md",
+   "L": 8,
+   "destino": "#4-diferencias-entre-la-corrida-y-las-órdenes-del-lector"
+  },
+  {
+   "archivo": "Ejemplos/07-Movil/EJ-N13.12-Un-Toque/SALIDA.md",
+   "L": 9,
+   "destino": "#5-la-comprobación-del-sobre"
+  },
+  {
+   "archivo": "Ejemplos/07-Movil/EJ-N13.12-Un-Toque/SALIDA.md",
+   "L": 10,
+   "destino": "#6-salida-completa"
+  },
+  {
+   "archivo": "Ejemplos/07-Movil/EJ-N13.13-Ubicacion-Y-Foto/SALIDA.md",
+   "L": 5,
+   "destino": "#1-corrida-con-uicascaron-053"
+  },
+  {
+   "archivo": "Ejemplos/07-Movil/EJ-N13.13-Ubicacion-Y-Foto/SALIDA.md",
+   "L": 6,
+   "destino": "#las-órdenes"
+  },
+  {
+   "archivo": "Ejemplos/07-Movil/EJ-N13.13-Ubicacion-Y-Foto/SALIDA.md",
+   "L": 7,
+   "destino": "#las-capturas"
+  },
+  {
+   "archivo": "Ejemplos/07-Movil/EJ-N13.13-Ubicacion-Y-Foto/SALIDA.md",
+   "L": 8,
+   "destino": "#diferencias-entre-la-corrida-y-las-órdenes-del-lector"
+  },
+  {
+   "archivo": "Ejemplos/07-Movil/EJ-N13.13-Ubicacion-Y-Foto/SALIDA.md",
+   "L": 9,
+   "destino": "#salida-completa"
+  },
+  {
+   "archivo": "Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/SALIDA.md",
+   "L": 7,
+   "destino": "#qué-se-corrió"
+  },
+  {
+   "archivo": "Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/SALIDA.md",
+   "L": 8,
+   "destino": "#resultado-paso-por-paso"
+  },
+  {
+   "archivo": "Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/SALIDA.md",
+   "L": 9,
+   "destino": "#la-salida-completa"
+  },
+  {
+   "archivo": "Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/SALIDA.md",
+   "L": 11,
+   "destino": "#tercera-corrida-las-versiones-de-la-guía-7-alineadas-con-uicascaron-015"
+  },
+  {
+   "archivo": "Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/SALIDA.md",
+   "L": 12,
+   "destino": "#cuarta-corrida-contra-uicascaron-020"
+  },
+  {
+   "archivo": "Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/SALIDA.md",
+   "L": 13,
+   "destino": "#corrida-con-uicascaron-050"
+  },
+  {
+   "archivo": "Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/SALIDA.md",
+   "L": 14,
+   "destino": "#corrida-con-uicascaron-053"
+  },
+  {
+   "archivo": "Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/SALIDA.md",
+   "L": 15,
+   "destino": "#la-ruta-de-fotos"
+  },
+  {
+   "archivo": "Ejemplos/README.md",
+   "L": 7,
+   "destino": "#cómo-se-abre"
+  },
+  {
+   "archivo": "Ejemplos/README.md",
+   "L": 8,
+   "destino": "#cómo-se-corre"
+  },
+  {
+   "archivo": "Ejemplos/README.md",
+   "L": 9,
+   "destino": "#carpetas"
+  },
+  {
+   "archivo": "Ejemplos/README.md",
+   "L": 10,
+   "destino": "#catálogo"
+  },
+  {
+   "archivo": "Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md",
+   "L": 5992,
+   "destino": "../../Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/SALIDA.md#la-ruta-de-fotos"
+  },
+  {
+   "archivo": "Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md",
+   "L": 6058,
+   "destino": "../../Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/SALIDA.md#corrida-con-uicascaron-053"
+  },
+  {
+   "archivo": "Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md",
+   "L": 6061,
+   "destino": "../../Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/SALIDA.md#la-ruta-de-fotos"
+  },
+  {
+   "archivo": "Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md",
+   "L": 6124,
+   "destino": "../../Ejemplos/01-Clean/EJ-N4.18-Modulo-JS-Aislado/SALIDA.md#6-la-demo-tus-corte-a-mitad-de-un-trozo"
+  },
+  {
+   "archivo": "Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I1.md",
+   "L": 5,
+   "destino": "#1-qué-se-corrió"
+  },
+  {
+   "archivo": "Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I1.md",
+   "L": 6,
+   "destino": "#2-resultado-paso-por-paso"
+  },
+  {
+   "archivo": "Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I1.md",
+   "L": 7,
+   "destino": "#3-lo-que-esta-corrida-no-prueba"
+  },
+  {
+   "archivo": "Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I1.md",
+   "L": 8,
+   "destino": "#4-salida-completa"
+  },
+  {
+   "archivo": "Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I1.md",
+   "L": 9,
+   "destino": "#5-cómo-se-reproduce"
+  },
+  {
+   "archivo": "Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I2.md",
+   "L": 5,
+   "destino": "#1-qué-se-corrió"
+  },
+  {
+   "archivo": "Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I2.md",
+   "L": 6,
+   "destino": "#2-resultado-paso-por-paso"
+  },
+  {
+   "archivo": "Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I2.md",
+   "L": 7,
+   "destino": "#3-lo-que-esta-corrida-no-prueba"
+  },
+  {
+   "archivo": "Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I2.md",
+   "L": 8,
+   "destino": "#4-salida-completa"
+  },
+  {
+   "archivo": "Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I2.md",
+   "L": 9,
+   "destino": "#5-cómo-se-reproduce"
+  },
+  {
+   "archivo": "Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I3.md",
+   "L": 5,
+   "destino": "#1-qué-se-corrió"
+  },
+  {
+   "archivo": "Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I3.md",
+   "L": 6,
+   "destino": "#2-resultado-paso-por-paso"
+  },
+  {
+   "archivo": "Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I3.md",
+   "L": 7,
+   "destino": "#3-lo-que-esta-corrida-no-prueba"
+  },
+  {
+   "archivo": "Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I3.md",
+   "L": 8,
+   "destino": "#4-salida-completa"
+  },
+  {
+   "archivo": "Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I3.md",
+   "L": 9,
+   "destino": "#5-cómo-se-reproduce"
+  },
+  {
+   "archivo": "Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I4.md",
+   "L": 5,
+   "destino": "#1-qué-se-corrió"
+  },
+  {
+   "archivo": "Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I4.md",
+   "L": 6,
+   "destino": "#2-resultado-paso-por-paso"
+  },
+  {
+   "archivo": "Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I4.md",
+   "L": 7,
+   "destino": "#3-lo-que-esta-corrida-no-prueba"
+  },
+  {
+   "archivo": "Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I4.md",
+   "L": 8,
+   "destino": "#4-salida-completa"
+  },
+  {
+   "archivo": "Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I4.md",
+   "L": 9,
+   "destino": "#5-cómo-se-reproduce"
+  },
+  {
+   "archivo": "Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I5.md",
+   "L": 7,
+   "destino": "#1-qué-se-corrió"
+  },
+  {
+   "archivo": "Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I5.md",
+   "L": 8,
+   "destino": "#2-resultado"
+  },
+  {
+   "archivo": "Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I5.md",
+   "L": 9,
+   "destino": "#3-lo-que-falta"
+  },
+  {
+   "archivo": "Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I5.md",
+   "L": 10,
+   "destino": "#4-salida-del-2026-12-09-la-construcción"
+  },
+  {
+   "archivo": "Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I5.md",
+   "L": 11,
+   "destino": "#5-salida-del-2026-12-10-desde-cero"
+  },
+  {
+   "archivo": "Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I5.md",
+   "L": 12,
+   "destino": "#6-la-corrida-del-2026-12-10-0454-la-prueba-corregida"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/B-Tradicional/README.md",
+   "L": 3,
+   "destino": "#lo-que-la-línea-b-todavía-no-muestra-en-e1"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/B-Tradicional/README.md",
+   "L": 13,
+   "destino": "#las-siglas"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/B-Tradicional/README.md",
+   "L": 14,
+   "destino": "#qué-historias-entran"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/B-Tradicional/README.md",
+   "L": 15,
+   "destino": "#los-artefactos-del-método"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/B-Tradicional/README.md",
+   "L": 16,
+   "destino": "#el-código-por-etiqueta"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/B-Tradicional/README.md",
+   "L": 17,
+   "destino": "#de-la-tarea-al-código"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/B-Tradicional/README.md",
+   "L": 18,
+   "destino": "#lo-que-la-línea-b-todavía-no-muestra-en-e1"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/B-Tradicional/README.md",
+   "L": 19,
+   "destino": "#cómo-se-usa"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/B-Tradicional/README.md",
+   "L": 20,
+   "destino": "#precondiciones"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/B-Tradicional/README.md",
+   "L": 21,
+   "destino": "#fuentes"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/B-Tradicional/README.md",
+   "L": 33,
+   "destino": "#lo-que-la-línea-b-todavía-no-muestra-en-e1"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/README.md",
+   "L": 15,
+   "destino": "#las-siglas"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/README.md",
+   "L": 16,
+   "destino": "#las-funcionalidades-por-etiqueta"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/README.md",
+   "L": 17,
+   "destino": "#qué-hay-en-la-carpeta"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/README.md",
+   "L": 18,
+   "destino": "#por-qué-los-proyectos-se-llaman-ej-n111"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/README.md",
+   "L": 19,
+   "destino": "#cómo-se-trabajó-con-el-agente"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/README.md",
+   "L": 20,
+   "destino": "#cómo-se-mira-y-cómo-se-corre"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/README.md",
+   "L": 21,
+   "destino": "#lo-que-esta-carpeta-no-muestra"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/README.md",
+   "L": 22,
+   "destino": "#cómo-se-usa"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/README.md",
+   "L": 23,
+   "destino": "#precondiciones"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/README.md",
+   "L": 24,
+   "destino": "#fuentes"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/SALIDA-I1.md",
+   "L": 5,
+   "destino": "#1-qué-es-este-incremento"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/SALIDA-I1.md",
+   "L": 6,
+   "destino": "#2-qué-se-corrió"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/SALIDA-I1.md",
+   "L": 7,
+   "destino": "#3-resultado-paso-por-paso"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/SALIDA-I1.md",
+   "L": 8,
+   "destino": "#4-lo-que-esta-corrida-no-prueba"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/SALIDA-I1.md",
+   "L": 9,
+   "destino": "#5-salida-completa"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/SALIDA-I1.md",
+   "L": 10,
+   "destino": "#6-cómo-se-reproduce"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/SALIDA-I2.md",
+   "L": 5,
+   "destino": "#1-qué-es-este-incremento"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/SALIDA-I2.md",
+   "L": 6,
+   "destino": "#2-qué-se-hizo"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/SALIDA-I2.md",
+   "L": 7,
+   "destino": "#3-resultado-paso-por-paso"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/SALIDA-I2.md",
+   "L": 8,
+   "destino": "#4-lo-que-esta-salida-no-prueba"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/SALIDA-I2.md",
+   "L": 9,
+   "destino": "#5-salida-de-los-cotejos"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/SALIDA-I2.md",
+   "L": 10,
+   "destino": "#6-cómo-se-reproduce"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/SALIDA-I2.md",
+   "L": 11,
+   "destino": "#7-corrida-propia"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/SALIDA-I3.md",
+   "L": 5,
+   "destino": "#1-qué-es-este-incremento"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/SALIDA-I3.md",
+   "L": 6,
+   "destino": "#2-cómo-se-corrió-el-ciclo"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/SALIDA-I3.md",
+   "L": 7,
+   "destino": "#3-resultado-paso-por-paso"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/SALIDA-I3.md",
+   "L": 8,
+   "destino": "#4-la-matriz-criterio--prueba"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/SALIDA-I3.md",
+   "L": 9,
+   "destino": "#5-las-pruebas-y-el-sistema-levantado"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/SALIDA-I3.md",
+   "L": 10,
+   "destino": "#6-lo-que-esta-salida-no-prueba"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/SALIDA-I3.md",
+   "L": 11,
+   "destino": "#7-cómo-se-reproduce"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/specs/001-alta-tramo/research.md",
+   "L": 277,
+   "destino": "plan.md#cobertura-de-criterios"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/specs/002-alta-bacheo/quickstart.md",
+   "L": 46,
+   "destino": "plan.md#cobertura-de-criterios"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/specs/002-alta-bacheo/research.md",
+   "L": 302,
+   "destino": "plan.md#cobertura-de-criterios"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/Comparacion.md",
+   "L": 7,
+   "destino": "#lo-que-esta-comparación-no-puede-decir"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/Comparacion.md",
+   "L": 13,
+   "destino": "#las-siglas"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/Comparacion.md",
+   "L": 14,
+   "destino": "#qué-se-compara"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/Comparacion.md",
+   "L": 15,
+   "destino": "#tabla-1--e1-con-b-y-con-c"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/Comparacion.md",
+   "L": 16,
+   "destino": "#los-tiempos-de-c-paso-por-paso"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/Comparacion.md",
+   "L": 17,
+   "destino": "#lo-que-quedó-fijo-y-lo-que-no"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/Comparacion.md",
+   "L": 18,
+   "destino": "#tabla-2--c-a-mano-frente-a-c-con-spec-kit"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/Comparacion.md",
+   "L": 19,
+   "destino": "#lo-que-esta-comparación-no-puede-decir"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/Comparacion.md",
+   "L": 20,
+   "destino": "#cómo-se-usa"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/Comparacion.md",
+   "L": 21,
+   "destino": "#fuentes"
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/Comparacion.md",
+   "L": 51,
+   "destino": "#los-tiempos-de-c-paso-por-paso"
+  },
+  {
+   "archivo": "Integracion/ID-3-Tramo-En-El-Mapa/sistema/README.md",
+   "L": 7,
+   "destino": "#qué-demuestra"
+  },
+  {
+   "archivo": "Integracion/ID-3-Tramo-En-El-Mapa/sistema/README.md",
+   "L": 8,
+   "destino": "#cómo-se-levanta"
+  },
+  {
+   "archivo": "Integracion/ID-3-Tramo-En-El-Mapa/sistema/README.md",
+   "L": 9,
+   "destino": "#el-recorrido-paso-a-paso"
+  },
+  {
+   "archivo": "Integracion/ID-3-Tramo-En-El-Mapa/sistema/README.md",
+   "L": 10,
+   "destino": "#las-piezas-y-quién-las-enseña"
+  },
+  {
+   "archivo": "Integracion/ID-3-Tramo-En-El-Mapa/sistema/README.md",
+   "L": 11,
+   "destino": "#lo-propio-de-esta-carpeta"
+  },
+  {
+   "archivo": "Integracion/ID-3-Tramo-En-El-Mapa/sistema/README.md",
+   "L": 12,
+   "destino": "#de-la-historia-a-la-prueba"
+  },
+  {
+   "archivo": "Integracion/ID-3-Tramo-En-El-Mapa/sistema/README.md",
+   "L": 13,
+   "destino": "#lo-que-id-3-no-muestra"
+  },
+  {
+   "archivo": "Integracion/ID-3-Tramo-En-El-Mapa/sistema/README.md",
+   "L": 14,
+   "destino": "#datos"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-1-Desde-Cero/SALIDA.md",
+   "L": 5,
+   "destino": "#1-qué-se-corrió"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-1-Desde-Cero/SALIDA.md",
+   "L": 6,
+   "destino": "#2-resultado-paso-por-paso"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-1-Desde-Cero/SALIDA.md",
+   "L": 7,
+   "destino": "#3-lo-que-muestra"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-1-Desde-Cero/SALIDA.md",
+   "L": 8,
+   "destino": "#4-lo-que-esta-corrida-no-prueba"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-1-Desde-Cero/SALIDA.md",
+   "L": 9,
+   "destino": "#5-salida"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-1-Desde-Cero/SALIDA.md",
+   "L": 10,
+   "destino": "#6-cómo-se-reproduce"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-1-Desde-Cero/SALIDA.md",
+   "L": 11,
+   "destino": "#7-el-código-de-salida-del-guion-corregido-2026-12-10-0614"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-1-Desde-Cero/SALIDA.md",
+   "L": 12,
+   "destino": "#8-con-pgctltimeout-en-composeyaml-y-archivos-temporales-propios-2026-12-10-2213"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-2-El-Panel-Pasa-Por-La-API/SALIDA.md",
+   "L": 5,
+   "destino": "#1-qué-se-corrió"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-2-El-Panel-Pasa-Por-La-API/SALIDA.md",
+   "L": 6,
+   "destino": "#2-resultado-paso-por-paso"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-2-El-Panel-Pasa-Por-La-API/SALIDA.md",
+   "L": 7,
+   "destino": "#3-lo-que-esta-corrida-no-prueba"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-2-El-Panel-Pasa-Por-La-API/SALIDA.md",
+   "L": 8,
+   "destino": "#4-salida-completa"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-2-El-Panel-Pasa-Por-La-API/SALIDA.md",
+   "L": 9,
+   "destino": "#5-cómo-se-reproduce"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-3-Autor-Sin-Suplantacion/SALIDA.md",
+   "L": 5,
+   "destino": "#1-qué-se-corrió"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-3-Autor-Sin-Suplantacion/SALIDA.md",
+   "L": 6,
+   "destino": "#2-resultado"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-3-Autor-Sin-Suplantacion/SALIDA.md",
+   "L": 7,
+   "destino": "#3-lo-que-esta-corrida-no-prueba"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-3-Autor-Sin-Suplantacion/SALIDA.md",
+   "L": 8,
+   "destino": "#4-salida-completa"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-3-Autor-Sin-Suplantacion/SALIDA.md",
+   "L": 9,
+   "destino": "#5-cómo-se-reproduce"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-4-Direccion-De-Dependencias/SALIDA.md",
+   "L": 5,
+   "destino": "#1-qué-se-corrió"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-4-Direccion-De-Dependencias/SALIDA.md",
+   "L": 6,
+   "destino": "#2-resultado-paso-por-paso"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-4-Direccion-De-Dependencias/SALIDA.md",
+   "L": 7,
+   "destino": "#3-lo-que-muestra"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-4-Direccion-De-Dependencias/SALIDA.md",
+   "L": 8,
+   "destino": "#4-lo-que-esta-corrida-no-prueba"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-4-Direccion-De-Dependencias/SALIDA.md",
+   "L": 9,
+   "destino": "#5-salida"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-4-Direccion-De-Dependencias/SALIDA.md",
+   "L": 10,
+   "destino": "#6-cómo-se-reproduce"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-6-Dos-Metodos/SALIDA.md",
+   "L": 5,
+   "destino": "#1-qué-se-corrió"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-6-Dos-Metodos/SALIDA.md",
+   "L": 6,
+   "destino": "#2-resultado-paso-por-paso"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-6-Dos-Metodos/SALIDA.md",
+   "L": 7,
+   "destino": "#3-qué-muestra"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-6-Dos-Metodos/SALIDA.md",
+   "L": 8,
+   "destino": "#4-lo-que-esta-corrida-no-prueba"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-6-Dos-Metodos/SALIDA.md",
+   "L": 9,
+   "destino": "#5-salida-completa"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-6-Dos-Metodos/SALIDA.md",
+   "L": 10,
+   "destino": "#6-cómo-se-reproduce"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-8-Captura-Sin-Conexion/SALIDA.md",
+   "L": 5,
+   "destino": "#1-qué-se-corrió"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-8-Captura-Sin-Conexion/SALIDA.md",
+   "L": 6,
+   "destino": "#2-resultado-contra-el-criterio"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-8-Captura-Sin-Conexion/SALIDA.md",
+   "L": 7,
+   "destino": "#3-diferencias-entre-la-corrida-y-las-órdenes-del-lector"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-8-Captura-Sin-Conexion/SALIDA.md",
+   "L": 8,
+   "destino": "#4-salida-completa"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-9-Continuar-Sin-Los-Autores/SALIDA.md",
+   "L": 5,
+   "destino": "#1-qué-se-corrió"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-9-Continuar-Sin-Los-Autores/SALIDA.md",
+   "L": 6,
+   "destino": "#2-las-corridas"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-9-Continuar-Sin-Los-Autores/SALIDA.md",
+   "L": 7,
+   "destino": "#3-las-preguntas-al-traspaso"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-9-Continuar-Sin-Los-Autores/SALIDA.md",
+   "L": 8,
+   "destino": "#4-la-pieza-rojo-y-verde"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-9-Continuar-Sin-Los-Autores/SALIDA.md",
+   "L": 9,
+   "destino": "#5-la-firma-de-recibido"
+  },
+  {
+   "archivo": "Integracion/Pruebas-De-Concepto/PdC-9-Continuar-Sin-Los-Autores/SALIDA.md",
+   "L": 10,
+   "destino": "#6-el-veredicto"
+  },
+  {
+   "archivo": "Presentaciones/Presentacion-002/Guion.md",
+   "L": 56,
+   "destino": "../../02-Mapa-Conceptual/Rutas-De-Lectura.md#10-rl-8--recibo-un-sistema-hecho"
+  },
+  {
+   "archivo": "Presentaciones/Presentacion-002/Guion.md",
+   "L": 302,
+   "destino": "../../02-Mapa-Conceptual/Rutas-De-Lectura.md#10-rl-8--recibo-un-sistema-hecho"
+  },
+  {
+   "archivo": "Presentaciones/Presentacion-002/README.md",
+   "L": 14,
+   "destino": "../../02-Mapa-Conceptual/Rutas-De-Lectura.md#10-rl-8--recibo-un-sistema-hecho"
+  },
+  {
+   "archivo": "README.md",
+   "L": 58,
+   "destino": "02-Mapa-Conceptual/Rutas-De-Lectura.md#9-rl-7--entity-framework-y-clean"
+  },
+  {
+   "archivo": "README.md",
+   "L": 59,
+   "destino": "02-Mapa-Conceptual/Rutas-De-Lectura.md#10-rl-8--recibo-un-sistema-hecho"
+  },
+  {
+   "archivo": "Resumenes/Primera-Entrevista.md",
+   "L": 7,
+   "destino": "#1-para-qué-sirve"
+  },
+  {
+   "archivo": "Resumenes/Primera-Entrevista.md",
+   "L": 8,
+   "destino": "#2-palabras-que-usa"
+  },
+  {
+   "archivo": "Resumenes/Primera-Entrevista.md",
+   "L": 9,
+   "destino": "#3-lo-que-ya-está-decidido-antes-de-entrar"
+  },
+  {
+   "archivo": "Resumenes/Primera-Entrevista.md",
+   "L": 10,
+   "destino": "#4-qué-es-la-primera-reunión"
+  },
+  {
+   "archivo": "Resumenes/Primera-Entrevista.md",
+   "L": 11,
+   "destino": "#5-qué-llevan-preparado"
+  },
+  {
+   "archivo": "Resumenes/Primera-Entrevista.md",
+   "L": 12,
+   "destino": "#6-el-guion-las-diez-partes-de-la-hoja-de-entrevista"
+  },
+  {
+   "archivo": "Resumenes/Primera-Entrevista.md",
+   "L": 13,
+   "destino": "#7-los-insumos-para-confirmar"
+  },
+  {
+   "archivo": "Resumenes/Primera-Entrevista.md",
+   "L": 14,
+   "destino": "#8-cómo-se-reparten-tres-personas"
+  },
+  {
+   "archivo": "Resumenes/Primera-Entrevista.md",
+   "L": 15,
+   "destino": "#9-después-de-la-reunión-el-mismo-día"
+  },
+  {
+   "archivo": "Resumenes/Primera-Entrevista.md",
+   "L": 16,
+   "destino": "#10-fuentes"
+  }
+ ],
+ "control": "V4",
+ "veredicto": "VERDE",
+ "resumen": "642 documentos, 13256 enlaces: 12041 con <a id>, 354 sólo por título, 861 externos; rotos 0 (sin archivo 0, sin ancla 0, fuera 0); <a id> repetidos 0 en el documento y 0 entre documentos"
+}

@@ -1,0 +1,7 @@
+CHANGELOG.md
+Ejemplos/03-Tradicional/EJ-N7.14-Traspaso-Desde-I5/README.md
+Ejemplos/03-Tradicional/EJ-N7.14-Traspaso-Desde-I5/TRASPASO.md
+Integracion/Pruebas-De-Concepto/PdC-9-Continuar-Sin-Los-Autores/pieza/0001-ID-1-I6-HC-10-primer-criterio-GET-api-capa-en-GeoJSO.patch
+Integracion/Pruebas-De-Concepto/PdC-9-Continuar-Sin-Los-Autores/README.md
+Integracion/Pruebas-De-Concepto/PdC-9-Continuar-Sin-Los-Autores/SALIDA.md
+README.md

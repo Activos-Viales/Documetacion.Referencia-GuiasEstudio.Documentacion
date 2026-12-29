@@ -1,0 +1,1590 @@
+{
+ "fecha": "2026-12-19T12:26:44.338Z",
+ "contenido": "v1 1.0.0, puente SIMULADO 2.2.0, Chromium headless",
+ "vista": "360x800",
+ "escenarios": [
+  {
+   "id": "inicio",
+   "letra": 100,
+   "captura": "inicio-100.png",
+   "guion": {
+    "chicos": 0,
+    "recortes": 0,
+    "hOverflow": false,
+    "altoRenglon": 18,
+    "campoVisible": true
+   },
+   "chicosDetalle": [],
+   "recortesDetalle": [],
+   "foco": "body",
+   "visualViewport": {
+    "top": 0,
+    "alto": 800
+   },
+   "campoFoco": {
+    "top": 0,
+    "bottom": 800
+   },
+   "c2": {
+    "desplazaMain": true,
+    "fijos": [
+     "header.fc-cabecera 360x108",
+     "nav.fc-nav 360x72"
+    ],
+    "altoFijo": 180.25,
+    "innerHeight": 800,
+    "porcentaje": 22.5
+   },
+   "c3": {
+    "destinos": 3,
+    "top": 728,
+    "bottom": 800,
+    "innerHeight": 800,
+    "abajo": true
+   },
+   "c20": {
+    "elementos": 32,
+    "minima": 5.16,
+    "bajoElMinimo": []
+   },
+   "c21": {
+    "campos": [],
+    "minimaCampos": null,
+    "indicadorActivo": [
+     {
+      "parte": "fondo",
+      "color": "rgb(227, 238, 245)",
+      "razon": 1.18
+     }
+    ]
+   },
+   "c23": {
+    "ariaCurrent": "page",
+    "formas": [
+     "boxShadow: none → rgb(29, 94, 132) 0px 0px 0px 2px inset",
+     "fontWeight: 500 → 700"
+    ],
+    "fondoActivo": "rgb(227, 238, 245)",
+    "fondoInactivo": "rgba(0, 0, 0, 0)",
+    "fondoDistinto": true,
+    "textoActivo": "700",
+    "textoInactivo": "500"
+   },
+   "c24": {
+    "regionesStatus": [
+     "div[aviso-red-region].fc-aviso-red-region «»",
+     "p[notas-cantidad] «Notas guardadas: 0»",
+     "p[nota-guardada].fc-nota «»"
+    ],
+    "vivasEnLaBarra": []
+   },
+   "statusAlAparecer": [
+    {
+     "testid": "aviso-red-region",
+     "texto": "",
+     "t": 469
+    },
+    {
+     "testid": "notas-cantidad",
+     "texto": "Notas guardadas: 0",
+     "t": 514
+    },
+    {
+     "testid": "nota-guardada",
+     "texto": "",
+     "t": 514
+    }
+   ]
+  },
+  {
+   "id": "inicio",
+   "letra": 200,
+   "captura": "inicio-200.png",
+   "guion": {
+    "chicos": 0,
+    "recortes": 1,
+    "hOverflow": false,
+    "altoRenglon": 38,
+    "campoVisible": true
+   },
+   "chicosDetalle": [],
+   "recortesDetalle": [
+    "main.fc-principal sW389/cW360 sH3006/cH327"
+   ],
+   "foco": "body",
+   "visualViewport": {
+    "top": 0,
+    "alto": 800
+   },
+   "campoFoco": {
+    "top": 0,
+    "bottom": 800
+   },
+   "c2": {
+    "desplazaMain": true,
+    "fijos": [
+     "header.fc-cabecera 360x298",
+     "nav.fc-nav 360x175"
+    ],
+    "altoFijo": 472.78125,
+    "innerHeight": 800,
+    "porcentaje": 59.1
+   },
+   "c3": {
+    "destinos": 3,
+    "top": 625.40625,
+    "bottom": 800,
+    "innerHeight": 800,
+    "abajo": true
+   },
+   "c20": {
+    "elementos": 32,
+    "minima": 5.16,
+    "bajoElMinimo": []
+   },
+   "c21": {
+    "campos": [],
+    "minimaCampos": null,
+    "indicadorActivo": [
+     {
+      "parte": "fondo",
+      "color": "rgb(227, 238, 245)",
+      "razon": 1.18
+     }
+    ]
+   },
+   "c23": {
+    "ariaCurrent": "page",
+    "formas": [
+     "boxShadow: none → rgb(29, 94, 132) 0px 0px 0px 2px inset",
+     "fontWeight: 500 → 700"
+    ],
+    "fondoActivo": "rgb(227, 238, 245)",
+    "fondoInactivo": "rgba(0, 0, 0, 0)",
+    "fondoDistinto": true,
+    "textoActivo": "700",
+    "textoInactivo": "500"
+   },
+   "c24": {
+    "regionesStatus": [
+     "div[aviso-red-region].fc-aviso-red-region «»",
+     "p[notas-cantidad] «Notas guardadas: 0»",
+     "p[nota-guardada].fc-nota «»"
+    ],
+    "vivasEnLaBarra": []
+   },
+   "statusAlAparecer": [
+    {
+     "testid": "aviso-red-region",
+     "texto": "",
+     "t": 474
+    },
+    {
+     "testid": "notas-cantidad",
+     "texto": "Notas guardadas: 0",
+     "t": 518
+    },
+    {
+     "testid": "nota-guardada",
+     "texto": "",
+     "t": 518
+    }
+   ]
+  },
+  {
+   "id": "formulario-paso1",
+   "letra": 100,
+   "captura": "formulario-paso1-100.png",
+   "guion": {
+    "chicos": 0,
+    "recortes": 0,
+    "hOverflow": false,
+    "altoRenglon": 18,
+    "campoVisible": true
+   },
+   "chicosDetalle": [],
+   "recortesDetalle": [],
+   "foco": "a.fc-nav__enlace.active",
+   "visualViewport": {
+    "top": 0,
+    "alto": 800
+   },
+   "campoFoco": {
+    "top": 732.75,
+    "bottom": 796.25
+   },
+   "c2": {
+    "desplazaMain": true,
+    "fijos": [
+     "header.fc-cabecera 360x108",
+     "nav.fc-nav 360x72"
+    ],
+    "altoFijo": 180.25,
+    "innerHeight": 800,
+    "porcentaje": 22.5
+   },
+   "c3": {
+    "destinos": 3,
+    "top": 728,
+    "bottom": 800,
+    "innerHeight": 800,
+    "abajo": true
+   },
+   "c20": {
+    "elementos": 20,
+    "minima": 5.16,
+    "bajoElMinimo": []
+   },
+   "c21": {
+    "campos": [
+     {
+      "el": "input#pregunta-nombre.fc-input",
+      "borde": "rgb(113, 130, 126)",
+      "ancho": "1px",
+      "razon": 4.04
+     },
+     {
+      "el": "input#pregunta-edad.fc-input.fc-input--corto",
+      "borde": "rgb(113, 130, 126)",
+      "ancho": "1px",
+      "razon": 4.04
+     },
+     {
+      "el": "input#pregunta-medida.fc-input.fc-input--corto",
+      "borde": "rgb(113, 130, 126)",
+      "ancho": "1px",
+      "razon": 4.04
+     }
+    ],
+    "minimaCampos": 4.04,
+    "indicadorActivo": [
+     {
+      "parte": "fondo",
+      "color": "rgb(227, 238, 245)",
+      "razon": 1.18
+     }
+    ]
+   },
+   "c23": {
+    "ariaCurrent": "page",
+    "formas": [
+     "boxShadow: none → rgb(29, 94, 132) 0px 0px 0px 2px inset",
+     "fontWeight: 500 → 700"
+    ],
+    "fondoActivo": "rgb(227, 238, 245)",
+    "fondoInactivo": "rgba(0, 0, 0, 0)",
+    "fondoDistinto": true,
+    "textoActivo": "700",
+    "textoInactivo": "500"
+   },
+   "c24": {
+    "regionesStatus": [
+     "div[aviso-red-region].fc-aviso-red-region «»"
+    ],
+    "vivasEnLaBarra": []
+   },
+   "statusAlAparecer": [
+    {
+     "testid": "aviso-red-region",
+     "texto": "",
+     "t": 420
+    },
+    {
+     "testid": "notas-cantidad",
+     "texto": "Notas guardadas: 0",
+     "t": 464
+    },
+    {
+     "testid": "nota-guardada",
+     "texto": "",
+     "t": 464
+    }
+   ]
+  },
+  {
+   "id": "formulario-paso1",
+   "letra": 200,
+   "captura": "formulario-paso1-200.png",
+   "guion": {
+    "chicos": 0,
+    "recortes": 0,
+    "hOverflow": false,
+    "altoRenglon": 38,
+    "campoVisible": true
+   },
+   "chicosDetalle": [],
+   "recortesDetalle": [],
+   "foco": "a.fc-nav__enlace.active",
+   "visualViewport": {
+    "top": 0,
+    "alto": 800
+   },
+   "campoFoco": {
+    "top": 634.40625,
+    "bottom": 792
+   },
+   "c2": {
+    "desplazaMain": true,
+    "fijos": [
+     "header.fc-cabecera 360x298",
+     "nav.fc-nav 360x175"
+    ],
+    "altoFijo": 472.78125,
+    "innerHeight": 800,
+    "porcentaje": 59.1
+   },
+   "c3": {
+    "destinos": 3,
+    "top": 625.40625,
+    "bottom": 800,
+    "innerHeight": 800,
+    "abajo": true
+   },
+   "c20": {
+    "elementos": 20,
+    "minima": 5.16,
+    "bajoElMinimo": []
+   },
+   "c21": {
+    "campos": [
+     {
+      "el": "input#pregunta-nombre.fc-input",
+      "borde": "rgb(113, 130, 126)",
+      "ancho": "1px",
+      "razon": 4.04
+     },
+     {
+      "el": "input#pregunta-edad.fc-input.fc-input--corto",
+      "borde": "rgb(113, 130, 126)",
+      "ancho": "1px",
+      "razon": 4.04
+     },
+     {
+      "el": "input#pregunta-medida.fc-input.fc-input--corto",
+      "borde": "rgb(113, 130, 126)",
+      "ancho": "1px",
+      "razon": 4.04
+     }
+    ],
+    "minimaCampos": 4.04,
+    "indicadorActivo": [
+     {
+      "parte": "fondo",
+      "color": "rgb(227, 238, 245)",
+      "razon": 1.18
+     }
+    ]
+   },
+   "c23": {
+    "ariaCurrent": "page",
+    "formas": [
+     "boxShadow: none → rgb(29, 94, 132) 0px 0px 0px 2px inset",
+     "fontWeight: 500 → 700"
+    ],
+    "fondoActivo": "rgb(227, 238, 245)",
+    "fondoInactivo": "rgba(0, 0, 0, 0)",
+    "fondoDistinto": true,
+    "textoActivo": "700",
+    "textoInactivo": "500"
+   },
+   "c24": {
+    "regionesStatus": [
+     "div[aviso-red-region].fc-aviso-red-region «»"
+    ],
+    "vivasEnLaBarra": []
+   },
+   "statusAlAparecer": [
+    {
+     "testid": "aviso-red-region",
+     "texto": "",
+     "t": 498
+    },
+    {
+     "testid": "notas-cantidad",
+     "texto": "Notas guardadas: 0",
+     "t": 543
+    },
+    {
+     "testid": "nota-guardada",
+     "texto": "",
+     "t": 543
+    }
+   ]
+  },
+  {
+   "id": "formulario-paso2",
+   "letra": 100,
+   "captura": "formulario-paso2-100.png",
+   "guion": {
+    "chicos": 3,
+    "recortes": 0,
+    "hOverflow": false,
+    "altoRenglon": 18,
+    "campoVisible": true
+   },
+   "chicosDetalle": [
+    "input#pregunta-etiquetas-a[opcion-etiquetas-a] 13x13",
+    "input#pregunta-etiquetas-b[opcion-etiquetas-b] 13x13",
+    "input#pregunta-etiquetas-c[opcion-etiquetas-c] 13x13"
+   ],
+   "recortesDetalle": [],
+   "foco": "h1[titulo-formulario]",
+   "visualViewport": {
+    "top": 0,
+    "alto": 800
+   },
+   "campoFoco": {
+    "top": 123.25,
+    "bottom": 146.6875
+   },
+   "c2": {
+    "desplazaMain": true,
+    "fijos": [
+     "header.fc-cabecera 360x108",
+     "nav.fc-nav 360x72"
+    ],
+    "altoFijo": 180.25,
+    "innerHeight": 800,
+    "porcentaje": 22.5
+   },
+   "c3": {
+    "destinos": 3,
+    "top": 728,
+    "bottom": 800,
+    "innerHeight": 800,
+    "abajo": true
+   },
+   "c20": {
+    "elementos": 26,
+    "minima": 5.16,
+    "bajoElMinimo": []
+   },
+   "c21": {
+    "campos": [
+     {
+      "el": "select#pregunta-motivo.fc-input",
+      "borde": "rgb(113, 130, 126)",
+      "ancho": "1px",
+      "razon": 4.04
+     },
+     {
+      "el": "input#pregunta-etiquetas-a[opcion-etiquetas-a]",
+      "borde": "rgb(0, 0, 0)",
+      "ancho": "0px",
+      "razon": 21
+     },
+     {
+      "el": "input#pregunta-etiquetas-b[opcion-etiquetas-b]",
+      "borde": "rgb(0, 0, 0)",
+      "ancho": "0px",
+      "razon": 21
+     },
+     {
+      "el": "input#pregunta-etiquetas-c[opcion-etiquetas-c]",
+      "borde": "rgb(0, 0, 0)",
+      "ancho": "0px",
+      "razon": 21
+     }
+    ],
+    "minimaCampos": 4.04,
+    "indicadorActivo": [
+     {
+      "parte": "fondo",
+      "color": "rgb(227, 238, 245)",
+      "razon": 1.18
+     }
+    ]
+   },
+   "c23": {
+    "ariaCurrent": "page",
+    "formas": [
+     "boxShadow: none → rgb(29, 94, 132) 0px 0px 0px 2px inset",
+     "fontWeight: 500 → 700"
+    ],
+    "fondoActivo": "rgb(227, 238, 245)",
+    "fondoInactivo": "rgba(0, 0, 0, 0)",
+    "fondoDistinto": true,
+    "textoActivo": "700",
+    "textoInactivo": "500"
+   },
+   "c24": {
+    "regionesStatus": [
+     "div[aviso-red-region].fc-aviso-red-region «»"
+    ],
+    "vivasEnLaBarra": []
+   },
+   "statusAlAparecer": [
+    {
+     "testid": "aviso-red-region",
+     "texto": "",
+     "t": 533
+    },
+    {
+     "testid": "notas-cantidad",
+     "texto": "Notas guardadas: 0",
+     "t": 574
+    },
+    {
+     "testid": "nota-guardada",
+     "texto": "",
+     "t": 574
+    }
+   ]
+  },
+  {
+   "id": "formulario-paso2",
+   "letra": 200,
+   "captura": "formulario-paso2-200.png",
+   "guion": {
+    "chicos": 3,
+    "recortes": 0,
+    "hOverflow": false,
+    "altoRenglon": 38,
+    "campoVisible": true
+   },
+   "chicosDetalle": [
+    "input#pregunta-etiquetas-a[opcion-etiquetas-a] 13x13",
+    "input#pregunta-etiquetas-b[opcion-etiquetas-b] 13x13",
+    "input#pregunta-etiquetas-c[opcion-etiquetas-c] 13x13"
+   ],
+   "recortesDetalle": [],
+   "foco": "h1[titulo-formulario]",
+   "visualViewport": {
+    "top": 0,
+    "alto": 800
+   },
+   "campoFoco": {
+    "top": 330.1875,
+    "bottom": 480.1875
+   },
+   "c2": {
+    "desplazaMain": true,
+    "fijos": [
+     "header.fc-cabecera 360x298",
+     "nav.fc-nav 360x175"
+    ],
+    "altoFijo": 472.78125,
+    "innerHeight": 800,
+    "porcentaje": 59.1
+   },
+   "c3": {
+    "destinos": 3,
+    "top": 625.40625,
+    "bottom": 800,
+    "innerHeight": 800,
+    "abajo": true
+   },
+   "c20": {
+    "elementos": 26,
+    "minima": 5.16,
+    "bajoElMinimo": []
+   },
+   "c21": {
+    "campos": [
+     {
+      "el": "select#pregunta-motivo.fc-input",
+      "borde": "rgb(113, 130, 126)",
+      "ancho": "1px",
+      "razon": 4.04
+     },
+     {
+      "el": "input#pregunta-etiquetas-a[opcion-etiquetas-a]",
+      "borde": "rgb(0, 0, 0)",
+      "ancho": "0px",
+      "razon": 21
+     },
+     {
+      "el": "input#pregunta-etiquetas-b[opcion-etiquetas-b]",
+      "borde": "rgb(0, 0, 0)",
+      "ancho": "0px",
+      "razon": 21
+     },
+     {
+      "el": "input#pregunta-etiquetas-c[opcion-etiquetas-c]",
+      "borde": "rgb(0, 0, 0)",
+      "ancho": "0px",
+      "razon": 21
+     }
+    ],
+    "minimaCampos": 4.04,
+    "indicadorActivo": [
+     {
+      "parte": "fondo",
+      "color": "rgb(227, 238, 245)",
+      "razon": 1.18
+     }
+    ]
+   },
+   "c23": {
+    "ariaCurrent": "page",
+    "formas": [
+     "boxShadow: none → rgb(29, 94, 132) 0px 0px 0px 2px inset",
+     "fontWeight: 500 → 700"
+    ],
+    "fondoActivo": "rgb(227, 238, 245)",
+    "fondoInactivo": "rgba(0, 0, 0, 0)",
+    "fondoDistinto": true,
+    "textoActivo": "700",
+    "textoInactivo": "500"
+   },
+   "c24": {
+    "regionesStatus": [
+     "div[aviso-red-region].fc-aviso-red-region «»"
+    ],
+    "vivasEnLaBarra": []
+   },
+   "statusAlAparecer": [
+    {
+     "testid": "aviso-red-region",
+     "texto": "",
+     "t": 530
+    },
+    {
+     "testid": "notas-cantidad",
+     "texto": "Notas guardadas: 0",
+     "t": 573
+    },
+    {
+     "testid": "nota-guardada",
+     "texto": "",
+     "t": 573
+    }
+   ]
+  },
+  {
+   "id": "formulario-paso1-sin-servidor",
+   "letra": 100,
+   "captura": "formulario-paso1-sin-servidor-100.png",
+   "guion": {
+    "chicos": 0,
+    "recortes": 0,
+    "hOverflow": false,
+    "altoRenglon": 18,
+    "campoVisible": true
+   },
+   "chicosDetalle": [],
+   "recortesDetalle": [],
+   "foco": "a.fc-nav__enlace.active",
+   "visualViewport": {
+    "top": 0,
+    "alto": 800
+   },
+   "campoFoco": {
+    "top": 732.75,
+    "bottom": 796.25
+   },
+   "c2": {
+    "desplazaMain": true,
+    "fijos": [
+     "header.fc-cabecera 360x108",
+     "nav.fc-nav 360x72"
+    ],
+    "altoFijo": 180.25,
+    "innerHeight": 800,
+    "porcentaje": 22.5
+   },
+   "c3": {
+    "destinos": 3,
+    "top": 728,
+    "bottom": 800,
+    "innerHeight": 800,
+    "abajo": true
+   },
+   "c20": {
+    "elementos": 22,
+    "minima": 6.39,
+    "bajoElMinimo": []
+   },
+   "c21": {
+    "campos": [
+     {
+      "el": "input#pregunta-nombre.fc-input",
+      "borde": "rgb(113, 130, 126)",
+      "ancho": "1px",
+      "razon": 4.04
+     },
+     {
+      "el": "input#pregunta-edad.fc-input.fc-input--corto",
+      "borde": "rgb(113, 130, 126)",
+      "ancho": "1px",
+      "razon": 4.04
+     },
+     {
+      "el": "input#pregunta-medida.fc-input.fc-input--corto",
+      "borde": "rgb(113, 130, 126)",
+      "ancho": "1px",
+      "razon": 4.04
+     }
+    ],
+    "minimaCampos": 4.04,
+    "indicadorActivo": [
+     {
+      "parte": "fondo",
+      "color": "rgb(227, 238, 245)",
+      "razon": 1.18
+     }
+    ]
+   },
+   "c23": {
+    "ariaCurrent": "page",
+    "formas": [
+     "boxShadow: none → rgb(29, 94, 132) 0px 0px 0px 2px inset",
+     "fontWeight: 500 → 700"
+    ],
+    "fondoActivo": "rgb(227, 238, 245)",
+    "fondoInactivo": "rgba(0, 0, 0, 0)",
+    "fondoDistinto": true,
+    "textoActivo": "700",
+    "textoInactivo": "500"
+   },
+   "c24": {
+    "regionesStatus": [
+     "div[aviso-red-region].fc-aviso-red-region «Sin acceso al servidorHay red pero el servidor no »"
+    ],
+    "vivasEnLaBarra": []
+   },
+   "statusAlAparecer": [
+    {
+     "testid": "aviso-red-region",
+     "texto": "",
+     "t": 464
+    },
+    {
+     "testid": "notas-cantidad",
+     "texto": "Notas guardadas: 0",
+     "t": 509
+    },
+    {
+     "testid": "nota-guardada",
+     "texto": "",
+     "t": 509
+    }
+   ]
+  },
+  {
+   "id": "formulario-paso1-sin-servidor",
+   "letra": 200,
+   "captura": "formulario-paso1-sin-servidor-200.png",
+   "guion": {
+    "chicos": 0,
+    "recortes": 0,
+    "hOverflow": false,
+    "altoRenglon": 38,
+    "campoVisible": true
+   },
+   "chicosDetalle": [],
+   "recortesDetalle": [],
+   "foco": "a.fc-nav__enlace.active",
+   "visualViewport": {
+    "top": 0,
+    "alto": 800
+   },
+   "campoFoco": {
+    "top": 634.40625,
+    "bottom": 792
+   },
+   "c2": {
+    "desplazaMain": true,
+    "fijos": [
+     "header.fc-cabecera 360x298",
+     "nav.fc-nav 360x175"
+    ],
+    "altoFijo": 472.78125,
+    "innerHeight": 800,
+    "porcentaje": 59.1
+   },
+   "c3": {
+    "destinos": 3,
+    "top": 625.40625,
+    "bottom": 800,
+    "innerHeight": 800,
+    "abajo": true
+   },
+   "c20": {
+    "elementos": 22,
+    "minima": 6.39,
+    "bajoElMinimo": []
+   },
+   "c21": {
+    "campos": [
+     {
+      "el": "input#pregunta-nombre.fc-input",
+      "borde": "rgb(113, 130, 126)",
+      "ancho": "1px",
+      "razon": 4.04
+     },
+     {
+      "el": "input#pregunta-edad.fc-input.fc-input--corto",
+      "borde": "rgb(113, 130, 126)",
+      "ancho": "1px",
+      "razon": 4.04
+     },
+     {
+      "el": "input#pregunta-medida.fc-input.fc-input--corto",
+      "borde": "rgb(113, 130, 126)",
+      "ancho": "1px",
+      "razon": 4.04
+     }
+    ],
+    "minimaCampos": 4.04,
+    "indicadorActivo": [
+     {
+      "parte": "fondo",
+      "color": "rgb(227, 238, 245)",
+      "razon": 1.18
+     }
+    ]
+   },
+   "c23": {
+    "ariaCurrent": "page",
+    "formas": [
+     "boxShadow: none → rgb(29, 94, 132) 0px 0px 0px 2px inset",
+     "fontWeight: 500 → 700"
+    ],
+    "fondoActivo": "rgb(227, 238, 245)",
+    "fondoInactivo": "rgba(0, 0, 0, 0)",
+    "fondoDistinto": true,
+    "textoActivo": "700",
+    "textoInactivo": "500"
+   },
+   "c24": {
+    "regionesStatus": [
+     "div[aviso-red-region].fc-aviso-red-region «Sin acceso al servidorHay red pero el servidor no »"
+    ],
+    "vivasEnLaBarra": []
+   },
+   "statusAlAparecer": [
+    {
+     "testid": "aviso-red-region",
+     "texto": "",
+     "t": 474
+    },
+    {
+     "testid": "notas-cantidad",
+     "texto": "Notas guardadas: 0",
+     "t": 516
+    },
+    {
+     "testid": "nota-guardada",
+     "texto": "",
+     "t": 516
+    }
+   ]
+  },
+  {
+   "id": "formulario-paso2-sin-servidor",
+   "letra": 100,
+   "captura": "formulario-paso2-sin-servidor-100.png",
+   "guion": {
+    "chicos": 3,
+    "recortes": 0,
+    "hOverflow": false,
+    "altoRenglon": 18,
+    "campoVisible": true
+   },
+   "chicosDetalle": [
+    "input#pregunta-etiquetas-a[opcion-etiquetas-a] 13x13",
+    "input#pregunta-etiquetas-b[opcion-etiquetas-b] 13x13",
+    "input#pregunta-etiquetas-c[opcion-etiquetas-c] 13x13"
+   ],
+   "recortesDetalle": [],
+   "foco": "h1[titulo-formulario]",
+   "visualViewport": {
+    "top": 0,
+    "alto": 800
+   },
+   "campoFoco": {
+    "top": 190.203125,
+    "bottom": 213.640625
+   },
+   "c2": {
+    "desplazaMain": true,
+    "fijos": [
+     "header.fc-cabecera 360x108",
+     "nav.fc-nav 360x72"
+    ],
+    "altoFijo": 180.25,
+    "innerHeight": 800,
+    "porcentaje": 22.5
+   },
+   "c3": {
+    "destinos": 3,
+    "top": 728,
+    "bottom": 800,
+    "innerHeight": 800,
+    "abajo": true
+   },
+   "c20": {
+    "elementos": 29,
+    "minima": 5.96,
+    "bajoElMinimo": []
+   },
+   "c21": {
+    "campos": [
+     {
+      "el": "select#pregunta-motivo.fc-input",
+      "borde": "rgb(113, 130, 126)",
+      "ancho": "1px",
+      "razon": 4.04
+     },
+     {
+      "el": "input#pregunta-etiquetas-a[opcion-etiquetas-a]",
+      "borde": "rgb(0, 0, 0)",
+      "ancho": "0px",
+      "razon": 21
+     },
+     {
+      "el": "input#pregunta-etiquetas-b[opcion-etiquetas-b]",
+      "borde": "rgb(0, 0, 0)",
+      "ancho": "0px",
+      "razon": 21
+     },
+     {
+      "el": "input#pregunta-etiquetas-c[opcion-etiquetas-c]",
+      "borde": "rgb(0, 0, 0)",
+      "ancho": "0px",
+      "razon": 21
+     }
+    ],
+    "minimaCampos": 4.04,
+    "indicadorActivo": [
+     {
+      "parte": "fondo",
+      "color": "rgb(227, 238, 245)",
+      "razon": 1.18
+     }
+    ]
+   },
+   "c23": {
+    "ariaCurrent": "page",
+    "formas": [
+     "boxShadow: none → rgb(29, 94, 132) 0px 0px 0px 2px inset",
+     "fontWeight: 500 → 700"
+    ],
+    "fondoActivo": "rgb(227, 238, 245)",
+    "fondoInactivo": "rgba(0, 0, 0, 0)",
+    "fondoDistinto": true,
+    "textoActivo": "700",
+    "textoInactivo": "500"
+   },
+   "c24": {
+    "regionesStatus": [
+     "div[aviso-red-region].fc-aviso-red-region «Sin acceso al servidorHay red pero el servidor no »"
+    ],
+    "vivasEnLaBarra": []
+   },
+   "statusAlAparecer": [
+    {
+     "testid": "aviso-red-region",
+     "texto": "",
+     "t": 502
+    },
+    {
+     "testid": "notas-cantidad",
+     "texto": "Notas guardadas: 0",
+     "t": 543
+    },
+    {
+     "testid": "nota-guardada",
+     "texto": "",
+     "t": 543
+    }
+   ]
+  },
+  {
+   "id": "formulario-paso2-sin-servidor",
+   "letra": 200,
+   "captura": "formulario-paso2-sin-servidor-200.png",
+   "guion": {
+    "chicos": 3,
+    "recortes": 0,
+    "hOverflow": false,
+    "altoRenglon": 38,
+    "campoVisible": true
+   },
+   "chicosDetalle": [
+    "input#pregunta-etiquetas-a[opcion-etiquetas-a] 13x13",
+    "input#pregunta-etiquetas-b[opcion-etiquetas-b] 13x13",
+    "input#pregunta-etiquetas-c[opcion-etiquetas-c] 13x13"
+   ],
+   "recortesDetalle": [],
+   "foco": "h1[titulo-formulario]",
+   "visualViewport": {
+    "top": 0,
+    "alto": 800
+   },
+   "campoFoco": {
+    "top": 622.125,
+    "bottom": 772.125
+   },
+   "c2": {
+    "desplazaMain": true,
+    "fijos": [
+     "header.fc-cabecera 360x298",
+     "nav.fc-nav 360x175"
+    ],
+    "altoFijo": 472.78125,
+    "innerHeight": 800,
+    "porcentaje": 59.1
+   },
+   "c3": {
+    "destinos": 3,
+    "top": 625.40625,
+    "bottom": 800,
+    "innerHeight": 800,
+    "abajo": true
+   },
+   "c20": {
+    "elementos": 29,
+    "minima": 5.96,
+    "bajoElMinimo": []
+   },
+   "c21": {
+    "campos": [
+     {
+      "el": "select#pregunta-motivo.fc-input",
+      "borde": "rgb(113, 130, 126)",
+      "ancho": "1px",
+      "razon": 4.04
+     },
+     {
+      "el": "input#pregunta-etiquetas-a[opcion-etiquetas-a]",
+      "borde": "rgb(0, 0, 0)",
+      "ancho": "0px",
+      "razon": 21
+     },
+     {
+      "el": "input#pregunta-etiquetas-b[opcion-etiquetas-b]",
+      "borde": "rgb(0, 0, 0)",
+      "ancho": "0px",
+      "razon": 21
+     },
+     {
+      "el": "input#pregunta-etiquetas-c[opcion-etiquetas-c]",
+      "borde": "rgb(0, 0, 0)",
+      "ancho": "0px",
+      "razon": 21
+     }
+    ],
+    "minimaCampos": 4.04,
+    "indicadorActivo": [
+     {
+      "parte": "fondo",
+      "color": "rgb(227, 238, 245)",
+      "razon": 1.18
+     }
+    ]
+   },
+   "c23": {
+    "ariaCurrent": "page",
+    "formas": [
+     "boxShadow: none → rgb(29, 94, 132) 0px 0px 0px 2px inset",
+     "fontWeight: 500 → 700"
+    ],
+    "fondoActivo": "rgb(227, 238, 245)",
+    "fondoInactivo": "rgba(0, 0, 0, 0)",
+    "fondoDistinto": true,
+    "textoActivo": "700",
+    "textoInactivo": "500"
+   },
+   "c24": {
+    "regionesStatus": [
+     "div[aviso-red-region].fc-aviso-red-region «Sin acceso al servidorHay red pero el servidor no »"
+    ],
+    "vivasEnLaBarra": []
+   },
+   "statusAlAparecer": [
+    {
+     "testid": "aviso-red-region",
+     "texto": "",
+     "t": 470
+    },
+    {
+     "testid": "notas-cantidad",
+     "texto": "Notas guardadas: 0",
+     "t": 512
+    },
+    {
+     "testid": "nota-guardada",
+     "texto": "",
+     "t": 512
+    }
+   ]
+  },
+  {
+   "id": "actas",
+   "letra": 100,
+   "captura": "actas-100.png",
+   "guion": {
+    "chicos": 0,
+    "recortes": 0,
+    "hOverflow": false,
+    "altoRenglon": 18,
+    "campoVisible": true
+   },
+   "chicosDetalle": [],
+   "recortesDetalle": [],
+   "foco": "h1",
+   "visualViewport": {
+    "top": 0,
+    "alto": 800
+   },
+   "campoFoco": {
+    "top": 123.25,
+    "bottom": 146.6875
+   },
+   "c2": {
+    "desplazaMain": true,
+    "fijos": [
+     "header.fc-cabecera 360x108",
+     "nav.fc-nav 360x72"
+    ],
+    "altoFijo": 180.25,
+    "innerHeight": 800,
+    "porcentaje": 22.5
+   },
+   "c3": {
+    "destinos": 3,
+    "top": 728,
+    "bottom": 800,
+    "innerHeight": 800,
+    "abajo": true
+   },
+   "c20": {
+    "elementos": 24,
+    "minima": 5.16,
+    "bajoElMinimo": []
+   },
+   "c21": {
+    "campos": [
+     {
+      "el": "input[acta-dominio].fc-input",
+      "borde": "rgb(113, 130, 126)",
+      "ancho": "1px",
+      "razon": 4.04
+     }
+    ],
+    "minimaCampos": 4.04,
+    "indicadorActivo": [
+     {
+      "parte": "fondo",
+      "color": "rgb(227, 238, 245)",
+      "razon": 1.18
+     }
+    ]
+   },
+   "c23": {
+    "ariaCurrent": "page",
+    "formas": [
+     "boxShadow: none → rgb(29, 94, 132) 0px 0px 0px 2px inset",
+     "fontWeight: 500 → 700"
+    ],
+    "fondoActivo": "rgb(227, 238, 245)",
+    "fondoInactivo": "rgba(0, 0, 0, 0)",
+    "fondoDistinto": true,
+    "textoActivo": "700",
+    "textoInactivo": "500"
+   },
+   "c24": {
+    "regionesStatus": [
+     "div[aviso-red-region].fc-aviso-red-region «»"
+    ],
+    "vivasEnLaBarra": []
+   },
+   "statusAlAparecer": [
+    {
+     "testid": "aviso-red-region",
+     "texto": "",
+     "t": 475
+    },
+    {
+     "testid": "notas-cantidad",
+     "texto": "Notas guardadas: 0",
+     "t": 518
+    },
+    {
+     "testid": "nota-guardada",
+     "texto": "",
+     "t": 518
+    }
+   ]
+  },
+  {
+   "id": "actas",
+   "letra": 200,
+   "captura": "actas-200.png",
+   "guion": {
+    "chicos": 0,
+    "recortes": 0,
+    "hOverflow": false,
+    "altoRenglon": 38,
+    "campoVisible": true
+   },
+   "chicosDetalle": [],
+   "recortesDetalle": [],
+   "foco": "h1",
+   "visualViewport": {
+    "top": 0,
+    "alto": 800
+   },
+   "campoFoco": {
+    "top": 330.1875,
+    "bottom": 380.1875
+   },
+   "c2": {
+    "desplazaMain": true,
+    "fijos": [
+     "header.fc-cabecera 360x298",
+     "nav.fc-nav 360x175"
+    ],
+    "altoFijo": 472.78125,
+    "innerHeight": 800,
+    "porcentaje": 59.1
+   },
+   "c3": {
+    "destinos": 3,
+    "top": 625.40625,
+    "bottom": 800,
+    "innerHeight": 800,
+    "abajo": true
+   },
+   "c20": {
+    "elementos": 24,
+    "minima": 5.16,
+    "bajoElMinimo": []
+   },
+   "c21": {
+    "campos": [
+     {
+      "el": "input[acta-dominio].fc-input",
+      "borde": "rgb(113, 130, 126)",
+      "ancho": "1px",
+      "razon": 4.04
+     }
+    ],
+    "minimaCampos": 4.04,
+    "indicadorActivo": [
+     {
+      "parte": "fondo",
+      "color": "rgb(227, 238, 245)",
+      "razon": 1.18
+     }
+    ]
+   },
+   "c23": {
+    "ariaCurrent": "page",
+    "formas": [
+     "boxShadow: none → rgb(29, 94, 132) 0px 0px 0px 2px inset",
+     "fontWeight: 500 → 700"
+    ],
+    "fondoActivo": "rgb(227, 238, 245)",
+    "fondoInactivo": "rgba(0, 0, 0, 0)",
+    "fondoDistinto": true,
+    "textoActivo": "700",
+    "textoInactivo": "500"
+   },
+   "c24": {
+    "regionesStatus": [
+     "div[aviso-red-region].fc-aviso-red-region «»"
+    ],
+    "vivasEnLaBarra": []
+   },
+   "statusAlAparecer": [
+    {
+     "testid": "aviso-red-region",
+     "texto": "",
+     "t": 482
+    },
+    {
+     "testid": "notas-cantidad",
+     "texto": "Notas guardadas: 0",
+     "t": 526
+    },
+    {
+     "testid": "nota-guardada",
+     "texto": "",
+     "t": 526
+    }
+   ]
+  },
+  {
+   "id": "teclado-simulado-pregunta-nombre",
+   "letra": 100,
+   "captura": "teclado-nombre-100.png",
+   "guion": {
+    "chicos": 0,
+    "recortes": 0,
+    "hOverflow": false,
+    "altoRenglon": 18,
+    "campoVisible": true
+   },
+   "chicosDetalle": [],
+   "recortesDetalle": [],
+   "foco": "input#pregunta-nombre.fc-input",
+   "visualViewport": {
+    "top": 0,
+    "alto": 464
+   },
+   "campoFoco": {
+    "top": 300.828125,
+    "bottom": 348.828125
+   },
+   "c2": {
+    "desplazaMain": true,
+    "fijos": [
+     "header.fc-cabecera 360x108",
+     "nav.fc-nav 360x72"
+    ],
+    "altoFijo": 180.25,
+    "innerHeight": 464,
+    "porcentaje": 38.8
+   },
+   "c3": {
+    "destinos": 3,
+    "top": 392,
+    "bottom": 464,
+    "innerHeight": 464,
+    "abajo": true
+   },
+   "c20": {
+    "elementos": 20,
+    "minima": 5.16,
+    "bajoElMinimo": []
+   },
+   "c21": {
+    "campos": [
+     {
+      "el": "input#pregunta-nombre.fc-input",
+      "borde": "rgb(29, 94, 132)",
+      "ancho": "1px",
+      "razon": 7.03
+     },
+     {
+      "el": "input#pregunta-edad.fc-input.fc-input--corto",
+      "borde": "rgb(113, 130, 126)",
+      "ancho": "1px",
+      "razon": 4.04
+     },
+     {
+      "el": "input#pregunta-medida.fc-input.fc-input--corto",
+      "borde": "rgb(113, 130, 126)",
+      "ancho": "1px",
+      "razon": 4.04
+     }
+    ],
+    "minimaCampos": 4.04,
+    "indicadorActivo": [
+     {
+      "parte": "fondo",
+      "color": "rgb(227, 238, 245)",
+      "razon": 1.18
+     }
+    ]
+   },
+   "c23": {
+    "ariaCurrent": "page",
+    "formas": [
+     "boxShadow: none → rgb(29, 94, 132) 0px 0px 0px 2px inset",
+     "fontWeight: 500 → 700"
+    ],
+    "fondoActivo": "rgb(227, 238, 245)",
+    "fondoInactivo": "rgba(0, 0, 0, 0)",
+    "fondoDistinto": true,
+    "textoActivo": "700",
+    "textoInactivo": "500"
+   },
+   "c24": {
+    "regionesStatus": [
+     "div[aviso-red-region].fc-aviso-red-region «»"
+    ],
+    "vivasEnLaBarra": []
+   }
+  },
+  {
+   "id": "teclado-simulado-pregunta-medida",
+   "letra": 100,
+   "captura": "teclado-medida-100.png",
+   "guion": {
+    "chicos": 0,
+    "recortes": 0,
+    "hOverflow": false,
+    "altoRenglon": 18,
+    "campoVisible": true
+   },
+   "chicosDetalle": [],
+   "recortesDetalle": [],
+   "foco": "input#pregunta-medida.fc-input.fc-input--corto",
+   "visualViewport": {
+    "top": 0,
+    "alto": 464
+   },
+   "campoFoco": {
+    "top": 226.234375,
+    "bottom": 274.234375
+   },
+   "c2": {
+    "desplazaMain": true,
+    "fijos": [
+     "header.fc-cabecera 360x108",
+     "nav.fc-nav 360x72"
+    ],
+    "altoFijo": 180.25,
+    "innerHeight": 464,
+    "porcentaje": 38.8
+   },
+   "c3": {
+    "destinos": 3,
+    "top": 392,
+    "bottom": 464,
+    "innerHeight": 464,
+    "abajo": true
+   },
+   "c20": {
+    "elementos": 20,
+    "minima": 5.16,
+    "bajoElMinimo": []
+   },
+   "c21": {
+    "campos": [
+     {
+      "el": "input#pregunta-nombre.fc-input",
+      "borde": "rgb(113, 130, 126)",
+      "ancho": "1px",
+      "razon": 4.04
+     },
+     {
+      "el": "input#pregunta-edad.fc-input.fc-input--corto",
+      "borde": "rgb(113, 130, 126)",
+      "ancho": "1px",
+      "razon": 4.04
+     },
+     {
+      "el": "input#pregunta-medida.fc-input.fc-input--corto",
+      "borde": "rgb(29, 94, 132)",
+      "ancho": "1px",
+      "razon": 7.03
+     }
+    ],
+    "minimaCampos": 4.04,
+    "indicadorActivo": [
+     {
+      "parte": "fondo",
+      "color": "rgb(227, 238, 245)",
+      "razon": 1.18
+     }
+    ]
+   },
+   "c23": {
+    "ariaCurrent": "page",
+    "formas": [
+     "boxShadow: none → rgb(29, 94, 132) 0px 0px 0px 2px inset",
+     "fontWeight: 500 → 700"
+    ],
+    "fondoActivo": "rgb(227, 238, 245)",
+    "fondoInactivo": "rgba(0, 0, 0, 0)",
+    "fondoDistinto": true,
+    "textoActivo": "700",
+    "textoInactivo": "500"
+   },
+   "c24": {
+    "regionesStatus": [
+     "div[aviso-red-region].fc-aviso-red-region «»"
+    ],
+    "vivasEnLaBarra": []
+   }
+  },
+  {
+   "id": "teclado-simulado-pregunta-medida",
+   "letra": 200,
+   "captura": "teclado-medida-200.png",
+   "guion": {
+    "chicos": 0,
+    "recortes": 0,
+    "hOverflow": false,
+    "altoRenglon": 38,
+    "campoVisible": true
+   },
+   "chicosDetalle": [],
+   "recortesDetalle": [],
+   "foco": "input#pregunta-medida.fc-input.fc-input--corto",
+   "visualViewport": {
+    "top": 0,
+    "alto": 464
+   },
+   "campoFoco": {
+    "top": 289.453125,
+    "bottom": 369.84375
+   },
+   "c2": {
+    "desplazaMain": true,
+    "fijos": [
+     "header.fc-cabecera 360x289",
+     "nav.fc-nav 360x175"
+    ],
+    "altoFijo": 464,
+    "innerHeight": 464,
+    "porcentaje": 100
+   },
+   "c3": {
+    "destinos": 3,
+    "top": 289.40625,
+    "bottom": 464,
+    "innerHeight": 464,
+    "abajo": true
+   },
+   "c20": {
+    "elementos": 20,
+    "minima": 5.16,
+    "bajoElMinimo": []
+   },
+   "c21": {
+    "campos": [
+     {
+      "el": "input#pregunta-nombre.fc-input",
+      "borde": "rgb(113, 130, 126)",
+      "ancho": "1px",
+      "razon": 4.04
+     },
+     {
+      "el": "input#pregunta-edad.fc-input.fc-input--corto",
+      "borde": "rgb(113, 130, 126)",
+      "ancho": "1px",
+      "razon": 4.04
+     },
+     {
+      "el": "input#pregunta-medida.fc-input.fc-input--corto",
+      "borde": "rgb(29, 94, 132)",
+      "ancho": "1px",
+      "razon": 7.03
+     }
+    ],
+    "minimaCampos": 4.04,
+    "indicadorActivo": [
+     {
+      "parte": "fondo",
+      "color": "rgb(227, 238, 245)",
+      "razon": 1.18
+     }
+    ]
+   },
+   "c23": {
+    "ariaCurrent": "page",
+    "formas": [
+     "boxShadow: none → rgb(29, 94, 132) 0px 0px 0px 2px inset",
+     "fontWeight: 500 → 700"
+    ],
+    "fondoActivo": "rgb(227, 238, 245)",
+    "fondoInactivo": "rgba(0, 0, 0, 0)",
+    "fondoDistinto": true,
+    "textoActivo": "700",
+    "textoInactivo": "500"
+   },
+   "c24": {
+    "regionesStatus": [
+     "div[aviso-red-region].fc-aviso-red-region «»"
+    ],
+    "vivasEnLaBarra": []
+   }
+  }
+ ]
+}

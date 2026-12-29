@@ -1,0 +1,11 @@
+--- a/CT/OUTPUTs/Bitacoras/Enmiendas/ENM-E-Guia-1-Sistema-De-Diseno-Y-Bundle-JS.md
++++ b/CT/OUTPUTs/Bitacoras/Enmiendas/ENM-E-Guia-1-Sistema-De-Diseno-Y-Bundle-JS.md
+@@ -83,6 +83,8 @@
+ 
+ ### E1. Unidad nueva U-N4.9 (forma de N10 §5.1 y §5.2)
+ 
++**Errata 2.1.3** (2026-12-10, fase 1163; `CT/OUTPUTs/Bitacoras/Integracion-2/Errata-2-1-3.md` §2). En T-N4.9.1, el menú horizontal no abre «por clic y por foco»: abre por activación y se cierra con Escape y al salir el foco, nunca sólo por hover. Rige la fuente oficial pública, el patrón de menú del W3C («Submenus should not open when using the tab key»; se cierra «when the focus leaves the submenu»), sobre `KB-HV2:L649-L653` (`BR/Guias/01-Arquitectura-NET-Clean/Notas/U-N4.9.revision.md`, hallazgo 2). El texto de abajo queda como se aprobó; rige `ART` 2.1.3.
++
+ Hoy N4 no tiene layout: ni barra superior ni menú lateral (`ART:L724-L734`). Se adopta el destino de `REV:L28` y `PLAN:L96`. Va **después de U-N4.1** en la ruta.
+ 
+ | Unidad | Esc. | Objetivo | Prerreq. | Marca PPS | Evaluación | Ejemplos |

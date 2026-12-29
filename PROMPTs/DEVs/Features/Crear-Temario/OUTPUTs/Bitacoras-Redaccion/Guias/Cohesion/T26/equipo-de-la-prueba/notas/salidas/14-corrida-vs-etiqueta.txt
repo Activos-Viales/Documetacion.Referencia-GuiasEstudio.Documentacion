@@ -1,0 +1,12 @@
+orden: cd /vm/wt/pdc9/repo; git log --format='%h %ad %s' --date=format:'%m-%d %H:%M' ec0b2e6..id1-i5 -- Integracion/ID-1-Compromiso-Desde-Cero Integracion/Pruebas-De-Concepto/PdC-1-Desde-Cero | cut -c1-110; git diff --stat ec0b2e6 id1-i5 -- Integracion/ID-1-Compromiso-Desde-Cero/src Integracion/ID-1-Compromiso-Desde-Cero/tests Integracion/ID-1-Compromiso-Desde-Cero/pruebas | tail -6
+hora: 2026-12-22 11:25:44
+e06c32b 12-10 22:42 Corridas en tanda y textos al día: EJ-N4.20 sin la carrera del clic, ID-1 y PdC-1 con su 
+f8544cf 12-10 07:51 Cierre de la cohesión: el marco al día, las láminas sin restos de la construcción, y V
+00047e9 12-10 06:40 Corridas de la cohesión y dos ejemplos nuevos: EJ-N2.18 (niveles de aislamiento) y EJ-N11
+bb0be81 12-10 05:41 Pruebas en rojo, corregidas: ID-1 en I5 y PdC-1, EJ-N12.26, EJ-N5.13, ID-3 y PdC-5
+ .../ID-1-Compromiso-Desde-Cero/pruebas/compilar.sh |   6 +-
+ .../pruebas/integracion.sh                         |  12 +-
+ .../ID-1-Compromiso-Desde-Cero/pruebas/probar.sh   | 153 +++++++++++----------
+ .../SistemaDesdeCeroTests.cs                       |  21 +--
+ 4 files changed, 103 insertions(+), 89 deletions(-)
+salida: 0

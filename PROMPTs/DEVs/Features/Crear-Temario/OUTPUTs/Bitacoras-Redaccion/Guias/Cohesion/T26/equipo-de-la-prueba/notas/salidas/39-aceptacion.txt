@@ -1,0 +1,45 @@
+$ bash rutaP.sh aceptacion
+inicio: 2026-12-22 13:07:32 -0300
+fin: 2026-12-22 13:09:29 -0300
+--- últimas 40 líneas ---
+| Caso | Nivel | Cubre | Prueba | Resultado |
+| --- | --- | --- | --- | --- |
+| TC-901 | sistema: compose | parte: no mira que el clon sea limpio ni que el equipo no tenga datos (eso es de PdC-1) | `ID1-PostGIS` · `HC9_la_base_nacio_con_todas_las_migraciones_aplicadas_y_ninguna_pendiente` | 1 pasó |
+| TC-901 | sistema: compose | parte: lo mismo | `ID1-PostGIS` · `HC9_la_semilla_del_catalogo_v1_esta_en_la_base` | 1 pasó |
+| TC-901 | sistema: compose | parte: lo mismo | `ID1-PostGIS` · `HC9_el_conjunto_de_ejemplo_esta_en_la_base_sin_pasos_a_mano` | 1 pasó |
+
+**HC-9.2 · cumple.** Dado el sistema recién levantado, cuando consulto las rutas de la zona 1, doy de alta un tramo con su superficie, lo modifico y lo consulto, entonces todo funciona como en HC-1 a HC-4.
+
+| Caso | Nivel | Cubre | Prueba | Resultado |
+| --- | --- | --- | --- | --- |
+| TC-902 | sistema: compose | todo | `ID1-PostGIS` · `HC9_las_rutas_de_la_zona_1_el_alta_la_modificacion_y_la_consulta_de_un_tramo_funcionan` | 1 pasó |
+
+**HC-9.3 · cumple.** Dado el sistema recién levantado, cuando corro las pruebas de integración, entonces cada escritura (alta y modificación de un tramo y de un bacheo) se prueba contra PostgreSQL con PostGIS real, no contra una base simulada.
+
+| Caso | Nivel | Cubre | Prueba | Resultado |
+| --- | --- | --- | --- | --- |
+| TC-903 | integración: PostGIS | todo | `ID1-PostGIS` · `El_alta_y_la_modificacion_del_tramo_guardan_el_autor_de_cada_una_y_la_fecha_de_la_base` | 1 pasó |
+| TC-903 | integración: PostGIS | todo | `ID1-PostGIS` · `El_alta_y_la_modificacion_del_bacheo_guardan_el_autor_de_cada_una_y_la_fecha_de_la_base` | 1 pasó |
+| TC-904 | sistema: compose | todo | `ID1-PostGIS` · `HC9_la_base_es_PostgreSQL_con_PostGIS_y_no_una_simulada` | 1 pasó |
+
+**RNF-M.1 · parcial.** Dada la solución, cuando alguien agrega una referencia prohibida entre capas (el dominio a otra capa, Application a Infrastructure, el panel a algo que no sea Contracts), entonces una prueba falla: la dirección de las dependencias se comprueba con pruebas en verde en cada integración.
+
+| Caso | Nivel | Cubre | Prueba | Resultado |
+| --- | --- | --- | --- | --- |
+| TC-M01 | arquitectura | parte: una capa | `ID1-Domain` · `El_dominio_solo_usa_la_biblioteca_base_de_NET` | 1 pasó |
+| TC-M01 | arquitectura | parte: una capa | `ID1-Application` · `Application_solo_depende_de_Domain` | 1 pasó |
+| TC-M01 | arquitectura | parte: una capa | `ID1-Infrastructure` · `Infrastructure_solo_depende_de_Application_y_Domain` | 1 pasó |
+
+## 4. Lo que este informe no dice
+
+- Que la historia esté terminada: la aceptación es uno de los puntos de la definición de terminado (`Definicion-De-Terminado.md`).
+- Lo que no está en la matriz: un criterio sin caso no aparece aquí como fallido, sino como «sin caso».
+- La usabilidad: el apartado de usabilidad del informe es otro ejemplo (EJ-N5.10).
+
+## 5. Conformidad
+
+| Quién | Papel | Fecha | Firma |
+| --- | --- | --- | --- |
+| | Ejecutó las pruebas | | |
+| | Validó el criterio de cierre | | |
+rc=1

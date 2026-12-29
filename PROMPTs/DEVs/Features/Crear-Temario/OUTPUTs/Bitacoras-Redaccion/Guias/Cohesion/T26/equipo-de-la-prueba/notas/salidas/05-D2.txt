@@ -1,0 +1,20 @@
+orden: cd /vm/wt/pdc9/repo; git cat-file -e id1-i5:Integracion/ID-1-Compromiso-Desde-Cero/README.md && echo OK README; for t in id1-i3 id1-i4 id1-i5; do echo "== $t"; git show $t:Integracion/ID-1-Compromiso-Desde-Cero/README.md | grep -nE 'construidos y corridos|^## ' | head -12; done
+hora: 2026-12-22 11:24:13
+OK README
+== id1-i3
+5:**Estado:** I0, I1 e I2, construidos y corridos el 2026-12-09. A CONSTRUIR: los incrementos siguientes, entre ellos la identidad (I4) y «desde cero en otra computadora» (I5), que suman a esta carpeta sin reescribirla.
+7:## Los estados de la carpeta
+27:## Qué hay en la carpeta
+48:## Los incrementos
+== id1-i4
+5:**Estado:** I0, I1 e I2, construidos y corridos el 2026-12-09. A CONSTRUIR: los incrementos siguientes, entre ellos la identidad (I4) y «desde cero en otra computadora» (I5), que suman a esta carpeta sin reescribirla.
+7:## Los estados de la carpeta
+27:## Qué hay en la carpeta
+48:## Los incrementos
+== id1-i5
+5:**Estado:** I0 a I4, construidos y corridos el 2026-12-09. I5, construido y compilado el mismo día, y corrido desde cero el 2026-12-10, con PdC-1: el sistema levanta y `probar.sh` da 96 de 96; la aceptación no da el compromiso por cumplido, porque la prueba del recorrido de HC-9 falla por un defecto propio (ver su sección). A CONSTRUIR: I6 e I7, que suman a esta carpeta sin reescribirla.
+7:## Los estados de la carpeta
+32:## Qué hay en la carpeta
+60:## Los incrementos
+601:## De la historia a la prueba
+salida: 0

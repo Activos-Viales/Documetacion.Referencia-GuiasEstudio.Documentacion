@@ -1,0 +1,16 @@
+{
+ "v1": {
+  "Guias/04-Agentes/Agentes.md": {
+   "quien pidió": 2
+  },
+  "Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md": {
+   "ancla": 4
+  },
+  "Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md": {
+   "quien pidió": 1
+  }
+ },
+ "v2": {},
+ "rotos": [],
+ "repetidas": []
+}

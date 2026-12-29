@@ -1,0 +1,190 @@
+--- a/U-N4.4.md
++++ b/U-N4.4.md
+@@ -1,13 +1,13 @@
+ <a id="u-n4-4"></a>
+ ## U-N4.4 Asistentes, diálogos, estilos
+ 
+-Marca PPS: complementario. El Plan de Trabajo de la PPS no nombra asistentes ni diálogos en lo que se entrega con 60 h (`PC:L178`, fila «Compromiso»); esta unidad entra en el Bloque 1 (I6) y la biblioteca de componentes, en los opcionales (`X`), como dice `MR` §5.
++Marca PPS: complementario. El Plan de Trabajo de la PPS no nombra asistentes ni diálogos en lo que se entrega con 60 h<!-- etapa 6: PC:L178, fila «Compromiso» -->; esta unidad entra en el Bloque 1 (I6) y la biblioteca de componentes, en los opcionales (`X`), como dice el marco de referencia ([`MR` §5](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-incrementos)).
+ 
+ **Qué es.** Cuando el panel crece, la misma pieza aparece en muchas pantallas: el alta de un tramo y la de un bacheo se cargan en pasos, y la baja de un tramo y el descarte de una carga piden la misma pregunta antes de actuar. Si cada pantalla escribe su propio asistente y su propio diálogo, cada una termina con un aspecto y un comportamiento distintos. Esta unidad enseña a escribir esas piezas una sola vez, con las decisiones de aspecto y de uso escritas aparte (el sistema de diseño del panel, V2), con estilos que no se filtran ni repiten valores, y a compartirlas entre dos aplicaciones sin copiarlas.
+ 
+-**Para quién.** El practicante (perfiles A, B y C) que ya armó una página Interactive Server y va a sumar al panel cargas en pasos y confirmaciones; en el caso, el alta de un bacheo (E2) y la baja de un tramo, en el panel web Blazor Interactive Server (C2). Quien construya la consola conversacional de la guía 6 usa de aquí los diálogos y la escala de capas ([U-N12.9](#u-n12-9)<!-- etapa 6 -->).
++**Para quién.** El practicante (perfiles A, B y C) que ya armó una página Interactive Server y va a sumar al panel cargas en pasos y confirmaciones; en el caso, el alta de un bacheo (E2) y la baja de un tramo, en el panel web Blazor Interactive Server (C2). Quien construya la consola conversacional de la guía 6 usa de aquí los diálogos y la escala de capas ([U-N12.9](#u-n12-9)<!-- etapa 6 -->). Las siglas del caso son las del marco: los escenarios E1 a E7 ([§2](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-escenarios)) y los contextos C1 a C5 ([§3](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-contextos)); C1 es el método, tradicional (B) o SDD (C).
+ 
+-**Qué deja.** Una biblioteca de clases Razor con un diálogo de confirmación y un asistente de pasos, su hoja de tokens con tema oscuro y su catálogo de uso, que dos aplicaciones usan sin copiarla. Se comprueba con el punto 4 de la definición de terminado del Plan, «revisada (por los dos cuando corresponde, D.3), integrada, y el sistema levanta desde cero» (`PA:L239`): la solución de EJ-N4.13 compila, pasan sus 9 pruebas y las dos aplicaciones sirven el mismo asistente; y el lector explica cada una de sus cuatro fallas provocadas.
++**Qué deja.** Una biblioteca de clases Razor con un diálogo de confirmación y un asistente de pasos, su hoja de tokens con tema oscuro y su catálogo de uso, que dos aplicaciones usan sin copiarla. Se comprueba con el punto 4 de la definición de terminado del Plan, «revisada (por los dos cuando corresponde, D.3), integrada, y el sistema levanta desde cero»<!-- etapa 6: PA:L239 -->: la solución de EJ-N4.13 compila, pasan sus 9 pruebas y las dos aplicaciones sirven el mismo asistente; y el lector explica cada una de sus cuatro fallas provocadas.
+ 
+ **Qué hay que saber antes.**
+ - [U-N4.1](#u-n4-1) (guía 1, «Página Interactive Server»): el circuito ([T-N4.1.1](#t-n4-1-1)) y los componentes Razor con parámetros y eventos ([T-N4.1.2](#t-n4-1-2)).
+@@ -139,7 +139,17 @@
+ curl -s http://127.0.0.1:5090/encuesta    # y /encuesta/3, /encuesta/2
+ ```
+ 
+-Para verlo en el navegador del host hay que publicar el puerto (`-p 5090:5090` en `docker run`) y escuchar en todas las interfaces (`--urls http://0.0.0.0:5090`). La corrida lo midió desde el host, con una segunda copia publicada en el 5091 pero escuchando sólo en `127.0.0.1` (`SALIDA.md` de EJ-N4.6, paso 6):
++Para verlo en el navegador del host hay que publicar el puerto (`-p 5090:5090` en `docker run`) y escuchar en todas las interfaces (`--urls http://0.0.0.0:5090`). Las órdenes, desde el clon (`SALIDA.md` de EJ-N4.6, paso 6, con una sola copia de la aplicación):
++
++```bash
++docker run --rm -it -p 5090:5090 -v "$PWD":/lab -w /lab/src/MovilidadUrbana.Web \
++  --user "$(id -u):$(id -g)" -e HOME=/tmp -e DOTNET_NOLOGO=1 \
++  mcr.microsoft.com/dotnet/sdk:10.0.403 bash
++# dentro del contenedor, ya compilado:
++ASPNETCORE_ENVIRONMENT=Development dotnet bin/Debug/net10.0/MovilidadUrbana.Web.dll --urls http://0.0.0.0:5090 &
++```
++
++Después, en el navegador del host, `http://localhost:5090/encuesta`. La corrida lo midió desde el host, con una segunda copia publicada en el 5091 pero escuchando sólo en `127.0.0.1` (`SALIDA.md` de EJ-N4.6, paso 6):
+ 
+ ```text
+ $ curl -s -o /dev/null -w 'HTTP %{http_code}\n' http://localhost:5090/encuesta
+@@ -374,10 +384,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué partes del alta de un bacheo tienen sentido propio y se pueden revisar antes de la siguiente? Si no encontrás al menos dos, ¿hace falta un asistente?
++  *Pista:* los dos términos de apoyo y el primer bloque de [T-N4.4.1, parte 2](#t-n4-4-1), con su «Qué no es»; los pasos de la captura de EJ-N4.13 están en la parte 4.
+ - Te pasan un asistente donde cada `WizardStep` tiene su propio campo privado para lo cargado: ¿qué pasa al volver un paso, y qué cambiás?
++  *Pista:* el primer bloque de [T-N4.4.1, parte 2](#t-n4-4-1) dice dónde queda lo cargado; la prueba del asistente que vuelve un paso está en la parte 4.
+ - ¿Quién impide en tu página avanzar con el paso vigente incompleto, y qué ve la persona cuando no puede?
++  *Pista:* el segundo bloque de [T-N4.4.1, parte 2](#t-n4-4-1) y la página del alta de EJ-N4.13, en la parte 4.
+ - Si alguien pega en el navegador la dirección del paso 3 sin haber pasado por el 1, ¿qué tiene que mostrar tu página, y cómo lo comprobás sin navegador?
++  *Pista:* el segundo bloque de [T-N4.4.1, parte 2](#t-n4-4-1); la comprobación de EJ-N4.6 con `/encuesta/3` está en la parte 4.
+ - ¿Cuándo no aplica? Cuando el acto entra cómodo en una pantalla (un formulario corto); cuando los datos no dependen unos de otros y conviene verlos juntos (un editor por secciones); y cuando el asistente sería lineal con lo cargado sólo en memoria y la persona puede tardar o recargar: ahí, o se guarda un borrador del lado del servidor, o se elige otra forma.
++  *Pista:* el cuarto bloque de [T-N4.4.1, parte 2](#t-n4-4-1) (dónde vive lo cargado y qué pasa al recargar) y los antipatrones de la parte 6.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -676,10 +691,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué acto sobre un tramo no se deshace y pide confirmación, y en qué peldaño va? ¿Y la baja de un tramo que tiene bacheos?
++  *Pista:* la tabla de peldaños del segundo bloque de [T-N4.4.2, parte 2](#t-n4-4-2); la baja que el servidor rechaza, en [T-N4.4.6, parte 4](#t-n4-4-6) (EJ-N4.20).
+ - ¿Qué queda igual si la persona cancela? Escribí la prueba que lo muestra.
++  *Pista:* el primer bloque de [T-N4.4.2, parte 2](#t-n4-4-2) y el párrafo de `DialogTests` en la parte 4, que dice qué cubre cada prueba. El código no está en la guía: está en `tests/EJ-N4.13.Componentes.Tests/` del ejemplo, y bUnit se enseña en la guía 2 ([T-N5.5.2](#t-n5-5-2)<!-- etapa 6 -->).
+ - Te pasan un diálogo que dice «¿Está seguro?» con «Aceptar» y «Cancelar»: ¿qué tres cosas le faltan?
++  *Pista:* la respuesta del primer bloque de [T-N4.4.2, parte 2](#t-n4-4-2) y el par malo y bueno de la parte 6.
+ - ¿Por qué el diálogo de EJ-N4.13 se puede probar sin navegador y el del laboratorio no?
++  *Pista:* el tercer bloque de [T-N4.4.2, parte 2](#t-n4-4-2) y el diálogo del laboratorio, como contraste, al final de la parte 4.
+ - ¿Cuándo no aplica? Cuando el acto se deshace en un clic (peldaño 1: sin guarda); cuando no hay decisión que tomar (un aviso, o el aviso de reconexión); y cuando ya hay un diálogo abierto: no se apila otro, se transforma el que está (criterio de esta guía: EJ-N4.13 no lo implementa, rechaza el segundo pedido).
++  *Pista:* el peldaño 1 de la tabla y el «Qué no es» del primer bloque de [T-N4.4.2, parte 2](#t-n4-4-2); el segundo pedido, en las pruebas de la parte 4.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -721,7 +741,7 @@
+ - [ ] El foco entra al modal, queda adentro y vuelve al cerrar; Escape cancela: capturado, o declarado SIN VERIFICAR.
+ 
+ **Fuentes.**
+-- Lab-E2E.WebBlazor (repositorio público), https://github.com/hdcm-dev/Lab-E2E.WebBlazor, revisión `1f02f40` (consultado el 2026-12-09): `src/MovilidadUrbana.Web/Components/Shared/Dialog.razor.cs` (L18, L35-L36, L42, L48), `Dialog.razor`, `ReconnectionNotice.razor` (L2) y `Components/Pages/Localidades.razor.cs` (L263).
++- Lab-E2E.WebBlazor, revisión `1f02f40` (cita completa en [T-N4.4.1](#t-n4-4-1)): `src/MovilidadUrbana.Web/Components/Shared/Dialog.razor.cs` (L18, L35-L36, L42, L48), `Dialog.razor`, `ReconnectionNotice.razor` (L2) y `Components/Pages/Localidades.razor.cs` (L263).
+ - `Ejemplos/01-Clean/EJ-N4.13-Biblioteca-Razor/SALIDA.md` del repositorio de guías (corrida del 2026-12-09, `mcr.microsoft.com/dotnet/sdk:10.0.403`).
+ 
+ <a id="t-n4-4-3"></a>
+@@ -790,7 +810,7 @@
+ - **Qué demuestra.** Un sistema de diseño con una sola hoja de tokens, enlazada antes que la de componentes, cuya regla «ningún color fuera de los tokens» se puede verificar con una búsqueda; y que tokens no es lo mismo que accesible.
+ - **Precondiciones.** El clon del repositorio público en la revisión fijada y la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`; la aplicación se compila y arranca como en EJ-N4.6 ([T-N4.4.1](#t-n4-4-1)). El programa `contraste.cs`, de la carpeta del ejemplo.
+ - **Resultado esperado.** El de la corrida del 2026-12-09: `/encuesta` enlaza primero `css/Tokens.…css` y después `css/Componentes.…css`; 61 tokens definidos; ningún token usado sin definir; ningún color literal fuera de `Tokens.css`; `--color-text-tertiary` da 3,48:1.
+-- **Dónde.** `src/MovilidadUrbana.Web/wwwroot/css/Tokens.css` y `Componentes.css` del repositorio https://github.com/hdcm-dev/Lab-E2E.WebBlazor, revisión `1f02f402054f8b256489e875e10879852dcfc16d`; la salida y `contraste.cs`, en `Ejemplos/01-Clean/EJ-N4.7-Tokens-CSS/` del repositorio de guías.
++- **Dónde.** `src/MovilidadUrbana.Web/wwwroot/css/Tokens.css` y `Componentes.css` de Lab-E2E.WebBlazor (cita completa en [T-N4.4.1](#t-n4-4-1)), revisión `1f02f402054f8b256489e875e10879852dcfc16d`; la salida y `contraste.cs`, en `Ejemplos/01-Clean/EJ-N4.7-Tokens-CSS/` del repositorio de guías.
+ - **Estilo.** El del laboratorio (`--color-…`, `--space-…`), no el del panel: es ejemplo del concepto.
+ 
+ Lo que midió la corrida (`SALIDA.md` de EJ-N4.7, pasos 6 a 9):
+@@ -848,10 +868,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué decisión del sistema de diseño materializa el diálogo de confirmación? ¿Y el asistente?
++  *Pista:* el catálogo de EJ-N4.13 en [T-N4.4.3, parte 4](#t-n4-4-3); las decisiones del sistema de diseño del panel están en la parte 2 de [T-N4.4.1](#t-n4-4-1) (el indicador de avance) y de [T-N4.4.2](#t-n4-4-2) (los peldaños).
+ - ¿Dice tu catálogo cuándo usar cada componente, y cuándo no?
++  *Pista:* el «Qué no es» del primer bloque de [T-N4.4.3, parte 2](#t-n4-4-3) y las columnas del catálogo de EJ-N4.13 en la parte 4.
+ - ¿Qué token cambia si cambia el color de marca, y cuántos archivos tenés que tocar?
++  *Pista:* el bloque de los tokens en [T-N4.4.4, parte 2](#t-n4-4-4) y el párrafo «La regla vale también para los ejemplos de esta guía» de [T-N4.4.3, parte 2](#t-n4-4-3).
+ - Te pasan una pantalla nueva con su propio `<style>` y tres colores: ¿qué le pedís, y cómo lo verificás sin abrir el navegador?
++  *Pista:* las cuatro capas del segundo bloque de [T-N4.4.3, parte 2](#t-n4-4-3); la verificación sin navegador, en EJ-N4.7 (parte 4), y su límite, en los antipatrones de la parte 6.
+ - ¿Cuándo no aplica? En un prototipo de una sola pantalla que se va a tirar; ahí el costo de escribir decisiones no se recupera. En el panel aplica siempre: hay más de una pantalla y más de una aplicación.
++  *Pista:* qué resuelve el sistema de diseño, en el primer bloque de [T-N4.4.3, parte 2](#t-n4-4-3).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -890,7 +915,7 @@
+ 
+ **Fuentes.**
+ - Lab-Documentos (repositorio público; `DOC-UX`), https://github.com/hdcm-dev/Lab-Documentos, revisión `19fa5b9` (consultado el 2026-12-09): `Guides/Documentacion-Tecnica/Creacion-Guias-Tecnicas/95-Transversales/UX-UI-y-Flujo-de-Usuario.md` (L65, L413).
+-- Lab-E2E.WebBlazor (repositorio público), https://github.com/hdcm-dev/Lab-E2E.WebBlazor, revisión `1f02f40` (consultado el 2026-12-09): `src/MovilidadUrbana.Web/wwwroot/css/Tokens.css` (L4-L5) y `Componentes.css`.
++- Lab-E2E.WebBlazor, revisión `1f02f40` (cita completa en [T-N4.4.1](#t-n4-4-1)): `src/MovilidadUrbana.Web/wwwroot/css/Tokens.css` (L4-L5) y `Componentes.css`.
+ - `Ejemplos/01-Clean/EJ-N4.7-Tokens-CSS/SALIDA.md`, `Ejemplos/01-Clean/EJ-N4.13-Biblioteca-Razor/SALIDA.md` y `Ejemplos/01-Clean/EJ-N4.19-Cascaron-Panel/` del repositorio de guías (corridas del 2026-12-09).
+ 
+ <a id="t-n4-4-4"></a>
+@@ -1294,11 +1319,17 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué token cambia si cambia el color de marca? ¿Y qué cambia en el tema oscuro?
++  *Pista:* el segundo bloque de [T-N4.4.4, parte 2](#t-n4-4-4) y la hoja de EJ-N4.13 en la parte 4, con su tema oscuro.
+ - Te pasan un componente con `color: #3b524e` en su `.razor.css`: ¿qué búsqueda lo encuentra, y qué lo reemplaza?
++  *Pista:* la búsqueda de colores literales de EJ-N4.13 en [T-N4.4.4, parte 4](#t-n4-4-4) (`SALIDA.md`, paso 9) y el segundo bloque de la parte 2.
+ - ¿Qué pares de tokens usa tu interfaz como texto sobre fondo, y cuál es el menor? ¿Lo mediste en los dos temas?
++  *Pista:* el tercer bloque de [T-N4.4.4, parte 2](#t-n4-4-4) y las corridas de `contraste.cs` de la parte 4, una por tema.
+ - ¿En qué capa va la consola conversacional, y qué pasa si un menú se abre mientras hay un modal?
++  *Pista:* el cuarto bloque de [T-N4.4.4, parte 2](#t-n4-4-4), la escala de capas, y sus tokens en la hoja de la parte 4.
+ - ¿Qué cambia en el asistente por debajo del punto de quiebre, y cómo lo comprobás?
++  *Pista:* el párrafo «Adaptable» de [T-N4.4.4, parte 2](#t-n4-4-4) y la regla `@media` de la hoja de la parte 4. La comprobación en un navegador no está en la guía: no se corrió (SIN VERIFICAR).
+ - ¿Cuándo no aplica? El aislamiento no sirve para dar estilo a un componente hijo ni a un componente Razor (sólo a elementos HTML); para eso, `::deep` o las clases del sistema. Y un token de color no se usa como texto si su par no llega a 4,5:1, aunque esté en la hoja.
++  *Pista:* el «Qué no es» del primer bloque y el tercer bloque de [T-N4.4.4, parte 2](#t-n4-4-4).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -1360,7 +1391,7 @@
+ **Fuentes.**
+ - Microsoft Learn, *ASP.NET Core Blazor CSS isolation* (`MS-CSS`), https://learn.microsoft.com/en-us/aspnet/core/blazor/components/css-isolation?view=aspnetcore-10.0 (actualizada el 2026-12-02; consultada el 2026-12-09): «Enable CSS isolation», «Child component support» y «Razor class library (RCL) support».
+ - W3C, *Web Content Accessibility Guidelines (WCAG) 2.2* (`WCAG22`), W3C Recommendation del 12 de diciembre de 2024, https://www.w3.org/TR/WCAG22/ (consultada el 2026-12-09): criterios 1.4.3 y 1.4.11, y glosario.
+-- Lab-E2E.WebBlazor (repositorio público), https://github.com/hdcm-dev/Lab-E2E.WebBlazor, revisión `1f02f40` (consultado el 2026-12-09): `src/MovilidadUrbana.Web/wwwroot/css/Componentes.css` (L973).
++- Lab-E2E.WebBlazor, revisión `1f02f40` (cita completa en [T-N4.4.1](#t-n4-4-1)): `src/MovilidadUrbana.Web/wwwroot/css/Componentes.css` (L973).
+ - `Ejemplos/01-Clean/EJ-N4.7-Tokens-CSS/` (con `contraste.cs` y `SALIDA.md`), `Ejemplos/01-Clean/EJ-N4.13-Biblioteca-Razor/SALIDA.md` y `Ejemplos/01-Clean/EJ-N4.19-Cascaron-Panel/src/EJ-N4.19.Tramos.Panel/wwwroot/css/panel.css` del repositorio de guías (corridas del 2026-12-09, `mcr.microsoft.com/dotnet/sdk:10.0.403`).
+ 
+ <a id="t-n4-4-5"></a>
+@@ -1741,10 +1772,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué queda en el host y qué en la biblioteca? Tomá `AltaDeTramo.razor`: ¿por qué no va en la biblioteca?
++  *Pista:* el término «host» y el tercer bloque de [T-N4.4.5, parte 2](#t-n4-4-5), con la tabla de las tres bibliotecas.
+ - ¿Qué suma el host para encontrar las páginas de la biblioteca, y qué ves si falta una de las dos líneas?
++  *Pista:* el segundo bloque de [T-N4.4.5, parte 2](#t-n4-4-5) y la falla 4 de EJ-N4.13 en la parte 4.
+ - Te pasan una biblioteca de interfaz que referencia el contrato del panel «para usar un enum»: ¿compila?, ¿qué prueba lo detecta?, ¿qué hacés con el enum?
++  *Pista:* lo medido al final del tercer bloque de [T-N4.4.5, parte 2](#t-n4-4-5) y la falla 3 en la parte 4 (`SALIDA.md`, paso 12).
+ - ¿Por qué la captura no referencia `Tramos.Contracts`, y qué perdería si lo hiciera?
++  *Pista:* la tabla de proyectos de la [apertura](#u-n4-4) y el diagrama de [T-N4.4.5, parte 2](#t-n4-4-5).
+ - ¿Cuándo no aplica? Con una sola aplicación, una carpeta de componentes alcanza: la biblioteca se justifica cuando hay dos consumidores, como aquí. Tampoco es lugar para lo que conoce el dominio: eso va en una biblioteca de componentes de dominio, con su propia regla.
++  *Pista:* el «Qué no es» del primer bloque y la tabla del tercero, en [T-N4.4.5, parte 2](#t-n4-4-5).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -1798,7 +1834,7 @@
+ 
+ **Fuentes.**
+ - Microsoft Learn, *Consume ASP.NET Core Razor components from a Razor class library (RCL)* (`MS-RCL`), https://learn.microsoft.com/en-us/aspnet/core/blazor/components/class-libraries?view=aspnetcore-10.0 (actualizada el 2026-12-02; consultada el 2026-12-09): introducción, «How an RCL is different from an ASP.NET Core class library», «Consume a Razor component from an RCL», «Make routable components available from the RCL» y «Create an RCL with static assets in the `wwwroot` folder».
+-- Microsoft Learn, *ASP.NET Core Blazor CSS isolation* (`MS-CSS`), https://learn.microsoft.com/en-us/aspnet/core/blazor/components/css-isolation?view=aspnetcore-10.0 (actualizada el 2026-12-02; consultada el 2026-12-09): «Razor class library (RCL) support».
++- `MS-CSS` (cita completa en [T-N4.4.4](#t-n4-4-4)): «Razor class library (RCL) support».
+ - `Ejemplos/01-Clean/EJ-N4.13-Biblioteca-Razor/` del repositorio de guías, con `README.md` y `SALIDA.md` (corrida del 2026-12-09, `mcr.microsoft.com/dotnet/sdk:10.0.403`).
+ - `01-Marco-De-Referencia/Caso-De-Estudio.md` del repositorio de guías, §4.4.
+ 
+@@ -1946,11 +1982,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Cuál es la acción primaria de la pantalla de alta de un tramo? ¿Y la de la lista?
++  *Pista:* los dos primeros bloques de [T-N4.4.6, parte 2](#t-n4-4-6) y la fila E1 de la parte 3.
+ - En la fila de un tramo con bacheos, que no se puede borrar, ¿qué hacés con el hueco de la baja, y por qué?
+   *Pista:* el segundo bloque de la parte 2 y lo que dice la baja rechazada de EJ-N4.20 en la parte 4.
+ - Te pasan un alta donde el botón muestra un ícono que gira y sigue habilitado: ¿qué pasa si la persona toca dos veces, y qué cambiás?
++  *Pista:* el tercer bloque de [T-N4.4.6, parte 2](#t-n4-4-6), con su «Qué no es».
+ - ¿Qué prueba muestra que «Anterior» no se puede tocar mientras el alta corre?
++  *Pista:* lo que midió el tercer bloque de [T-N4.4.6, parte 2](#t-n4-4-6); la prueba y su archivo están en la parte 4.
+ - ¿Cuándo no aplica? El estado en curso no hace falta si la acción no sale del navegador ni tarda (abrir un menú); y el «⋮» no hace falta en una fila sin acciones destructivas.
++  *Pista:* el segundo y el tercer bloque de [T-N4.4.6, parte 2](#t-n4-4-6).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -1990,7 +2030,7 @@
+ - [ ] Un botón que es sólo un ícono tiene rótulo accesible.
+ 
+ **Fuentes.**
+-- Lab-E2E.WebBlazor (repositorio público), https://github.com/hdcm-dev/Lab-E2E.WebBlazor, revisión `1f02f40` (consultado el 2026-12-09): `src/MovilidadUrbana.Web/Components/Shared/Wizard.razor` (L57).
++- Lab-E2E.WebBlazor, revisión `1f02f40` (cita completa en [T-N4.4.1](#t-n4-4-1)): `src/MovilidadUrbana.Web/Components/Shared/Wizard.razor` (L57).
+ - `Ejemplos/01-Clean/EJ-N4.13-Biblioteca-Razor/SALIDA.md` del repositorio de guías (corrida del 2026-12-09, `mcr.microsoft.com/dotnet/sdk:10.0.403`).
+ - W3C WAI, *ARIA Authoring Practices Guide: Menu Button Pattern* (`APG-BOTON-MENU`), https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/ (consultada el 2026-12-09): «About This Pattern», «Keyboard Interaction».
+ - W3C WAI, *ARIA Authoring Practices Guide: Menu and Menubar Pattern* (`APG-MENU`), https://www.w3.org/WAI/ARIA/apg/patterns/menubar/ (consultada el 2026-12-09): «Keyboard Interaction», Escape.

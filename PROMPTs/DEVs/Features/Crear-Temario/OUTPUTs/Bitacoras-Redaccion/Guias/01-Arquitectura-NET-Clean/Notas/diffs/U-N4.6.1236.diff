@@ -1,0 +1,97 @@
+--- a/U-N4.6.md
++++ b/U-N4.6.md
+@@ -1,13 +1,13 @@
+ <a id="u-n4-6"></a>
+ ## U-N4.6 Interop con JavaScript
+ 
+-Marca PPS: complementario (`PC:L340`)
++Marca PPS: complementario<!-- etapa 6: PC:L340 -->
+ 
+-**Qué es.** Casi todo el panel se escribe en C#: Blazor arma la página y la actualiza sin que haga falta JavaScript. Pero hay cosas que sólo el navegador sabe hacer, como guardar un dato en la computadora de la persona o dibujar un mapa, y para eso hace falta un JavaScript. Esta unidad enseña a escribir ese JavaScript dentro del propio proyecto, a usarlo desde una página en C# sin colgar sus funciones del espacio global de la página y a soltarlo cuando la página se cierra. El Plan de Trabajo de la PPS lo pide para el mapa, que entra en el 2.º incremento: «tres incrementos (1.º sin datos espaciales = compromiso; 2.º y 3.º = Bloques 1 y 2)» (`PC:L340`), con el mapa «aislado en un componente» (`PC:L234`). El JavaScript que llega de otro proyecto, con su propia construcción, es de [U-N4.10](#u-n4-10), que continúa esta unidad.
++**Qué es.** Casi todo el panel se escribe en C#: Blazor arma la página y la actualiza sin que haga falta JavaScript. Pero hay cosas que sólo el navegador sabe hacer, como guardar un dato en la computadora de la persona o dibujar un mapa, y para eso hace falta un JavaScript. Esta unidad enseña a escribir ese JavaScript dentro del propio proyecto, a usarlo desde una página en C# sin colgar sus funciones del espacio global de la página y a soltarlo cuando la página se cierra. El Plan de Trabajo de la PPS lo pide para el mapa, que entra en el 2.º incremento: «tres incrementos (1.º sin datos espaciales = compromiso; 2.º y 3.º = Bloques 1 y 2)»<!-- etapa 6: PC:L340 -->, con el mapa «aislado en un componente»<!-- etapa 6: PC:L234 -->. El JavaScript que llega de otro proyecto, con su propia construcción, es de [U-N4.10](#u-n4-10), que continúa esta unidad.
+ 
+-**Para quién.** El practicante (perfiles A, B y C) que va a sumar al panel algo que C# no alcanza solo; en el caso, el camino al mapa del tramo del Bloque 1 (I6, E3), en el panel web Blazor Interactive Server (C2). Si viene de React, la idea le va a resultar conocida, y la parte 2 marca dónde se parece.
++**Para quién.** El practicante (perfiles A, B y C) que va a sumar al panel algo que C# no alcanza solo; en el caso, el camino al mapa del tramo del Bloque 1 (I6, E3), en el panel web Blazor Interactive Server (C2). Si viene de React, la idea le va a resultar conocida, y la parte 2 marca dónde se parece. Las siglas del caso son las del marco de referencia (`MR`): los escenarios E1 a E7 ([§2](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-escenarios)), los contextos C1 a C5 ([§3](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-contextos)), donde C1 es el método, tradicional (B) o SDD (C), y los incrementos I0 a I7 ([§5](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-incrementos)).
+ 
+-**Qué deja.** Escribir un módulo de JavaScript propio, usarlo desde una página en C# después del primer render y liberarlo al salir, con una prueba que lo muestre. Se comprueba con el punto 4 de la definición de terminado del Plan, «revisada (…), integrada, y el sistema levanta desde cero» (`PA:L239`): el ejemplo EJ-N4.18 compila, pasan sus cuatro pruebas y la página prerenderizada responde 200; y el lector explica por qué el mismo import, movido a `OnInitializedAsync`, rompe la página con un 500.
++**Qué deja.** Escribir un módulo de JavaScript propio, usarlo desde una página en C# después del primer render y liberarlo al salir, con una prueba que lo muestre. Se comprueba con el punto 4 de la definición de terminado del Plan, «revisada (…), integrada, y el sistema levanta desde cero»<!-- etapa 6: PA:L239 -->: el ejemplo EJ-N4.18 compila, pasan sus cuatro pruebas y la página prerenderizada responde 200; y el lector explica por qué el mismo import, movido a `OnInitializedAsync`, rompe la página con un 500.
+ 
+ **Qué hay que saber antes.**
+ - [U-N4.1](#u-n4-1) (guía 1, «Página Interactive Server»): dónde corre el C# de la pantalla y qué es el circuito ([T-N4.1.1](#t-n4-1-1)); componentes Razor, parámetros y eventos ([T-N4.1.2](#t-n4-1-2)).
+@@ -36,7 +36,7 @@
+ 
+ **Respuesta: con un módulo JS aislado: un archivo `.js` que exporta sus funciones y que la página importa con `IJSRuntime`, que le devuelve una referencia (`IJSObjectReference`) por la que llama a esas funciones.**
+ 
+-Resuelve el choque de nombres y la dependencia oculta: las funciones del módulo no quedan en `window`, y sólo las usa quien importa el módulo, así que la dependencia queda a la vista en la página que lo importa. MDN lo explica del lado de JavaScript: «modules are executed in their own scope, not in the global scope» ([MDN, *JavaScript modules*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules), consultada el 2026-12-09). No es un control de acceso: el archivo se sirve como cualquier archivo estático (en EJ-N4.18, `/js/ultimo-tramo.js` responde 200) y otra página podría importarlo. La fuente oficial lo dice así: «JS isolation provides the following benefits: Imported JS no longer pollutes the global namespace. Consumers of a library and components aren't required to import the related JS» (`MS-JS`, «JavaScript isolation in JavaScript modules»). La palabra `import` en `JS.InvokeAsync<IJSObjectReference>("import", "./js/ultimo-tramo.js")` no es una función del proyecto: «By convention, the `import` identifier is a special identifier used specifically for importing a JS module» (`MS-JS`), y la ruta, con el `./` obligatorio, es la del archivo bajo `wwwroot`. **Qué no es:**
++Resuelve el choque de nombres y la dependencia oculta: las funciones del módulo no quedan en `window`, y sólo las usa quien importa el módulo, así que la dependencia queda a la vista en la página que lo importa. MDN lo explica del lado de JavaScript: «modules are executed in their own scope, not in the global scope» ([MDN, *JavaScript modules*](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules)). No es un control de acceso: el archivo se sirve como cualquier archivo estático (en EJ-N4.18, `/js/ultimo-tramo.js` responde 200) y otra página podría importarlo. La fuente oficial lo dice así: «JS isolation provides the following benefits: Imported JS no longer pollutes the global namespace. Consumers of a library and components aren't required to import the related JS» (`MS-JS`, «JavaScript isolation in JavaScript modules»). La palabra `import` en `JS.InvokeAsync<IJSObjectReference>("import", "./js/ultimo-tramo.js")` no es una función del proyecto: «By convention, the `import` identifier is a special identifier used specifically for importing a JS module» (`MS-JS`), y la ruta, con el `./` obligatorio, es la del archivo bajo `wwwroot`. **Qué no es:**
+ - Una función global, colgada de `window` y llamada con `JS.InvokeVoidAsync("guardarTramo", …)` (nombre ILUSTRATIVO): el identificador de esa llamada «is relative to the global scope (`window`)», y la misma página de Microsoft advierte de su ejemplo con función global: «The preceding example pollutes the client with a global function» (`MS-JS`).
+ - Un `<script type="module">` que C# no invoca, como `Components/Layout/ReconnectModal.razor.js`, que trae la plantilla y que el panel carga sin que ninguna página en C# lo llame.
+ - Manipular el DOM que Blazor administra: el módulo de este tema guarda un dato en el navegador y no toca los elementos que la página dibuja.
+@@ -46,13 +46,13 @@
+ 
+ **Respuesta: después del primer render interactivo, en `OnAfterRenderAsync(firstRender)` con `firstRender` en `true`; ahí va el import.**
+ 
+-Resuelve la falla del prerenderizado: «During prerendering, calling into JavaScript (JS) isn't possible» (`MS-JS`, «Prerendering»), y en una app del servidor el prerenderizado está activo por omisión (`MS-JS`, «Invoke JS functions»). `firstRender` es el nombre que usa Microsoft para el parámetro; el nombre lo elige quien escribe la página, y en EJ-N4.18 se llama `primeraVez`. El `if (!primeraVez) return;` hace que el import ocurra una sola vez, aunque la página se vuelva a pintar. **Qué no es:** `OnInitializedAsync`, que corre también durante el prerenderizado. Medido en EJ-N4.18: con el import en `OnInitializedAsync`, el pedido de la página da 500 y el registro dice «JavaScript interop calls cannot be issued at this time. This is because the component is being statically rendered» (salida en la parte 4). Quien viene de React lo reconoce: un efecto «only run on the client. They don't run during server rendering» ([react.dev, *useEffect*](https://react.dev/reference/react/useEffect), consultada el 2026-12-09); `OnAfterRenderAsync` cumple ese papel en Blazor.
++Resuelve la falla del prerenderizado: «During prerendering, calling into JavaScript (JS) isn't possible» (`MS-JS`, «Prerendering»), y en una app del servidor el prerenderizado está activo por omisión (`MS-JS`, «Invoke JS functions»). `firstRender` es el nombre que usa Microsoft para el parámetro; el nombre lo elige quien escribe la página, y en EJ-N4.18 se llama `primeraVez`. El `if (!primeraVez) return;` hace que el import ocurra una sola vez, aunque la página se vuelva a pintar. **Qué no es:** `OnInitializedAsync`, que corre también durante el prerenderizado. Medido en EJ-N4.18: con el import en `OnInitializedAsync`, el pedido de la página da 500 y el registro dice «JavaScript interop calls cannot be issued at this time. This is because the component is being statically rendered» (salida en la parte 4). Quien viene de React lo reconoce: un efecto «only run on the client. They don't run during server rendering» ([react.dev, *useEffect*](https://react.dev/reference/react/useEffect)); `OnAfterRenderAsync` cumple ese papel en Blazor.
+ 
+ **¿Quién le avisa al navegador que la página ya no va a usar lo que importó, y qué pasa si para entonces el navegador ya se fue?**
+ 
+ **Respuesta: la propia página, al implementar `IAsyncDisposable`: en `DisposeAsync` libera la referencia con `modulo.DisposeAsync()` y atrapa `JSDisconnectedException`, que llega cuando el circuito ya se cerró.**
+ 
+-Resuelve dos cosas. La referencia apunta a un objeto que vive en el navegador, y la fuente pide liberarlo en `IAsyncDisposable.DisposeAsync` «for garbage collection» (`MS-JS`). Y en el servidor, si la persona cerró la pestaña, la liberación misma falla. El circuito viaja sobre SignalR, la biblioteca de ASP.NET Core que mantiene abierta la conexión entre el servidor y el navegador; la fuente dice: «JS interop calls can't be issued after Blazor's SignalR circuit is disconnected», y entre las llamadas que «fail and log a message» están las «Dispose/DisposeAsync calls on any IJSObjectReference». El motivo del `try-catch` es el registro: «In order to avoid logging JSDisconnectedException or to log custom information in server-side Blazor, catch the exception in a try-catch statement» (`MS-JS`, «JavaScript isolation in JavaScript modules»). Con el `catch`, la excepción no sale de `DisposeAsync` y no deja un error en el registro. Lo que pasa sin el `catch` en un circuito real no se midió: SIN VERIFICAR. **Qué no es:** dejarlo al recolector de basura de .NET, que no ve el objeto del navegador; tampoco es atrapar cualquier excepción: se atrapa sólo `JSDisconnectedException`, la del circuito cerrado. En React es la función de limpieza del efecto, que corre «after your component is removed from the DOM» ([react.dev, *useEffect*](https://react.dev/reference/react/useEffect), 2026-12-09).
++Resuelve dos cosas. La referencia apunta a un objeto que vive en el navegador, y la fuente pide liberarlo en `IAsyncDisposable.DisposeAsync` «for garbage collection» (`MS-JS`). Y en el servidor, si la persona cerró la pestaña, la liberación misma falla. El circuito viaja sobre SignalR, la biblioteca de ASP.NET Core que mantiene abierta la conexión entre el servidor y el navegador; la fuente dice: «JS interop calls can't be issued after Blazor's SignalR circuit is disconnected», y entre las llamadas que «fail and log a message» están las «Dispose/DisposeAsync calls on any IJSObjectReference». El motivo del `try-catch` es el registro: «In order to avoid logging JSDisconnectedException or to log custom information in server-side Blazor, catch the exception in a try-catch statement» (`MS-JS`, «JavaScript isolation in JavaScript modules»). Con el `catch`, la excepción no sale de `DisposeAsync` y no deja un error en el registro. Lo que pasa sin el `catch` en un circuito real no se midió: SIN VERIFICAR. **Qué no es:** dejarlo al recolector de basura de .NET, que no ve el objeto del navegador; tampoco es atrapar cualquier excepción: se atrapa sólo `JSDisconnectedException`, la del circuito cerrado. En React es la función de limpieza del efecto, que corre «after your component is removed from the DOM» ([react.dev, *useEffect*](https://react.dev/reference/react/useEffect)).
+ 
+ ```mermaid
+ sequenceDiagram
+@@ -195,6 +195,16 @@
+ <p><a href="ultimo-tramo">Último tramo consultado</a>: la página que usa un módulo JavaScript aislado.</p>
+ ```
+ 
++**Cómo se corre.** Desde la raíz del repositorio de guías se abre el contenedor del SDK y, adentro, se compila; las pruebas y el panel corren después con `--no-build` (`SALIDA.md`, «Qué se corrió» y paso 1):
++
++```bash
++docker run --rm -it -v "$PWD":/repo -w /repo/Ejemplos/01-Clean/EJ-N4.18-Modulo-JS-Aislado \
++  --user "$(id -u):$(id -g)" -e HOME=/tmp -e DOTNET_NOLOGO=1 -e DOTNET_CLI_TELEMETRY_OPTOUT=1 \
++  mcr.microsoft.com/dotnet/sdk:10.0.403 bash
++# dentro del contenedor:
++dotnet build EJ-N4.18-Modulo-JS-Aislado.slnx
++```
++
+ **Las pruebas.** Cuatro pruebas de bUnit (2.15.2), una biblioteca que pinta componentes Razor en memoria, sin navegador ni circuito; se enseña en la guía 2 ([T-N5.5.2](#t-n5-5-2)<!-- etapa 6 -->). En lugar del `IJSRuntime` real va un doble de prueba (un objeto que ocupa el lugar del real y anota lo que recibe), `NavegadorDePrueba`, que guarda cada llamada en orden y usa un diccionario como `localStorage`. Están en `tests/EJ-N4.18.Tramos.Panel.Tests/` de la carpeta del ejemplo. Prueban el lado C# de la interop: no ejecutan el archivo `.js`. Las líneas `JS ←` son las anotaciones del doble:
+ 
+ ```text
+@@ -252,6 +262,18 @@
+ }
+ ```
+ 
++Las órdenes, dentro del contenedor (`SALIDA.md`, paso 4): se guarda una copia antes de editar, se compila, se levanta el panel y, al terminar, se lo para y se deshace el cambio:
++
++```bash
++cp src/EJ-N4.18.Tramos.Panel/Components/Pages/UltimoTramo.razor /tmp/UltimoTramo.razor.orig   # y se edita el archivo
++dotnet build src/EJ-N4.18.Tramos.Panel -v q -nologo
++dotnet run --project src/EJ-N4.18.Tramos.Panel --no-build --launch-profile http &
++curl -s -o /dev/null -w "%{http_code}\n" http://localhost:5256/ultimo-tramo
++kill %1
++cp /tmp/UltimoTramo.razor.orig src/EJ-N4.18.Tramos.Panel/Components/Pages/UltimoTramo.razor
++dotnet build src/EJ-N4.18.Tramos.Panel -v q -nologo
++```
++
+ Compila sin errores, y el pedido de la página da 500 (extracto de `SALIDA.md`, paso 4):
+ 
+ ```text
+@@ -286,10 +308,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué funciones exporta tu módulo, y cuál de ellas tendría que poder llamar otra página? Si la respuesta es «ninguna», ¿por qué el módulo es de esa página y no de la aplicación?
++  *Pista:* el primer bloque de [T-N4.6.1, parte 2](#t-n4-6-1), donde dice qué no es el aislamiento, y el módulo de EJ-N4.18 en la parte 4.
+ - Te pasan una página que llama `JS.InvokeVoidAsync("guardarTramo", codigo)` (ILUSTRATIVO) y un `<script>` en `App.razor` que define `window.guardarTramo`: ¿qué cambiás, y qué prueba muestra que el cambio funciona?
++  *Pista:* el «Qué no es» del primer bloque de [T-N4.6.1, parte 2](#t-n4-6-1), el par malo y bueno de la parte 6 y las pruebas de la parte 4.
+ - ¿Por qué la misma línea de import anda en `OnAfterRenderAsync` y da 500 en `OnInitializedAsync`, y qué te dice la página cuando todavía no importó nada?
++  *Pista:* el segundo bloque de [T-N4.6.1, parte 2](#t-n4-6-1) y, en la parte 4, «La página prerenderizada» y «La falla provocada».
+ - ¿Quién libera la referencia al módulo cuando la persona navega a otra página, y qué pasa si en vez de navegar cerró la pestaña?
++  *Pista:* el tercer bloque de [T-N4.6.1, parte 2](#t-n4-6-1) y la prueba del circuito cerrado en la parte 4.
+ - ¿Cuándo no aplica? Cuando C# alcanza: mostrar datos, reaccionar a un clic o validar un formulario no necesitan JavaScript, porque Blazor ya lo hace. Tampoco cuando el JavaScript viene de otro proyecto, con dependencias y su propia construcción, como el mapa: eso es [U-N4.10](#u-n4-10). Y en una app sin circuito (Blazor WebAssembly) la liberación no puede encontrar el circuito cerrado: allí la fuente no atrapa `JSDisconnectedException` (`MS-JS`).
++  *Pista:* el «Qué no es» del primer bloque y el tercer bloque de [T-N4.6.1, parte 2](#t-n4-6-1).
+ 
+ #### 6. Criterios de calidad
+ 

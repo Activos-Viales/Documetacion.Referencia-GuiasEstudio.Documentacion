@@ -1,0 +1,12 @@
+orden: cd /vm/wt/pdc9/repo; for t in id1-i1 id1-i2 id1-i3 id1-i4 id1-i5; do echo "$t: $(git ls-tree --name-only $t Integracion/ID-1-Compromiso-Desde-Cero/ | grep -o 'SALIDA[^/]*' | tr '\n' ' ')"; done; git show id1-i5:Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I5.md | sed -n '22,52p' | grep -nE '96|309|sale con|HC-9|HC-7.3|HC-8.3|RNF' | cut -c1-230 | head -12
+hora: 2026-12-22 11:25:15
+id1-i1: SALIDA.md 
+id1-i2: SALIDA-I2.md SALIDA.md 
+id1-i3: SALIDA-I1.md SALIDA-I2.md SALIDA-I3.md SALIDA.md 
+id1-i4: SALIDA-I1.md SALIDA-I2.md SALIDA-I3.md SALIDA-I4.md SALIDA.md 
+id1-i5: SALIDA-I1.md SALIDA-I2.md SALIDA-I3.md SALIDA-I4.md SALIDA-I5.md SALIDA.md 
+10:| A · 3 | `probar.sh` | rc 0: **96 bien, 0 mal**, con la sección 1 nueva (HC-1 por la API) |
+15:**El informe de aceptación** (corrida B): HC-2, HC-3, HC-4, HC-5 y HC-6, aceptadas; HC-1, no aceptada (HC-1.1 falla: su caso de sistema es la prueba del recorrido; el de la API, `HC1_las_rutas_de_la_zona_1_son_RN9998_y_RN9999_
+25:- **Hecho el 2026-12-10: la prueba del recorrido toma el id de `Location`,** y la aceptación sobre una base nueva da HC-9.2 y HC-1.1 en verde (sección 6).
+26:- **Los cuatro criterios que la matriz no cubre entera:** HC-7.3 (el panel con el nivel 1) no tiene caso, y HC-8.3, HC-9.1 y RNF-M.1 son parciales. Por ellos el informe sale con 1 aunque todas las pruebas pasen. HC-7.3 sigue SI
+salida: 0

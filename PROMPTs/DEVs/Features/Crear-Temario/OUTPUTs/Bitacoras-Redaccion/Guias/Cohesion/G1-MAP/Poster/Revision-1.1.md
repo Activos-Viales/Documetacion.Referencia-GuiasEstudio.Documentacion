@@ -1,0 +1,23 @@
+# LG-01E · revisión de la extensión (la «1.1» del pedido, que es la 1.2) · revisor-11 · 2026-12-17 05:00
+
+**Qué revisé.** La 1.2 es PARCIAL: corrige el título doble de la leyenda y **no dibuja** las filas 14 y 15 (bloqueo de §3.3.6). Verificador: VERDE 30 con la lista privada (32 términos), con el anexo de `origin/main` y con el de `c0919ba`; ROJO 14 con la lista vacía. Regeneré el SVG (idéntico al del disco) y lo rendericé con Inkscape (PNG idéntico, píxel a píxel). Recortes en `revision-11-recortes/` (`r11-01` a `r11-05`). Fuentes leídas con `git show c0919ba:`.
+
+**P0: 0 · P1: 3 · P2: 3 · P3: 2.**
+
+**H1 · P1 · La 1.2 calla las filas 14 y 15.** El anexo de `c0919ba` tiene 15 filas y su L10 suma una quinta necesidad («leer lo que calcula la base, con una función, filas 14 y 15»). El póster muestra 13, dos celdas vacías y una reserva vacía, y nada remite a T-N2.7.6 (`r11-02`, `r11-03`). El bloqueo es legítimo, pero así no se publica junto a ese anexo. Dirección: como mínimo, las celdas 14 y 15 con «→ T-N2.7.6» (el veredicto previó «entrada nueva = celda libre»), más la opción que decida la presidencia.
+
+**H2 · P1 · Tres citas de línea del anexo quedan corridas dos renglones contra `c0919ba`.** «Filas que no son un mapeo (L53)» es L55 (marco y leyenda); «El ejemplo que la respalda (L55)» es L57; «Para sumar una fila […] (L86)» es L88 (`r11-01`). El mojón («13 pruebas […] 13 filas») sigue literal, pero el anexo ahora agrega «17 pruebas en verde, las 15 filas». Dirección: corregir las tres citas en la definición al publicar con el anexo de 15 filas, y actualizar el mojón cuando entren las filas.
+
+**H3 · P1 · La forma «completa» de la fila 14 no cumple el control 2.** `FromSql($"SELECT * FROM bacheos_de_tramo({tramoId})")` mide 1972 px en Mono 60 con `ancho()` (el inventario dice 1934) y el poste de 1820 da 1744 útiles: el generador lo parte en dos renglones (`p14-cfg4`, alto 156). Entra entero desde unos 2048 px de poste (medido a 2100: alto 975). Ningún carril de la LG-01E llega (el mayor, 1852). `Inventario-1.2.casos.json` no está «lista para entrar» en la opción 2. Dirección: la hoja compañera necesita un poste 14 de 2050 o más; partir ese literal exige cambiar el control 2 con decisión, no en silencio.
+
+**H4 · P2 · Falta una opción medida: la forma mínima de §3.3.4.** Las dos cabezas solas (escudo, caso, ejemplo vial y dueño) suman 209 + 149 = 358 y, con el carril (72), entran en los 657 de la reserva; con el panel E (205) quedan unos 8 px afuera. Con un renglón de código no entran: medí 489 + 429 apiladas y 742 / 682 lado a lado. Propuesta, a medir con el maquetado: celdas 14 y 15, dos cabezas en obra en la reserva y la hoja compañera con los postes completos.
+
+**H5 · P2 · El verde no ve la falta.** Da VERDE con el anexo de 13 y con el de 15: el control 1 toma el inventario del contrato y el 19 compara textos, no las «(Lnn)» del anexo. Dirección: dos controles, vistos en rojo contra `c0919ba`: filas del `--anexo` = casos dibujados + delegados declarados; cada «(Lnn)» del anexo resuelta contra el archivo.
+
+**H6 · P2 · 10 segundos, dos necesidades mías.** (a) «Mi clase de lectura sin clave: ¿qué pongo para que la migración no le cree una tabla?»: pórtico A a D, tablero 1 a 13 y reserva no la nombran; **no llega** y nada dice dónde buscar. (b) «Llamé al método mapeado fuera de una consulta y lanzó `NotSupportedException`: ¿está mal?»: **no llega**. Testigo de lo aprobado: «¿qué código da la base si repito el código del tramo?» → A → 9 → 23505: llega.
+
+**H7 · P3 · Conforme: lo aprobado no se movió.** Contra `version-1.1/`: la definición cambia sólo `version` y `rotulo[0]`; el generador, 8 líneas de la leyenda; en el SVG, 23 elementos, todos de la leyenda; el PNG difiere sólo en 3648-6956 × 3851-4771 y en el pie. El cambio fue pedido (punto 7 del compositor). El control 30 da ROJO contra la 1.1 (reproducido). La leyenda se lee bien (`r11-01`, `r11-05`).
+
+**H8 · P3 · Conforme, con dos notas: literales y privado.** `casos.json` coincide con las filas L38 y L39 del anexo de `c0919ba` (caso, ejemplo, configuración en orden, base y dueño), con T-N2.7.6 (`U-N2.7.md` L1357-L1379), con `ContrasteDbContext.cs` L58-L62, con EJ-N2.17 `SALIDA.md` L341-L348 y L350-L356 y con EJ-N2.15 `SALIDA.md` L2000-L2011, L2071-L2078 y L2094-L2095. Nota 1: la migración y el `NotSupportedException` corrieron en EJ-N2.15; en la salida de EJ-N2.17 no están, así que al dibujar se cita EJ-N2.15, como hace el anexo. Nota 2: 0 términos privados en el SVG, la definición, el inventario y la nota; el `LEEME.md` L116 trae uno (clase 2, desde la 1.0), que no se dibuja ni se publica.
+
+**Veredicto.** La 1.2 se sostiene como corrección de la leyenda, no como extensión: sin H1 y H2 no acompaña al anexo de 15 filas.

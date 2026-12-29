@@ -1,0 +1,97 @@
+--- a/U-N4.2.md
++++ b/U-N4.2.md
+@@ -1,13 +1,13 @@
+ <a id="u-n4-2"></a>
+ ## U-N4.2 Flujo e inventario de estados
+ 
+-Marca PPS: esencial (`ART:L844`)
++Marca PPS: esencial<!-- etapa 6: ART:L844 -->
+ 
+ **Qué es.** El panel ya tiene su cascarón ([U-N4.9](#u-n4-9)) y sabe mostrar tramos ([U-N4.1](#u-n4-1)); ahora la persona de carga tiene que poder dar de alta uno. Antes de escribir la pantalla hay que saber qué le puede pasar a esa persona: que la API diga que sí, que rechace un dato, que no responda, que diga que no tiene permiso. Esta unidad enseña a escribir eso como un **flujo de usuario** en un diagrama, a declarar los **estados** por los que pasa la pantalla y a redactar el **mensaje de error** que lee la persona en cada rama. Cómo se carga y se corrige un dato con un formulario, y dónde vive la regla que lo rechaza, es de [U-N4.3](#u-n4-3); aquí el formulario se usa sin enseñarlo.
+ 
+-**Para quién.** El practicante (perfiles A, B y C) que arma el panel del caso, para el alta del tramo (E1) y, con la misma forma, la del bacheo (E2), cuando un dato llega incompleto o fuera del diccionario (C5).
++**Para quién.** El practicante (perfiles A, B y C) que arma el panel del caso, para el alta del tramo (E1) y, con la misma forma, la del bacheo (E2), cuando un dato llega incompleto o fuera del diccionario (C5). Los escenarios E1 a E7 y los contextos C1 a C5 están definidos en el marco de referencia ([escenarios](#mr-escenarios)<!-- etapa 6 --> y [contextos](#mr-contextos)<!-- etapa 6 -->).
+ 
+-**Qué deja.** Escribir en mermaid el flujo `FLU-ALTA-TRAMO` del alta de un tramo, con una rama por cada respuesta de la API, su tabla de estados y el texto de cada error, y una pantalla que los cumple rama por rama. Se comprueba con el punto 1 de la definición de terminado del Plan de Trabajo de la PPS, «criterios de aceptación demostrados ante un compañero» (`PA:L239`; la fila de la unidad pide «DoD 1», `ART:L844`): un compañero toma la historia HC-2 de `Caso-De-Estudio.md`, recorre cada criterio en el flujo y encuentra la prueba que lo cubre. Y el flujo tiene al menos una rama de error por cada regla del alta que decide el centro (criterio de evaluación del núcleo N4).
++**Qué deja.** Escribir en mermaid el flujo `FLU-ALTA-TRAMO` del alta de un tramo, con una rama por cada respuesta de la API, su tabla de estados y el texto de cada error, y una pantalla que los cumple rama por rama. Se comprueba con el punto 1 de la definición de terminado del Plan de Trabajo de la PPS, «criterios de aceptación demostrados ante un compañero»<!-- etapa 6: PA:L239; la fila de la unidad pide «DoD 1», ART:L844 -->: un compañero toma la historia HC-2 de `Caso-De-Estudio.md`, recorre cada criterio en el flujo y encuentra la prueba que lo cubre. Y el flujo tiene al menos una rama de error por cada regla del alta que decide el centro (criterio de evaluación del núcleo N4).
+ 
+ **Qué hay que saber antes.**
+ - [U-N4.1](#u-n4-1) (guía 1, «Página Interactive Server»): una página con ruta, el circuito y qué pasa cuando se corta.
+@@ -20,7 +20,7 @@
+ **Ejemplo base: EJ-N4.10 (AC), el flujo del alta de un tramo.** Lo usan las tres secciones; cada una muestra la parte que le toca.
+ - **Qué demuestra.** El alta de un tramo desde el panel con todas sus ramas: el flujo y la tabla de estados en `FLU-ALTA-TRAMO.md`, la pantalla `/tramos/nuevo` que pasa a un estado según lo que responde la API (201, 400, 422, 401 o 403, 5xx, o nada), y un mensaje por rama que dice qué pasó y qué hacer.
+ - **Precondiciones.** El SDK que fija `global.json` (10.0.403), o la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`; para las pruebas con base y con la API, `postgis/postgis:18-3.7` (digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`, leído con `docker image inspect` el 2026-12-09). Es la solución completa: una copia de EJ-N4.19 (que es EJ-N3.16, el último paso de la cadena de la guía 1, con el panel), con el prefijo cambiado y el alta sumada. Las pruebas usan NUnit 4.3.2 y bUnit 2.15.2, las versiones que fija `Directory.Packages.props` en la raíz del repositorio de guías (puestas el 2026-12-08, con las pruebas de la guía 2).
+-- **Resultado esperado.** 180 pruebas en verde con base y con la API (58 del panel); 15 de ellas recorren el flujo sin API, una por rama, y 7 lo recorren contra la API por loopback. Dos fallas provocadas fallan como corresponde (partes 4 de [T-N4.2.2](#t-n4-2-2) y [T-N4.2.3](#t-n4-2-3)).
++- **Resultado esperado.** 180 pruebas en verde con base y con la API (58 del panel); 15 de ellas recorren el flujo sin API, una por rama, y 7 lo recorren contra la API por loopback. Las 15 se corren con el SDK, desde la carpeta del ejemplo, sin base ni API: `dotnet test tests/EJ-N4.10.Tramos.Panel.Tests/EJ-N4.10.Tramos.Panel.Tests.csproj --filter "FullyQualifiedName~FlujoDelAlta" --logger "console;verbosity=detailed"` (`SALIDA.md`, paso 4, sin `--no-build` y sin el filtro de la salida). Dos fallas provocadas fallan como corresponde (partes 4 de [T-N4.2.2](#t-n4-2-2) y [T-N4.2.3](#t-n4-2-3)).
+ - **Dónde.** `Ejemplos/01-Clean/EJ-N4.10-Flujo-Alta-Tramo/` del repositorio de guías, con `README.md`, `FLU-ALTA-TRAMO.md` y `SALIDA.md` (corrida del 2026-12-09); revisión `aa7a889`.
+ - **Lo que no se comprobó** (SIN VERIFICAR): la pantalla en un navegador (el foco, el anuncio del aviso por un lector de pantalla, el tema oscuro); las pruebas miran el HTML que manda el servidor y el que dibuja bUnit. Tampoco se dibujó el mermaid con un intérprete.
+ - **Los datos** (el tramo `RN99990040`, la ruta `RN9999`) son los del conjunto de ejemplo del caso: ILUSTRATIVO.
+@@ -258,10 +258,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Cada criterio de la historia tiene una rama en el flujo, y cada rama tiene su prueba? Recorré HC-2 criterio por criterio, como lo haría el compañero del punto 1 del terminado.
++  *Pista:* [T-N4.2.1, parte 4](#t-n4-2-1), el párrafo «Cómo se lee contra HC-2», y las pruebas del flujo, una por rama, en [T-N4.2.2, parte 4](#t-n4-2-2).
+ - «¿Qué pasa si el usuario abandona el flujo a la mitad y vuelve mañana?» (`DOC-UX:L382`). En el alta del tramo, ¿lo cargado se pierde? ¿Hace falta conservarlo?
++  *Pista:* las cajas del flujo de la parte 4 dicen qué pasa con lo cargado mientras la página sigue abierta. Volver otro día no lo trata la guía: se decide con HC-2 en `Caso-De-Estudio.md`.
+ - «¿Puede `ACT-05` [en Lab-Documentos, la persona de QA, que escribe los casos de prueba] escribir un caso de prueba a partir de este documento sin preguntar nada?» (`DOC-UX:L384`): ¿quien prueba sabe, sólo con el flujo, qué espera ver en cada rama?
++  *Pista:* el párrafo de `FLU-03` sobre los casos de prueba (EJ-N4.9, parte 4) y la columna «Texto exacto» de la tabla de estados, en [T-N4.2.2, parte 4](#t-n4-2-2).
+ - «En Blazor Server, ¿está definido qué ve el usuario y qué conserva ante una caída del circuito?» (`DOC-UX:L389`). En `FLU-ALTA-TRAMO`, todavía no: ¿qué rama falta?
++  *Pista:* «Lo que este flujo no decide», al final de la parte 4, frente al `FLU-03` de EJ-N4.9.
+ - ¿Cuándo no aplica? En una pantalla que sólo muestra datos y no tiene ninguna decisión (una ficha de sólo lectura), el flujo tiene una sola rama y no aporta más que la lista de estados de [T-N4.2.2](#t-n4-2-2).
++  *Pista:* la segunda pregunta de la parte 2: de dónde sale cada rama.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -760,10 +765,15 @@
+ #### 5. Preguntas guía
+ 
+ - «¿Cada pantalla relevante tiene documentados sus seis estados mínimos, o solo el camino feliz?» (`DOC-UX:L381`). Hacé la cuenta con la pantalla del bacheo antes de construirla.
++  *Pista:* la cita de `DOC-UX:L103` en la primera pregunta de la parte 2, la columna «Mínimo» de la parte 4 y la fila E2 de la parte 3.
+ - ¿A qué valor de `SurfaceState` corresponde cada uno de los seis, y cuál falta? ¿Qué harías si tu pantalla tuviera que usar ese tipo?
++  *Pista:* la tabla de la parte 4 que pone lado a lado el mínimo, `SurfaceState` y `EstadoDelAlta`, y lo que midió la corrida de EJ-N4.3.
+ - ¿Puede la pantalla mostrar dos estados a la vez? Buscá dos variables que digan cosas del estado; si las hay, ¿cuál es la combinación imposible?
++  *Pista:* la segunda pregunta de la parte 2 y la primera fila de la parte 6.
+ - Para cada estado, ¿qué acción saca a la persona de él? Un estado sin salida es una pantalla trabada.
++  *Pista:* la columna «Qué lo abandona» de la tabla de estados, en la parte 4, y su campo en la plantilla de la parte 7.
+ - ¿Cuándo no aplica? En un componente que sólo muestra un dato que ya tiene (una etiqueta, un ícono), no hay espera ni error: el inventario tiene una fila y no hace falta un tipo.
++  *Pista:* la primera pregunta de la parte 2: para qué pantallas pide el mínimo sus estados.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -807,7 +817,7 @@
+ - [ ] El doble envío está impedido en el código y probado.
+ 
+ **Fuentes.**
+-- Lab-Documentos (repositorio público), https://github.com/hdcm-dev/Lab-Documentos, revisión `19fa5b9`: la guía de UX (`DOC-UX`), `Guides/Documentacion-Tecnica/Creacion-Guias-Tecnicas/95-Transversales/UX-UI-y-Flujo-de-Usuario.md`, L93, L103, L381; y el contexto `CTX-1`, en `Guides/Documentacion-Tecnica/Creacion-Guias-Tecnicas/00-Marco-de-Referencia/Contextos.md`, L26.
++- `DOC-UX` (completa en las «Fuentes» de [T-N4.2.1](#t-n4-2-1)): L93, L103, L381; y el contexto `CTX-1`, en Lab-Documentos, misma revisión, `Guides/Documentacion-Tecnica/Creacion-Guias-Tecnicas/00-Marco-de-Referencia/Contextos.md`, L26.
+ - Lab-E2E.WebBlazor (repositorio público), https://github.com/hdcm-dev/Lab-E2E.WebBlazor, revisión `1f02f40`: `src/MovilidadUrbana.Web/Components/Shared/SurfaceState.cs` (L8-L10, L12-L43), `Components/Pages/Localidades.razor` (L17, L194-L195, L202-L203) y `Components/Pages/Localidades.razor.cs` (L166-L167).
+ - React, *Reacting to Input with State*, https://react.dev/learn/reacting-to-input-with-state (consultada el 2026-12-09): «Step 1: Identify your component's different visual states», «Step 4: Remove any non-essential state variables».
+ - Microsoft Learn, *ASP.NET Core Blazor forms validation* (`MS-FV`), https://learn.microsoft.com/en-us/aspnet/core/blazor/forms/validation?view=aspnetcore-10.0 (actualizada el 2026-12-02; consultada el 2026-12-09): «Add validation through `EditContext`».
+@@ -1076,10 +1086,15 @@
+ #### 5. Preguntas guía
+ 
+ - «¿La etiqueta que usa la interfaz coincide con el término del glosario, del SRS y del modelo de datos?» (`DOC-UX:L387`). ¿«Progresiva de origen» es el nombre del diccionario del caso? ¿Y «Código»?
++  *Pista:* la fila E7 de la parte 3 y las etiquetas de la pantalla en la parte 4; se responde contra el diccionario v1 de `Caso-De-Estudio.md`.
+ - ¿Qué texto muestra el alta del bacheo cuando el centro rechaza un valor de catálogo, y debajo de qué campo va?
++  *Pista:* la fila E2 de la parte 3: se responde con EJ-N4.11, en [U-N4.3](#u-n4-3), y con la segunda pregunta de la parte 2.
+ - Leé cada aviso del alta tapando la segunda mitad: ¿dice qué pasó? Tapá la primera: ¿dice qué hacer?
++  *Pista:* la primera pregunta de la parte 2 (las dos mitades de un mensaje) y los textos del alta, en la parte 4.
+ - ¿Quién escribe el texto de una regla, y qué pasaría si el panel tuviera su propia copia?
++  *Pista:* la segunda pregunta de la parte 2 y «El 422 que nombra su campo», en la parte 4.
+ - ¿Cuándo no aplica? Cuando la pantalla no puede fallar por algo que la persona haga o pueda resolver (una página de ayuda estática): ahí no hay mensaje de error propio, y lo que falle es del servidor ([U-N4.1](#u-n4-1)).
++  *Pista:* la primera pregunta de la parte 2: a quién le habla el mensaje y qué puede hacer.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -1122,8 +1137,8 @@
+ - [ ] Los textos del panel están en un solo archivo, y cada uno tiene su prueba con el texto exacto.
+ 
+ **Fuentes.**
+-- Lab-Documentos (repositorio público), https://github.com/hdcm-dev/Lab-Documentos, revisión `19fa5b9`: la guía de UX (`DOC-UX`), `Guides/Documentacion-Tecnica/Creacion-Guias-Tecnicas/95-Transversales/UX-UI-y-Flujo-de-Usuario.md`, L105, L387.
+-- Lab-E2E.WebBlazor (repositorio público), https://github.com/hdcm-dev/Lab-E2E.WebBlazor, revisión `1f02f40`: `src/MovilidadUrbana.Web/Components/Pages/Localidades.razor` (L17, L202-L203) y `Components/Pages/Localidades.razor.cs` (L167).
++- `DOC-UX` (completa en las «Fuentes» de [T-N4.2.1](#t-n4-2-1)): L105, L387.
++- Lab-E2E.WebBlazor, revisión `1f02f40` (completa en las «Fuentes» de [T-N4.2.2](#t-n4-2-2)): `src/MovilidadUrbana.Web/Components/Pages/Localidades.razor` (L17, L202-L203) y `Components/Pages/Localidades.razor.cs` (L167).
+ - RFC 9110, *HTTP Semantics*, https://www.rfc-editor.org/rfc/rfc9110.html (consultada el 2026-12-09): §15.5.21.
+-- Microsoft Learn, *ASP.NET Core Blazor forms validation* (`MS-FV`), https://learn.microsoft.com/en-us/aspnet/core/blazor/forms/validation?view=aspnetcore-10.0 (actualizada el 2026-12-02; consultada el 2026-12-09): «When validation runs», «Add validation through `EditContext`», «Display validation messages».
++- `MS-FV` (completa en las «Fuentes» de [T-N4.2.2](#t-n4-2-2)): «When validation runs», «Add validation through `EditContext`», «Display validation messages».
+ - `Ejemplos/01-Clean/EJ-N4.10-Flujo-Alta-Tramo/SALIDA.md` del repositorio de guías (corrida del 2026-12-09, `mcr.microsoft.com/dotnet/sdk:10.0.403` y `postgis/postgis:18-3.7`).

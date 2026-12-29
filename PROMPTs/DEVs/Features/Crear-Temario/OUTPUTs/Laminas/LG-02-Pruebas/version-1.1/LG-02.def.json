@@ -1,0 +1,1558 @@
+{
+ "lamina": "LG-02",
+ "titulo": "Guía 2 · Pruebas: ¿qué prueba lleva cada capa?",
+ "version": "1.1",
+ "fecha": "2026-12-08",
+ "estado": "borrador para la revisión de quien pidió",
+ "fuentes": [
+  "BR/Guias/02-Pruebas/Trazado.md §6 (el concepto de la lámina)",
+  "BR/Guias/01-Arquitectura-NET-Clean/Trazado.md §6 (textos 12 a 17 y flechas de la hermana)",
+  "ART 2.1 §5.2.1 (N5: preguntas identificadoras y T-N5.1.4)",
+  "LC/LEEME.md (método, paleta y tipografía)"
+ ],
+ "lienzo": {
+  "ancho": 4961,
+  "alto": 3508,
+  "fondo": "fondo",
+  "ppp": 300,
+  "formato": "A3 apaisado",
+  "marco": 60,
+  "png_impresion": 4961,
+  "png_pantalla": 2400
+ },
+ "niveles": {
+  "T0": 200,
+  "T1": 83,
+  "T2": 67,
+  "T3": 58,
+  "T4": 50,
+  "T5": 46,
+  "TN": 167,
+  "TT": 140
+ },
+ "minimo_px": 46,
+ "paleta": {
+  "tinta": "#1F2328",
+  "secundario": "#3B4150",
+  "fondo": "#FAF7F0",
+  "blanco": "#FFFFFF",
+  "ciudad": "#EDEBE6",
+  "ciudadBorde": "#3A3A3A",
+  "barrioBorde": "#BDB8AE",
+  "zonaBorde": "#BDB8AE",
+  "preg": "#2D6A4F",
+  "poste": "#3B4150",
+  "etiqueta": "#FFF4C7",
+  "etiquetaBorde": "#C99700",
+  "amarillo": "#F2C230",
+  "rl1": "#B03A2E",
+  "rl2": "#E3A33B",
+  "rl3": "#4A8FD6",
+  "parador": "#1D3F6E",
+  "ia": "#009E73",
+  "iaFondo": "#E6F5EF",
+  "carrilB": "#8A5A12",
+  "carrilC": "#0072B2",
+  "asfalto": "#3A3A3A",
+  "senalE": "#9C3D26",
+  "capa1": "#3A3A3A",
+  "capa2": "#5F5F5F",
+  "capa3": "#A8A39A",
+  "capa4": "#D9D3C7",
+  "banquina": "#E4DED2",
+  "barra": "#E7E4DD",
+  "rl6": "#6A3D9A"
+ },
+ "capas_encendibles": [
+  "PANEL",
+  "WEBAPI",
+  "INFRA",
+  "APP",
+  "DOM"
+ ],
+ "tipos": {
+  "grupo": {
+   "pad": 0,
+   "gap": 12
+  },
+  "texto": {
+   "pad": 0
+  },
+  "zona": {
+   "stroke": "zonaBorde",
+   "sw": 3,
+   "rx": 24,
+   "pad": 20,
+   "gap": 26
+  },
+  "cabecera": {
+   "pad": 0,
+   "sangria": 190,
+   "min_alto": 160,
+   "sep": 0,
+   "txt": {
+    "n": "T2",
+    "peso": "b"
+   }
+  },
+  "cartel": {
+   "fill": "preg",
+   "rx": 14,
+   "pad": 18,
+   "valign": "middle",
+   "txt": {
+    "color": "blanco",
+    "n": "T2",
+    "peso": "b"
+   }
+  },
+  "cabezal": {
+   "fill": "blanco",
+   "stroke": "rl1",
+   "sw": 4,
+   "rx": 12,
+   "pad": 16,
+   "sep": 10,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "calzada": {},
+  "persona": {},
+  "base": {},
+  "capa_ext": {
+   "rx": 8,
+   "pad": 10,
+   "sangria": 6,
+   "sangria_der": 70,
+   "pie": 0,
+   "valign": "middle",
+   "txt": {
+    "align": "middle",
+    "peso": "b",
+    "color": "blanco"
+   }
+  },
+  "capa_nuc": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 5,
+   "rx": 14,
+   "pad": 14,
+   "valign": "middle",
+   "txt": {
+    "align": "start",
+    "peso": "b"
+   }
+  },
+  "nucleo": {
+   "fill": "ciudad",
+   "stroke": "ciudadBorde",
+   "sw": 6,
+   "rx": 30,
+   "pad": 0
+  },
+  "capa": {
+   "rx": 6,
+   "pad": 10,
+   "valign": "middle",
+   "txt": {
+    "align": "middle",
+    "peso": "b"
+   }
+  },
+  "regla": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 12,
+   "pad": 18,
+   "sep": 12,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "semaforo": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 12,
+   "pad": 18,
+   "sangria": 140,
+   "valign": "middle",
+   "txt": {
+    "n": "T3",
+    "peso": "b",
+    "fam": "cond"
+   }
+  },
+  "carril": {
+   "fill": "blanco",
+   "stroke": "barrioBorde",
+   "sw": 3,
+   "rx": 12,
+   "pad": 14,
+   "sangria": 34,
+   "valign": "middle",
+   "txt": {
+    "n": "T4",
+    "peso": "b",
+    "fam": "cond"
+   }
+  },
+  "escalon": {
+   "fill": "blanco",
+   "stroke": "secundario",
+   "sw": 3,
+   "rx": 10,
+   "pad": 16,
+   "sep": 8,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "piramide": {},
+  "item": {
+   "pad": 0,
+   "sangria": 96,
+   "min_alto": 56,
+   "txt": {
+    "fam": "cond",
+    "n": "T4"
+   }
+  },
+  "icono": {},
+  "cinta": {
+   "fill": "preg",
+   "rx": 40,
+   "pad": 24,
+   "pie": 60,
+   "sep": 10,
+   "txt": {
+    "color": "blanco",
+    "fam": "cond"
+   }
+  },
+  "rotulo": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "pad": 20,
+   "sep": 8,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "llave": {
+   "pad": 0,
+   "sangria": 0,
+   "valign": "top",
+   "txt": {
+    "n": "T5",
+    "peso": "b",
+    "fam": "cond",
+    "color": "rl1"
+   }
+  }
+ },
+ "trazos": {
+  "flecha": {
+   "color": "tinta",
+   "ancho": 8,
+   "flecha": true
+  },
+  "dep": {
+   "color": "tinta",
+   "ancho": 12,
+   "flecha": true
+  },
+  "cable": {
+   "color": "secundario",
+   "ancho": 5
+  },
+  "sonda": {
+   "color": "rl1",
+   "ancho": 16,
+   "flecha": "sonda",
+   "luz": 64
+  },
+  "sonda-op": {
+   "color": "rl1",
+   "ancho": 16,
+   "flecha": "sonda",
+   "dash": "40 22",
+   "luz": 64
+  },
+  "sigue": {
+   "color": "preg",
+   "ancho": 6,
+   "flecha": "verde"
+  },
+  "llave": {
+   "color": "rl1",
+   "ancho": 8,
+   "dash": "24 14"
+  }
+ },
+ "zonas": [
+  {
+   "id": "Z0",
+   "tipo": "cabecera",
+   "numero": 2,
+   "rect": [
+    120,
+    95,
+    4840,
+    345
+   ],
+   "texto": [
+    {
+     "t": "Guías de estudio · Activos viales",
+     "n": "T2",
+     "peso": "b",
+     "color": "secundario"
+    },
+    {
+     "t": "Guía 2 · Pruebas: ¿qué prueba lleva cada capa?",
+     "n": "TT",
+     "peso": "b"
+    }
+   ]
+  },
+  {
+   "id": "APERTURA",
+   "tipo": "cartel",
+   "rect": [
+    120,
+    360,
+    4840,
+    480
+   ],
+   "texto": [
+    "¿Cómo sé, sin abrir la pantalla, que lo prometido sigue siendo cierto después de cada cambio?"
+   ]
+  },
+  {
+   "id": "Z1",
+   "tipo": "zona",
+   "rect": [
+    120,
+    510,
+    1180,
+    3040
+   ],
+   "gap": 90,
+   "hijos": [
+    {
+     "id": "Z1-TIT",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "La escalera del criterio",
+       "n": "T3",
+       "peso": "b"
+      }
+     ]
+    },
+    {
+     "id": "BIF",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 70,
+     "hijos": [
+      {
+       "id": "BIF-B",
+       "tipo": "carril",
+       "carril": "B",
+       "texto": [
+        "B: el caso sale de la historia"
+       ]
+      },
+      {
+       "id": "BIF-C",
+       "tipo": "carril",
+       "carril": "C",
+       "texto": [
+        "C: el caso sale de la spec"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "E12",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 70,
+     "hijos": [
+      {
+       "id": "E12-H",
+       "tipo": "escalon",
+       "texto": [
+        {
+         "t": "Historia: dado, cuando, entonces",
+         "n": "T4",
+         "peso": "b"
+        }
+       ]
+      },
+      {
+       "id": "E12-M",
+       "tipo": "escalon",
+       "texto": [
+        {
+         "t": "Matriz criterio → caso",
+         "n": "T4",
+         "peso": "b"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "E13-FILA",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 0,
+     "hijos": [
+      {
+       "id": "E13-SANG",
+       "tipo": "grupo",
+       "ancho": 40
+      },
+      {
+       "id": "E13",
+       "tipo": "escalon",
+       "ancho": 860,
+       "texto": [
+        {
+         "t": "Terminado: seis puntos",
+         "n": "T4",
+         "peso": "b"
+        },
+        {
+         "t": "¿Cuándo puedo decir que una historia está hecha? → **La matriz criterio → caso y los seis puntos de terminado**",
+         "n": "T5",
+         "peso": "r",
+         "color": "secundario",
+         "marca": 9
+        }
+       ]
+      },
+      {
+       "id": "E13-RESTO",
+       "tipo": "grupo"
+      }
+     ]
+    },
+    {
+     "id": "E14-FILA",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 0,
+     "hijos": [
+      {
+       "id": "E14-SANG",
+       "tipo": "grupo",
+       "ancho": 80
+      },
+      {
+       "id": "E14",
+       "tipo": "escalon",
+       "ancho": 860,
+       "texto": [
+        {
+         "t": "Plan de una página: qué no se prueba y quién lo firmó",
+         "n": "T4",
+         "peso": "b"
+        },
+        {
+         "t": "¿Qué decidimos no probar, y quién lo firmó? → **El plan de una página**",
+         "n": "T5",
+         "peso": "r",
+         "color": "secundario",
+         "marca": 11
+        }
+       ]
+      },
+      {
+       "id": "E14-RESTO",
+       "tipo": "grupo"
+      }
+     ]
+    },
+    {
+     "id": "E15-FILA",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 0,
+     "hijos": [
+      {
+       "id": "E15-SANG",
+       "tipo": "grupo",
+       "ancho": 120
+      },
+      {
+       "id": "E15",
+       "tipo": "escalon",
+       "ancho": 860,
+       "texto": [
+        {
+         "t": "Usabilidad breve: un tramo y un bacheo, una persona",
+         "n": "T4",
+         "peso": "b"
+        },
+        {
+         "t": "¿Puede una persona dar de alta un tramo y un bacheo sin ayuda? → **El registro de defectos**",
+         "n": "T5",
+         "peso": "r",
+         "color": "secundario",
+         "marca": 12
+        }
+       ]
+      },
+      {
+       "id": "E15-RESTO",
+       "tipo": "grupo"
+      }
+     ]
+    },
+    {
+     "id": "E16-FILA",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 0,
+     "hijos": [
+      {
+       "id": "E16-SANG",
+       "tipo": "grupo",
+       "ancho": 160
+      },
+      {
+       "id": "E16",
+       "tipo": "escalon",
+       "ancho": 860,
+       "texto": [
+        {
+         "t": "Informe de aceptación y de usabilidad",
+         "n": "T4",
+         "peso": "b"
+        },
+        {
+         "t": "¿Cómo muestro, al cerrar el compromiso, que cada historia cumple lo acordado? → **El informe de aceptación y de usabilidad**",
+         "n": "T5",
+         "peso": "r",
+         "color": "secundario",
+         "marca": 10
+        }
+       ]
+      },
+      {
+       "id": "E16-RESTO",
+       "tipo": "grupo"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Z2",
+   "tipo": "zona",
+   "rect": [
+    1240,
+    510,
+    4180,
+    3040
+   ],
+   "pad": 0,
+   "hijos": [
+    {
+     "id": "Z2-TIT",
+     "tipo": "texto",
+     "rect": [
+      1260,
+      525,
+      4160,
+      600
+     ],
+     "texto": [
+      {
+       "t": "El corte de la guía 1, con las sondas de cada prueba",
+       "n": "T3",
+       "peso": "b"
+      }
+     ]
+    },
+    {
+     "id": "CAB",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 20,
+     "rect": [
+      1260,
+      615,
+      4160,
+      1400
+     ],
+     "hijos": [
+      {
+       "id": "S-E2E",
+       "tipo": "cabezal",
+       "ancho": 700,
+       "texto": [
+        {
+         "t": "E2E · entra por donde entra la persona · opcional",
+         "n": "T4",
+         "peso": "b"
+        },
+        {
+         "t": "¿Cómo compruebo en cada cambio, sin una persona, que la pantalla cumple? → **El caso E2E (opcional)**",
+         "n": "T5",
+         "peso": "r",
+         "color": "secundario",
+         "marca": 7
+        },
+        {
+         "t": "¿Por qué esta prueba pasa una vez y falla otra sin que nadie haya tocado el código? → **El caso E2E estable**",
+         "n": "T5",
+         "peso": "r",
+         "color": "secundario",
+         "marca": 8
+        }
+       ],
+       "dash": "24 14"
+      },
+      {
+       "id": "S-PROC",
+       "tipo": "cabezal",
+       "ancho": 580,
+       "texto": [
+        {
+         "t": "Integración en proceso · 201 y 400 · sin red",
+         "n": "T4",
+         "peso": "b"
+        },
+        {
+         "t": "¿Cómo entro como un cliente, pero sin red? → **La prueba en proceso: 201 y 400**",
+         "n": "T5",
+         "peso": "r",
+         "color": "secundario",
+         "marca": 5
+        }
+       ]
+      },
+      {
+       "id": "S-PG",
+       "tipo": "cabezal",
+       "ancho": 620,
+       "texto": [
+        {
+         "t": "PostGIS real · cuenta de la app · fecha y autor",
+         "n": "T4",
+         "peso": "b"
+        },
+        {
+         "t": "¿Cómo verifico lo que sólo la base sabe? → **La prueba contra PostGIS con la cuenta de la app**",
+         "n": "T5",
+         "peso": "r",
+         "color": "secundario",
+         "marca": 6
+        }
+       ]
+      },
+      {
+       "id": "S-DOB",
+       "tipo": "cabezal",
+       "ancho": 480,
+       "texto": [
+        {
+         "t": "Unitaria con dobles · el repositorio reemplazado",
+         "n": "T4",
+         "peso": "b"
+        },
+        {
+         "t": "¿Qué pongo en lugar de un colaborador que no quiero ejercitar? → **El doble elegido: stub, fake o mock**",
+         "n": "T5",
+         "peso": "r",
+         "color": "secundario",
+         "marca": 4
+        }
+       ]
+      },
+      {
+       "id": "S-UNI",
+       "tipo": "cabezal",
+       "ancho": 440,
+       "texto": [
+        {
+         "t": "Unitaria · una regla del tramo · sin base ni pantalla",
+         "n": "T4",
+         "peso": "b"
+        },
+        {
+         "t": "¿Cómo verifico una regla del tramo sin base ni pantalla? → **Una unitaria por regla, vista en rojo**",
+         "n": "T5",
+         "peso": "r",
+         "color": "secundario",
+         "marca": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "PERSONA",
+     "tipo": "persona",
+     "rect": [
+      1260,
+      1420,
+      1380,
+      1520
+     ]
+    },
+    {
+     "id": "LLAVE-E2E",
+     "tipo": "llave",
+     "rect": [
+      1260,
+      1530,
+      3220,
+      1620
+     ],
+     "sangria": 180,
+     "dientes": [
+      "PANEL.cx",
+      "WEBAPI.cx",
+      "INFRA.cx"
+     ],
+     "cubre": [
+      "PANEL",
+      "WEBAPI",
+      "INFRA"
+     ],
+     "texto": [
+      "la E2E, todas, desde el panel"
+     ]
+    },
+    {
+     "id": "BASE",
+     "tipo": "base",
+     "rect": [
+      3110,
+      1630,
+      3240,
+      1725
+     ]
+    },
+    {
+     "id": "CALZADA",
+     "tipo": "calzada",
+     "rect": [
+      1260,
+      1740,
+      3220,
+      1790
+     ]
+    },
+    {
+     "id": "PANEL",
+     "tipo": "capa_ext",
+     "rect": [
+      1260,
+      1805,
+      1900,
+      2055
+     ],
+     "fill": "capa1",
+     "txt": {
+      "color": "blanco"
+     },
+     "texto": [
+      [
+       {
+        "t": "Panel ·",
+        "n": "T3",
+        "fam": "cond"
+       },
+       {
+        "t": "\nBlazor Interactive Server para el panel",
+        "n": "T5",
+        "peso": "r",
+        "fam": "cond"
+       }
+      ]
+     ],
+     "sangria": 90,
+     "sangria_der": 6
+    },
+    {
+     "id": "WEBAPI",
+     "tipo": "capa_ext",
+     "rect": [
+      1920,
+      1805,
+      2560,
+      2055
+     ],
+     "fill": "capa2",
+     "txt": {
+      "color": "blanco"
+     },
+     "texto": [
+      [
+       {
+        "t": "WebAPI ·",
+        "n": "T3",
+        "fam": "cond"
+       },
+       {
+        "t": "\nWeb API REST con OpenAPI",
+        "n": "T5",
+        "peso": "r",
+        "fam": "cond"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "INFRA",
+     "tipo": "capa_ext",
+     "rect": [
+      2580,
+      1805,
+      3220,
+      2055
+     ],
+     "fill": "capa3",
+     "txt": {
+      "color": "tinta"
+     },
+     "texto": [
+      [
+       {
+        "t": "Infrastructure ·",
+        "n": "T3",
+        "fam": "cond"
+       },
+       {
+        "t": "\nEF Core · PostgreSQL con PostGIS",
+        "n": "T5",
+        "peso": "r",
+        "fam": "cond"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "NUC",
+     "tipo": "nucleo",
+     "rect": [
+      1260,
+      2135,
+      4160,
+      2650
+     ],
+     "hijos": [
+      {
+       "id": "NUC-T",
+       "tipo": "texto",
+       "rect": [
+        1620,
+        2141,
+        2100,
+        2211
+       ],
+       "texto": [
+        {
+         "t": "núcleo",
+         "n": "T3",
+         "peso": "b"
+        }
+       ]
+      },
+      {
+       "id": "APP",
+       "tipo": "capa_nuc",
+       "rect": [
+        1290,
+        2215,
+        3700,
+        2385
+       ],
+       "sangria": 60,
+       "sangria_der": 1230,
+       "texto": [
+        [
+         {
+          "t": "Application ·",
+          "n": "T3"
+         },
+         {
+          "t": "\nlo que quiere hacer el usuario",
+          "n": "T4",
+          "peso": "r"
+         }
+        ]
+       ]
+      },
+      {
+       "id": "DOM",
+       "tipo": "capa_nuc",
+       "rect": [
+        1290,
+        2455,
+        4130,
+        2625
+       ],
+       "sangria": 60,
+       "sangria_der": 1660,
+       "texto": [
+        [
+         {
+          "t": "Domain ·",
+          "n": "T3"
+         },
+         {
+          "t": "\nlo que es verdad del tramo",
+          "n": "T4",
+          "peso": "r"
+         }
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "E17",
+     "tipo": "capa",
+     "fill": "capa4",
+     "rect": [
+      1260,
+      2670,
+      4160,
+      2760
+     ],
+     "txt": {
+      "n": "T3"
+     },
+     "texto": [
+      "Las dependencias apuntan hacia adentro · todo sobre .NET 10 y C#"
+     ]
+    },
+    {
+     "id": "REGLA",
+     "tipo": "regla",
+     "rect": [
+      1260,
+      2780,
+      3330,
+      3020
+     ],
+     "texto": [
+      {
+       "t": "La capa más adentro que pueda responder",
+       "n": "T2",
+       "peso": "b"
+      },
+      {
+       "t": "¿Cuál es la capa más adentro donde puedo responder la pregunta de esta prueba? → **La capa de la prueba**",
+       "n": "T5",
+       "peso": "r",
+       "color": "secundario",
+       "marca": 2
+      }
+     ]
+    },
+    {
+     "id": "SEMAFORO",
+     "tipo": "semaforo",
+     "rect": [
+      3350,
+      2780,
+      4160,
+      3020
+     ],
+     "texto": [
+      "¿Se vio fallar una vez?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Z3",
+   "tipo": "zona",
+   "rect": [
+    4240,
+    510,
+    4840,
+    3040
+   ],
+   "gap": 24,
+   "hijos": [
+    {
+     "id": "Z3-TIT",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "La pirámide",
+       "n": "T3",
+       "peso": "b"
+      }
+     ]
+    },
+    {
+     "id": "PIR",
+     "tipo": "piramide",
+     "alto": 470,
+     "color_E2E": "blanco",
+     "bandas": [
+      {
+       "rotulo": "E2E",
+       "alto": 1.5,
+       "fill": "capa2"
+      },
+      {
+       "rotulo": "integración",
+       "alto": 1,
+       "fill": "capa3"
+      },
+      {
+       "rotulo": "unitaria",
+       "alto": 1,
+       "fill": "capa4"
+      }
+     ]
+    },
+    {
+     "id": "PIR-T",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "La de interfaz es la más cara y no la única",
+       "n": "T4",
+       "peso": "b",
+       "fam": "cond"
+      }
+     ]
+    },
+    {
+     "id": "LEY",
+     "tipo": "grupo",
+     "gap": 14,
+     "hijos": [
+      {
+       "id": "LEY-T",
+       "tipo": "texto",
+       "texto": [
+        {
+         "t": "Leyenda",
+         "n": "T3",
+         "peso": "b"
+        }
+       ]
+      },
+      {
+       "id": "LEY-1",
+       "tipo": "item",
+       "texto": [
+        "Línea llena: esencial"
+       ],
+       "hijos": [
+        {
+         "id": "LEY-1-I",
+         "tipo": "icono",
+         "icono": "llena",
+         "rel": {
+          "esquina": "si",
+          "dx": 0,
+          "dy": 4,
+          "w": 80,
+          "h": 50
+         }
+        }
+       ]
+      },
+      {
+       "id": "LEY-2",
+       "tipo": "item",
+       "texto": [
+        "Punteada: opcional"
+       ],
+       "hijos": [
+        {
+         "id": "LEY-2-I",
+         "tipo": "icono",
+         "icono": "punteada",
+         "rel": {
+          "esquina": "si",
+          "dx": 0,
+          "dy": 4,
+          "w": 80,
+          "h": 50
+         }
+        }
+       ]
+      },
+      {
+       "id": "LEY-3",
+       "tipo": "item",
+       "texto": [
+        "Largo de la sonda: cuánto de lo real participa"
+       ],
+       "hijos": [
+        {
+         "id": "LEY-3-I",
+         "tipo": "icono",
+         "icono": "largo",
+         "rel": {
+          "esquina": "si",
+          "dx": 0,
+          "dy": 4,
+          "w": 80,
+          "h": 70
+         }
+        }
+       ]
+      },
+      {
+       "id": "LEY-4",
+       "tipo": "item",
+       "texto": [
+        "flecha gruesa = depende de"
+       ],
+       "hijos": [
+        {
+         "id": "LEY-4-I",
+         "tipo": "icono",
+         "icono": "dep",
+         "rel": {
+          "esquina": "si",
+          "dx": 0,
+          "dy": 4,
+          "w": 80,
+          "h": 50
+         }
+        }
+       ]
+      },
+      {
+       "id": "LEY-5",
+       "tipo": "item",
+       "texto": [
+        "flecha fina = lo que sigue en la escalera"
+       ],
+       "hijos": [
+        {
+         "id": "LEY-5-I",
+         "tipo": "icono",
+         "icono": "sigue",
+         "rel": {
+          "esquina": "si",
+          "dx": 0,
+          "dy": 4,
+          "w": 80,
+          "h": 50
+         }
+        }
+       ]
+      },
+      {
+       "id": "LEY-6",
+       "tipo": "item",
+       "texto": [
+        "círculo = paso del recorrido"
+       ],
+       "hijos": [
+        {
+         "id": "LEY-6-I",
+         "tipo": "icono",
+         "icono": "paso",
+         "rel": {
+          "esquina": "si",
+          "dx": 0,
+          "dy": 4,
+          "w": 80,
+          "h": 56
+         }
+        }
+       ]
+      },
+      {
+       "id": "LEY-Q",
+       "tipo": "texto",
+       "texto": [
+        {
+         "t": "¿Cuánto de lo real tiene que participar para responderla? → **El nivel elegido**",
+         "n": "T5",
+         "peso": "r",
+         "color": "secundario",
+         "marca": 1
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "CINTA",
+   "tipo": "cinta",
+   "rect": [
+    120,
+    3060,
+    4180,
+    3420
+   ],
+   "texto": [
+    {
+     "t": "Cada integración, en verde: el pipeline corre las suites",
+     "n": "T1",
+     "peso": "b"
+    },
+    [
+     {
+      "t": "El pipeline: complemento de Entorno",
+      "n": "T4"
+     },
+     {
+      "t": "  ·  la parte de CI, opcional condicionada (U-N6.6)",
+      "n": "T5",
+      "fam": "cond"
+     }
+    ],
+    {
+     "t": "¿Cómo sé que cada integración deja las pruebas en verde sin correrlas a mano? → **El pipeline en verde**",
+     "n": "T4",
+     "marca": 13
+    }
+   ],
+   "riel": "punteado"
+  },
+  {
+   "id": "ROTULO",
+   "tipo": "rotulo",
+   "rect": [
+    4240,
+    3060,
+    4840,
+    3420
+   ],
+   "texto": [
+    "LG-02 · borrador para la revisión de quien pidió · 2026-12-08",
+    "A3 apaisado · generada desde `LG-02.def.json`"
+   ]
+  }
+ ],
+ "conexiones": [
+  {
+   "id": "BIF-B>E12-H",
+   "de": "BIF-B",
+   "a": "E12-H",
+   "estilo": "sigue",
+   "puntos": [
+    [
+     "BIF-B.cx",
+     "BIF-B.y1"
+    ],
+    [
+     "BIF-B.cx",
+     "E12-H.y0"
+    ]
+   ]
+  },
+  {
+   "id": "BIF-C>E12-M",
+   "de": "BIF-C",
+   "a": "E12-M",
+   "estilo": "sigue",
+   "puntos": [
+    [
+     "BIF-C.cx",
+     "BIF-C.y1"
+    ],
+    [
+     "BIF-C.cx",
+     "E12-M.y0"
+    ]
+   ]
+  },
+  {
+   "id": "E12-H>E12-M",
+   "de": "E12-H",
+   "a": "E12-M",
+   "estilo": "sigue",
+   "puntos": [
+    [
+     "E12-H.x1",
+     "E12-H.cy"
+    ],
+    [
+     "E12-M.x0",
+     "E12-M.cy"
+    ]
+   ]
+  },
+  {
+   "id": "DEP-PANEL",
+   "de": "PANEL",
+   "a": "APP",
+   "estilo": "dep",
+   "puntos": [
+    [
+     1540,
+     "PANEL.y1"
+    ],
+    [
+     1540,
+     "APP.y0"
+    ]
+   ]
+  },
+  {
+   "id": "DEP-WEBAPI",
+   "de": "WEBAPI",
+   "a": "APP",
+   "estilo": "dep",
+   "puntos": [
+    [
+     2200,
+     "WEBAPI.y1"
+    ],
+    [
+     2200,
+     "APP.y0"
+    ]
+   ]
+  },
+  {
+   "id": "DEP-INFRA",
+   "de": "INFRA",
+   "a": "APP",
+   "estilo": "dep",
+   "puntos": [
+    [
+     2860,
+     "INFRA.y1"
+    ],
+    [
+     2860,
+     "APP.y0"
+    ]
+   ]
+  },
+  {
+   "id": "DEP-APP",
+   "de": "APP",
+   "a": "DOM",
+   "estilo": "dep",
+   "puntos": [
+    [
+     1540,
+     "APP.y1"
+    ],
+    [
+     1540,
+     "DOM.y0"
+    ]
+   ]
+  },
+  {
+   "id": "CAB-E2E",
+   "de": "S-E2E",
+   "a": "PERSONA",
+   "estilo": "cable",
+   "puntos": [
+    [
+     1320,
+     "S-E2E.y1"
+    ],
+    [
+     1320,
+     "PERSONA.y0"
+    ]
+   ]
+  },
+  {
+   "id": "CAB-PROC",
+   "de": "S-PROC",
+   "a": "WEBAPI",
+   "estilo": "cable",
+   "puntos": [
+    [
+     2515,
+     "S-PROC.y1"
+    ],
+    [
+     2515,
+     "WEBAPI.y0"
+    ]
+   ]
+  },
+  {
+   "id": "CAB-PG",
+   "de": "S-PG",
+   "a": "BASE",
+   "estilo": "cable",
+   "puntos": [
+    [
+     3175,
+     "S-PG.y1"
+    ],
+    [
+     3175,
+     "BASE.y0"
+    ]
+   ]
+  },
+  {
+   "id": "CAB-DOB",
+   "de": "S-DOB",
+   "a": "APP",
+   "estilo": "cable",
+   "puntos": [
+    [
+     3460,
+     "S-DOB.y1"
+    ],
+    [
+     3460,
+     "APP.y0"
+    ]
+   ]
+  },
+  {
+   "id": "CAB-UNI",
+   "de": "S-UNI",
+   "a": "DOM",
+   "estilo": "cable",
+   "puntos": [
+    [
+     3940,
+     "S-UNI.y1"
+    ],
+    [
+     3940,
+     "DOM.y0"
+    ]
+   ]
+  },
+  {
+   "id": "SONDA-E2E",
+   "de": "PERSONA",
+   "a": "DOM",
+   "estilo": "sonda-op",
+   "enciende": [
+    "PANEL",
+    "WEBAPI",
+    "INFRA",
+    "APP",
+    "DOM"
+   ],
+   "puntos": [
+    [
+     1320,
+     "PERSONA.y1"
+    ],
+    [
+     1320,
+     "DOM.y1-20"
+    ]
+   ],
+   "llave": "LLAVE-E2E"
+  },
+  {
+   "id": "SONDA-PROC",
+   "de": "WEBAPI",
+   "a": "DOM",
+   "estilo": "sonda",
+   "enciende": [
+    "WEBAPI",
+    "APP",
+    "DOM"
+   ],
+   "puntos": [
+    [
+     2515,
+     "WEBAPI.y0"
+    ],
+    [
+     2515,
+     "DOM.y1-20"
+    ]
+   ]
+  },
+  {
+   "id": "SONDA-PG",
+   "de": "BASE",
+   "a": "DOM",
+   "estilo": "sonda",
+   "enciende": [
+    "INFRA",
+    "APP",
+    "DOM"
+   ],
+   "puntos": [
+    [
+     3175,
+     "BASE.y1"
+    ],
+    [
+     3175,
+     "DOM.y1-20"
+    ]
+   ]
+  },
+  {
+   "id": "SONDA-DOB",
+   "de": "APP",
+   "a": "DOM",
+   "estilo": "sonda",
+   "enciende": [
+    "APP",
+    "DOM"
+   ],
+   "puntos": [
+    [
+     3460,
+     "APP.y0"
+    ],
+    [
+     3460,
+     "DOM.y1-20"
+    ]
+   ]
+  },
+  {
+   "id": "SONDA-UNI",
+   "de": "DOM",
+   "a": "DOM",
+   "estilo": "sonda",
+   "enciende": [
+    "DOM"
+   ],
+   "puntos": [
+    [
+     3940,
+     "DOM.y0"
+    ],
+    [
+     3940,
+     "DOM.y1-20"
+    ]
+   ]
+  }
+ ],
+ "cadenas": [
+  {
+   "ids": [
+    "E12-M",
+    "E13",
+    "E14",
+    "E15",
+    "E16"
+   ],
+   "estilo": "sigue"
+  }
+ ]
+}

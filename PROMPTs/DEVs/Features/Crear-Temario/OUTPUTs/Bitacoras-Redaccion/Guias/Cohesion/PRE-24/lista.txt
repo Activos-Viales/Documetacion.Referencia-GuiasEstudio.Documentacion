@@ -1,0 +1,7 @@
+01-Marco-De-Referencia/Marco-De-Referencia.md
+CHANGELOG.md
+Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md
+Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md
+Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md
+Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md
+README.md

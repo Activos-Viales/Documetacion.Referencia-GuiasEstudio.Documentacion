@@ -1,0 +1,229 @@
+--- a/U-N1.7.md
++++ b/U-N1.7.md
+@@ -1,13 +1,13 @@
+ <a id="u-n1-7"></a>
+ ## U-N1.7 Escalera, ADR y dependencias
+ 
+-Marca PPS: esencial (el ADR, en la tarea 3 del Plan de Trabajo de la PPS, `PA:L386`; las versiones fijadas, en la tarea 5, `PC:L341`); Central Package Management, opcional
++Marca PPS: esencial (el ADR, en la tarea 3 del Plan de Trabajo de la PPS<!-- etapa 6: PA:L386 -->; las versiones fijadas, en la tarea 5<!-- etapa 6: PC:L341 -->); Central Package Management, opcional
+ 
+-**Qué es.** El esqueleto del caso de estudio ya tiene cinco proyectos y un panel aparte ([U-N1.6](#u-n1-6)). Alguien va a preguntar por qué tantos, y el Plan de Trabajo de la PPS pide la respuesta por escrito: en la tarea 3, «justificar la plataforma con fuentes oficiales y ADR» (`PC:L339`). Esta unidad enseña a decidir cuánta estructura necesita el problema, a dejar esa decisión en un documento que otro pueda revisar, y a decidir si un paquete de terceros puede entrar al proyecto.
++**Qué es.** El esqueleto del caso de estudio ya tiene cinco proyectos y un panel aparte ([U-N1.6](#u-n1-6)). Alguien va a preguntar por qué tantos, y el Plan de Trabajo de la PPS pide la respuesta por escrito: en la tarea 3, «justificar la plataforma con fuentes oficiales y ADR»<!-- etapa 6: PC:L339 -->. Esta unidad enseña a decidir cuánta estructura necesita el problema, a dejar esa decisión en un documento que otro pueda revisar, y a decidir si un paquete de terceros puede entrar al proyecto.
+ 
+-**Para quién.** El practicante de cualquier perfil, en dos momentos. En E7 (del problema a las tareas, antes de escribir código), cuando el equipo escribe el ADR de la tarea 3; en E1, cuando el esqueleto del alta del tramo necesita un paquete. En la ruta de la PPS, [T-N1.7.1](#t-n1-7-1) y [T-N1.7.2](#t-n1-7-2) se leen en I0, después de [U-N1.2](#u-n1-2), y [T-N1.7.3](#t-n1-7-3) en I1, después de [U-N1.6](#u-n1-6) (`ART` §4.3.3, fila de U-N1.7; marco, sección 5).
++**Para quién.** El practicante de cualquier perfil, en dos momentos. En E7 (del problema a las tareas, antes de escribir código), cuando el equipo escribe el ADR de la tarea 3; en E1, cuando el esqueleto del alta del tramo necesita un paquete. En la ruta de la PPS, [T-N1.7.1](#t-n1-7-1) y [T-N1.7.2](#t-n1-7-2) se leen en I0, después de [U-N1.2](#u-n1-2), y [T-N1.7.3](#t-n1-7-3) en I1, después de [U-N1.6](#u-n1-6) (el temario de las guías, `ART` §4.3.3, fila de U-N1.7; marco, sección 5).
+ 
+-**Qué deja.** Un ADR de la estructura del caso, con su decisión, su contexto, sus alternativas y sus consecuencias, revisado por un compañero; y la ficha de un paquete con su versión, su licencia y sus vulnerabilidades conocidas. Se comprueba con el punto 4 de la definición de terminado, «revisada (por los dos cuando corresponde, D.3), integrada, y el sistema levanta desde cero» (`PA:L239`), en su parte de revisión: un compañero lee el ADR y lo acepta o lo devuelve. Para practicar antes, se reproducen los pasos 3 a 5 de la salida de EJ-N1.15, con los tres archivos que transcribe [T-N1.7.2](#t-n1-7-2), y se explica qué demuestra cada uno.
++**Qué deja.** Un ADR de la estructura del caso, con su decisión, su contexto, sus alternativas y sus consecuencias, revisado por un compañero; y la ficha de un paquete con su versión, su licencia y sus vulnerabilidades conocidas. Se comprueba con el punto 4 de la definición de terminado, «revisada (por los dos cuando corresponde, D.3), integrada, y el sistema levanta desde cero» (Plan de Trabajo de la PPS)<!-- etapa 6: PA:L239 -->, en su parte de revisión: un compañero lee el ADR y lo acepta o lo devuelve. Para practicar antes, se reproducen los pasos 3 a 5 de la salida de EJ-N1.15, con los tres archivos que transcribe [T-N1.7.2](#t-n1-7-2), y se explica qué demuestra cada uno.
+ 
+ **Qué hay que saber antes.**
+ - [U-N1.2](#u-n1-2) (guía 1, «Regla de dependencia y Clean»): hacia dónde apuntan las referencias. Alcanza para el ADR.
+@@ -56,12 +56,14 @@
+ 
+ #### 3. Aplicación por escenario
+ 
++Los escenarios E1 a E7 y los contextos C1 a C5 de estas tablas son los del marco de referencia ([escenarios](#mr-escenarios) y [contextos](#mr-contextos)): E1, el alta del tramo; E2, el alta del bacheo; E3, la edición desde QGIS; E4, la demostración en otra computadora; E5, el relevamiento sin señal; E6, la revisión en oficina; E7, del problema a las tareas. C1 es el método, tradicional (B) o SDD (C) ([las tres líneas](#mr-lineas)); C2, el cliente; C3, el alcance; C4, la superficie del tramo; C5, el estado de carga del dato.
++
+ | Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
+ | --- | --- | --- |
+ | E1 | Las señales del alta del tramo ubican el caso en el escalón 4 (parte 4). En I0 se decide en papel; en I1 se construye el esqueleto | C3: en el compromiso |
+ | E2 | El bacheo no sube de escalón: usa las mismas capas. La señal que hay que vigilar es una regla que se repita entre el tramo y el bacheo | Ninguno |
+-| E3 | QGIS escribe directo en la base (`PC:L115`): es un segundo escritor que no pasa por el código. No sube un escalón; obliga a que algunas reglas vivan también en la base (`Caso-De-Estudio.md`, sección 8) y deja una pregunta abierta, el autor ([T-N1.7.2](#t-n1-7-2), parte 4) | C3: Bloque 1 (I6) |
+-| E5 | La carga desde el celular «necesitará otro cliente» (`PC:L231`): en el escalón 4, otro cliente es una fila más, no un escalón más | C2: cliente MAUI sin conexión |
++| E3 | QGIS escribe directo en la base (Plan de Trabajo de la PPS)<!-- etapa 6: PC:L115 -->: es un segundo escritor que no pasa por el código. No sube un escalón; obliga a que algunas reglas vivan también en la base (`Caso-De-Estudio.md`, sección 8) y deja una pregunta abierta, el autor ([T-N1.7.2](#t-n1-7-2), parte 4) | C3: Bloque 1 (I6) |
++| E5 | La carga desde el celular «necesitará otro cliente» (Plan de Trabajo de la PPS)<!-- etapa 6: PC:L231 -->: en el escalón 4, otro cliente es una fila más, no un escalón más | C2: cliente MAUI sin conexión |
+ | E7 | Es el momento de la decisión: antes de escribir código, en la tarea 3 del Plan | C1, abajo |
+ | E4, E6 | No aplica: levantar el sistema en otra computadora o agrupar observaciones en la oficina no cambian cuántas piezas hay | — |
+ 
+@@ -75,9 +77,9 @@
+ 
+ | Señal (`ARQ` §9.3) | Dónde aparece en el caso | Qué pide |
+ | --- | --- | --- |
+-| Se quiere probar una regla sin levantar la base | El Plan pide reglas «probadas sin base ni pantalla» (`PC:L230`); la regla del código del tramo, exactamente 10 caracteres, se valida en el dominio (`Caso-De-Estudio.md`, sección 4.3) | Escalón 2; escalón 3 si además el compilador tiene que impedir que la regla dependa de EF Core (`ARQ:L2493`) |
+-| Otra aplicación necesita los mismos datos | Reglas «compartidas por panel y API» (`PC:L230`), y «cada caso de uso se expone y se prueba antes de su pantalla» (`PC:L232`). En los ejemplos de esta guía, el panel es otra aplicación que consume la API (decisión del temario para sus ejemplos, `ART` §4.4, K-I.1) | Escalón 4: API y `Contracts` |
+-| Un segundo escritor fuera del código | QGIS, «con cuenta individual y conexión directa a la base» (`PC:L115`) | Ningún escalón: reglas también en la base |
++| Se quiere probar una regla sin levantar la base | El Plan pide reglas «probadas sin base ni pantalla»<!-- etapa 6: PC:L230 -->; la regla del código del tramo, exactamente 10 caracteres, se valida en el dominio (`Caso-De-Estudio.md`, sección 4.3) | Escalón 2; escalón 3 si además el compilador tiene que impedir que la regla dependa de EF Core (`ARQ:L2493`) |
++| Otra aplicación necesita los mismos datos | Reglas «compartidas por panel y API» y «cada caso de uso se expone y se prueba antes de su pantalla» (Plan de Trabajo de la PPS)<!-- etapa 6: PC:L230, PC:L232 -->. En los ejemplos de esta guía, el panel es otra aplicación que consume la API (decisión del temario para sus ejemplos, `ART` §4.4, K-I.1) | Escalón 4: API y `Contracts` |
++| Un segundo escritor fuera del código | QGIS, «con cuenta individual y conexión directa a la base» (Plan de Trabajo de la PPS)<!-- etapa 6: PC:L115 --> | Ningún escalón: reglas también en la base |
+ | Una capa sólo reenvía | Todavía no: se vigila al escribir cada caso de uso ([U-N1.5](#u-n1-5)) | Quitarla de ese caso de uso |
+ 
+ Resultado: escalón 4, por dos señales que el Plan ya escribe. Es la línea que el ADR 0001 de EJ-N1.15 usa para descartar el escalón 1.
+@@ -85,15 +87,19 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué señal del caso justifica cada proyecto del esqueleto de [U-N1.6](#u-n1-6)? Si un proyecto no tiene señal, ¿qué harías con él?
++  - *Pista:* la tabla de señales de [T-N1.7.1, parte 4](#t-n1-7-1), y la tabla de referencias de [T-N1.6.1](#t-n1-6-1).
+ - Te muestran un caso de uso que sólo llama al repositorio y devuelve lo que recibe: ¿sobra esa capa en todo el sistema, o sólo en ese caso de uso?
++  - *Pista:* [T-N1.7.1, parte 2](#t-n1-7-1), el final del bloque «¿Qué hecho del caso obliga a agregar una pieza?».
+ - El panel pasa a ser el único cliente y la API desaparece del pedido: ¿qué escalón queda, y qué parte del esqueleto sobra?
+-- ¿Cuándo no aplica? Cuando la estructura no es decisión del equipo: si el organismo la fija, se cumple y no se discute en la escalera (`PG:L65`). Tampoco hace falta en un guion descartable, que se queda en el escalón 1.
++  - *Pista:* la fila «Otra aplicación necesita los mismos datos» de [T-N1.7.1, parte 4](#t-n1-7-1), y el segundo bloque de [T-N1.6.3, parte 2](#t-n1-6-3).
++- ¿Cuándo no aplica? Cuando la estructura no es decisión del equipo: si el organismo la fija, se cumple y no se discute en la escalera (Plan de Trabajo de la PPS)<!-- etapa 6: PG:L65 -->. Tampoco hace falta en un guion descartable, que se queda en el escalón 1.
++  - *Pista:* [T-N1.7.2, parte 2](#t-n1-7-2), la definición del Plan y su «Qué no es».
+ 
+ #### 6. Criterios de calidad
+ 
+ | Malo | Bueno |
+ | --- | --- |
+-| «Usamos cuatro capas porque es Clean» | «Escalón 4: reglas probadas sin base (`PC:L230`) y un segundo cliente, el panel, que consume la API» |
++| «Usamos cuatro capas porque es Clean» | «Escalón 4: reglas probadas sin base<!-- etapa 6: PC:L230 --> y un segundo cliente, el panel, que consume la API» |
+ | «Por las dudas, agregamos un repositorio encima de EF Core» | «El repositorio está porque la regla se prueba sin base ([T-N1.5.3](#t-n1-5-3)); donde no hay regla, no hay repositorio» |
+ | «Cuando el sistema crezca, separamos» | «Separamos cuando aparezca la señal: una regla repetida en dos pantallas» |
+ 
+@@ -136,15 +142,15 @@
+ 
+ **Qué se necesita.** [T-N1.7.1](#t-n1-7-1), [T-N1.6.2](#t-n1-6-2) y la salida de EJ-N1.11.
+ 
+-La tarea 3 del Plan de Trabajo de la PPS es «Arquitectura y ADR», y se presenta en el encuentro 2, a las 32 horas (`PA:L386`). ADR quiere decir *architecture decision record*, registro de una decisión de arquitectura. Esta sección muestra uno completo del caso, el ADR 0001 de EJ-N1.15, que decide que cada capa sea un proyecto y descarta la alternativa de las carpetas con una corrida. Muestra también uno abierto: quién firma un cambio hecho desde QGIS, que el caso todavía no puede decidir. Y deja planteado el que el practicante escribe en la tarea 3: si el panel usa `Application` en el mismo proceso o consume la API.
++La tarea 3 del Plan de Trabajo de la PPS es «Arquitectura y ADR», y se presenta en el encuentro 2, a las 32 horas<!-- etapa 6: PA:L386 -->. ADR quiere decir *architecture decision record*, registro de una decisión de arquitectura. Esta sección muestra uno completo del caso, el ADR 0001 de EJ-N1.15, que decide que cada capa sea un proyecto y descarta la alternativa de las carpetas con una corrida. Muestra también uno abierto: quién firma un cambio hecho desde QGIS, que el caso todavía no puede decidir. Y deja planteado el que el practicante escribe en la tarea 3: si el panel usa `Application` en el mismo proceso o consume la API.
+ 
+ #### 2. Definición
+ 
+ **Pregunta: la de [T-N1.7.1](#t-n1-7-1)** (¿cuánta estructura necesita este problema, y dónde queda la decisión?). Allá se respondió la primera mitad; esta sección responde la segunda.
+ 
+-**Respuesta: en un ADR, que el Plan de Trabajo de la PPS define como un «Documento breve con una decisión de diseño propia, su contexto, alternativas y consecuencias; no abarca las decisiones fijadas por el organismo» (`PG:L65`).**
++**Respuesta: en un ADR, que el Plan de Trabajo de la PPS define como un «Documento breve con una decisión de diseño propia, su contexto, alternativas y consecuencias; no abarca las decisiones fijadas por el organismo»<!-- etapa 6: PG:L65 -->.**
+ 
+-Resuelve dos problemas: que la decisión se pueda revisar antes de construir, y que quien llegue después sepa por qué se tomó y cuándo deja de valer. **Qué no es:** el registro de lo que fijó el organismo, porque eso no es una decisión propia: la plataforma .NET 10 la fija el Plan (`PC:L229`) y no lleva ADR. Tampoco es el acta de una reunión ni el `README.md`: el acta cuenta lo que se habló, y el README cuenta cómo se usa; el ADR guarda una sola decisión con sus alternativas.
++Resuelve dos problemas: que la decisión se pueda revisar antes de construir, y que quien llegue después sepa por qué se tomó y cuándo deja de valer. **Qué no es:** el registro de lo que fijó el organismo, porque eso no es una decisión propia: la plataforma .NET 10 la fija el Plan<!-- etapa 6: PC:L229 --> y no lleva ADR. Tampoco es el acta de una reunión ni el `README.md`: el acta cuenta lo que se habló, y el README cuenta cómo se usa; el ADR guarda una sola decisión con sus alternativas.
+ 
+ **¿Qué muestra que la opción que no se eligió se consideró de verdad?**
+ 
+@@ -167,7 +173,7 @@
+ | E5 | Un cliente sin conexión pediría su propio ADR: dónde guarda los datos y cómo los sube. Fuera del compromiso | C2: cliente MAUI |
+ | E4, E6 | No aplica: no traen una decisión de estructura | — |
+ 
+-En C1, el ADR es el mismo con B y con C. Con B, lo escribe el equipo y lo revisa un compañero (punto 4 de la definición de terminado, `PA:L239`); con C, la decisión aceptada se suma a la constitución, que la hace cumplir en cada especificación ([T-N8.2.1](#t-n8-2-1)<!-- etapa 6 -->). Criterio de esta guía.
++En C1, el ADR es el mismo con B y con C. Con B, lo escribe el equipo y lo revisa un compañero (punto 4 de la definición de terminado del Plan<!-- etapa 6: PA:L239 -->); con C, la decisión aceptada se suma a la constitución, que la hace cumplir en cada especificación ([T-N8.2.1](#t-n8-2-1)<!-- etapa 6 -->). Criterio de esta guía.
+ 
+ #### 4. Ejemplos concretos
+ 
+@@ -344,7 +350,30 @@
+ }
+ ```
+ 
+-Desde `alternativa-carpetas/`, con `dotnet build EJ-N1.15-Alternativa-Carpetas.slnx` y `dotnet test EJ-N1.15-Alternativa-Carpetas.slnx --no-build`, la salida registrada da:
++Las órdenes, copiadas de `SALIDA.md`. El contenedor se abre desde la raíz del repositorio de guías, ya en `alternativa-carpetas/`:
++
++```bash
++docker run --rm -it -v "$PWD":/repo -w /repo/Ejemplos/01-Clean/EJ-N1.15-ADR-Capas/alternativa-carpetas \
++  --user "$(id -u):$(id -g)" -e HOME=/tmp -e DOTNET_NOLOGO=1 -e DOTNET_CLI_TELEMETRY_OPTOUT=1 \
++  mcr.microsoft.com/dotnet/sdk:10.0.403 bash
++```
++
++Adentro, los pasos 3 y 4, cada uno con su `TramoQueSeGuarda.cs` escrito:
++
++```bash
++dotnet build EJ-N1.15-Alternativa-Carpetas.slnx
++dotnet test EJ-N1.15-Alternativa-Carpetas.slnx --no-build
++```
++
++Para el paso 5 se borra ese archivo, se copia EJ-N1.11 en `/tmp` del contenedor y, con el archivo del contraste escrito en la copia, se compila su `Domain`:
++
++```bash
++rm src/EJ-N1.15.Tramos.Carpetas/Domain/TramoQueSeGuarda.cs
++cp -r ../../EJ-N1.11-Esqueleto /tmp/EJ-N1.11-copia && rm -rf /tmp/EJ-N1.11-copia/src/*/bin /tmp/EJ-N1.11-copia/src/*/obj
++dotnet build /tmp/EJ-N1.11-copia/src/EJ-N1.11.Tramos.Domain/EJ-N1.11.Tramos.Domain.csproj
++```
++
++La salida registrada da:
+ 
+ | Paso | Qué | Código de salida | Resultado |
+ | --- | --- | --- | --- |
+@@ -398,17 +427,22 @@
+ 
+ Ninguna de las dos opciones se corrió en el caso, y su comportamiento queda SIN VERIFICAR hasta que lo mida [T-N2.5.1](#t-n2-5-1)<!-- etapa 6 -->, dueña de la fecha y el autor en la guía 1. Desde QGIS se comprueba en el complemento de Mapas, donde se conecta QGIS y se comprueba el autor ([U-N9.3](#u-n9-3)<!-- etapa 6 -->); el diseño de las cuentas de base que pide el punto 3 es de [T-N2.2.2](#t-n2-2-2)<!-- etapa 6 -->.
+ 
+-En la tarea 3 este ADR se escribe abierto. Mientras tanto, [T-N2.5.1](#t-n2-5-1)<!-- etapa 6 --> construye la fecha y el autor por la vía de la aplicación, la que pide el compromiso (`PC:L159`); el ADR tiene que cerrarse antes de I6, cuando QGIS entra al caso.
++En la tarea 3 este ADR se escribe abierto. Mientras tanto, [T-N2.5.1](#t-n2-5-1)<!-- etapa 6 --> construye la fecha y el autor por la vía de la aplicación, la que pide el compromiso del Plan<!-- etapa 6: PC:L159 -->; el ADR tiene que cerrarse antes de I6, cuando QGIS entra al caso.
+ 
+ **El ADR que escribe el practicante en la tarea 3.** El caso que propone el temario para ese ADR es éste: ¿el panel usa `Application` en el mismo proceso o consume la API? El criterio está en la guía de referencia, en la nota de la tabla de referencias permitidas: un cliente referencia `Application` «Solo si el cliente corre en el mismo proceso que el backend (Blazor en el servidor) y es el único. La señal para dejar de hacerlo es la aparición de un cliente remoto» (`ARQ:L2424`). Los ejemplos de esta guía eligieron que el panel consuma la API, y por eso en EJ-N1.11 el panel referencia sólo `Contracts`; es una decisión del temario para sus ejemplos, no del proyecto (`ART` §4.4, K-I.1). El ADR del proyecto la confirma o la cambia, con las dos variantes como alternativas. Su plantilla está en la parte 7.
+ 
+ #### 5. Preguntas guía
+ 
+ - ¿Qué decisión de esta solución no es nuestra y no va en un ADR?
++  - *Pista:* [T-N1.7.2, parte 2](#t-n1-7-2), el «Qué no es» del primer bloque.
+ - ¿Qué corrida o qué prueba descartaría tu alternativa, en lugar de una opinión?
++  - *Pista:* [T-N1.7.2, parte 4](#t-n1-7-2): «La corrida que descarta la alternativa A» y «Lo que demuestra para el ADR».
+ - Leés el ADR 0001: ¿qué tendría que pasar en el caso para que deje de valer?
++  - *Pista:* la sección «Deja de valer si» del ADR 0001, en [T-N1.7.2, parte 4](#t-n1-7-2), y la escalera de [T-N1.7.1](#t-n1-7-1).
+ - Un compañero te devuelve tu ADR del panel con «falta la otra variante»: ¿qué agregás, y con qué ancla?
+-- ¿Cuándo no aplica? Cuando la decisión la fija el organismo (`PG:L65`), y cuando no es de arquitectura: el nombre de una variable o el orden de dos líneas no llevan ADR.
++  - *Pista:* «El ADR que escribe el practicante en la tarea 3», en [T-N1.7.2, parte 4](#t-n1-7-2), y la plantilla de la parte 7.
++- ¿Cuándo no aplica? Cuando la decisión la fija el organismo<!-- etapa 6: PG:L65 -->, y cuando no es de arquitectura: el nombre de una variable o el orden de dos líneas no llevan ADR.
++  - *Pista:* [T-N1.7.2, parte 2](#t-n1-7-2), la respuesta del primer bloque.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -416,7 +450,7 @@
+ | --- | --- |
+ | «Elegimos proyectos porque es la buena práctica» | «Proyectos: con carpetas, un dominio que nombra a `Infrastructure` compila (EJ-N1.15, pasos 3 y 4)» |
+ | «Alternativas: carpetas, un proyecto» | Cada alternativa con su motivo de descarte y su ancla |
+-| Un ADR que «decide» usar .NET 10 | .NET 10 lo fija el Plan (`PC:L229`): no lleva ADR |
++| Un ADR que «decide» usar .NET 10 | .NET 10 lo fija el Plan<!-- etapa 6: PC:L229 -->: no lleva ADR |
+ | «Decidimos más adelante» | Estado «abierta», con las opciones, lo que falta y cuándo vence |
+ 
+ **Antipatrones.** Escribir el ADR después del código, para justificarlo; no decir cuándo deja de valer; copiar el motivo de otro repositorio sin ver si rige en éste (es lo que descarta la alternativa A); dar por cerrada una decisión a la que le falta un dato.
+@@ -490,7 +524,7 @@
+ 
+ **Fuentes.**
+ - EJ-N1.15, `Ejemplos/01-Clean/EJ-N1.15-ADR-Capas/` (`docs/adr/0001-capas-como-proyectos.md` y `SALIDA.md`, SDK 10.0.403, 2026-12-09); EJ-N1.11, `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md`, pasos 5 a 7.
+-- `ARQ`, guía de arquitectura .NET de Lab-Documentos (público), revisión `19fa5b9`: §8.3 (L2409-L2424). https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md#L2424, consultada el 2026-12-09.
++- `ARQ`, revisión `19fa5b9`: §8.3 (L2409-L2424).
+ - Lab-E2E.WebBlazor (público), ADR 0003, revisión `1f02f40`. https://github.com/hdcm-dev/Lab-E2E.WebBlazor/blob/1f02f40/docs/adr/0003-capas.md, consultado el 2026-12-09.
+ - PostgreSQL Global Development Group. *System Information Functions and Operators*, PostgreSQL 18, tabla 9.71 y su nota. https://www.postgresql.org/docs/18/functions-info.html, consultada el 2026-12-09.
+ 
+@@ -505,7 +539,7 @@
+ 
+ **Qué se necesita.** [T-N1.1.2](#t-n1-1-2) (qué es un paquete NuGet y en qué se diferencia de una referencia de proyecto), [U-N1.6](#u-n1-6), una terminal y red.
+ 
+-Un paquete NuGet trae código de afuera de la solución: alguien más lo escribió, lo mantiene y le pone una licencia. Sumarlo cuesta una línea en el `.csproj`, y sacarlo después puede costar mucho más. El Plan pide las «versiones fijadas» en la tarea 5 (`PC:L341`). Esta sección enseña la ficha que se completa antes de la primera línea de código que dependa del paquete, con un caso real: AutoMapper, que cambió de licencia y tenía una vulnerabilidad conocida en su última versión de licencia MIT.
++Un paquete NuGet trae código de afuera de la solución: alguien más lo escribió, lo mantiene y le pone una licencia. Sumarlo cuesta una línea en el `.csproj`, y sacarlo después puede costar mucho más. El Plan pide las «versiones fijadas» en la tarea 5<!-- etapa 6: PC:L341 -->. Esta sección enseña la ficha que se completa antes de la primera línea de código que dependa del paquete, con un caso real: AutoMapper, que cambió de licencia y tenía una vulnerabilidad conocida en su última versión de licencia MIT.
+ 
+ #### 2. Definición
+ 
+@@ -519,15 +553,15 @@
+ 
+ **¿Qué pide el Plan sobre las licencias, y hasta dónde llega?**
+ 
+-**Respuesta: código abierto «Sin excepciones: lenguaje, marco de trabajo y librería de mapa» (`PC:L221`), no para todo paquete; la licencia de cada paquete se evalúa igual en la ficha.**
++**Respuesta: código abierto «Sin excepciones: lenguaje, marco de trabajo y librería de mapa»<!-- etapa 6: PC:L221 -->, no para todo paquete; la licencia de cada paquete se evalúa igual en la ficha.**
+ 
+-Resuelve leer el Plan con su alcance. **Qué no es:** una regla que prohíba todo paquete con licencia comercial, ni un permiso para cualquier licencia en lo que no es lenguaje, marco ni mapa. El caso que enseña la guía de referencia: MediatR, «12.5.0 Apache-2.0; desde 13.0.0 RPL-1.5 o comercial», y AutoMapper, «14.0.0 es la última MIT» y «desde 15.0.0 RPL-1.5 o comercial» (`ARQ:L2722-L2723`). La licencia comercial tiene una versión comunitaria gratuita, que la misma guía registra como «No disponible para agencias de gobierno ni cuasi gubernamentales» (`ARQ:L2724`): ése es el motivo que pesa para el organismo. La otra opción, RPL-1.5, es una licencia abierta: la Open Source Initiative la lista como aprobada («Approved: September 1, 2009»), pero obliga a publicar el código de las extensiones también en el uso interno, salvo la investigación y el uso personal: su «Deploy» incluye «any and all internal use or distribution of Licensed Software within Your business or organization other than for Research and/or Personal Use», y «You must make available, under the terms of this License, the Source Code of any Extensions that You Deploy» (OSI, consultada el 2026-12-09). Si esa obligación es aceptable para el organismo es una pregunta legal: SIN VERIFICAR. Los datos de licencias de la guía de referencia son de 2026-09-18, y ella misma advierte: «Antes de usarlos en una decisión, volver a verificarlos en la fuente» (`ARQ:L2713`); aquí sólo se volvió a verificar RPL-1.5.
++Resuelve leer el Plan con su alcance. **Qué no es:** una regla que prohíba todo paquete con licencia comercial, ni un permiso para cualquier licencia en lo que no es lenguaje, marco ni mapa. El caso que enseña la guía de referencia: MediatR, «12.5.0 Apache-2.0; desde 13.0.0 RPL-1.5 o comercial», y AutoMapper, «14.0.0 es la última MIT» y «desde 15.0.0 RPL-1.5 o comercial» (`ARQ:L2722-L2723`). La licencia comercial tiene una versión comunitaria gratuita, que la misma guía registra como «No disponible para agencias de gobierno ni cuasi gubernamentales» (`ARQ:L2724`): ése es el motivo que pesa para el organismo. La otra opción, RPL-1.5, es una licencia abierta: la Open Source Initiative la lista como aprobada («Approved: September 1, 2009»), pero obliga a publicar el código de las extensiones también en el uso interno, salvo la investigación y el uso personal: su «Deploy» incluye «any and all internal use or distribution of Licensed Software within Your business or organization other than for Research and/or Personal Use», y «You must make available, under the terms of this License, the Source Code of any Extensions that You Deploy» (OSI). Si esa obligación es aceptable para el organismo es una pregunta legal: SIN VERIFICAR. Los datos de licencias de la guía de referencia son de 2026-09-18, y ella misma advierte: «Antes de usarlos en una decisión, volver a verificarlos en la fuente» (`ARQ:L2713`); aquí sólo se volvió a verificar RPL-1.5.
+ 
+ **¿Dónde se fija una sola vez la versión de cada paquete, para que todos los proyectos usen la misma?**
+ 
+ **Respuesta: en Central Package Management (CPM), un archivo `Directory.Packages.props` en la raíz del repositorio con la propiedad `ManagePackageVersionsCentrally` en `true` (opcional).**
+ 
+-Resuelve que dos proyectos de la misma solución terminen con versiones distintas del mismo paquete. Microsoft lo explica así: «create a `Directory.Packages.props` file at the root of your repository and set the MSBuild property `ManagePackageVersionsCentrally` to `true`», y en cada proyecto se escribe el `<PackageReference />` «without the `Version` attribute» (Microsoft Learn, *Central Package Management*, actualizada el 2026-03-03, consultada el 2026-12-09). El repositorio de los ejemplos de esta guía lo usa: su `Directory.Packages.props` fija, por ejemplo, NUnit para todas las pruebas. **Qué no es:** `global.json`, que fija la versión del SDK y no la de los paquetes ([T-N1.1.1](#t-n1-1-1)).
++Resuelve que dos proyectos de la misma solución terminen con versiones distintas del mismo paquete. Microsoft lo explica así: «create a `Directory.Packages.props` file at the root of your repository and set the MSBuild property `ManagePackageVersionsCentrally` to `true`», y en cada proyecto se escribe el `<PackageReference />` «without the `Version` attribute» (Microsoft Learn, *Central Package Management*, actualizada el 2026-03-03). El repositorio de los ejemplos de esta guía lo usa: su `Directory.Packages.props` fija, por ejemplo, NUnit para todas las pruebas. **Qué no es:** `global.json`, que fija la versión del SDK y no la de los paquetes ([T-N1.1.1](#t-n1-1-1)).
+ 
+ La ficha completa deja una decisión, «entra con la versión X» o «no entra: alternativa nativa», y una línea en `Directory.Packages.props` si entra. Con eso termina la parte de N1 que se construye. Lo que queda, la pregunta «¿qué estilos voy a oír nombrar y por qué todavía no los necesito?», es de reconocimiento y la responde [U-N1.8](#u-n1-8).
+ 
+@@ -602,10 +636,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué mirarías antes de agregar un paquete, y cuáles de esas cosas podés comprobar desde la terminal?
++  - *Pista:* [T-N1.7.3, parte 2](#t-n1-7-3), el primer bloque, y EJ-N1.9 en la parte 4.
+ - Te proponen sumar MediatR «para ordenar los casos de uso»: ¿qué responde cada fila de la ficha, y cuál es la alternativa nativa ([T-N1.5.1](#t-n1-5-1))?
++  - *Pista:* el bloque de las licencias en [T-N1.7.3, parte 2](#t-n1-7-3), que trae el caso de MediatR, y la ficha de la parte 7; la alternativa nativa, en [T-N1.5.1, parte 2](#t-n1-5-1).
+ - La única versión sin la vulnerabilidad tiene otra licencia: ¿qué decidís, y a quién se lo preguntás?
++  - *Pista:* «Cómo se lee», en [T-N1.7.3, parte 4](#t-n1-7-3), y el bloque «¿Qué pide el Plan sobre las licencias, y hasta dónde llega?» de la parte 2.
+ - ¿Por qué una licencia `LICENSE.md` pide más trabajo que una expresión `MIT`?
+-- ¿Cuándo no aplica? A lo que el Plan ya fijó como plataforma: .NET 10 no se evalúa con la ficha (`PC:L229`); de eso sólo se fija la versión. Tampoco a un experimento descartable que nunca llega al repositorio (criterio de esta guía).
++  - *Pista:* «Cómo se lee», en [T-N1.7.3, parte 4](#t-n1-7-3).
++- ¿Cuándo no aplica? A lo que el Plan ya fijó como plataforma: .NET 10 no se evalúa con la ficha<!-- etapa 6: PC:L229 -->; de eso sólo se fija la versión. Tampoco a un experimento descartable que nunca llega al repositorio (criterio de esta guía).
++  - *Pista:* [T-N1.7.2, parte 2](#t-n1-7-2), el «Qué no es» del primer bloque.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -646,7 +685,7 @@
+ - [ ] Si la decisión cambia la estructura, se escribió o actualizó el ADR ([T-N1.7.2](#t-n1-7-2)).
+ 
+ **Fuentes.**
+-- `ARQ`, guía de arquitectura .NET de Lab-Documentos (público), revisión `19fa5b9`: §9.4 (L2500-L2525) y anexo C (L2713-L2724). https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md#L2500, consultada el 2026-12-09.
++- `ARQ`, revisión `19fa5b9`: §9.4 (L2500-L2525) y anexo C (L2713-L2724).
+ - EJ-N1.9, captura L24 del laboratorio de `ARQ` (público), último cambio en `203ebd7`, SDK 10.0.400, 2026-09-18. https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/capturas/L24-evaluar-dependencia.txt, consultada el 2026-12-09.
+ - Open Source Initiative. *Reciprocal Public License 1.5 (RPL-1.5)*. https://opensource.org/license/rpl-1-5, consultada el 2026-12-09.
+ - Microsoft Learn. *Central Package Management*, actualizada el 2026-03-03. https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management, consultada el 2026-12-09.

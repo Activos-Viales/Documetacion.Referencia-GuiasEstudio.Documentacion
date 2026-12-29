@@ -1,0 +1,2240 @@
+{
+ "lamina": "LG-04",
+ "titulo": "Guía 4 · Agentes, orquestación, skills y memoria — lámina de la guía",
+ "version": "1.1",
+ "fecha": "2026-12-08",
+ "estado": "borrador para la revisión de quien pidió",
+ "fuentes": [
+  "BR/Guias/04-Agentes/Trazado.md §6 (concepto de la lámina), §1 a §3",
+  "LC-00.def.json (G4-PREG, G4-MARCOS-1, G4-MARCOS-2, G4-MON)",
+  "ART 2.1 §0 (siglas), §5.4.1 (T-N11.5.3: BMAD 7 se instala con el formato de Agent Skills)"
+ ],
+ "lienzo": {
+  "ancho": 4961,
+  "alto": 3508,
+  "fondo": "fondo",
+  "ppp": 300,
+  "formato": "A3 apaisado",
+  "marco": 60,
+  "png_impresion": 4961,
+  "png_pantalla": 2400
+ },
+ "niveles": {
+  "T0": 130,
+  "T1": 83,
+  "T2": 67,
+  "T3": 58,
+  "T4": 50,
+  "T5": 46,
+  "TN": 167
+ },
+ "minimo_px": 46,
+ "paleta": {
+  "tinta": "#1F2328",
+  "secundario": "#3B4150",
+  "fondo": "#FAF7F0",
+  "blanco": "#FFFFFF",
+  "ciudad": "#EDEBE6",
+  "ciudadBorde": "#3A3A3A",
+  "barrioBorde": "#BDB8AE",
+  "zonaBorde": "#BDB8AE",
+  "preg": "#2D6A4F",
+  "poste": "#3B4150",
+  "etiqueta": "#FFF4C7",
+  "etiquetaBorde": "#C99700",
+  "amarillo": "#F2C230",
+  "rl1": "#B03A2E",
+  "rl2": "#E3A33B",
+  "rl3": "#4A8FD6",
+  "parador": "#1D3F6E",
+  "ia": "#009E73",
+  "iaFondo": "#E6F5EF",
+  "carrilB": "#8A5A12",
+  "carrilC": "#0072B2",
+  "asfalto": "#3A3A3A",
+  "senalE": "#9C3D26",
+  "capa1": "#3A3A3A",
+  "capa2": "#5F5F5F",
+  "capa3": "#A8A39A",
+  "capa4": "#D9D3C7",
+  "banquina": "#E4DED2",
+  "barra": "#E7E4DD",
+  "rl6": "#6A3D9A"
+ },
+ "tipos": {
+  "grupo": {
+   "pad": 0,
+   "gap": 12
+  },
+  "zona": {
+   "stroke": "zonaBorde",
+   "sw": 3,
+   "rx": 24,
+   "pad": 18,
+   "gap": 12
+  },
+  "texto": {
+   "pad": 0
+  },
+  "ciudad": {
+   "fill": "ciudad",
+   "stroke": "ciudadBorde",
+   "sw": 6,
+   "rx": 40,
+   "pad": 18,
+   "gap": 10
+  },
+  "cabecera": {
+   "pad": 0,
+   "sangria": 180,
+   "min_alto": 160,
+   "sep": 2,
+   "txt": {
+    "n": "T2",
+    "peso": "b"
+   }
+  },
+  "cartel": {
+   "fill": "preg",
+   "rx": 14,
+   "pad": 16,
+   "pie": 0,
+   "txt": {
+    "color": "blanco",
+    "fam": "cond"
+   }
+  },
+  "puerta": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 10,
+   "pad": 14,
+   "sangria": 92,
+   "txt": {
+    "fam": "cond"
+   },
+   "min_alto": 100,
+   "valign": "middle"
+  },
+  "barrio": {
+   "fill": "blanco",
+   "stroke": "barrioBorde",
+   "sw": 3,
+   "rx": 16,
+   "pad": 12,
+   "gap": 8,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "etiqueta21": {
+   "fill": "etiqueta",
+   "stroke": "etiquetaBorde",
+   "sw": 4,
+   "rx": 10,
+   "pad": 10,
+   "sangria": 142,
+   "min_alto": 104,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond"
+   },
+   "rombo_w": 140,
+   "rombo_h": 100,
+   "rombo_dx": 65
+  },
+  "tema": {
+   "pad": 0,
+   "sangria": 24,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "temas": {
+   "fill": "blanco",
+   "rx": 10,
+   "pad": 10,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "placa": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 12,
+   "pad": 14,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "monumento": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 12,
+   "pad": 14,
+   "sangria": 72,
+   "min_alto": 140,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond",
+    "peso": "b"
+   }
+  },
+  "parador": {
+   "fill": "parador",
+   "rx": 20,
+   "pad": 18,
+   "sep": 6,
+   "txt": {
+    "color": "blanco",
+    "fam": "cond"
+   }
+  },
+  "servicio": {
+   "fill": "parador",
+   "stroke": "blanco",
+   "sw": 4,
+   "rx": 8,
+   "pad": 6,
+   "valign": "middle",
+   "txt": {
+    "color": "blanco",
+    "peso": "b",
+    "align": "middle"
+   }
+  },
+  "placa_id": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 12,
+   "pad": 14,
+   "sangria": 130,
+   "valign": "middle",
+   "min_alto": 120,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "info": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 12,
+   "pad": 16,
+   "sangria": 100,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "senal": {
+   "fill": "blanco",
+   "stroke": "barrioBorde",
+   "sw": 3,
+   "rx": 12,
+   "pad": 12,
+   "sangria": 150,
+   "diametro": 130,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "peaje": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 10,
+   "pad": 10,
+   "cabeza": 96,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "mojon": {
+   "pad": 6,
+   "cabeza": 40,
+   "valign": "middle",
+   "txt": {
+    "n": "T4",
+    "peso": "b",
+    "align": "middle"
+   },
+   "pie": 14,
+   "franja": [
+    14,
+    5
+   ],
+   "franja_color": "secundario"
+  },
+  "calzada": {},
+  "arco": {
+   "pad": 0,
+   "cabeza": 34,
+   "valign": "middle",
+   "txt": {
+    "n": "T4",
+    "align": "middle"
+   }
+  },
+  "puente": {
+   "pad": 0,
+   "pie": 100,
+   "txt": {
+    "n": "T4",
+    "align": "middle"
+   }
+  },
+  "nodo": {
+   "fill": "rl1",
+   "stroke": "tinta"
+  },
+  "rotonda": {},
+  "num": {
+   "fill": "tinta",
+   "valign": "middle",
+   "txt": {
+    "color": "blanco",
+    "peso": "b",
+    "align": "middle"
+   }
+  },
+  "pastilla": {
+   "fill": "tinta",
+   "rx": 26,
+   "pad": 8,
+   "min_alto": 110,
+   "valign": "middle",
+   "txt": {
+    "color": "blanco",
+    "peso": "b",
+    "fam": "cond",
+    "align": "middle"
+   }
+  },
+  "pregunta": {
+   "pad": 0,
+   "valign": "middle",
+   "min_alto": 56,
+   "txt": {
+    "n": "T4",
+    "fam": "cond"
+   }
+  },
+  "capa": {
+   "rx": 6,
+   "pad": 10,
+   "valign": "middle",
+   "txt": {
+    "align": "middle",
+    "peso": "b"
+   }
+  },
+  "banquina": {
+   "fill": "banquina",
+   "stroke": "barrioBorde",
+   "sw": 3,
+   "rx": 10,
+   "pad": 12,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond",
+    "align": "middle"
+   }
+  },
+  "auxiliar": {
+   "stroke": "secundario",
+   "sw": 5,
+   "dash": "30 18",
+   "rx": 10,
+   "pad": 10,
+   "valign": "middle",
+   "txt": {
+    "align": "middle",
+    "fam": "cond"
+   }
+  },
+  "senal_ia": {
+   "fill": "iaFondo",
+   "stroke": "ia",
+   "sw": 8,
+   "rx": 14,
+   "pad": 14,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond",
+    "peso": "b"
+   }
+  },
+  "pestana": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "pad": 10,
+   "cabeza": 20,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "etapa": {
+   "fill": "blanco",
+   "stroke": "secundario",
+   "sw": 3,
+   "dash": "12 8",
+   "rx": 8,
+   "pad": 10,
+   "pie": 22,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "panel": {
+   "fill": "iaFondo",
+   "stroke": "ia",
+   "sw": 12,
+   "rx": 30,
+   "pad": 18,
+   "gap": 10
+  },
+  "marco": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 4,
+   "rx": 12,
+   "pad": 12,
+   "cabeza": 26,
+   "gap": 10
+  },
+  "menu": {
+   "fill": "secundario",
+   "rx": 6,
+   "pad": 12,
+   "txt": {
+    "color": "blanco",
+    "peso": "b",
+    "fam": "cond"
+   }
+  },
+  "barra": {
+   "fill": "barra",
+   "rx": 6,
+   "pad": 10,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "grilla": {
+   "fill": "blanco",
+   "stroke": "barrioBorde",
+   "sw": 3,
+   "rx": 6,
+   "pad": 10,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "bundle": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 10,
+   "pad": 10,
+   "sangria": 56,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "consola": {
+   "fill": "iaFondo",
+   "stroke": "ia",
+   "sw": 6,
+   "rx": 12,
+   "pad": 8,
+   "gap": 4
+  },
+  "pieza": {
+   "fill": "blanco",
+   "stroke": "barrioBorde",
+   "sw": 3,
+   "rx": 16,
+   "pad": 14,
+   "sep": 6,
+   "txt": {
+    "n": "T4",
+    "fam": "cond"
+   }
+  },
+  "burbujas": {
+   "fill": "blanco",
+   "stroke": "ia",
+   "sw": 3,
+   "rx": 10,
+   "pad": 5,
+   "sangria": 10,
+   "sangria_der": 420,
+   "txt": {
+    "peso": "b",
+    "fam": "cond"
+   }
+  },
+  "pildoras": {
+   "fill": "blanco",
+   "stroke": "ia",
+   "sw": 3,
+   "rx": 10,
+   "pad": 5,
+   "sangria": 10,
+   "sangria_der": 420,
+   "txt": {
+    "peso": "b",
+    "fam": "cond"
+   }
+  },
+  "miniaturas": {
+   "pad": 0,
+   "sangria": 350,
+   "min_alto": 80,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "icono": {},
+  "item": {
+   "pad": 0,
+   "sangria": 84,
+   "min_alto": 55,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "vertical": {},
+  "placa_rl": {
+   "rx": 8,
+   "pad": 2,
+   "valign": "middle",
+   "txt": {
+    "peso": "b",
+    "fam": "cond",
+    "align": "middle"
+   }
+  },
+  "foco": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 44,
+   "pad": 12,
+   "sangria": 86,
+   "valign": "middle",
+   "txt": {
+    "n": "T3",
+    "peso": "b"
+   }
+  },
+  "rotulo": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "pad": 12,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "escalon": {
+   "rx": 6,
+   "pad": 12,
+   "valign": "middle",
+   "txt": {
+    "n": "T4",
+    "peso": "b",
+    "fam": "cond"
+   }
+  },
+  "tarea": {
+   "fill": "blanco",
+   "stroke": "ia",
+   "sw": 4,
+   "rx": 18,
+   "pad": 16,
+   "sep": 4,
+   "txt": {
+    "n": "T3",
+    "fam": "cond"
+   }
+  },
+  "rama": {
+   "fill": "ciudad",
+   "stroke": "ciudadBorde",
+   "sw": 6,
+   "rx": 30,
+   "pad": 18,
+   "gap": 12
+  },
+  "chip": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 12,
+   "pad": 10,
+   "valign": "middle",
+   "txt": {
+    "n": "T4",
+    "peso": "b",
+    "fam": "cond",
+    "align": "middle"
+   }
+  },
+  "celda": {
+   "fill": "blanco",
+   "stroke": "barrioBorde",
+   "sw": 2,
+   "rx": 4,
+   "pad": 6
+  },
+  "cabcol": {
+   "fill": "secundario",
+   "rx": 4,
+   "pad": 6,
+   "valign": "middle",
+   "txt": {
+    "color": "blanco",
+    "fam": "cond",
+    "align": "middle"
+   }
+  },
+  "filamarco": {
+   "rx": 4,
+   "pad": 6,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond",
+    "peso": "b"
+   }
+  },
+  "salida": {
+   "fill": "tinta",
+   "rx": 14,
+   "pad": 16,
+   "valign": "middle",
+   "txt": {
+    "n": "T3",
+    "peso": "b",
+    "fam": "cond",
+    "color": "blanco"
+   }
+  },
+  "capitulo": {
+   "pad": 0,
+   "valign": "middle",
+   "min_alto": 60,
+   "txt": {
+    "n": "T5",
+    "peso": "b",
+    "fam": "cond",
+    "color": "secundario"
+   }
+  }
+ },
+ "trazos": {
+  "flecha": {
+   "color": "tinta",
+   "ancho": 8,
+   "flecha": true
+  },
+  "eje": {
+   "color": "tinta",
+   "ancho": 6,
+   "flecha": true
+  },
+  "vuelta": {
+   "color": "secundario",
+   "ancho": 6,
+   "flecha": true
+  }
+ },
+ "zonas": [
+  {
+   "id": "Z0",
+   "tipo": "grupo",
+   "rect": [
+    120,
+    120,
+    4841,
+    490
+   ],
+   "gap": 10,
+   "hijos": [
+    {
+     "id": "Z0-SUP",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "Guías de estudio · Activos viales · lámina de la guía 4 · 6 unidades, 17 temas",
+       "n": "T3",
+       "peso": "b",
+       "color": "secundario"
+      }
+     ]
+    },
+    {
+     "id": "TIT",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "Guía 4 · Agentes, orquestación, skills y memoria",
+       "n": "T0",
+       "peso": "b"
+      }
+     ]
+    },
+    {
+     "id": "PREG",
+     "tipo": "cartel",
+     "pad": 20,
+     "texto": [
+      {
+       "t": "¿Qué piezas hacen falta para que un asistente consulte un tramo y anote un bache por mí, y dónde pone esas piezas cada marco?",
+       "n": "T2",
+       "peso": "b"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Z1",
+   "tipo": "zona",
+   "rect": [
+    120,
+    510,
+    3300,
+    780
+   ],
+   "pad": 18,
+   "disp": "fila",
+   "gap": 60,
+   "igualar": true,
+   "hijos": [
+    {
+     "id": "MON",
+     "tipo": "monumento",
+     "ancho": 980,
+     "texto": [
+      {
+       "t": "Ejemplo común: el asistente de inspección de tramos",
+       "n": "T3"
+      },
+      {
+       "t": "ILUSTRATIVO: datos inventados",
+       "n": "T5",
+       "peso": "r"
+      }
+     ]
+    },
+    {
+     "id": "TAR-1",
+     "tipo": "tarea",
+     "texto": [
+      {
+       "t": "Tarea 1 · consultar",
+       "n": "T5",
+       "peso": "b",
+       "color": "preg"
+      },
+      "«¿Qué defectos abiertos tiene el tramo T-12?»"
+     ]
+    },
+    {
+     "id": "TAR-2",
+     "tipo": "tarea",
+     "texto": [
+      {
+       "t": "Tarea 2 · registrar",
+       "n": "T5",
+       "peso": "b",
+       "color": "preg"
+      },
+      "«Anotá un bache en el km 3,2 del mismo tramo»"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Z2",
+   "tipo": "zona",
+   "rect": [
+    120,
+    800,
+    3300,
+    1630
+   ],
+   "pad": 18,
+   "gap": 10,
+   "hijos": [
+    {
+     "id": "Z2-TIT",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "Las ocho piezas",
+       "n": "T1",
+       "peso": "b"
+      },
+      {
+       "t": "Cap. n = el capítulo de la guía que la explica",
+       "n": "T5",
+       "color": "secundario"
+      }
+     ]
+    },
+    {
+     "id": "Z2-CUERPO",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 40,
+     "igualar": true,
+     "hijos": [
+      {
+       "id": "PIEZAS",
+       "tipo": "grupo",
+       "disp": "grilla",
+       "cols": 4,
+       "gap": 16,
+       "hijos": [
+        {
+         "id": "P-MOD",
+         "tipo": "pieza",
+         "texto": [
+          {
+           "t": "Cap. 1",
+           "n": "T5",
+           "peso": "b",
+           "color": "secundario"
+          },
+          "**Modelo y contexto:** lo que no está en el contexto no existe para el modelo"
+         ]
+        },
+        {
+         "id": "P-HER",
+         "tipo": "pieza",
+         "texto": [
+          {
+           "t": "Cap. 1",
+           "n": "T5",
+           "peso": "b",
+           "color": "secundario"
+          },
+          "**Herramienta:** el modelo pide, el código ejecuta"
+         ]
+        },
+        {
+         "id": "P-AGE",
+         "tipo": "pieza",
+         "texto": [
+          {
+           "t": "Cap. 2",
+           "n": "T5",
+           "peso": "b",
+           "color": "secundario"
+          },
+          "**Agente:** el modelo dirige el bucle"
+         ]
+        },
+        {
+         "id": "P-SUB",
+         "tipo": "pieza",
+         "texto": [
+          {
+           "t": "Cap. 2",
+           "n": "T5",
+           "peso": "b",
+           "color": "secundario"
+          },
+          "**Subagente:** otro agente, con su propio contexto"
+         ]
+        },
+        {
+         "id": "P-ORQ",
+         "tipo": "pieza",
+         "texto": [
+          {
+           "t": "Cap. 2",
+           "n": "T5",
+           "peso": "b",
+           "color": "secundario"
+          },
+          "**Orquestación:** quién reparte, en qué orden y quién decide"
+         ]
+        },
+        {
+         "id": "P-SKI",
+         "tipo": "pieza",
+         "texto": [
+          {
+           "t": "Cap. 3",
+           "n": "T5",
+           "peso": "b",
+           "color": "secundario"
+          },
+          "**Skill:** instrucciones que el agente lee; no se ejecuta"
+         ]
+        },
+        {
+         "id": "P-MEM",
+         "tipo": "pieza",
+         "texto": [
+          {
+           "t": "Cap. 3",
+           "n": "T5",
+           "peso": "b",
+           "color": "secundario"
+          },
+          "**Memoria:** la de la conversación y la del proyecto"
+         ]
+        },
+        {
+         "id": "P-MCP",
+         "tipo": "pieza",
+         "texto": [
+          {
+           "t": "Cap. 3",
+           "n": "T5",
+           "peso": "b",
+           "color": "secundario"
+          },
+          "**MCP:** de dónde vienen las herramientas"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "ESC",
+       "tipo": "grupo",
+       "ancho": 760,
+       "alto": 560,
+       "texto": [
+        {
+         "t": "Escalera de agencia",
+         "n": "T3",
+         "peso": "b"
+        },
+        {
+         "t": "quién decide el próximo paso",
+         "n": "T5",
+         "color": "secundario"
+        }
+       ],
+       "hijos": [
+        {
+         "id": "ESC-0",
+         "tipo": "escalon",
+         "fill": "capa4",
+         "txt": {
+          "color": "tinta"
+         },
+         "rel": {
+          "esquina": "ii",
+          "dx": 0,
+          "dy": -92,
+          "w": 760,
+          "h": 92
+         },
+         "texto": [
+          "0 Llamada única"
+         ]
+        },
+        {
+         "id": "ESC-1",
+         "tipo": "escalon",
+         "fill": "capa3",
+         "txt": {
+          "color": "tinta"
+         },
+         "rel": {
+          "esquina": "ii",
+          "dx": 120,
+          "dy": -196,
+          "w": 640,
+          "h": 92
+         },
+         "texto": [
+          "1 Con herramientas"
+         ]
+        },
+        {
+         "id": "ESC-2",
+         "tipo": "escalon",
+         "fill": "capa2",
+         "txt": {
+          "color": "blanco"
+         },
+         "rel": {
+          "esquina": "ii",
+          "dx": 240,
+          "dy": -300,
+          "w": 520,
+          "h": 92
+         },
+         "texto": [
+          "2 Workflow"
+         ]
+        },
+        {
+         "id": "ESC-3",
+         "tipo": "escalon",
+         "fill": "capa1",
+         "txt": {
+          "color": "blanco"
+         },
+         "rel": {
+          "esquina": "ii",
+          "dx": 360,
+          "dy": -404,
+          "w": 400,
+          "h": 92
+         },
+         "texto": [
+          "3 Agente"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Z3",
+   "tipo": "zona",
+   "rect": [
+    120,
+    1650,
+    3300,
+    2330
+   ],
+   "pad": 18,
+   "gap": 70,
+   "hijos": [
+    {
+     "id": "BIF-F",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 0,
+     "igualar": true,
+     "hijos": [
+      {
+       "id": "BIF-E1",
+       "tipo": "grupo",
+       "peso": 1
+      },
+      {
+       "id": "BIF",
+       "tipo": "cartel",
+       "ancho": 2000,
+       "pad": 18,
+       "texto": [
+        {
+         "t": "¿El agente va a vivir dentro de mi aplicación o va a trabajar sobre mi proyecto?",
+         "n": "T3",
+         "peso": "b"
+        }
+       ]
+      },
+      {
+       "id": "BIF-E2",
+       "tipo": "grupo",
+       "peso": 1
+      }
+     ]
+    },
+    {
+     "id": "RAMAS",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 120,
+     "igualar": true,
+     "hijos": [
+      {
+       "id": "RAMA-I",
+       "tipo": "rama",
+       "hijos": [
+        {
+         "id": "RAMA-I-CAP",
+         "tipo": "capitulo",
+         "texto": [
+          "Cap. 4 · vive dentro de mi aplicación"
+         ]
+        },
+        {
+         "id": "RAMA-I-M",
+         "tipo": "placa",
+         "txt": {
+          "n": "T4"
+         },
+         "texto": [
+          "**Construir con código:** LangChain · OpenAI Agents SDK · Semantic Kernel → Microsoft Agent Framework"
+         ]
+        },
+        {
+         "id": "RAMA-I-EJ",
+         "tipo": "texto",
+         "txt": {
+          "fam": "cond"
+         },
+         "texto": [
+          "Ejemplos: LangChain y Agents SDK en Python; Microsoft Agent Framework en .NET"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "RAMA-D",
+       "tipo": "rama",
+       "hijos": [
+        {
+         "id": "RAMA-D-CAP",
+         "tipo": "capitulo",
+         "texto": [
+          "Cap. 5 · trabaja sobre mi proyecto"
+         ]
+        },
+        {
+         "id": "RAMA-D-M",
+         "tipo": "placa",
+         "txt": {
+          "n": "T4"
+         },
+         "texto": [
+          "**Organizar agentes de desarrollo:** BMAD Method · Agent OS · Agent Skills"
+         ]
+        },
+        {
+         "id": "REL",
+         "tipo": "grupo",
+         "disp": "fila",
+         "gap": 16,
+         "igualar": true,
+         "alto": 130,
+         "hijos": [
+          {
+           "id": "REL-BMAD",
+           "tipo": "chip",
+           "ancho": 400,
+           "texto": [
+            "BMAD Method"
+           ],
+           "txt": {
+            "n": "T5"
+           }
+          },
+          {
+           "id": "REL-T",
+           "tipo": "texto",
+           "txt": {
+            "fam": "cond",
+            "align": "middle"
+           },
+           "texto": [
+            "BMAD 7 se instala como skills"
+           ]
+          },
+          {
+           "id": "REL-SKI",
+           "tipo": "chip",
+           "ancho": 340,
+           "texto": [
+            "Agent Skills"
+           ],
+           "txt": {
+            "n": "T5"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Z4",
+   "tipo": "zona",
+   "rect": [
+    120,
+    2350,
+    3300,
+    3240
+   ],
+   "pad": 18,
+   "gap": 10,
+   "hijos": [
+    {
+     "id": "GR-CAP",
+     "tipo": "capitulo",
+     "texto": [
+      "Cap. 6 · el mismo enunciado, en cada marco"
+     ]
+    },
+    {
+     "id": "GRILLA",
+     "tipo": "texto",
+     "txt": {
+      "n": "T4",
+      "fam": "cond"
+     },
+     "texto": [
+      "**Comparacion.md: una fila por marco** · agente · herramienta · orquestación · memoria · skill · archivos que deja · se apoya en · versión · cuándo conviene"
+     ]
+    },
+    {
+     "id": "GR-TABLA",
+     "tipo": "grupo",
+     "gap": 6,
+     "hijos": [
+      {
+       "id": "GR-CAB",
+       "tipo": "grupo",
+       "disp": "fila",
+       "gap": 6,
+       "igualar": true,
+       "hijos": [
+        {
+         "id": "GR-CAB-0",
+         "tipo": "cabcol",
+         "ancho": 420,
+         "txt": {
+          "align": "start",
+          "peso": "b"
+         },
+         "texto": [
+          "marco"
+         ]
+        },
+        {
+         "id": "GR-CAB-1",
+         "tipo": "cabcol",
+         "texto": [
+          "agente"
+         ]
+        },
+        {
+         "id": "GR-CAB-2",
+         "tipo": "cabcol",
+         "texto": [
+          "herramienta"
+         ]
+        },
+        {
+         "id": "GR-CAB-3",
+         "tipo": "cabcol",
+         "texto": [
+          "orquestación"
+         ]
+        },
+        {
+         "id": "GR-CAB-4",
+         "tipo": "cabcol",
+         "texto": [
+          "memoria"
+         ]
+        },
+        {
+         "id": "GR-CAB-5",
+         "tipo": "cabcol",
+         "texto": [
+          "skill"
+         ]
+        },
+        {
+         "id": "GR-CAB-6",
+         "tipo": "cabcol",
+         "texto": [
+          "archivos que deja"
+         ]
+        },
+        {
+         "id": "GR-CAB-7",
+         "tipo": "cabcol",
+         "texto": [
+          "se apoya en"
+         ]
+        },
+        {
+         "id": "GR-CAB-8",
+         "tipo": "cabcol",
+         "texto": [
+          "versión"
+         ]
+        },
+        {
+         "id": "GR-CAB-9",
+         "tipo": "cabcol",
+         "texto": [
+          "cuándo conviene"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "GR-F1",
+       "tipo": "grupo",
+       "disp": "fila",
+       "gap": 6,
+       "igualar": true,
+       "alto": 70,
+       "hijos": [
+        {
+         "id": "GR-F1-0",
+         "tipo": "filamarco",
+         "fill": "blanco",
+         "ancho": 420,
+         "texto": [
+          "LangChain"
+         ]
+        },
+        {
+         "id": "GR-F1-1",
+         "tipo": "celda",
+         "fill": "blanco"
+        },
+        {
+         "id": "GR-F1-2",
+         "tipo": "celda",
+         "fill": "blanco"
+        },
+        {
+         "id": "GR-F1-3",
+         "tipo": "celda",
+         "fill": "blanco"
+        },
+        {
+         "id": "GR-F1-4",
+         "tipo": "celda",
+         "fill": "blanco"
+        },
+        {
+         "id": "GR-F1-5",
+         "tipo": "celda",
+         "fill": "blanco"
+        },
+        {
+         "id": "GR-F1-6",
+         "tipo": "celda",
+         "fill": "blanco"
+        },
+        {
+         "id": "GR-F1-7",
+         "tipo": "celda",
+         "fill": "blanco"
+        },
+        {
+         "id": "GR-F1-8",
+         "tipo": "celda",
+         "fill": "blanco"
+        },
+        {
+         "id": "GR-F1-9",
+         "tipo": "celda",
+         "fill": "blanco"
+        }
+       ]
+      },
+      {
+       "id": "GR-F2",
+       "tipo": "grupo",
+       "disp": "fila",
+       "gap": 6,
+       "igualar": true,
+       "alto": 70,
+       "hijos": [
+        {
+         "id": "GR-F2-0",
+         "tipo": "filamarco",
+         "fill": "blanco",
+         "ancho": 420,
+         "texto": [
+          "Agents SDK"
+         ]
+        },
+        {
+         "id": "GR-F2-1",
+         "tipo": "celda",
+         "fill": "blanco"
+        },
+        {
+         "id": "GR-F2-2",
+         "tipo": "celda",
+         "fill": "blanco"
+        },
+        {
+         "id": "GR-F2-3",
+         "tipo": "celda",
+         "fill": "blanco"
+        },
+        {
+         "id": "GR-F2-4",
+         "tipo": "celda",
+         "fill": "blanco"
+        },
+        {
+         "id": "GR-F2-5",
+         "tipo": "celda",
+         "fill": "blanco"
+        },
+        {
+         "id": "GR-F2-6",
+         "tipo": "celda",
+         "fill": "blanco"
+        },
+        {
+         "id": "GR-F2-7",
+         "tipo": "celda",
+         "fill": "blanco"
+        },
+        {
+         "id": "GR-F2-8",
+         "tipo": "celda",
+         "fill": "blanco"
+        },
+        {
+         "id": "GR-F2-9",
+         "tipo": "celda",
+         "fill": "blanco"
+        }
+       ]
+      },
+      {
+       "id": "GR-F3",
+       "tipo": "grupo",
+       "disp": "fila",
+       "gap": 6,
+       "igualar": true,
+       "alto": 70,
+       "hijos": [
+        {
+         "id": "GR-F3-0",
+         "tipo": "filamarco",
+         "fill": "blanco",
+         "ancho": 420,
+         "texto": [
+          "MAF"
+         ]
+        },
+        {
+         "id": "GR-F3-1",
+         "tipo": "celda",
+         "fill": "blanco"
+        },
+        {
+         "id": "GR-F3-2",
+         "tipo": "celda",
+         "fill": "blanco"
+        },
+        {
+         "id": "GR-F3-3",
+         "tipo": "celda",
+         "fill": "blanco"
+        },
+        {
+         "id": "GR-F3-4",
+         "tipo": "celda",
+         "fill": "blanco"
+        },
+        {
+         "id": "GR-F3-5",
+         "tipo": "celda",
+         "fill": "blanco"
+        },
+        {
+         "id": "GR-F3-6",
+         "tipo": "celda",
+         "fill": "blanco"
+        },
+        {
+         "id": "GR-F3-7",
+         "tipo": "celda",
+         "fill": "blanco"
+        },
+        {
+         "id": "GR-F3-8",
+         "tipo": "celda",
+         "fill": "blanco"
+        },
+        {
+         "id": "GR-F3-9",
+         "tipo": "celda",
+         "fill": "blanco"
+        }
+       ]
+      },
+      {
+       "id": "GR-F4",
+       "tipo": "grupo",
+       "disp": "fila",
+       "gap": 6,
+       "igualar": true,
+       "alto": 70,
+       "hijos": [
+        {
+         "id": "GR-F4-0",
+         "tipo": "filamarco",
+         "fill": "barra",
+         "ancho": 420,
+         "texto": [
+          "BMAD Method"
+         ]
+        },
+        {
+         "id": "GR-F4-1",
+         "tipo": "celda",
+         "fill": "barra"
+        },
+        {
+         "id": "GR-F4-2",
+         "tipo": "celda",
+         "fill": "barra"
+        },
+        {
+         "id": "GR-F4-3",
+         "tipo": "celda",
+         "fill": "barra"
+        },
+        {
+         "id": "GR-F4-4",
+         "tipo": "celda",
+         "fill": "barra"
+        },
+        {
+         "id": "GR-F4-5",
+         "tipo": "celda",
+         "fill": "barra"
+        },
+        {
+         "id": "GR-F4-6",
+         "tipo": "celda",
+         "fill": "barra"
+        },
+        {
+         "id": "GR-F4-7",
+         "tipo": "celda",
+         "fill": "barra"
+        },
+        {
+         "id": "GR-F4-8",
+         "tipo": "celda",
+         "fill": "barra"
+        },
+        {
+         "id": "GR-F4-9",
+         "tipo": "celda",
+         "fill": "barra"
+        }
+       ]
+      },
+      {
+       "id": "GR-F5",
+       "tipo": "grupo",
+       "disp": "fila",
+       "gap": 6,
+       "igualar": true,
+       "alto": 70,
+       "hijos": [
+        {
+         "id": "GR-F5-0",
+         "tipo": "filamarco",
+         "fill": "barra",
+         "ancho": 420,
+         "texto": [
+          "Agent OS"
+         ]
+        },
+        {
+         "id": "GR-F5-1",
+         "tipo": "celda",
+         "fill": "barra"
+        },
+        {
+         "id": "GR-F5-2",
+         "tipo": "celda",
+         "fill": "barra"
+        },
+        {
+         "id": "GR-F5-3",
+         "tipo": "celda",
+         "fill": "barra"
+        },
+        {
+         "id": "GR-F5-4",
+         "tipo": "celda",
+         "fill": "barra"
+        },
+        {
+         "id": "GR-F5-5",
+         "tipo": "celda",
+         "fill": "barra"
+        },
+        {
+         "id": "GR-F5-6",
+         "tipo": "celda",
+         "fill": "barra"
+        },
+        {
+         "id": "GR-F5-7",
+         "tipo": "celda",
+         "fill": "barra"
+        },
+        {
+         "id": "GR-F5-8",
+         "tipo": "celda",
+         "fill": "barra"
+        },
+        {
+         "id": "GR-F5-9",
+         "tipo": "celda",
+         "fill": "barra"
+        }
+       ]
+      },
+      {
+       "id": "GR-F6",
+       "tipo": "grupo",
+       "disp": "fila",
+       "gap": 6,
+       "igualar": true,
+       "alto": 70,
+       "hijos": [
+        {
+         "id": "GR-F6-0",
+         "tipo": "filamarco",
+         "fill": "barra",
+         "ancho": 420,
+         "texto": [
+          "Agent Skills"
+         ]
+        },
+        {
+         "id": "GR-F6-1",
+         "tipo": "celda",
+         "fill": "barra"
+        },
+        {
+         "id": "GR-F6-2",
+         "tipo": "celda",
+         "fill": "barra"
+        },
+        {
+         "id": "GR-F6-3",
+         "tipo": "celda",
+         "fill": "barra"
+        },
+        {
+         "id": "GR-F6-4",
+         "tipo": "celda",
+         "fill": "barra"
+        },
+        {
+         "id": "GR-F6-5",
+         "tipo": "celda",
+         "fill": "barra"
+        },
+        {
+         "id": "GR-F6-6",
+         "tipo": "celda",
+         "fill": "barra"
+        },
+        {
+         "id": "GR-F6-7",
+         "tipo": "celda",
+         "fill": "barra"
+        },
+        {
+         "id": "GR-F6-8",
+         "tipo": "celda",
+         "fill": "barra"
+        },
+        {
+         "id": "GR-F6-9",
+         "tipo": "celda",
+         "fill": "barra"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "GR-NOTA",
+     "tipo": "texto",
+     "txt": {
+      "fam": "cond",
+      "color": "secundario"
+     },
+     "texto": [
+      "Filas blancas: construir · grises: organizar · celdas por completar en el cap. 6 · sin columna para modelo y contexto, subagente ni MCP"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Z5",
+   "tipo": "grupo",
+   "rect": [
+    120,
+    3260,
+    3300,
+    3388
+   ],
+   "disp": "fila",
+   "gap": 40,
+   "igualar": true,
+   "hijos": [
+    {
+     "id": "SAL-5",
+     "tipo": "salida",
+     "texto": [
+      "→ Guía 5: memoria, skills y subagentes en SDD"
+     ]
+    },
+    {
+     "id": "SAL-6",
+     "tipo": "salida",
+     "texto": [
+      "→ Guía 6: la IA dentro de la aplicación"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R1",
+   "tipo": "zona",
+   "rect": [
+    3340,
+    510,
+    4841,
+    2730
+   ],
+   "pad": 18,
+   "gap": 8,
+   "hijos": [
+    {
+     "id": "R1-CAB",
+     "tipo": "grupo",
+     "gap": 4,
+     "hijos": [
+      {
+       "id": "R1-TIT",
+       "tipo": "texto",
+       "texto": [
+        {
+         "t": "El recorrido: diez preguntas",
+         "n": "T1",
+         "peso": "b"
+        }
+       ]
+      },
+      {
+       "id": "R1-SUB",
+       "tipo": "texto",
+       "txt": {
+        "fam": "cond"
+       },
+       "texto": [
+        "Cada respuesta deja un artefacto, que lleva a la pregunta siguiente"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "RC-1",
+     "tipo": "capitulo",
+     "texto": [
+      "Cap. 1 · Modelo, contexto y herramienta"
+     ]
+    },
+    {
+     "id": "Q1",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "igualar": false,
+     "centrar": true,
+     "alto": 160,
+     "hijos": [
+      {
+       "id": "Q1-N",
+       "tipo": "num",
+       "ancho": 82,
+       "alto": 82,
+       "texto": [
+        "1"
+       ]
+      },
+      {
+       "id": "Q1-P",
+       "tipo": "pregunta",
+       "texto": [
+        "¿Qué texto tiene delante el modelo?"
+       ]
+      },
+      {
+       "id": "Q1-A",
+       "tipo": "pastilla",
+       "ancho": 520,
+       "texto": [
+        "Lista del contexto"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "Q2",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "igualar": false,
+     "centrar": true,
+     "alto": 160,
+     "hijos": [
+      {
+       "id": "Q2-N",
+       "tipo": "num",
+       "ancho": 82,
+       "alto": 82,
+       "texto": [
+        "2"
+       ]
+      },
+      {
+       "id": "Q2-P",
+       "tipo": "pregunta",
+       "texto": [
+        "¿Cómo hace algo más que escribir?"
+       ]
+      },
+      {
+       "id": "Q2-A",
+       "tipo": "pastilla",
+       "ancho": 520,
+       "texto": [
+        "Firma de una herramienta"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "RC-3",
+     "tipo": "capitulo",
+     "texto": [
+      "Cap. 2 · Agente, subagente y orquestación"
+     ]
+    },
+    {
+     "id": "Q3",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "igualar": false,
+     "centrar": true,
+     "alto": 160,
+     "hijos": [
+      {
+       "id": "Q3-N",
+       "tipo": "num",
+       "ancho": 82,
+       "alto": 82,
+       "texto": [
+        "3"
+       ]
+      },
+      {
+       "id": "Q3-P",
+       "tipo": "pregunta",
+       "texto": [
+        "¿Quién decide el próximo paso?"
+       ]
+      },
+      {
+       "id": "Q3-A",
+       "tipo": "pastilla",
+       "ancho": 520,
+       "texto": [
+        "Decisión de escalón"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "Q4",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "igualar": false,
+     "centrar": true,
+     "alto": 160,
+     "hijos": [
+      {
+       "id": "Q4-N",
+       "tipo": "num",
+       "ancho": 82,
+       "alto": 82,
+       "texto": [
+        "4"
+       ]
+      },
+      {
+       "id": "Q4-P",
+       "tipo": "pregunta",
+       "texto": [
+        "¿Conviene que otro lo haga, con su contexto?"
+       ]
+      },
+      {
+       "id": "Q4-A",
+       "tipo": "pastilla",
+       "ancho": 520,
+       "texto": [
+        "Ficha de agente"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "Q5",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "igualar": false,
+     "centrar": true,
+     "alto": 160,
+     "hijos": [
+      {
+       "id": "Q5-N",
+       "tipo": "num",
+       "ancho": 82,
+       "alto": 82,
+       "texto": [
+        "5"
+       ]
+      },
+      {
+       "id": "Q5-P",
+       "tipo": "pregunta",
+       "texto": [
+        "¿Quién reparte y quién decide al final?"
+       ]
+      },
+      {
+       "id": "Q5-A",
+       "tipo": "pastilla",
+       "ancho": 520,
+       "texto": [
+        "Esquema de coordinación"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "RC-6",
+     "tipo": "capitulo",
+     "texto": [
+      "Cap. 3 · Skills y memoria"
+     ]
+    },
+    {
+     "id": "Q6",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "igualar": false,
+     "centrar": true,
+     "alto": 160,
+     "hijos": [
+      {
+       "id": "Q6-N",
+       "tipo": "num",
+       "ancho": 82,
+       "alto": 82,
+       "texto": [
+        "6"
+       ]
+      },
+      {
+       "id": "Q6-P",
+       "tipo": "pregunta",
+       "texto": [
+        "¿Cómo escribo una vez un procedimiento?"
+       ]
+      },
+      {
+       "id": "Q6-A",
+       "tipo": "pastilla",
+       "ancho": 520,
+       "texto": [
+        "`SKILL.md`"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "Q7",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "igualar": false,
+     "centrar": true,
+     "alto": 160,
+     "hijos": [
+      {
+       "id": "Q7-N",
+       "tipo": "num",
+       "ancho": 82,
+       "alto": 82,
+       "texto": [
+        "7"
+       ]
+      },
+      {
+       "id": "Q7-P",
+       "tipo": "pregunta",
+       "texto": [
+        "¿Qué recuerda entre sesiones?"
+       ]
+      },
+      {
+       "id": "Q7-A",
+       "tipo": "pastilla",
+       "ancho": 520,
+       "texto": [
+        "`CLAUDE.md`"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "Q8",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "igualar": false,
+     "centrar": true,
+     "alto": 160,
+     "hijos": [
+      {
+       "id": "Q8-N",
+       "tipo": "num",
+       "ancho": 82,
+       "alto": 82,
+       "texto": [
+        "8"
+       ]
+      },
+      {
+       "id": "Q8-P",
+       "tipo": "pregunta",
+       "texto": [
+        "¿Regla, memoria, skill, agente o MCP?"
+       ]
+      },
+      {
+       "id": "Q8-A",
+       "tipo": "pastilla",
+       "ancho": 520,
+       "texto": [
+        "Decisión de mecanismo"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "RC-9",
+     "tipo": "capitulo",
+     "texto": [
+      "Caps. 4 y 5 · construir u organizar"
+     ]
+    },
+    {
+     "id": "Q9",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "igualar": false,
+     "centrar": true,
+     "alto": 160,
+     "hijos": [
+      {
+       "id": "Q9-N",
+       "tipo": "num",
+       "ancho": 82,
+       "alto": 82,
+       "texto": [
+        "9"
+       ]
+      },
+      {
+       "id": "Q9-P",
+       "tipo": "pregunta",
+       "texto": [
+        "¿Vive en mi aplicación o trabaja sobre mi proyecto?"
+       ]
+      },
+      {
+       "id": "Q9-A",
+       "tipo": "pastilla",
+       "ancho": 520,
+       "texto": [
+        "Familia elegida"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "RC-10",
+     "tipo": "capitulo",
+     "texto": [
+      "Cap. 6 · El ejemplo común y el contraste"
+     ]
+    },
+    {
+     "id": "Q10",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "igualar": false,
+     "centrar": true,
+     "alto": 160,
+     "hijos": [
+      {
+       "id": "Q10-N",
+       "tipo": "num",
+       "ancho": 82,
+       "alto": 82,
+       "texto": [
+        "10"
+       ]
+      },
+      {
+       "id": "Q10-P",
+       "tipo": "pregunta",
+       "texto": [
+        "Mismo enunciado, ¿dónde pone cada pieza cada marco?"
+       ]
+      },
+      {
+       "id": "Q10-A",
+       "tipo": "pastilla",
+       "ancho": 520,
+       "texto": [
+        "`Comparacion.md`"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R2",
+   "tipo": "zona",
+   "rect": [
+    3340,
+    2750,
+    4841,
+    3160
+   ],
+   "pad": 16,
+   "gap": 6,
+   "txt": {
+    "fam": "cond"
+   },
+   "texto": [
+    "**Leyenda:** cartel verde = pregunta · placa negra del recorrido = artefacto que deja la respuesta · Cap. n = capítulo de la guía",
+    "**Siglas:** **IA** inteligencia artificial · **MCP** Model Context Protocol: el protocolo con que un agente usa las herramientas y los datos de un servidor · **SDK** kit de desarrollo · **MAF** Microsoft Agent Framework · **SDD** desarrollo guiado por especificaciones"
+   ]
+  },
+  {
+   "id": "ROTULO",
+   "tipo": "rotulo",
+   "rect": [
+    3340,
+    3180,
+    4841,
+    3388
+   ],
+   "pad": 14,
+   "texto": [
+    "LG-04 · borrador para la revisión de quien pidió · 2026-12-08 · A3 apaisado · generada desde `LG-04.def.json`"
+   ]
+  }
+ ],
+ "conexiones": [
+  {
+   "id": "C-BIF-I",
+   "de": "BIF",
+   "a": "RAMA-I",
+   "estilo": "flecha",
+   "puntos": [
+    [
+     "RAMA-I.cx",
+     "BIF.y1"
+    ],
+    [
+     "RAMA-I.cx",
+     "RAMA-I.y0"
+    ]
+   ]
+  },
+  {
+   "id": "C-BIF-D",
+   "de": "BIF",
+   "a": "RAMA-D",
+   "estilo": "flecha",
+   "puntos": [
+    [
+     "RAMA-D.cx",
+     "BIF.y1"
+    ],
+    [
+     "RAMA-D.cx",
+     "RAMA-D.y0"
+    ]
+   ]
+  },
+  {
+   "id": "C-BMAD",
+   "de": "REL-BMAD",
+   "a": "REL-SKI",
+   "estilo": "flecha",
+   "puntos": [
+    [
+     "REL-BMAD.x1",
+     "REL-BMAD.y1-28"
+    ],
+    [
+     "REL-SKI.x0",
+     "REL-BMAD.y1-28"
+    ]
+   ]
+  }
+ ],
+ "cadenas": [
+  {
+   "estilo": "eje",
+   "ids": [
+    "Q1-A",
+    "Q2-A",
+    "Q3-A",
+    "Q4-A",
+    "Q5-A",
+    "Q6-A",
+    "Q7-A",
+    "Q8-A",
+    "Q9-A",
+    "Q10-A"
+   ]
+  }
+ ]
+}

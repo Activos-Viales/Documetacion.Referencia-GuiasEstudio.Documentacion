@@ -1,0 +1,106 @@
+--- U-N4.1.md.antes
++++ U-N4.1.md
+@@ -1,13 +1,13 @@
+ <a id="u-n4-1"></a>
+ ## U-N4.1 Página Interactive Server
+ 
+-Marca PPS: esencial (`PC:L231`)
++Marca PPS: esencial (Plan de Trabajo de la PPS, §2.4, «Panel web»)<!-- etapa 6: PC:L231 -->
+ 
+-**Qué es.** El panel del caso es la pantalla donde la persona de carga da de alta un tramo y la de consulta lo mira, y el Plan de Trabajo de la PPS fija cómo se arma: «Blazor en modo Interactive Server: C# ejecutado en el servidor, conectado al navegador; apto para oficina, no funciona sin conexión» (`PC:L231`). Esta unidad enseña a declarar ese modo, qué ve la persona cuando se corta la conexión que lo sostiene y cómo se arma una página con piezas reutilizables, los componentes. Qué ve la persona en cada estado de una pantalla (cargando, vacía, con error) es de [U-N4.2](#u-n4-2), y los formularios que llaman al caso de uso, de [U-N4.3](#u-n4-3).
++**Qué es.** El panel del caso es la pantalla donde la persona de carga da de alta un tramo y la de consulta lo mira, y el Plan de Trabajo de la PPS fija cómo se arma: «Blazor en modo Interactive Server: C# ejecutado en el servidor, conectado al navegador; apto para oficina, no funciona sin conexión» (§2.4)<!-- etapa 6: PC:L231 -->. Esta unidad enseña a declarar ese modo, qué ve la persona cuando se corta la conexión que lo sostiene y cómo se arma una página con piezas reutilizables, los componentes. Qué ve la persona en cada estado de una pantalla (cargando, vacía, con error) es de [U-N4.2](#u-n4-2), y los formularios que llaman al caso de uso, de [U-N4.3](#u-n4-3).
+ 
+-**Para quién.** El practicante (perfiles A, B y C) que arma el panel web del caso, para el alta y la consulta del tramo (E1) y del bacheo (E2), en el cliente web (C2). Es la primera unidad del panel: todas las de N4 la piden.
++**Para quién.** El practicante (perfiles A, B y C) que arma el panel web del caso, para el alta y la consulta del tramo (E1) y del bacheo (E2), en el cliente web (C2). Los escenarios (E1 a E7) y los contextos (C1 a C5; C1 es el método, tradicional (B) o SDD (C)) son los del [marco de referencia](#mr-escenarios)<!-- etapa 6 --> ([contextos](#mr-contextos)<!-- etapa 6 -->). Es la primera unidad del panel: todas las de N4 la piden.
+ 
+-**Qué deja.** Crear una página con ruta que muestra tramos y los cambia con un botón, en modo Interactive Server, partirla en un componente que recibe el tramo por parámetro y avisa por evento, y explicar qué pasa cuando el circuito se corta. Se comprueba con el punto 4 de la definición de terminado del Plan, «revisada (…), integrada, y el sistema levanta desde cero» (`PA:L239`): EJ-N4.1 compila desde la imagen del SDK, pasan sus cuatro pruebas y `/tramos` llega con la marca del circuito (la fila de la unidad pide «DoD 4», `ART:L842`). Criterio de esta guía, sobre la regla general del temario, que suma a cada unidad «una prueba de identificación» (`ART:L234`): dada la pregunta de [T-N4.1.1](#t-n4-1-1), nombrar el modo y su vecino, WebAssembly.
++**Qué deja.** Crear una página con ruta que muestra tramos y los cambia con un botón, en modo Interactive Server, partirla en un componente que recibe el tramo por parámetro y avisa por evento, y explicar qué pasa cuando el circuito se corta. Se comprueba con el punto 4 de la definición de terminado del Plan, «revisada (…), integrada, y el sistema levanta desde cero» (Anexo B)<!-- etapa 6: PA:L239 -->: EJ-N4.1 compila desde la imagen del SDK, pasan sus cuatro pruebas y `/tramos` llega con la marca del circuito (la fila de la unidad en el temario pide «DoD 4»<!-- etapa 6: ART:L842 -->). Criterio de esta guía, sobre la regla general del temario, que suma a cada unidad «una prueba de identificación»<!-- etapa 6: ART:L234 -->: dada la pregunta de [T-N4.1.1](#t-n4-1-1), nombrar el modo y su vecino, WebAssembly.
+ 
+ **Qué hay que saber antes.**
+ - [U-N1.0](#u-n1-0)<!-- etapa 6 --> (guía 1, «El C# que el proyecto exige»): clase, método, propiedad, `record`, lista.
+@@ -43,7 +43,7 @@
+ Resuelve tener una pantalla que reacciona a la persona escribiendo sólo C#, sin JavaScript propio. Microsoft define el modo como «Interactive server-side rendering (interactive SSR) using Blazor Server», con lugar de render «Server» e interactivo (`MS-RM`, tabla de «Render modes»). El modo de render es lo que decide, para cada componente, «the hosting model that it uses, where it's rendered, and whether or not it's interactive» (`MS-RM`). **Qué no es:**
+ - **WebAssembly** (Interactive WebAssembly): «Client-side rendering (CSR) using Blazor WebAssembly», con lugar de render «Client» (`MS-RM`). Ahí el C# baja al navegador y corre allí; en Interactive Server no baja nunca.
+ - **El render estático** (Static Server), que es el que toma una página sin modo: «The default render mode is Static» (`MS-RM`, «Render mode propagation»). El servidor la pinta una vez y no hay conexión: «The button isn't interactive and doesn't call the `UpdateMessage` method when selected» (`MS-RM`, «Static server-side rendering»). En EJ-N4.1, la página sin `@rendermode` llega con los mismos tramos y sin la marca que abre el circuito (parte 4, falla 1).
+-- **Algo que funcione sin conexión:** el Plan lo dice del panel, «no funciona sin conexión» (`PC:L231`); la carga sin señal es de la guía 7 ([U-N13.1](#u-n13-1)<!-- etapa 6 -->).
++- **Algo que funcione sin conexión:** el Plan lo dice del panel, «no funciona sin conexión» (§2.4)<!-- etapa 6: PC:L231 -->; la carga sin señal es de la guía 7 ([U-N13.1](#u-n13-1)<!-- etapa 6 -->).
+ 
+ **¿Qué lleva el clic de la persona hasta el C# que corre en el servidor, y dónde queda lo que la página tiene en memoria mientras tanto?**
+ 
+@@ -90,10 +90,10 @@
+ | E2 | La página del bacheo usa el mismo modo, declarado una vez en `App.razor` (EJ-N4.2) | Ninguno |
+ | E3 | No aplica: la geometría se corrige desde QGIS, contra la base, sin el panel | — |
+ | E4 | El panel se levanta desde cero en otra computadora con la imagen del SDK, como en la parte 4. Con un solo servidor, el circuito siempre vuelve al mismo; con más de uno, hace falta afinidad de sesión (`MS-SR`, «Use session affinity»), que el compromiso no usa | C3: compromiso, un solo contenedor del panel |
+-| E5 | Es el motivo de otro cliente: el panel «no funciona sin conexión» (`PC:L231`), y la captura sin señal es de la guía 7 ([U-N13.1](#u-n13-1)<!-- etapa 6 -->) | C2: captura MAUI sin conexión |
++| E5 | Es el motivo de otro cliente: el panel «no funciona sin conexión» (Plan, §2.4)<!-- etapa 6: PC:L231 -->, y la captura sin señal es de la guía 7 ([U-N13.1](#u-n13-1)<!-- etapa 6 -->) | C2: captura MAUI sin conexión |
+ | E6, E7 | No aplica: la revisión en oficina y el paso del problema a la lista no deciden dónde corre la pantalla | — |
+ 
+-En C1 la página es la misma con B y con C. Con C, criterio de esta guía: la especificación del flujo ([U-N4.2](#u-n4-2)) responde la pregunta de `DOC-UX:L389`, «En Blazor Server, ¿está definido qué ve el usuario y qué conserva ante una caída del circuito?», y el agente no escribe el aviso sin esa respuesta.
++En C1 la página es la misma con B y con C. Con C, criterio de esta guía: la especificación del flujo ([U-N4.2](#u-n4-2)) responde la pregunta de la guía de UX de Lab-Documentos, «En Blazor Server, ¿está definido qué ve el usuario y qué conserva ante una caída del circuito?»<!-- etapa 6: DOC-UX:L389 -->, y el agente no escribe el aviso sin esa respuesta.
+ 
+ #### 4. Ejemplos concretos
+ 
+@@ -473,13 +473,13 @@
+ }
+ ```
+ 
+-El id `components-reconnect-modal`, el evento, los estados, `Blazor.reconnect()` y la recarga ante `rejected` son los de `MS-SR`; el id `components-seconds-to-next-attempt` también: «displays the number of seconds to the next reconnection attempt» (`MS-SR`). `Blazor.resumeCircuit()` y los dos botones salen del `ReconnectModal.razor.js` que genera la plantilla del SDK 10.0.403 (la copia está en EJ-N4.1, `Components/Layout/`); `MS-SR` remite a la pausa de circuitos sin que aquí se haya abierto esa página (SIN VERIFICAR fuera de la plantilla).
++El id `components-reconnect-modal`, el evento, los estados, `Blazor.reconnect()` y la recarga ante `rejected` son los de `MS-SR`; el id `components-seconds-to-next-attempt` también: «displays the number of seconds to the next reconnection attempt» (`MS-SR`). `Blazor.resumeCircuit()` y los dos botones salen del `ReconnectModal.razor.js` que genera la plantilla del SDK (la copia está en EJ-N4.1, `Components/Layout/`); `MS-SR` remite a la pausa de circuitos sin que aquí se haya abierto esa página (SIN VERIFICAR fuera de la plantilla).
+ 
+ Dos avisos sobre este código. El texto del primer estado dice sólo que se perdió la conexión y que se está reconectando: no promete que lo escrito siga ahí, porque eso es de la aplicación, no del framework, y sólo vale si la conexión vuelve al mismo circuito (`MS-SR`: si no, «user state is often lost»). La corrida en el navegador lo muestra, más abajo. Y el comentario del `.razor` dice para qué está la región activa; que un lector de pantalla la anuncie, sobre todo cuando el aviso pasa de oculto (`display: none`) a visible, no se midió y depende del lector (SIN VERIFICAR).
+ 
+ Cuatro términos que aparecen en la corrida. **`@Assets[…]`** le pide al panel la dirección con que se sirve un archivo del proyecto; Microsoft: el `Assets` «resolves the fingerprinted URL for a given asset» (`MS-SF`, «Deliver assets with Map Static Assets routing endpoint conventions»). La **huella** (*fingerprint*, en `MS-SF`) es ese pedazo que el panel agrega al nombre del archivo, `an811hf2px` en la corrida. El **mapa de importación** es un `<script type="importmap">` en la página que traduce el nombre sin huella al nombre con huella para los módulos JS (`MS-SF`, «`ImportMap` component»). El **CSS aislado** es el archivo `.razor.css` al lado del componente: «The styles defined in `Example.razor.css` are only applied to the rendered output of the `Example` component», y para eso Blazor agrega a cada elemento del componente un atributo con la forma `b-{STRING}` (`MS-CSS`, «Enable CSS isolation» y «CSS isolation bundling»); en la corrida es `b-9jpax13lzq`. `data-nosnippet`, que el ejemplo trae del modal de la plantilla, le pide a Google que no muestre ese texto en sus resultados: «You can also prevent certain parts of the page from being shown in a snippet by using the data-nosnippet attribute» (Google Search Central, *Control your snippets in search results*). Los cuatro primeros van al glosario común.
+ 
+-Lo que dio la corrida (`SALIDA.md`, pasos 4 a 6): el aviso viaja en el HTML desde el primer pintado, oculto; el módulo responde 200 y figura en el mapa de importación con su nombre con huella (`AvisoDeReconexion.an811hf2px.razor.js`); ningún C# lo usa. El contrato también está en el `blazor.web.js` que sirve el SDK 10.0.403 (200.645 bytes, HTTP 200): la búsqueda del paso 5 encuentra `components-reconnect-modal`, `components-reconnect-state-changed` y `components-seconds-to-next-attempt` una vez cada uno, y los seis estados entre comillas, más uno que `MS-SR` no nombra como estado del evento, `"resume-failed"`:
++Lo que dio la corrida (`SALIDA.md`, pasos 4 a 6): el aviso viaja en el HTML desde el primer pintado, oculto; el módulo responde 200 y figura en el mapa de importación con su nombre con huella (`AvisoDeReconexion.an811hf2px.razor.js`); ningún C# lo usa. El contrato también está en el `blazor.web.js` que sirve el SDK (200.645 bytes, HTTP 200): la búsqueda del paso 5 encuentra `components-reconnect-modal`, `components-reconnect-state-changed` y `components-seconds-to-next-attempt` una vez cada uno, y los seis estados entre comillas, más uno que `MS-SR` no nombra como estado del evento, `"resume-failed"`:
+ 
+ ```text
+ $ grep -oE '"(show|hide|retrying|failed|rejected|paused|resume-failed)"' /tmp/blazor.web.js | sort | uniq -c
+@@ -518,9 +518,13 @@
+ #### 5. Preguntas guía
+ 
+ - Te pasan una página que se ve bien pero cuyos botones no hacen nada, sin ningún error: ¿qué buscás en el HTML que manda el servidor y qué línea mirás primero en la página y en `App.razor`?
++  *Pista:* [T-N4.1.1, parte 4](#t-n4-1-1): la marca que deja el servidor y la falla provocada 1 de EJ-N4.1; para `App.razor`, la falla 1 de EJ-N4.2.
+ - Una página interactiva da 500 y la de inicio da 200: ¿cómo sabés por el mensaje cuál de las dos mitades de `Program.cs` falta?
++  *Pista:* [T-N4.1.1, parte 4](#t-n4-1-1): la falla 2 de EJ-N4.1, la falla 3 de EJ-N4.2 y el párrafo que compara sus dos mensajes.
+ - ¿Dónde se declara el modo para toda la aplicación, y por qué no en `App`?
+-- ¿Qué conserva la pantalla si el circuito se repone, y qué ve la persona si el servidor se reinició mientras tanto (`DOC-UX:L389`)?
++  *Pista:* [T-N4.1.1, parte 2](#t-n4-1-1), la tercera pregunta y su «qué no es».
++- ¿Qué conserva la pantalla si el circuito se repone, y qué ve la persona si el servidor se reinició mientras tanto?<!-- etapa 6: DOC-UX:L389 -->
++  *Pista:* [T-N4.1.1, parte 2](#t-n4-1-1), la cuarta pregunta, y la corrida de EJ-N4.4 en un navegador, al final de la parte 4.
+ - ¿Cuándo no aplica? Cuando la pantalla tiene que andar sin red, como la captura en el camino (E5, guía 7), o cuando una página sólo muestra datos y no reacciona a nada: entonces alcanza el render estático, sin circuito que mantener.
+ 
+ #### 6. Criterios de calidad
+@@ -613,8 +617,8 @@
+ 
+ **Respuesta: el componente Razor, un archivo `.razor` con HTML y C# que se usa como una etiqueta dentro de otro, `<FilaDeTramo Tramo="…" AlQuitar="…" />`.**
+ 
+-Resuelve escribir una vez lo que se repite y mantener la decisión en un solo lugar. El dato entra por una propiedad marcada `[Parameter]`, que pone quien usa el componente; el aviso sale por un `EventCallback<T>`, un parámetro que el que contiene al componente llena con su propio método, y que el componente invoca con `InvokeAsync`. En EJ-N4.1, `FilaDeTramo` recibe un `TramoResponse` y, cuando la persona aprieta «Quitar», avisa el `Id` del tramo; la página es la que quita (parte 4). El binding, el tercer elemento del tema (`ART:L857`), se nombra aquí y se enseña con los formularios: `@bind` ata un campo de entrada a un campo del componente, una variable de C# declarada en su `@code`, y lleva lo que escribe la persona a esa variable (`MS-RM`: «the value bound to the `<input>` element»); se ve en [U-N4.3](#u-n4-3). **Qué no es:**
+-- **La página.** La página también es un componente, pero con `@page` y una ruta propia; sin `@page` no hay ruta, y el componente sólo existe dentro de otro (`ART` §5.1.5, T-N4.1.2). `FilaDeTramo` no tiene `@page`: no hay ninguna dirección que la abra sola.
++Resuelve escribir una vez lo que se repite y mantener la decisión en un solo lugar. El dato entra por una propiedad marcada `[Parameter]`, que pone quien usa el componente; el aviso sale por un `EventCallback<T>`, un parámetro que el que contiene al componente llena con su propio método, y que el componente invoca con `InvokeAsync`. En EJ-N4.1, `FilaDeTramo` recibe un `TramoResponse` y, cuando la persona aprieta «Quitar», avisa el `Id` del tramo; la página es la que quita (parte 4). El binding, el tercer elemento que el temario le da al tema<!-- etapa 6: ART:L857 -->, se nombra aquí y se enseña con los formularios: `@bind` ata un campo de entrada a un campo del componente, una variable de C# declarada en su `@code`, y lleva lo que escribe la persona a esa variable (`MS-RM`: «the value bound to the `<input>` element»); se ve en [U-N4.3](#u-n4-3). **Qué no es:**
++- **La página.** La página también es un componente, pero con `@page` y una ruta propia; sin `@page` no hay ruta, y el componente sólo existe dentro de otro (lo dice el temario<!-- etapa 6: ART §5.1.5, T-N4.1.2 -->). `FilaDeTramo` no tiene `@page`: no hay ninguna dirección que la abra sola.
+ - **Un componente que decide.** Si la fila quitara el tramo del almacén, cada lugar que la use quitaría igual, aunque no deba. La fila avisa; decide quien la contiene.
+ 
+ **¿Qué modo toma una pieza que no declara ninguno, puesta dentro de una página?**
+@@ -690,8 +694,11 @@
+ #### 5. Preguntas guía
+ 
+ - En la fila de un bacheo, ¿qué dato entra por parámetro y qué evento sale? ¿Quién decide qué pasa con ese evento?
++  *Pista:* [T-N4.1.2, parte 2](#t-n4-1-2), la primera pregunta y su «qué no es»; la fila del tramo de la parte 4 es el modelo.
+ - Te pasan un componente que llama al almacén para quitar el tramo: ¿qué problema le ves si lo usan dos páginas distintas, y cómo lo cambiás?
++  *Pista:* [T-N4.1.2, parte 2](#t-n4-1-2), «Un componente que decide», y la primera fila de la parte 6.
+ - ¿Qué layout envuelve a la página de los tramos, y en qué archivo se declara su ruta?
++  *Pista:* [T-N4.1.2, parte 2](#t-n4-1-2), el término «Layout»; la ruta, en la página de EJ-N4.1 ([T-N4.1.1, parte 4](#t-n4-1-1)).
+ - ¿Cuándo no aplica? Cuando la pieza aparece una sola vez y no tiene nada que avisar: separarla en un componente agrega un archivo y un parámetro sin quitar ninguna repetición.
+ 
+ #### 6. Criterios de calidad
+@@ -747,7 +754,7 @@
+ - [ ] Una prueba de bUnit pinta el componente solo, con su parámetro, y comprueba el aviso.
+ 
+ **Fuentes.**
+-- Microsoft Learn, *ASP.NET Core Blazor render modes* (`MS-RM`), https://learn.microsoft.com/en-us/aspnet/core/blazor/components/render-modes?view=aspnetcore-10.0 (actualizada el 2026-12-02; consultada el 2026-12-09): «Render mode propagation», «Render mode inheritance», «Apply a render mode to a component definition».
++- `MS-RM` (cita completa en [T-N4.1.1](#t-n4-1-1), «Fuentes»): «Render mode propagation», «Render mode inheritance», «Apply a render mode to a component definition».
+ - react.dev, *Responding to Events*, https://react.dev/learn/responding-to-events (consultada el 2026-12-09).
+ - bUnit 2.15.2, https://www.nuget.org/packages/bunit (consultada el 2026-12-08); NUnit 4.3.2, https://www.nuget.org/packages/NUnit/4.3.2 (publicada el 2024-12-28; consultada el 2026-12-09), la versión que fija `Directory.Packages.props` del repositorio de guías.
+-- `Ejemplos/01-Clean/EJ-N4.1-Pagina-Interactive-Server/SALIDA.md` del repositorio de guías (corrida del 2026-12-09, `mcr.microsoft.com/dotnet/sdk:10.0.403`).
++- `SALIDA.md` de EJ-N4.1 (ver [T-N4.1.1](#t-n4-1-1), «Fuentes»).

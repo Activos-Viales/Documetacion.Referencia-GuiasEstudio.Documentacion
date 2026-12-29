@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><pattern id="rayas" patternUnits="userSpaceOnUse" width="20" height="20" patternTransform="rotate(45)"><rect width="20" height="20" fill="#FFFFFF"/><rect width="9" height="20" fill="#E3A33B"/></pattern></defs>
+<rect x="0" y="0" width="1920" height="1080" fill="#FAF8F3"/>
+<path d="M80 346 H156 V384.5 Q156 405.5 118 416 Q80 405.5 80 384.5 Z" fill="#1F2328"/>
+<path d="M80 422 H156 V460.5 Q156 481.5 118 492 Q80 481.5 80 460.5 Z" fill="#1F2328"/>
+<path d="M80 498 H156 V536.5 Q156 557.5 118 568 Q80 557.5 80 536.5 Z" fill="#1F2328"/>
+<path d="M80 574 H156 V612.5 Q156 633.5 118 644 Q80 633.5 80 612.5 Z" fill="#1F2328"/>
+<path d="M80 650 H156 V688.5 Q156 709.5 118 720 Q80 709.5 80 688.5 Z" fill="#1F2328"/>
+<path d="M80 726 H156 V764.5 Q156 785.5 118 796 Q80 785.5 80 764.5 Z" fill="#1F2328"/>
+<path d="M80 802 H156 V840.5 Q156 861.5 118 872 Q80 861.5 80 840.5 Z" fill="#1F2328"/>
+<rect x="1230" y="210" width="610" height="300" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4" stroke-dasharray="4 10"/>
+<rect x="1230" y="562" width="76" height="76" rx="4" fill="url(#rayas)" stroke="#1F2328" stroke-width="3" stroke-dasharray="12 8"/>
+<text x="80" y="152" font-family="DejaVu Sans" font-size="72" fill="#1F2328" font-weight="bold">Lo que fija el código y lo que se mide</text>
+<text x="80" y="988" font-family="DejaVu Sans" font-size="40" fill="#5A6170">LG-06E · hoja 6 de 6 · 2026-12-15 · datos ILUSTRATIVOS</text>
+<text x="80" y="254" font-family="DejaVu Sans" font-size="44" fill="#1F2328" font-weight="bold">Lo que fija el código</text>
+<text x="80" y="314" font-family="DejaVu Sans" font-size="44" fill="#1F2328">se prueban sin modelo</text>
+<text x="118" y="389" font-family="DejaVu Sans" font-size="40" fill="#FFFFFF" font-weight="bold" text-anchor="middle">R1</text>
+<text x="180" y="394" font-family="DejaVu Sans" font-size="44" fill="#1F2328">el mismo modelo indexa y consulta</text>
+<text x="118" y="465" font-family="DejaVu Sans" font-size="40" fill="#FFFFFF" font-weight="bold" text-anchor="middle">R2</text>
+<text x="180" y="470" font-family="DejaVu Sans" font-size="44" fill="#1F2328">cambiar de modelo obliga a reindexar</text>
+<text x="118" y="541" font-family="DejaVu Sans" font-size="40" fill="#FFFFFF" font-weight="bold" text-anchor="middle">R3</text>
+<text x="180" y="546" font-family="DejaVu Sans" font-size="44" fill="#1F2328">la dimensión se comprueba al arrancar</text>
+<text x="118" y="617" font-family="DejaVu Sans" font-size="40" fill="#FFFFFF" font-weight="bold" text-anchor="middle">R4</text>
+<text x="180" y="622" font-family="DejaVu Sans" font-size="44" fill="#1F2328">el permiso va antes de puntuar</text>
+<text x="118" y="693" font-family="DejaVu Sans" font-size="40" fill="#FFFFFF" font-weight="bold" text-anchor="middle">R5</text>
+<text x="180" y="698" font-family="DejaVu Sans" font-size="44" fill="#1F2328">sin evidencia, vacío</text>
+<text x="118" y="769" font-family="DejaVu Sans" font-size="40" fill="#FFFFFF" font-weight="bold" text-anchor="middle">R6</text>
+<text x="180" y="774" font-family="DejaVu Sans" font-size="44" fill="#1F2328">sin modelo de embeddings, sólo términos</text>
+<text x="118" y="845" font-family="DejaVu Sans" font-size="40" fill="#FFFFFF" font-weight="bold" text-anchor="middle">R7</text>
+<text x="180" y="850" font-family="DejaVu Sans" font-size="44" fill="#1F2328">la cita se valida en código, y «No sé» es</text>
+<text x="180" y="907.2" font-family="DejaVu Sans" font-size="44" fill="#1F2328">un camino previsto</text>
+<text x="1260" y="276" font-family="DejaVu Sans" font-size="44" fill="#1F2328" font-weight="bold">Lo que se mide</text>
+<text x="1260" y="348" font-family="DejaVu Sans" font-size="44" fill="#1F2328">tasa de acierto en k</text>
+<text x="1260" y="416" font-family="DejaVu Sans" font-size="44" fill="#1F2328">rango recíproco medio</text>
+<text x="1260" y="473.2" font-family="DejaVu Sans" font-size="44" fill="#1F2328">(MRR)</text>
+<text x="1330" y="604" font-family="DejaVu Sans" font-size="44" fill="#1F2328" font-weight="bold">SIN VERIFICAR</text>
+<text x="1330" y="664" font-family="DejaVu Sans" font-size="44" fill="#1F2328">los proveedores con</text>
+<text x="1330" y="721.2" font-family="DejaVu Sans" font-size="44" fill="#1F2328">clave (Voyage AI)</text>
+</svg>

@@ -1,0 +1,33 @@
+{
+ "huecos": [],
+ "excepcion_guia7_parte2": [],
+ "sobrantes": [],
+ "solapamientos": [],
+ "k_sin_seccion": [],
+ "preguntas_abiertas": [
+  {
+   "id": "P-1",
+   "estado": "Elevada: L-4"
+  },
+  {
+   "id": "P-12",
+   "estado": "SIN VERIFICAR; se verifica en la construcción"
+  },
+  {
+   "id": "P-13",
+   "estado": "Motor elevado (L-3); digest opcional"
+  },
+  {
+   "id": "P-15",
+   "estado": "Respondidas por quien pidió: L-1 y L-2 (§10)"
+  },
+  {
+   "id": "P-16",
+   "estado": "K18 al dictamen como observación; K22: el stack no se da por decidido"
+  }
+ ],
+ "ej_traces_sin_mencion_en_art": [],
+ "control": "V6",
+ "veredicto": "VERDE",
+ "resumen": "mapa 465 ids en 11 guías; huecos 0 (más 0 de la guía 7 parte 2, excepción por id: despacho 1163 §1 y D7); sobrantes 0; solapamientos 0; K de §4.6: 11 filas, 0 remisiones sin sección; preguntas abiertas 5; EJ de traces sin mención en ART 0 (observación)"
+}

@@ -1,0 +1,11 @@
+--- a/04-Agentes/U-N11.1.md
++++ b/04-Agentes/U-N11.1.md
+@@ -167,6 +167,8 @@
+   Pista: parte 2, la tabla de cuándo entra cada cosa.
+ - Un compañero te pasa su lista del contexto con una fila «todo el proyecto». ¿Qué le pedís que corrija?
+   Pista: parte 6, el segundo par, y la parte 7.
++- En la tarea 2, ¿de dónde sacó el modelo el código del tramo, y qué lo prueba en el registro?
++  Pista: parte 4, «Del mismo tramo», y la fila «Mensajes».
+ - ¿Cuándo no aplica? Cuando no hay modelo: si una función común resuelve la tarea, no hay contexto que armar. Es el escalón −1, «función sin modelo», de la escalera de agencia de la guía de la capa de IA de Lab-Documentos (en adelante, `AIL`; §4.2, L812), que se retoma en [T-N11.2.1](#t-n11-2-1).
+ 
+ #### 6. Criterios de calidad

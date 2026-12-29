@@ -1,0 +1,111 @@
+--- a/U-N3.2.md
++++ b/U-N3.2.md
+@@ -1,13 +1,13 @@
+ <a id="u-n3-2"></a>
+ ## U-N3.2 El contrato: OpenAPI
+ 
+-Marca PPS: esencial (`PC:L232`) · [T-N3.2.4](#t-n3-2-4), sin fuente en el Plan
++Marca PPS: esencial<!-- etapa 6: PC:L232 --> · [T-N3.2.4](#t-n3-2-4), sin fuente en el Plan
+ 
+ **Qué es.** Al terminar [U-N3.1](#u-n3-1), la API del tramo ya responde, pero quien la quiere usar (el panel, una prueba, la app de la guía 7 o el compañero que escribe el cliente) tiene que leer el controlador para saber qué direcciones hay, qué mandar y qué le pueden contestar. Esta unidad hace que la API publique esa información en un documento que un programa y una persona pueden leer: el documento OpenAPI. También declara en él qué operaciones piden credencial, lo compara con un contrato escrito antes del código y deja probar la API desde una página, Scalar. Quién emite la credencial se trata en [U-N3.3](#u-n3-3), y qué nivel puede hacer cada operación, en [U-N3.4](#u-n3-4).
+ 
+-**Para quién.** El practicante que expone la porción del tramo (E1) y después la del bacheo (E2). Con el desarrollo tradicional (B) o con SDD (C), porque el contrato es el mismo y cambia sólo qué nace primero (C1). Lo usan también quien prueba la API ([U-N5.3](#u-n5-3)<!-- etapa 6 -->, guía 2) y quien verifica el código contra la spec ([U-N8.4](#u-n8-4)<!-- etapa 6 -->, guía 5).
++**Para quién.** El practicante que expone la porción del tramo (E1) y después la del bacheo (E2). Con el desarrollo tradicional (B) o con SDD (C), porque el contrato es el mismo y cambia sólo qué nace primero (C1). Lo usan también quien prueba la API ([U-N5.3](#u-n5-3)<!-- etapa 6 -->, guía 2) y quien verifica el código contra la spec ([U-N8.4](#u-n8-4)<!-- etapa 6 -->, guía 5). E1 a E7 son los escenarios del caso; C1 a C5, los contextos que cambian la respuesta, e I0 a I7, los incrementos en que se construye; los define el marco de referencia ([escenarios](#mr-escenarios)<!-- etapa 6 -->, [contextos](#mr-contextos)<!-- etapa 6 --> e [incrementos](#mr-incrementos)<!-- etapa 6 -->).
+ 
+-**Qué deja.** Publicar el documento OpenAPI de la API del tramo, con cada operación, sus códigos y su seguridad; compararlo con el contrato escrito primero; y probar que lo que declara de la seguridad es lo que la API exige. Se comprueba con el punto 3 de la definición de terminado del Plan de Trabajo de la PPS, «expuesta en la API y, si escribe, integración contra PostGIS antes de construir la pantalla» (`PA:L239`), y con lo que pide la ficha de la unidad: «el documento lista cada operación» (`ART` §5.1.4) con sus códigos, y una prueba verifica que existe; aquí, con las pruebas del contrato de EJ-N3.6 en verde y respondiendo la pregunta identificadora de [T-N3.2.1](#t-n3-2-1) y la de [T-N3.2.3](#t-n3-2-3).
++**Qué deja.** Publicar el documento OpenAPI de la API del tramo, con cada operación, sus códigos y su seguridad; compararlo con el contrato escrito primero; y probar que lo que declara de la seguridad es lo que la API exige. Se comprueba con el punto 3 de la definición de terminado del Plan de Trabajo de la PPS, «expuesta en la API y, si escribe, integración contra PostGIS antes de construir la pantalla»<!-- etapa 6: PA:L239 -->, y con lo que pide la ficha de la unidad: «el documento lista cada operación» (el temario de las guías, `ART` §5.1.4) con sus códigos, y una prueba verifica que existe; aquí, con las pruebas del contrato de EJ-N3.6 en verde y respondiendo la pregunta identificadora de [T-N3.2.1](#t-n3-2-1) y la de [T-N3.2.3](#t-n3-2-3).
+ 
+ **Qué hay que saber antes.**
+ - [U-N3.1](#u-n3-1) (guía 1, el controlador del tramo con su Request y su Response): el documento describe esa API, y nada más.
+@@ -21,7 +21,7 @@
+ - **Qué demuestra:** que quien llama puede saber qué operaciones hay, qué mandar, qué le responden y que cada una pide un token, sin leer el código; que el documento generado se puede comparar con el contrato escrito primero; y que lo que el documento declara de la seguridad es lo que la API exige.
+ - **Precondiciones:** la carpeta de EJ-N3.16 ([T-N3.1.5](#t-n3-1-5)), de la que es copia; el SDK de .NET 10 (`mcr.microsoft.com/dotnet/sdk:10.0.403`) y, para las pruebas con base, `postgis/postgis:18-3.7`. Los datos son los del conjunto de ejemplo del caso, ILUSTRATIVOS.
+ - **Qué suma a EJ-N3.16:** el contrato escrito primero (`contrato/tramos-v1.openapi.json`); `AddOpenApi` y `MapOpenApi`; Scalar; dos transformers que declaran el esquema Bearer y, en cada operación, el requisito y el 401; la autenticación con token y la política por omisión; los códigos de cada acción en el controlador; y las pruebas del contrato.
+-- **Paquetes:** `Microsoft.AspNetCore.OpenApi` 10.0.16, `Microsoft.AspNetCore.Authentication.JwtBearer` 10.0.16 y `Scalar.AspNetCore` 3.4.4, las estables vigentes de nuget.org (los dos de Microsoft, en la línea 10.0; Scalar tiene su propia numeración), publicadas el 2026-12-08 y consultadas el 2026-12-09 (`Directory.Packages.props` de la raíz del repositorio de ejemplos). NuGet resolvió `Microsoft.OpenApi` 2.13.0 (`SALIDA.md`, «Qué se corrió»).
++- **Paquetes:** `Microsoft.AspNetCore.OpenApi` 10.0.16, `Microsoft.AspNetCore.Authentication.JwtBearer` 10.0.16 y `Scalar.AspNetCore` 3.4.4, las estables vigentes de nuget.org (los dos de Microsoft, en la línea 10.0; Scalar tiene su propia numeración), publicadas el 2026-12-08 (`Directory.Packages.props` de la raíz del repositorio de ejemplos). NuGet resolvió `Microsoft.OpenApi` 2.13.0 (`SALIDA.md`, «Qué se corrió»).
+ - **Resultado esperado, medido:** 79 pruebas en verde sin base y 119 con base; tres fallas provocadas en rojo (sin `MapOpenApi`, un campo del Response renombrado, sin la política por omisión).
+ - **Dónde:** `Ejemplos/01-Clean/EJ-N3.6-Contrato-OpenAPI/`, con su `README.md` y su `SALIDA.md` (corrida del 2026-12-09), en la revisión `b2428a1`.
+ 
+@@ -619,9 +619,13 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Lista el documento cada operación del tramo con sus códigos? ¿Falta alguno de los que la acción puede responder?
++  *Pista:* el documento que imprimió la prueba, en la [parte 4](#t-n3-2-1), contra los `ProducesResponseType` de `TramosController.cs`; y la tercera pregunta de la parte 2.
+ - ¿Qué prueba falla si el documento deja de publicarse? ¿Y cuál no lo detecta?
++  *Pista:* la falla provocada de EJ-N3.6 y la de EJ-N3.5, al final de la [parte 4](#t-n3-2-1), y el «Qué no es» de la cuarta pregunta de la parte 2.
+ - Agregaste una acción que devuelve 409 desde un `catch`: ¿qué hay que tocar para que el documento lo diga?
++  *Pista:* la tercera pregunta de la [parte 2](#t-n3-2-1) y los atributos de `TramosController.cs`, en la parte 4.
+ - ¿Cuándo no aplica? Cuando nadie fuera del proceso llama a la API: si el panel usara el caso de uso en el mismo proceso ([T-N1.6.3](#t-n1-6-3)<!-- etapa 6 -->), no habría a quién describirle la API. Y el documento generado no alcanza como contrato cuando lo que importa es lo que la API acepta y no el tipo de C# que lo recibe ([T-N3.2.3](#t-n3-2-3)).
++  *Pista:* [T-N1.6.3](#t-n1-6-3)<!-- etapa 6 --> y la tercera pregunta de [T-N3.2.3, parte 2](#t-n3-2-3).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -824,9 +828,13 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué operaciones del tramo declaran seguridad y cuáles no? ¿Coincide con lo que la API exige?
++  *Pista:* lo que el transformer deja en el documento y los tres pedidos sin token, en la [parte 4](#t-n3-2-2); y la fila E1 de la parte 3.
+ - Si agregás una acción con `[AllowAnonymous]`, ¿qué cambia en el documento y qué en la API? ¿Hace falta tocar el transformer?
++  *Pista:* la tercera pregunta de la [parte 2](#t-n3-2-2) y `SeguridadDeCadaOperacion.cs`, en la parte 4.
+ - ¿Qué prueba se pone en rojo si alguien borra la política por omisión? ¿Y si borra el transformer?
++  *Pista:* la falla provocada de la [parte 4](#t-n3-2-2) y la cuarta pregunta de la parte 2. Quitar el transformer no está corrido: se responde con la corrida de EJ-N3.6 sin `AddOperationTransformer`.
+ - ¿Cuándo no aplica? Cuando la API no pide credencial a nadie, como la del laboratorio de EJ-N3.5: no hay nada que declarar. ¿Qué queda público a propósito y cómo se marca? Aquí, el documento y Scalar, con `AllowAnonymous`.
++  *Pista:* EJ-N3.5, en [T-N3.2.1, parte 4](#t-n3-2-1), y la tercera pregunta de la [parte 2](#t-n3-2-2).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -862,7 +870,7 @@
+ - [ ] Una prueba llama sin token a cada operación que declara seguridad y espera 401.
+ - [ ] Se vio en rojo esa prueba al quitar la política.
+ 
+-**Fuentes.** OpenAPI Initiative, *OpenAPI Specification v3.1.1*, §4.8.30 «Security Requirement Object», https://spec.openapis.org/oas/v3.1.1.html#security-requirement-object, consultada el 2026-12-09. Microsoft Learn, *Customize OpenAPI documents* (ASP.NET Core 10.0), https://learn.microsoft.com/en-us/aspnet/core/fundamentals/openapi/customize-openapi?view=aspnetcore-10.0, consultada el 2026-12-09. EJ-N3.6, `Ejemplos/01-Clean/EJ-N3.6-Contrato-OpenAPI/SALIDA.md`, pasos 3, 5 y 9.
++**Fuentes.** OpenAPI Initiative, *OpenAPI Specification v3.1.1*, §4.8.30 «Security Requirement Object». Microsoft Learn, *Customize OpenAPI documents* (ASP.NET Core 10.0), https://learn.microsoft.com/en-us/aspnet/core/fundamentals/openapi/customize-openapi?view=aspnetcore-10.0, consultada el 2026-12-09. EJ-N3.6, `Ejemplos/01-Clean/EJ-N3.6-Contrato-OpenAPI/SALIDA.md`, pasos 3, 5 y 9.
+ 
+ <a id="t-n3-2-3"></a>
+ ### T-N3.2.3 El contrato en B y en C
+@@ -1336,10 +1344,15 @@
+ #### 5. Preguntas guía
+ 
+ - En tu proyecto, ¿qué nace primero? ¿Quién decide cuando el código y el contrato difieren?
++  *Pista:* la primera pregunta de la [parte 2](#t-n3-2-3) y el párrafo de C1 de la parte 3.
+ - ¿Qué se rompe si el código cambia y el contrato no? ¿Qué prueba lo dice, y con qué líneas?
++  *Pista:* la falla provocada del final de la [parte 4](#t-n3-2-3), con la salida de la comparación.
+ - En B, ¿de dónde se genera el documento, y contra qué se revisa?
+-- El generado dice «admite null». Si la API rechaza el null con 400 (no se midió en EJ-N3.6), ¿qué describís en el contrato, y por qué?
++  *Pista:* la primera pregunta de la [parte 2](#t-n3-2-3) y el párrafo de C1 de la parte 3.
++- El generado dice «admite null». Si la API rechaza el null con 400 (medido en EJ-N3.6, paso 12 de `SALIDA.md`), ¿qué describís en el contrato, y por qué?
++  *Pista:* la tercera pregunta de la [parte 2](#t-n3-2-3) y su «Qué no es»; la medición, en el párrafo sobre `DiferenciasSabidas`, [T-N3.2.1, parte 4](#t-n3-2-1).
+ - ¿Cuándo no aplica? En B no hay spec previa: comparar spec y generado no aplica, y el control es leer el generado contra las historias. Tampoco aplica comparar descripciones o ejemplos: la firma mira lo que cambia la llamada.
++  *Pista:* el párrafo de C1 de la [parte 3](#t-n3-2-3) y la segunda pregunta de la parte 2.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -1374,7 +1387,7 @@
+ - [ ] Cada diferencia aceptada tiene motivo.
+ - [ ] Se vio en rojo la comparación con un campo renombrado.
+ 
+-**Fuentes.** OpenAPI Initiative, *OpenAPI Specification v3.1.1*, https://spec.openapis.org/oas/v3.1.1.html, consultada el 2026-12-09. Microsoft Learn, *Include OpenAPI metadata in an ASP.NET Core app* (ASP.NET Core 10.0), «Numeric types» y «required», https://learn.microsoft.com/en-us/aspnet/core/fundamentals/openapi/include-metadata?view=aspnetcore-10.0, consultada el 2026-12-09. EJ-N3.6, `Ejemplos/01-Clean/EJ-N3.6-Contrato-OpenAPI/SALIDA.md`, pasos 3, 4 y 8.
++**Fuentes.** OpenAPI Initiative, *OpenAPI Specification v3.1.1*. Microsoft Learn, *Include OpenAPI metadata in an ASP.NET Core app* (ASP.NET Core 10.0), «Numeric types» y «required», https://learn.microsoft.com/en-us/aspnet/core/fundamentals/openapi/include-metadata?view=aspnetcore-10.0, consultada el 2026-12-09. EJ-N3.6, `SALIDA.md`, pasos 3, 4 y 8.
+ 
+ <a id="t-n3-2-4"></a>
+ ### T-N3.2.4 Esquema Bearer en Scalar
+@@ -1635,9 +1648,13 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué responde la API sin token y con token? ¿Y con un token vencido?
++  *Pista:* las salidas de `ConYSinTokenTests.cs` y de la página de Scalar, al final de la [parte 4](#t-n3-2-4), con su «Cómo se lee».
+ - ¿Qué transformer declara el esquema, y qué pasa en el documento si no se registra?
++  *Pista:* `EsquemaBearer.cs` y lo que deja en el documento, en la [parte 4](#t-n3-2-4). Sin registrarlo no está corrido: se responde con la corrida de EJ-N3.6 sin `AddDocumentTransformer<EsquemaBearer>()`.
+ - ¿Dónde vive la clave del token en tu proyecto? ¿Podría alguien leerla en el repositorio?
++  *Pista:* la tercera pregunta de la [parte 2](#t-n3-2-4) y la fila E4 de la parte 3; el tema entero, en [U-N3.5](#u-n3-5).
+ - ¿Cuándo no aplica? Si la API no tiene clientes con token: en la variante de los ejemplos de esta guía, el panel consume la API con su cookie, y el token Bearer queda «sin fuente» (`ART` §5.1.4). Entonces queda la seguridad declarada de [T-N3.2.2](#t-n3-2-2) con el esquema que corresponda, y este tema sólo sirve para probar a mano.
++  *Pista:* la fila E1 de la [parte 3](#t-n3-2-4) y la seguridad declarada de [T-N3.2.2](#t-n3-2-2).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -1674,4 +1691,4 @@
+ - [ ] Ninguna clave real está en el repositorio.
+ - [ ] Hay pruebas sin token, con token, con uno vencido y con uno de otra clave.
+ 
+-**Fuentes.** OpenAPI Initiative, *OpenAPI Specification v3.1.1*, §4.8.27 «Security Scheme Object», https://spec.openapis.org/oas/v3.1.1.html#security-scheme-object, consultada el 2026-12-09. Microsoft Learn, *Customize OpenAPI documents* (ASP.NET Core 10.0), https://learn.microsoft.com/en-us/aspnet/core/fundamentals/openapi/customize-openapi?view=aspnetcore-10.0, consultada el 2026-12-09. Microsoft Learn, referencia de la API: `JwtBearerOptions.MapInboundClaims`, https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.authentication.jwtbearer.jwtbeareroptions.mapinboundclaims?view=aspnetcore-10.0, y `TokenValidationParameters.DefaultClockSkew`, https://learn.microsoft.com/en-us/dotnet/api/microsoft.identitymodel.tokens.tokenvalidationparameters.defaultclockskew, consultadas el 2026-12-09. nuget.org, `Microsoft.AspNetCore.Authentication.JwtBearer` 10.0.16 y `Scalar.AspNetCore` 3.4.4, con su URL en el `Directory.Packages.props` del repositorio de ejemplos, consultadas el 2026-12-09. EJ-N3.6, `Ejemplos/01-Clean/EJ-N3.6-Contrato-OpenAPI/SALIDA.md` y `README.md`.
++**Fuentes.** OpenAPI Initiative, *OpenAPI Specification v3.1.1*, §4.8.27 «Security Scheme Object». Microsoft Learn, *Customize OpenAPI documents*. Microsoft Learn, referencia de la API: `JwtBearerOptions.MapInboundClaims`, https://learn.microsoft.com/en-us/dotnet/api/microsoft.aspnetcore.authentication.jwtbearer.jwtbeareroptions.mapinboundclaims?view=aspnetcore-10.0, y `TokenValidationParameters.DefaultClockSkew`, https://learn.microsoft.com/en-us/dotnet/api/microsoft.identitymodel.tokens.tokenvalidationparameters.defaultclockskew, consultadas el 2026-12-09. nuget.org, `Microsoft.AspNetCore.Authentication.JwtBearer` 10.0.16 y `Scalar.AspNetCore` 3.4.4, con su URL en el `Directory.Packages.props` del repositorio de ejemplos, consultadas el 2026-12-09. EJ-N3.6, `SALIDA.md` y `README.md`.

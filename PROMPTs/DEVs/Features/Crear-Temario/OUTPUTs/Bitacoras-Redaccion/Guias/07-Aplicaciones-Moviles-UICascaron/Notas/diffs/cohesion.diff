@@ -1,0 +1,774 @@
+--- a/U-N13.1.md
++++ b/U-N13.1.md
+@@ -19,6 +19,10 @@
+ 
+ **Tres «contenedores».** La guía usa la palabra con tres sentidos, y siempre con su apellido: el **contenedor nativo** es la app .NET MAUI que se instala por la tienda; el **contenedor Docker** es donde corren los ejercicios ([U-N6.2](#u-n6-2)<!-- etapa 6 -->); el **contenedor de servicios** es el que arma `MauiProgram` ([U-N1.10](#u-n1-10)<!-- etapa 6 -->, guía 1). Este capítulo usa los dos primeros.
+ 
++**Marcas de los ejemplos.** E: existe en un repositorio público, citado con ruta y revisión. E\*: existía sin salida; esta guía la capturó en su `SALIDA.md`. Er: sólo en el repositorio remoto, en el commit indicado. AC: construido para esta guía, con carpeta en `Ejemplos/` y `SALIDA.md`. Ext: externo, con su URL. **Marca PPS:** cuánto usa la práctica el tema: esencial, complementario, opcional o sin fuente en el Plan.
++
++**Siglas de las fuentes.** Las fuentes que se citan muchas veces van con sigla en toda la guía. De Microsoft Learn: `MS-HOST`, *ASP.NET Core Blazor hosting models*; `MS-HWV`, *HybridWebView - .NET MAUI*; `MS-BDI`, *ASP.NET Core Blazor dependency injection*; `MS-CRIPTO`, *Overview of encryption, signatures, and hash algorithms in .NET*. De UICascaron, en `e63fe48`: `DG`, la guía del desarrollador (`Developer-Guide.md`); `MFG`, el libro del framework (`MAUI-Framework-Developer-Guide.md`); `KUIC`, su base de conocimiento (`Conocimientos/Knowledge-App-Hibrida-OTA-Offline-First.md`); `T01`, `T02` y `T04`, los documentos `01-Actualizacion-Sin-Tienda.md`, `02-Cascaron-Puente-Y-Capacidades.md` y `04-Estrategia-De-Pruebas.md`.
++
+ **Versiones.** La documentación de UICascaron se lee en el commit `e63fe48` del repositorio público `UICascaron-Framework/UICascaron`. El framework está en borrador, así que cada cita va «en `e63fe48`» y se lee por su concepto, no como una interfaz estable. La app de plantilla que se compila en EJ-N13.1 es la de la etiqueta `v0.1.3` (commit `c7b7ff4`). Las dos se abren así:
+ 
+ ```bash
+@@ -75,7 +79,7 @@
+ 
+ **Respuesta: alcanzaría si la captura no necesitara el teléfono; el caso pide GPS, foto y un dato que no se puede perder, y UICascaron elige para eso una app instalada que guarda en su propia base.**
+ 
+-Blazor tiene un modelo que corre en el navegador, Blazor WebAssembly, y construido como aplicación web progresiva (PWA) puede «working offline» (`MS-HOST`, «Blazor WebAssembly»). **WebAssembly** es un formato de código de bajo nivel que el navegador ejecuta («a low-level assembly-like language», MDN, *WebAssembly*). El **runtime** de .NET es el programa que ejecuta el código de .NET; en Blazor WebAssembly viaja al navegador junto con la app: «Razor components, their dependencies, and the .NET runtime are downloaded to the browser» (`MS-HOST`, «Blazor WebAssembly»). La base de conocimiento pública de UICascaron (`Conocimientos/Knowledge-App-Hibrida-OTA-Offline-First.md` en `e63fe48`, en adelante `KUIC`) la pone como la primera alternativa a evaluar: «PWA con *service worker* si no hace falta tienda ni capacidades nativas» (`KUIC` L67-L68). Un *service worker* es un archivo JavaScript que el navegador registra para un sitio y que se pone entre la página y la red; sirve, entre otras cosas, para «enable the creation of effective offline experiences» (MDN, *Service Worker API*). Y dice cuándo conviene su modelo: cuando la app se usa «donde la red falta o es cara (trabajo de campo, encuestas, inspecciones) y el dato no puede perderse» (`KUIC` L50-L51). Que una PWA no alcance para este caso es criterio de UICascaron, no una medición de esta guía. **Qué no es:** un rechazo de la web. El modelo que se elige usa también una página web, pero adentro de la app (lo explica [T-N13.1.2](#t-n13-1-2)).
++Blazor tiene un modelo que corre en el navegador, Blazor WebAssembly, y construido como aplicación web progresiva (PWA) puede «working offline» (`MS-HOST`, «Blazor WebAssembly»). **WebAssembly** es un formato de código que el navegador ejecuta, y con la app viaja al navegador el **runtime** de .NET; los dos se explican en [T-N13.3.1](#t-n13-3-1). La base de conocimiento pública de UICascaron (`Conocimientos/Knowledge-App-Hibrida-OTA-Offline-First.md` en `e63fe48`, en adelante `KUIC`) la pone como la primera alternativa a evaluar: «PWA con *service worker* si no hace falta tienda ni capacidades nativas» (`KUIC` L67-L68). Un *service worker* es un archivo JavaScript que el navegador registra para un sitio y que se pone entre la página y la red; sirve, entre otras cosas, para «enable the creation of effective offline experiences» (MDN, *Service Worker API*). Y dice cuándo conviene su modelo: cuando la app se usa «donde la red falta o es cara (trabajo de campo, encuestas, inspecciones) y el dato no puede perderse» (`KUIC` L50-L51). Que una PWA no alcance para este caso es criterio de UICascaron, no una medición de esta guía. **Qué no es:** un rechazo de la web. El modelo que se elige usa también una página web, pero adentro de la app (lo explica [T-N13.1.2](#t-n13-1-2)).
+ 
+ **Si venís de React.** Una aplicación de React ya compilada corre entera en el navegador, como Blazor WebAssembly; el panel no es eso, porque su código corre en el servidor. Lo que se parece a una aplicación de React es el contenido de la app nueva, no el panel (criterio de esta guía).
+ 
+@@ -394,7 +398,7 @@
+ 
+ La primera fila es el criterio de la unidad en el temario: «ninguna pantalla de negocio en el contenedor nativo». Las demás son criterio de esta guía, sobre `MFG` L143-L151, L219 y L856.
+ 
+-**Antipatrones.** Decidir dónde va un cambio por intuición, sin la regla; poner en el contenido una llamada a una API del navegador que pide permisos (lo prohíbe la compuerta: [T-N13.7.1](#t-n13-7-1)); guardar el token de GitHub en el `nuget.config` del repositorio.
++**Antipatrones.** Decidir dónde va un cambio por intuición, sin la regla; poner en el contenido una llamada a una API del navegador que pide permisos (lo prohíbe la compuerta del framework: [T-N13.7.1](#t-n13-7-1)); guardar el token de GitHub en el `nuget.config` del repositorio.
+ 
+ **Puntos clave.**
+ - El contenedor nativo se instala por la tienda y cambia poco; el contenido llega por el canal y cambia seguido.
+@@ -516,7 +520,7 @@
+     <RunAOTCompilation>false</RunAOTCompilation>
+ ```
+ 
+-En la etiqueta `v0.1.3` el mismo comentario y la misma línea están en L17-L20 del mismo archivo. La plantilla arma el contenido de la app a partir del contenido mínimo de esa demo (`Demo/plantilla/UICascaron.Templates.csproj` en `v0.1.3`, L3-L4). La app `guia-movil` de EJ-N13.1 conserva esa línea. Para verlo en tu app, desde su carpeta (`RG/Ejemplos/07-Movil/EJ-N13.1-Compilar/SALIDA.md` §7):
++En la etiqueta `v0.1.3` el mismo comentario y la misma línea están en L17-L20 del mismo archivo. La plantilla arma el contenido de la app a partir del contenido mínimo de esa demo (`Demo/plantilla/UICascaron.Templates.csproj` en `v0.1.3`, L3-L4). La app `guia-movil` de EJ-N13.1 conserva esa línea. Para verlo en tu app, desde su carpeta (`Ejemplos/07-Movil/EJ-N13.1-Compilar/SALIDA.md` §7):
+ 
+ ```bash
+ grep -n RunAOTCompilation src/guia-movil.Content/guia-movil.Content.csproj
+--- a/U-N13.2.md
++++ b/U-N13.2.md
+@@ -20,7 +20,7 @@
+ 
+ **Temas.** [T-N13.2.1 `MauiProgram`](#t-n13-2-1) · [T-N13.2.2 Permisos por tienda](#t-n13-2-2) · [T-N13.2.3 Pantallas propias](#t-n13-2-3) · [T-N13.2.4 Ciclo de vida](#t-n13-2-4)
+ 
+-**Versiones y entorno de este capítulo.** UICascaron es el repositorio público `UICascaron-Framework/UICascaron`. Está en borrador: cada fragmento va citado con su revisión y se lee por su concepto, no como una interfaz estable. La lectura es del commit `e63fe48`; la app que genera la plantilla sale de la etiqueta `v0.1.3` (commit `c7b7ff4`), y donde las dos difieren se avisa en el lugar. La compilación del ejercicio 1 corrió con el SDK de .NET 10.0.400, el workload `maui-android` 10.0.20 y OpenJDK 17.0.21.1, dentro de la imagen de compilación del framework, `fc-demo-build:f327f6144f9b`, el 2026-12-09. Las salidas de un teléfono que se citan son de un emulador Android 13 (API 33) con WebView 109, con la plantilla 0.1.2.
++**Versiones y entorno de este capítulo.** UICascaron es el repositorio público `UICascaron-Framework/UICascaron`. Está en borrador: cada fragmento va citado con su revisión y se lee por su concepto, no como una interfaz estable. La lectura es del commit `e63fe48`; la app que genera la plantilla sale de la etiqueta `v0.1.3` (commit `c7b7ff4`), y donde las dos difieren se avisa en el lugar. La compilación del ejercicio 1 corrió con el SDK de .NET 10.0.400, el workload `maui-android` 10.0.20 y OpenJDK 17.0.21.1, dentro de la imagen de compilación del framework, `fc-demo-build:f327f6144f9b`, el 2026-12-09. Las salidas de un teléfono que se citan son de un emulador Android 13 (API 33) con WebView 109, con la plantilla 0.1.2; la corrida de EJ-N13.7 se repitió con la 0.1.3 (su `SALIDA.md` §7).
+ 
+ <a id="t-n13-2-1"></a>
+ ### T-N13.2.1 `MauiProgram`
+@@ -33,7 +33,7 @@
+ 
+ **Qué se necesita.** Registrar y resolver en el contenedor de servicios ([T-N1.10.3](#t-n1-10-3)<!-- etapa 6 -->, [T-N1.10.5](#t-n1-10-5)<!-- etapa 6 -->) y los ciclos de vida ([T-N1.3.3](#t-n1-3-3)<!-- etapa 6 -->). Leer C# básico.
+ 
+-En la API de la guía 1, `Program.cs` arma el contenedor de servicios antes de atender el primer pedido. Una app .NET MAUI hace lo mismo en otro archivo, `MauiProgram.cs`, con un método que se llama al crear el proceso de la app. El contenedor nativo de UICascaron registra ahí unos treinta objetos: la base local, el actualizador, el servidor que entrega el contenido al WebView, el puente, la red, la sesión y la cola de envío. Casi todos viven lo que vive la app, y las pantallas se crean cada vez. Esta sección lee ese archivo como lo tiene tu app recién generada y deja una tabla de lectura: cada registro con su vida y su motivo. Esa tabla es la que la sección siguiente usa para ubicar qué parte del contenedor nativo depende de un permiso.
++En la API de la guía 1, `Program.cs` arma el contenedor de servicios antes de atender el primer pedido. Una app .NET MAUI hace lo mismo en otro archivo, `MauiProgram.cs`, con un método que se llama al crear el proceso de la app. El contenedor nativo de UICascaron registra ahí unos treinta objetos: la base local, el actualizador, el servidor que entrega el contenido al WebView, el puente, la red, la sesión y el outbox (la cola de envío; [T-N13.6.2](#t-n13-6-2)). Casi todos viven lo que vive la app, y las pantallas se crean cada vez. Esta sección lee ese archivo como lo tiene tu app recién generada y deja una tabla de lectura: cada registro con su vida y su motivo. Esa tabla es la que la sección siguiente usa para ubicar qué parte del contenedor nativo depende de un permiso.
+ 
+ #### 2. Definición
+ 
+@@ -63,7 +63,7 @@
+ 
+ | Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
+ | --- | --- | --- |
+-| E5 | Todo lo que la captura usa del teléfono (la base local, la cola de envío, la red, la sesión) es un objeto registrado en `MauiProgram`, con vida de toda la app | C2: la base y la cola de envío son del contenedor nativo y no del contenido; por eso el hallazgo queda guardado aunque el contenido se recargue ([U-N13.6](#u-n13-6)) |
++| E5 | Todo lo que la captura usa del teléfono (la base local, el outbox, la red, la sesión) es un objeto registrado en `MauiProgram`, con vida de toda la app | C2: la base y el outbox son del contenedor nativo y no del contenido; por eso el hallazgo queda guardado aunque el contenido se recargue ([U-N13.6](#u-n13-6)) |
+ | E2 | El alta de un activo desde la app usa los mismos objetos registrados: la base y la cola | C5: el dato queda «pendiente de subir» en la base del contenedor nativo ([U-N13.6](#u-n13-6)) |
+ | E4 | El ejercicio 1 compila la app desde cero en un contenedor Docker, sin instalar MAUI en la máquina: es la parte de «levanta desde cero» que toca a la app | — |
+ | E1, E3, E6, E7 | No aplica: bajar tramos, editar geometría en QGIS, revisar en la oficina y bajar el problema a tareas no cambian lo que registra `MauiProgram` | — |
+@@ -81,7 +81,7 @@
+ git diff e63fe48 v0.1.3 -- Demo/src/UICascaron.Shell/MauiProgram.cs
+ ```
+ 
+-**EJ-N13.1 (E\*, ver [T-N13.1.2](#t-n13-1-2)).** De este ejemplo, esta sección usa sólo el archivo que deja la plantilla. La app que genera `dotnet new uicascaron-app -n guia-movil` con la 0.1.3 trae el contenedor nativo completo en `src/guia-movil.Shell/`, y su `MauiProgram.cs` es el mismo archivo que el de `v0.1.3`, byte por byte (`SALIDA.md` §7, con las órdenes de abajo). Lo que generás es lo que esta sección lee. Para generar la app y compilar los dos proyectos, las órdenes están en `RG/Ejemplos/07-Movil/EJ-N13.1-Compilar/SALIDA.md` §3; las dos que compilan son:
++**EJ-N13.1 (E\*, ver [T-N13.1.2](#t-n13-1-2)).** De este ejemplo, esta sección usa sólo el archivo que deja la plantilla. La app que genera `dotnet new uicascaron-app -n guia-movil` con la 0.1.3 trae el contenedor nativo completo en `src/guia-movil.Shell/`, y su `MauiProgram.cs` es el mismo archivo que el de `v0.1.3`, byte por byte (`SALIDA.md` §7, con las órdenes de abajo). Lo que generás es lo que esta sección lee. Para generar la app y compilar los dos proyectos, las órdenes están en `Ejemplos/07-Movil/EJ-N13.1-Compilar/SALIDA.md` §3; las dos que compilan son:
+ 
+ ```bash
+ scripts/contenedor.sh dotnet build src/guia-movil.Content -c Release
+@@ -205,7 +205,7 @@
+ 
+ **Fuentes.** Las fuentes en línea de este capítulo se consultaron el 2026-12-09.
+ - UICascaron (repositorio público `UICascaron-Framework/UICascaron`), https://github.com/UICascaron-Framework/UICascaron: commit `e63fe48`, `Demo/src/UICascaron.Shell/MauiProgram.cs` (L16-L17, L24-L79), `Demo/src/UICascaron.Shell/Platforms/Android/MainApplication.cs` (L9), `Demo/src/UICascaron.Shell/App.cs` (L19, L39-L43, L49-L50), `Demo/src/UICascaron.Shell/Pages/ArranquePage.xaml.cs` (L32-L33), `Demo/src/UICascaron.Content/Program.cs` (L20-L28), `Decisiones/ADR-0001-Contenedor-Nativo.md` (L89-L91); etiqueta `v0.1.3` (`c7b7ff4`), `Demo/src/UICascaron.Shell/MauiProgram.cs` (L15-L85) y el commit `1657bc1`.
+-- EJ-N13.1, `RG/Ejemplos/07-Movil/EJ-N13.1-Compilar/SALIDA.md` (2026-12-09).
++- EJ-N13.1, `Ejemplos/07-Movil/EJ-N13.1-Compilar/SALIDA.md` (2026-12-09).
+ - Microsoft Learn, *Dependency injection in .NET MAUI*, https://learn.microsoft.com/en-us/dotnet/maui/fundamentals/dependency-injection?view=net-maui-10.0 (actualizada el 2026-03-25): «Registration», «Dependency lifetime» y «Resolution».
+ - Android Developers, *Application*, https://developer.android.com/reference/android/app/Application: la descripción de la clase.
+ - Spring Framework 7.1.0, *Bean Scopes*, https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html.
+@@ -302,7 +302,7 @@
+ <uses-permission android:name="android.permission.CAMERA" />
+ ```
+ 
+-Cómo pide UICascaron el permiso en el momento, y qué hace la pantalla mientras tanto, se trata en [T-N13.4.4](#t-n13-4-4)<!-- etapa 6 -->. Lo que sí se puede decir desde ahora: los teléfonos que no actualicen la app siguen con el contenedor nativo viejo, sin la capacidad en su catálogo. Una pantalla del contenido que declare la cámara como `optional` esconde el botón; si la declara como `requires`, esa versión del contenido no se activa en esos teléfonos ([T-N13.4.2](#t-n13-4-2)).
++Cómo pide UICascaron el permiso en el momento, y qué hace la pantalla mientras tanto, se trata en T-N13.4.4 (A CONSTRUIR). Lo que sí se puede decir desde ahora: los teléfonos que no actualicen la app siguen con el contenedor nativo viejo, sin la capacidad en su catálogo. Una pantalla del contenido que declare la cámara como `optional` esconde el botón; si la declara como `requires`, esa versión del contenido no se activa en esos teléfonos ([T-N13.4.2](#t-n13-4-2)).
+ 
+ #### 5. Preguntas guía
+ 
+@@ -451,13 +451,13 @@
+ | `EstadoTerminalPage`, app no soportada | esta versión del contenedor nativo quedó por debajo de la mínima | «Actualizá la app» (`.cs`, L40-L41) | «Diagnóstico»; la explicación pide «Instalá la versión nueva» |
+ | `EstadoTerminalPage`, base de otra versión | el **esquema** de la base (la estructura de sus tablas, con un número de versión) no coincide | «La app no puede abrir sus datos» (`.cs`, L42-L43) | «Diagnóstico»; la explicación pide «Reinstalá la versión que la creó o una más nueva» |
+ | `EstadoTerminalPage`, error del arranque | el arranque mismo falló por otra causa | «Algo falló al arrancar» (`.cs`, L44) | «Diagnóstico»; la explicación pide «Cerrá la app y volvé a abrirla» |
+-| `DiagnosticoPage` | a pedido, desde la barra del contenido, desde el WebView viejo y desde el estado terminal | «Diagnóstico» (`DiagnosticoPage.xaml`, L8) | «Actualizar» (L10); ver las versiones, el actualizador, la base y la cola de envío |
++| `DiagnosticoPage` | a pedido, desde la barra del contenido, desde el WebView viejo y desde el estado terminal | «Diagnóstico» (`DiagnosticoPage.xaml`, L8) | «Actualizar» (L10); ver las versiones, el actualizador, la base y el outbox |
+ 
+ Tres de esos textos dicen lo mismo: «Tus datos y las encuestas sin enviar siguen guardados». Es la promesa que el contenedor nativo puede cumplir porque la base es suya ([T-N13.2.1](#t-n13-2-1)).
+ 
+-**3. Dos salidas de una corrida.** La corrida de EJ-N13.7 ([T-N13.5.3](#t-n13-5-3)), con la plantilla 0.1.2 en un emulador Android 13 con WebView 109, deja ver el camino feliz: el registro del primer arranque empieza con `arranque: pantalla visible` y, 13 segundos después, dice `arranque: ContenidoListo 1.0.0+local` (`RG/Ejemplos/07-Movil/EJ-N13.7-V1-A-V2/SALIDA.md` §6.2). Entre las dos líneas, el usuario ve la pantalla de arranque. La misma corrida capturó la pantalla de diagnóstico del contenedor nativo, con su barra «Actualizar» y la sección «Actualizador»: «current / previous: 1.0.0+local / —» y «En staging: 1.1.0+local» (`RG/Ejemplos/07-Movil/EJ-N13.7-V1-A-V2/capturas/3-v2-en-staging.png`). El teléfono guarda dos versiones del contenido, la activa (`current`) y la anterior (`previous`), y **staging** es la versión ya bajada que espera al próximo arranque en frío para activarse (`01-Actualizacion-Sin-Tienda.md` en `e63fe48`, L112 y L135-L137); lo enseñan [T-N13.5.1](#t-n13-5-1) y [T-N13.5.3](#t-n13-5-3). Las ramas del WebView viejo y del estado terminal no se provocaron en ninguna corrida de esta guía: lo que se ve en esos casos queda SIN VERIFICAR en pantalla, y lo que dice esta parte sale del código.
++**3. Dos salidas de una corrida.** La corrida de EJ-N13.7 ([T-N13.5.3](#t-n13-5-3)), con la plantilla 0.1.2 en un emulador Android 13 con WebView 109, deja ver el camino feliz: el registro del primer arranque empieza con `arranque: pantalla visible` y, 13 segundos después, dice `arranque: ContenidoListo 1.0.0+local` (`Ejemplos/07-Movil/EJ-N13.7-V1-A-V2/SALIDA.md` §6.2). Entre las dos líneas, el usuario ve la pantalla de arranque. La misma corrida capturó la pantalla de diagnóstico del contenedor nativo, con su barra «Actualizar» y la sección «Actualizador»: «current / previous: 1.0.0+local / —» y «En staging: 1.1.0+local» (`Ejemplos/07-Movil/EJ-N13.7-V1-A-V2/capturas/3-v2-en-staging.png`). El teléfono guarda dos versiones del contenido, la activa (`current`) y la anterior (`previous`), y **staging** es la versión ya bajada que espera al próximo arranque en frío para activarse (`01-Actualizacion-Sin-Tienda.md` en `e63fe48`, L112 y L135-L137); lo enseñan [T-N13.5.1](#t-n13-5-1) y [T-N13.5.3](#t-n13-5-3). Las ramas del WebView viejo y del estado terminal no se provocaron en ninguna corrida de esta guía: lo que se ve en esos casos queda SIN VERIFICAR en pantalla, y lo que dice esta parte sale del código.
+ 
+-**4. El contraste: una app MAUI con pantallas de negocio.** EJ-N4.15 es la app MAUI del laboratorio público `hdcm-dev/Lab-E2E.WebBlazor`, en la revisión `1f02f402054f8b256489e875e10879852dcfc16d`. Su `MauiProgram.cs` registra ViewModels (L49-L51) y tres pantallas de negocio con `AddTransient`, entre ellas la de localidades y la de la encuesta (L53-L55), y su manifiesto de Android no declara ningún permiso (`src/MovilidadUrbana.MAUI/Platforms/Android/AndroidManifest.xml`, L1-L6). Ahí las pantallas XAML son el negocio, y cambiarlas es publicar en la tienda. Su salida registrada está en `RG/Ejemplos/01-Clean/EJ-N4.15-MVVM-En-MAUI/SALIDA.md`. En UICascaron las cinco pantallas XAML son del contenedor nativo y ninguna es del negocio.
++**4. El contraste: una app MAUI con pantallas de negocio.** EJ-N4.15 es la app MAUI del laboratorio público `hdcm-dev/Lab-E2E.WebBlazor`, en la revisión `1f02f402054f8b256489e875e10879852dcfc16d`. Su `MauiProgram.cs` registra ViewModels (L49-L51) y tres pantallas de negocio con `AddTransient`, entre ellas la de localidades y la de la encuesta (L53-L55), y su manifiesto de Android no declara ningún permiso (`src/MovilidadUrbana.MAUI/Platforms/Android/AndroidManifest.xml`, L1-L6). Ahí las pantallas XAML son el negocio, y cambiarlas es publicar en la tienda. Su salida registrada está en `Ejemplos/01-Clean/EJ-N4.15-MVVM-En-MAUI/SALIDA.md`. En UICascaron las cinco pantallas XAML son del contenedor nativo y ninguna es del negocio.
+ 
+ #### 5. Preguntas guía
+ 
+@@ -509,8 +509,8 @@
+ 
+ **Fuentes.**
+ - UICascaron, commit `e63fe48`, `Developer-Guide.md` (L143-L145), `MAUI-Framework-Developer-Guide.md` (L143-L145), `Demo/src/UICascaron.Shell/Pages/ArranquePage.xaml.cs` (L57-L66, L100-L124), `ArranquePage.xaml` (L2-L3, L10, L12), `WebViewViejoPage.xaml` (L2-L4, L11, L22-L23), `EstadoTerminalPage.xaml` (L15-L16), `EstadoTerminalPage.xaml.cs` (L36-L53), `DiagnosticoPage.xaml` (L8, L10), `Demo/src/UICascaron.Core/Contracts/ParametrosDeProducto.cs` (L10), `01-Actualizacion-Sin-Tienda.md` (L112, L135-L137).
+-- EJ-N13.7, `RG/Ejemplos/07-Movil/EJ-N13.7-V1-A-V2/SALIDA.md` §6.2 y `capturas/3-v2-en-staging.png` (2026-12-09).
+-- EJ-N4.15, Lab-E2E.WebBlazor (repositorio público `hdcm-dev/Lab-E2E.WebBlazor`), https://github.com/hdcm-dev/Lab-E2E.WebBlazor, revisión `1f02f40`, `src/MovilidadUrbana.MAUI/MauiProgram.cs` (L49-L55) y `src/MovilidadUrbana.MAUI/Platforms/Android/AndroidManifest.xml` (L1-L6); salida en `RG/Ejemplos/01-Clean/EJ-N4.15-MVVM-En-MAUI/SALIDA.md` (2026-12-09).
++- EJ-N13.7, `Ejemplos/07-Movil/EJ-N13.7-V1-A-V2/SALIDA.md` §6.2 y `capturas/3-v2-en-staging.png` (2026-12-09).
++- EJ-N4.15, Lab-E2E.WebBlazor (repositorio público `hdcm-dev/Lab-E2E.WebBlazor`), https://github.com/hdcm-dev/Lab-E2E.WebBlazor, revisión `1f02f40`, `src/MovilidadUrbana.MAUI/MauiProgram.cs` (L49-L55) y `src/MovilidadUrbana.MAUI/Platforms/Android/AndroidManifest.xml` (L1-L6); salida en `Ejemplos/01-Clean/EJ-N4.15-MVVM-En-MAUI/SALIDA.md` (2026-12-09).
+ 
+ <a id="t-n13-2-4"></a>
+ ### T-N13.2.4 Ciclo de vida
+@@ -523,15 +523,15 @@
+ 
+ **Qué se necesita.** [T-N13.2.1](#t-n13-2-1) (los objetos de toda la app) y [T-N13.2.3](#t-n13-2-3) (el arranque elige la pantalla).
+ 
+-Un teléfono no deja que todas las apps corran todo el tiempo. Cuando la persona cambia de app o apaga la pantalla, la app pasa a **segundo plano**: sigue en memoria, pero no se ve. Si después vuelve, la app retoma donde estaba. Pero el sistema puede cerrar el proceso de una app en segundo plano para liberar memoria, y entonces la próxima vez se abre desde cero. UICascaron trata los dos casos de forma distinta: abrir desde cero es el único momento en que se activa una versión nueva del contenido; volver de segundo plano revisa la red, la sesión y la cola de envío, pero no cambia lo que se está mostrando. Esta sección lee el código que separa los dos casos y deja una tabla con lo que pasa en cada uno; esa tabla es la que [U-N13.5](#u-n13-5) usa para explicar cuándo llega una versión nueva.
++Un teléfono no deja que todas las apps corran todo el tiempo. Cuando la persona cambia de app o apaga la pantalla, la app pasa a **segundo plano**: sigue en memoria, pero no se ve. Si después vuelve, la app retoma donde estaba. Pero el sistema puede cerrar el proceso de una app en segundo plano para liberar memoria, y entonces la próxima vez se abre desde cero. UICascaron trata los dos casos de forma distinta: abrir desde cero es el único momento en que se activa una versión nueva del contenido; volver de segundo plano revisa la red, la sesión y el outbox, pero no cambia lo que se está mostrando. Esta sección lee el código que separa los dos casos y deja una tabla con lo que pasa en cada uno; esa tabla es la que [U-N13.5](#u-n13-5) usa para explicar cuándo llega una versión nueva.
+ 
+ #### 2. Definición
+ 
+ **¿Qué hace la app cuando la persona vuelve a ella después de haberla dejado en segundo plano?**
+ 
+-**Respuesta: el contenedor nativo escucha el aviso de que la ventana volvió (`Resumed`) y, sin cambiar de pantalla, revisa la sesión, la red, el canal de actualizaciones y la cola de envío.**
++**Respuesta: el contenedor nativo escucha el aviso de que la ventana volvió (`Resumed`) y, sin cambiar de pantalla, revisa la sesión, la red, el canal de actualizaciones y el outbox.**
+ 
+-Resuelve que al volver la app esté al día sin hacer esperar. MAUI avisa los cambios de estado con eventos de la ventana: `Stopped` «is raised when the window is no longer visible», y `Resumed` «is raised when an app resumes after being stopped. This event won't be raised the first time your app launches, and can only be raised if the `Stopped` event has previously been raised» (Microsoft Learn, *App lifecycle - .NET MAUI*, «Cross-platform lifecycle events»). UICascaron se suscribe a los dos en `App.CreateWindow` (`Demo/src/UICascaron.Shell/App.cs` en `e63fe48`, L24-L34): al pasar a segundo plano anota la hora, y al volver hace cuatro cosas, en este orden: revisa si hay que pedir de nuevo la seguridad del teléfono, vuelve a evaluar la red, consulta el canal en segundo plano si hay un contenido activo y despierta la cola de envío. La app se bloquea «en frío y al volver de segundo plano después de 5 min» (`Developer-Guide.md` en `e63fe48`, L243-L244); el valor está fijo en el código, `BloqueoTrasSegundoPlano = TimeSpan.FromMinutes(5)` (`Demo/src/UICascaron.Core/Auth/Oidc.cs`, L249). **Qué no es:** el ciclo de un componente Razor del contenido (`OnInitialized`, `OnParametersSet`…), que pasa dentro del WebView cada vez que se dibuja una pantalla del contenido ([U-N4.1](#u-n4-1)<!-- etapa 6 -->). Tampoco es un arranque: al volver no se elige pantalla ni se activa una versión nueva.
++Resuelve que al volver la app esté al día sin hacer esperar. MAUI avisa los cambios de estado con eventos de la ventana: `Stopped` «is raised when the window is no longer visible», y `Resumed` «is raised when an app resumes after being stopped. This event won't be raised the first time your app launches, and can only be raised if the `Stopped` event has previously been raised» (Microsoft Learn, *App lifecycle - .NET MAUI*, «Cross-platform lifecycle events»). UICascaron se suscribe a los dos en `App.CreateWindow` (`Demo/src/UICascaron.Shell/App.cs` en `e63fe48`, L24-L34): al pasar a segundo plano anota la hora, y al volver hace cuatro cosas, en este orden: revisa si hay que pedir de nuevo la seguridad del teléfono, vuelve a evaluar la red, consulta el canal en segundo plano si hay un contenido activo y despierta el outbox. La app se bloquea «en frío y al volver de segundo plano después de 5 min» (`Developer-Guide.md` en `e63fe48`, L243-L244); el valor está fijo en el código, `BloqueoTrasSegundoPlano = TimeSpan.FromMinutes(5)` (`Demo/src/UICascaron.Core/Auth/Oidc.cs`, L249). **Qué no es:** el ciclo de un componente Razor del contenido (`OnInitialized`, `OnParametersSet`…), que pasa dentro del WebView cada vez que se dibuja una pantalla del contenido ([U-N4.1](#u-n4-1)<!-- etapa 6 -->). Tampoco es un arranque: al volver no se elige pantalla ni se activa una versión nueva.
+ 
+ **¿Qué cambia entre abrir la app con su proceso cerrado y volver a ella?**
+ 
+@@ -557,7 +557,7 @@
+ 
+ **Respuesta: todo lo que estaba sólo en la memoria del proceso; lo que el contenedor nativo guardó en su base queda, y la próxima apertura es un arranque en frío.**
+ 
+-Resuelve por qué el hallazgo se guarda en la base y no en una variable. Microsoft avisa, para `Stopped`: «There's no guarantee that an app will resume from this state, because it may be terminated by the operating system», y en ese caso el evento siguiente es `Destroying` y la app queda «not running» (*App lifecycle - .NET MAUI*). En UICascaron, lo que vive en memoria incluye los objetos de toda la app de [T-N13.2.1](#t-n13-2-1) y la credencial de acceso de la sesión: «El access token vive en memoria» (`Conocimientos/Knowledge-App-Hibrida-OTA-Offline-First.md` en `e63fe48`, L271-L272). Lo que está en la base, como los documentos guardados y la cola de envío, sobrevive: es lo que prometen las pantallas propias, «Tus datos y las encuestas sin enviar siguen guardados» ([T-N13.2.3](#t-n13-2-3)). **Qué no es:** desinstalar la app, que sí borra la base, ni una falla: el sistema puede cerrar cualquier proceso en segundo plano, y la app tiene que estar hecha para eso.
++Resuelve por qué el hallazgo se guarda en la base y no en una variable. Microsoft avisa, para `Stopped`: «There's no guarantee that an app will resume from this state, because it may be terminated by the operating system», y en ese caso el evento siguiente es `Destroying` y la app queda «not running» (*App lifecycle - .NET MAUI*). En UICascaron, lo que vive en memoria incluye los objetos de toda la app de [T-N13.2.1](#t-n13-2-1) y la credencial de acceso de la sesión: «El access token vive en memoria» (`Conocimientos/Knowledge-App-Hibrida-OTA-Offline-First.md` en `e63fe48`, L271-L272). Lo que está en la base, como los documentos guardados y el outbox, sobrevive: es lo que prometen las pantallas propias, «Tus datos y las encuestas sin enviar siguen guardados» ([T-N13.2.3](#t-n13-2-3)). **Qué no es:** desinstalar la app, que sí borra la base, ni una falla: el sistema puede cerrar cualquier proceso en segundo plano, y la app tiene que estar hecha para eso.
+ 
+ #### 3. Aplicación por escenario
+ 
+@@ -614,7 +614,7 @@
+ 
+ Ojo con los nombres: el `OnResume` de Android corresponde a `Activated` de MAUI, y el `Resumed` de MAUI, a `OnRestart` de Android.
+ 
+-**3. Un arranque en frío, en el registro.** En la corrida de EJ-N13.7 ([T-N13.5.3](#t-n13-5-3); plantilla 0.1.2, emulador Android 13 con WebView 109), cada arranque se provocó cerrando el proceso y abriendo la app de nuevo (`RG/Ejemplos/07-Movil/EJ-N13.7-V1-A-V2/SALIDA.md` §3):
++**3. Un arranque en frío, en el registro.** En la corrida de EJ-N13.7 ([T-N13.5.3](#t-n13-5-3); plantilla 0.1.2, emulador Android 13 con WebView 109), cada arranque se provocó cerrando el proceso y abriendo la app de nuevo (`Ejemplos/07-Movil/EJ-N13.7-V1-A-V2/SALIDA.md` §3):
+ 
+ ```bash
+ adb shell am force-stop com.ejemplo.guiamovil
+@@ -634,7 +634,7 @@
+ 
+ Dos palabras del registro: la **semilla** es la versión del contenido que viaja dentro del instalador, firmada igual que las del canal, para que haya algo que mostrar sin red desde el primer arranque (`01-Actualizacion-Sin-Tienda.md` en `e63fe48`, L113; [T-N13.5.2](#t-n13-5-2)); «esquema 1» es el número de versión de la estructura de la base ([T-N13.2.3](#t-n13-2-3), punto 2). El número entre paréntesis, `6652`, es el del proceso. En el segundo arranque de la misma corrida es `6865` y en el tercero, `7107` (§6.4 y §6.5): un proceso nuevo cada vez, como corresponde a un arranque en frío. En el segundo, la versión nueva se bajó pero no se activó; se activó en el tercero, «desde staging» (§2, pasos 3 y 4). Eso es «bajar no es aplicar», que enseña [T-N13.5.1](#t-n13-5-1).
+ 
+-**4. Una vuelta de segundo plano, en el registro.** El código escribe `app: reanudada` al volver (L28). La app de EJ-N13.1 ([T-N13.1.2](#t-n13-1-2)), instalada en un emulador Android 13 sin contenido ni canal, se abrió, pasó a segundo plano con la tecla de inicio y volvió (`RG/Ejemplos/07-Movil/EJ-N13.1-Compilar/SALIDA.md` §8):
++**4. Una vuelta de segundo plano, en el registro.** El código escribe `app: reanudada` al volver (L28). La app de EJ-N13.1 ([T-N13.1.2](#t-n13-1-2)), instalada en un emulador Android 13 sin contenido ni canal, se abrió, pasó a segundo plano con la tecla de inicio y volvió (`Ejemplos/07-Movil/EJ-N13.1-Compilar/SALIDA.md` §8):
+ 
+ ```bash
+ adb shell input keyevent KEYCODE_HOME
+@@ -682,7 +682,7 @@
+ 
+ **Puntos clave.**
+ - Abrir con el proceso cerrado es un arranque en frío: recorre todo el arranque y es el único momento en que se activa una versión nueva.
+-- Volver de segundo plano dispara `Resumed`: sesión, red, canal y cola de envío, sin cambiar de pantalla.
++- Volver de segundo plano dispara `Resumed`: sesión, red, canal y outbox, sin cambiar de pantalla.
+ - `Resumed` no corre la primera vez que la app se abre.
+ - El sistema puede cerrar el proceso en segundo plano: lo que importa vive en la base.
+ 
+@@ -705,5 +705,5 @@
+ 
+ **Fuentes.**
+ - UICascaron, commit `e63fe48`, `Demo/src/UICascaron.Shell/App.cs` (L12-L13, L15-L36), `Demo/src/UICascaron.Shell/Pages/ArranquePage.xaml.cs` (L12-L20, L82), `Developer-Guide.md` (L173-L174, L186-L188, L243-L244), `Demo/src/UICascaron.Core/Auth/Oidc.cs` (L249), `Conocimientos/Knowledge-App-Hibrida-OTA-Offline-First.md` (L271-L272), `01-Actualizacion-Sin-Tienda.md` (L113); `App.cs` es igual en `v0.1.3`.
+-- EJ-N13.7, `RG/Ejemplos/07-Movil/EJ-N13.7-V1-A-V2/SALIDA.md` §2, §3, §6.2, §6.4 y §6.5 (2026-12-09).
++- EJ-N13.7, `Ejemplos/07-Movil/EJ-N13.7-V1-A-V2/SALIDA.md` §2, §3, §6.2, §6.4 y §6.5 (2026-12-09).
+ - Microsoft Learn, *App lifecycle - .NET MAUI*, https://learn.microsoft.com/en-us/dotnet/maui/fundamentals/app-lifecycle?view=net-maui-10.0 (actualizada el 2026-10-13): «Cross-platform lifecycle events».
+--- a/U-N13.3.md
++++ b/U-N13.3.md
+@@ -21,7 +21,7 @@
+ 
+ **Temas.** [T-N13.3.1 Tres modelos de hospedaje](#t-n13-3-1) · [T-N13.3.2 `HybridWebView`](#t-n13-3-2) · [T-N13.3.3 Servir sin servidor](#t-n13-3-3) · [T-N13.3.4 Componentes y publicación](#t-n13-3-4) · [T-N13.3.5 El arranque del contenido: `Program.cs`, rutas e inyección](#t-n13-3-5)
+ 
+-**Versiones y entorno de este capítulo.** UICascaron es el repositorio público `UICascaron-Framework/UICascaron`. Está en borrador: cada fragmento va citado con su revisión y se lee por su concepto, no como una interfaz estable. La lectura del código es del commit `e63fe48`; la app que genera la plantilla sale de la etiqueta `v0.1.3` (commit `c7b7ff4`), y donde las dos difieren se avisa en el lugar. El contenido usa `Microsoft.AspNetCore.Components.WebAssembly` 10.0.11 y el contenedor nativo, `Microsoft.Maui.Controls` 10.0.20 (`Demo/Directory.Build.props` en `e63fe48`, L26 y L32). El ejercicio 8 corrió el 2026-12-09 en dos contenedores Docker: la compilación, con el SDK de .NET 10.0.400 en la imagen de compilación del framework, `fc-demo-build:f327f6144f9b`; el navegador, Chromium sin ventana manejado por Playwright (una biblioteca que abre un navegador desde un programa, recorre las pantallas y saca capturas), con `playwright-core` 1.62.1 y Node 24.18.1, en la imagen oficial `mcr.microsoft.com/playwright:v1.62.1-noble`. Las salidas de un teléfono que se citan son de un emulador Android 13 (API 33) con WebView 109, con la plantilla 0.1.2.
++**Versiones y entorno de este capítulo.** UICascaron es el repositorio público `UICascaron-Framework/UICascaron`. Está en borrador: cada fragmento va citado con su revisión y se lee por su concepto, no como una interfaz estable. La lectura del código es del commit `e63fe48`; la app que genera la plantilla sale de la etiqueta `v0.1.3` (commit `c7b7ff4`), y donde las dos difieren se avisa en el lugar. El contenido usa `Microsoft.AspNetCore.Components.WebAssembly` 10.0.11 y el contenedor nativo, `Microsoft.Maui.Controls` 10.0.20 (`Demo/Directory.Build.props` en `e63fe48`, L26 y L32). El ejercicio 8 corrió el 2026-12-09 en dos contenedores Docker: la compilación, con el SDK de .NET 10.0.400 en la imagen de compilación del framework, `fc-demo-build:f327f6144f9b`; el navegador, Chromium sin ventana manejado por Playwright (una biblioteca que abre un navegador desde un programa, recorre las pantallas y saca capturas), con `playwright-core` 1.62.1 y Node 24.18.1, en la imagen oficial `mcr.microsoft.com/playwright:v1.62.1-noble`. Las salidas de un teléfono que se citan son de un emulador Android 13 (API 33) con WebView 109, con la plantilla 0.1.2; la corrida de EJ-N13.7 se repitió con la 0.1.3 (su `SALIDA.md` §7).
+ 
+ <a id="t-n13-3-1"></a>
+ ### T-N13.3.1 Tres modelos de hospedaje
+@@ -42,19 +42,19 @@
+ 
+ **Respuesta: en el teléfono, dentro del navegador que trae la app, sobre un .NET compilado a WebAssembly: es el modelo Blazor WebAssembly.**
+ 
+-Resuelve que la pantalla responda sin red: no hay un servidor del otro lado esperando cada clic. Microsoft lo describe así: los componentes Razor pueden correr «server-side in ASP.NET Core (*Blazor Server*) versus client-side in the browser on a WebAssembly-based .NET runtime (*Blazor WebAssembly*, *Blazor Wasm*)», y en este segundo modelo «Razor components, their dependencies, and the .NET runtime are downloaded to the browser» (Microsoft Learn, *ASP.NET Core Blazor hosting models*, en adelante `MS-HOST`; secciones de apertura y «Blazor WebAssembly»). **WebAssembly** es un formato de código que los navegadores ejecutan, además de JavaScript; el **runtime** de .NET es el programa que ejecuta el código .NET compilado, y en este modelo viaja al navegador junto con la app. **Qué no es:** Blazor Server, el modelo del panel. En Blazor Server los componentes corren en el servidor y el navegador se conecta por un circuito; la misma página dice de ese modelo: «There's no offline support. If the client connection fails, interactivity fails» (`MS-HOST`, «Blazor Server»). Es lo que vio [T-N13.1.1](#t-n13-1-1).
++Resuelve que la pantalla responda sin red: no hay un servidor del otro lado esperando cada clic. Microsoft lo describe así: los componentes Razor pueden correr «server-side in ASP.NET Core (*Blazor Server*) versus client-side in the browser on a WebAssembly-based .NET runtime (*Blazor WebAssembly*, *Blazor Wasm*)», y en este segundo modelo «Razor components, their dependencies, and the .NET runtime are downloaded to the browser» (`MS-HOST`, secciones de apertura y «Blazor WebAssembly»). **WebAssembly** es un formato de código que los navegadores ejecutan, además de JavaScript; el **runtime** de .NET es el programa que ejecuta el código .NET compilado, y en este modelo viaja al navegador junto con la app. **Qué no es:** Blazor Server, el modelo del panel. En Blazor Server los componentes corren en el servidor y el navegador se conecta por un circuito; ese modelo no anda sin conexión, como mostró [T-N13.1.1](#t-n13-1-1).
+ 
+ **¿Qué modelo de Microsoft corre los componentes Razor dentro del proceso de la app nativa, sin pasar por WebAssembly?**
+ 
+ **Respuesta: Blazor Hybrid: los componentes se compilan con la app y se dibujan en un control `BlazorWebView`.**
+ 
+-Resuelve el acceso completo al teléfono desde C#: «In a Blazor Hybrid app, Razor components run directly in the native app (not on WebAssembly) along with any other .NET code and render web UI based on HTML and CSS to an embedded Web View control through a local interop channel» (`MS-HOST`, «Blazor Hybrid»), y por eso esas apps «have full access to native platform capabilities through normal .NET APIs» (misma sección). El precio es que el código de las pantallas queda dentro del paquete de la app. La guía del framework lo dice en un recuadro: los componentes «se compilan dentro de la DLL de la app y corren en el proceso .NET nativo», y «Ese código no se puede bajar sin reinstalar» (`MAUI-Framework-Developer-Guide.md` en `e63fe48`, en adelante `MFG`, L207-L209). **Qué no es:** lo que usa UICascaron. El mismo recuadro sigue: «En este framework el contenido es **Blazor WebAssembly** servido por `HybridWebView`: corre dentro del motor del WebView y se reemplaza por el canal» (`MFG` L209-L210).
++Resuelve el acceso completo al teléfono desde C#: «In a Blazor Hybrid app, Razor components run directly in the native app (not on WebAssembly) along with any other .NET code and render web UI based on HTML and CSS to an embedded Web View control through a local interop channel» (`MS-HOST`, «Blazor Hybrid»), y por eso esas apps «have full access to native platform capabilities through normal .NET APIs» (misma sección). El precio es que el código de las pantallas queda dentro del paquete de la app. La guía del framework lo dice en un recuadro: los componentes «se compilan dentro de la DLL de la app y corren en el proceso .NET nativo», y «Ese código no se puede bajar sin reinstalar» (`MFG` L207-L209). **Qué no es:** lo que usa UICascaron. El mismo recuadro sigue: «En este framework el contenido es **Blazor WebAssembly** servido por `HybridWebView`: corre dentro del motor del WebView y se reemplaza por el canal» (`MFG` L209-L210).
+ 
+ **¿Por qué el framework acepta un modelo más lento si podría correr las pantallas en el proceso nativo?**
+ 
+ **Respuesta: porque sólo lo que corre dentro del navegador de la app se puede reemplazar por la red sin pasar por la tienda.**
+ 
+-La guía del desarrollador del framework cita la regla de Google Play que prohíbe a una app actualizarse por otro camino que la tienda, con una excepción para el código que corre en un intérprete, «such as JavaScript in a webview or browser» (`Developer-Guide.md` en `e63fe48`, en adelante `DG`, L130-L131), y saca la consecuencia: «Lo que se actualiza tiene que correr **dentro** de un WebView y tocar el teléfono **indirectamente**. Por eso las pantallas son Blazor WebAssembly sin AOT (código intermedio interpretado dentro del WebView) y todo acceso al dispositivo pasa por un puente del cascarón» (`DG` L134-L136). La página de Play la consultó el equipo del framework; esta guía no la abrió, y su alcance para los archivos `.wasm` el propio framework lo deja sin verificar ([T-N13.1.3](#t-n13-1-3)). **Qué no es:** una elección por rendimiento. `MS-HOST` dice que Blazor Hybrid corre «natively on the target platform, which offers the best possible speed», y que WebAssembly usa un runtime «which is slower than running directly on the platform» («Near native execution speed»). El conocimiento público del framework mide el costo: con Blazor WebAssembly, la demo «mide 6,9–7,3 s en régimen frente a un umbral de 5 s» para arrancar (`Conocimientos/Knowledge-App-Hibrida-OTA-Offline-First.md` en `e63fe48`, en adelante `KUIC`, L61-L62).
++La guía del desarrollador del framework cita la regla de Google Play que prohíbe a una app actualizarse por otro camino que la tienda, con una excepción para el código que corre en un intérprete, «such as JavaScript in a webview or browser» (`DG` L130-L131), y saca la consecuencia: «Lo que se actualiza tiene que correr **dentro** de un WebView y tocar el teléfono **indirectamente**. Por eso las pantallas son Blazor WebAssembly sin AOT (código intermedio interpretado dentro del WebView) y todo acceso al dispositivo pasa por un puente del cascarón» (`DG` L134-L136). La cita de la página de Play está en [T-N13.1.3](#t-n13-1-3); su alcance para los archivos `.wasm` el propio framework lo deja sin verificar. **Qué no es:** una elección por rendimiento. `MS-HOST` dice que Blazor Hybrid corre «natively on the target platform, which offers the best possible speed», y que WebAssembly usa un runtime «which is slower than running directly on the platform» («Near native execution speed»). El conocimiento público del framework mide el costo: con Blazor WebAssembly, la demo «mide 6,9–7,3 s en régimen frente a un umbral de 5 s» para arrancar (`KUIC` L61-L62).
+ 
+ El Plan de Trabajo de la PPS deja abiertas dos vías para el móvil, «Blazor WebAssembly como PWA o Blazor Hybrid», y no elige<!-- etapa 6: PA:L191 -->. La guía 7 sigue a UICascaron, que eligió Blazor WebAssembly dentro de una app MAUI, y no una PWA, que es una página web instalable que corre en el navegador común del teléfono y no tiene contenedor nativo.
+ 
+@@ -185,13 +185,13 @@
+ 
+ **Respuesta: `HybridWebView`, un control de .NET MAUI que hospeda HTML, JavaScript y CSS en una vista web y los comunica con C#.**
+ 
+-Resuelve que la app tenga pantallas hechas con tecnología web y, al mismo tiempo, acceso al teléfono por medio del código nativo. Microsoft lo define así: `HybridWebView` «enables hosting arbitrary HTML/JS/CSS content in a web view, and enables communication between the code in the web view (JavaScript) and the code that hosts the web view (C#/.NET)» (Microsoft Learn, *HybridWebView - .NET MAUI*, en adelante `MS-HWV`, apertura). Por debajo, en Android usa el componente del sistema: «Uses `android.webkit.WebView`, which is based on the Chromium browser engine. The specific version depends on the Android WebView system component installed on the device» (`MS-HWV`, «Browser engines»). Por eso el framework pide un WebView de versión 94 o mayor: «WebView ≥ 94» (`02-Cascaron-Puente-Y-Capacidades.md` en `e63fe48`, en adelante `T02`, L109; [T-N13.2.3](#t-n13-2-3)). **Qué no es:** `BlazorWebView`, el control de Blazor Hybrid ([T-N13.3.1](#t-n13-3-1)). `BlazorWebView` dibuja componentes Razor que corren en el proceso nativo; `HybridWebView` no sabe nada de Blazor: muestra la página que le den, y que esa página traiga Blazor WebAssembly es asunto de la página.
++Resuelve que la app tenga pantallas hechas con tecnología web y, al mismo tiempo, acceso al teléfono por medio del código nativo. Microsoft lo define así: `HybridWebView` «enables hosting arbitrary HTML/JS/CSS content in a web view, and enables communication between the code in the web view (JavaScript) and the code that hosts the web view (C#/.NET)» (`MS-HWV`, apertura). Por debajo, en Android usa el componente del sistema: «Uses `android.webkit.WebView`, which is based on the Chromium browser engine. The specific version depends on the Android WebView system component installed on the device» (`MS-HWV`, «Browser engines»). Por eso el framework pide un WebView de versión 94 o mayor: «WebView ≥ 94» (`T02` L109; [T-N13.2.3](#t-n13-2-3)). **Qué no es:** `BlazorWebView`, el control de Blazor Hybrid ([T-N13.3.1](#t-n13-3-1)). `BlazorWebView` dibuja componentes Razor que corren en el proceso nativo; `HybridWebView` no sabe nada de Blazor: muestra la página que le den, y que esa página traiga Blazor WebAssembly es asunto de la página.
+ 
+ **¿Por qué camino le pide algo una pantalla del contenido al contenedor nativo?**
+ 
+ **Respuesta: el C# del contenido llama a una función de JavaScript, y esa función llama a `window.HybridWebView.InvokeDotNet`, que llega a un único objeto C# que el contenedor nativo registró con `SetInvokeJavaScriptTarget`.**
+ 
+-Resuelve que el contenido no toque nunca el teléfono por su cuenta: todo pedido cruza por una sola puerta, que el contenedor nativo controla. El contenedor nativo registra esa puerta al crear la vista: `vista.SetInvokeJavaScriptTarget(puente);   // P3 — un solo objeto, un solo método: Call(sobre)` (`Demo/src/UICascaron.Shell/Pages/ContenidoPage.xaml.cs` en `e63fe48`, L44). Del otro lado, el archivo de JavaScript del contenido explica el viaje: entrega el pedido con «`window.HybridWebView.InvokeDotNet('Call', [sobreComoTexto])`», «que viaja como POST /__hwvInvokeDotNet al mismo origen» (`Demo/src/UICascaron.Content/wwwroot/js/puente.js` en `e63fe48`, L3-L6). Microsoft pide incluir para eso la biblioteca del control: «Invoking the `window.HybridWebView.InvokeDotNet` JavaScript function requires your app to include the *HybridWebView.js* JavaScript library» (`MS-HWV`, «Invoke C# from JavaScript»). En .NET MAUI 10 no es un archivo que escribe la app: la página lo pide con la etiqueta `<script src="_framework/hybridwebview.js"></script>`, y lo sirve el propio control (`MS-HWV`, «Create a .NET MAUI HybridWebView app», el `index.html` de .NET 10). **Qué no es:** el interop de Blazor con JavaScript de la guía 1. Ese interop ([T-N4.6.1](#t-n4-6-1)<!-- etapa 6 -->) es sólo el primer tramo: el C# del contenido llama a `puente.llamar` con `IJSRuntime` (`Demo/src/UICascaron.Content/Bridge/BridgeClient.cs` en `e63fe48`, L21 y L38). El segundo tramo, de JavaScript al contenedor nativo, lo da `HybridWebView`, y no existe en un navegador común.
++Resuelve que el contenido no toque nunca el teléfono por su cuenta: todo pedido cruza por una sola puerta, que el contenedor nativo controla. El contenedor nativo registra esa puerta al crear la vista, con `vista.SetInvokeJavaScriptTarget(puente);` y el comentario «un solo objeto, un solo método: Call(sobre)» (`Demo/src/UICascaron.Shell/Pages/ContenidoPage.xaml.cs` en `e63fe48`, L44). Del otro lado, el archivo de JavaScript del contenido explica el viaje: entrega el pedido con «`window.HybridWebView.InvokeDotNet('Call', [sobreComoTexto])`», «que viaja como POST /__hwvInvokeDotNet al mismo origen» (`Demo/src/UICascaron.Content/wwwroot/js/puente.js` en `e63fe48`, L3-L6). Microsoft pide incluir para eso la biblioteca del control: «Invoking the `window.HybridWebView.InvokeDotNet` JavaScript function requires your app to include the *HybridWebView.js* JavaScript library» (`MS-HWV`, «Invoke C# from JavaScript»). En .NET MAUI 10 no es un archivo que escribe la app: la página lo pide con la etiqueta `<script src="_framework/hybridwebview.js"></script>`, y lo sirve el propio control (`MS-HWV`, «Create a .NET MAUI HybridWebView app», el `index.html` de .NET 10). **Qué no es:** el interop de Blazor con JavaScript de la guía 1. Ese interop ([T-N4.6.1](#t-n4-6-1)<!-- etapa 6 -->) es sólo el primer tramo: el C# del contenido llama a `puente.llamar` con `IJSRuntime` (`Demo/src/UICascaron.Content/Bridge/BridgeClient.cs` en `e63fe48`, L21 y L38). El segundo tramo, de JavaScript al contenedor nativo, lo da `HybridWebView`, y no existe en un navegador común.
+ 
+ **¿Por qué el contenedor nativo no usa la carpeta de archivos que `HybridWebView` sirve por defecto?**
+ 
+@@ -557,7 +557,7 @@
+ 
+ **Respuesta: porque se publica sin AOT a propósito: el código queda como lenguaje intermedio que el runtime interpreta, que es lo que el framework considera permitido actualizar sin tienda.**
+ 
+-**AOT** (*ahead-of-time*, compilación anticipada) es compilar el código .NET a WebAssembly antes de publicar; sin AOT, viaja el **IL** (*Intermediate Language*), el código intermedio de .NET, y el runtime lo interpreta. Microsoft explica la opción: «AOT compilation results in runtime performance improvements at the expense of a larger app size» (`MS-HOST`, «Blazor WebAssembly»). UICascaron la apaga en el proyecto con una razón escrita: «P1 — SIN AOT. Con AOT el código descargado deja de ser IL interpretado y cambia de clase ante las tiendas: habilitarlo es una decisión con su propia revisión, no una optimización» (`UICascaron.Content.csproj` L15-L18), y la guía del desarrollador lo repite: las pantallas son «Blazor WebAssembly sin AOT (código intermedio interpretado dentro del WebView)» (`DG` L135-L136). **Qué no es:** un olvido de configuración. En la corrida del ejercicio 8 el SDK avisa al publicar «Publishing without optimizations. Although it's optional for Blazor, we strongly recommend using `wasm-tools` workload!», y la publicación termina igual (`SALIDA.md` de EJ-N13.3, §7, `v0.1.3`, paso 1). El aviso dice que al SDK de la imagen de compilación le falta el *workload* `wasm-tools` (un componente opcional del SDK), que hace la AOT y también el reenlace del runtime: «The same .NET WebAssembly build tools used for AOT compilation also relink the .NET WebAssembly runtime to trim unused runtime code» (`MS-HOST`, «Blazor WebAssembly»). Sin él, la publicación sale sin AOT y sin ese reenlace. La imagen del framework no lo trae, y el ejercicio no lo necesita: la publicación termina igual.
++**AOT** e **IL** se definen en [T-N13.1.3](#t-n13-1-3): sin AOT, viaja el IL y el runtime lo interpreta. Microsoft explica la opción: «AOT compilation results in runtime performance improvements at the expense of a larger app size» (`MS-HOST`, «Blazor WebAssembly»). UICascaron la apaga en el proyecto con una razón escrita: «P1 — SIN AOT. Con AOT el código descargado deja de ser IL interpretado y cambia de clase ante las tiendas: habilitarlo es una decisión con su propia revisión, no una optimización» (`UICascaron.Content.csproj` L15-L18), y la guía del desarrollador lo repite: las pantallas son «Blazor WebAssembly sin AOT (código intermedio interpretado dentro del WebView)» (`DG` L135-L136). **Qué no es:** un olvido de configuración. En la corrida del ejercicio 8 el SDK avisa al publicar «Publishing without optimizations. Although it's optional for Blazor, we strongly recommend using `wasm-tools` workload!», y la publicación termina igual (`SALIDA.md` de EJ-N13.3, §7, `v0.1.3`, paso 1). El aviso dice que al SDK de la imagen de compilación le falta el *workload* `wasm-tools` (un componente opcional del SDK), que hace la AOT y también el reenlace del runtime: «The same .NET WebAssembly build tools used for AOT compilation also relink the .NET WebAssembly runtime to trim unused runtime code» (`MS-HOST`, «Blazor WebAssembly»). Sin él, la publicación sale sin AOT y sin ese reenlace. La imagen del framework no lo trae, y el ejercicio no lo necesita: la publicación termina igual.
+ 
+ **¿Qué partes de Blazor usa una pantalla del contenido, y cuáles del panel no se pueden llevar?**
+ 
+@@ -649,7 +649,7 @@
+ 
+ Las dos primeras son del recorrido y no del contenido: `Testing/recorrido.mjs` espera 1.2.0 (L115 y L123), y `Demo/src/UICascaron.Core/Contracts/Puente/ContratoDelPuente.cs` declara 1.3.0 (L18), los dos en `e63fe48`. En `v0.1.3` el recorrido espera 1.4.0 y las tres pasan. Por eso las órdenes de arriba hacen `git checkout -q v0.1.3`. Si comparás con la guía del framework: dice «76 de 76 comprobaciones» (`DG` L407) en las dos revisiones; el recorrido hace 87 en `e63fe48` y 97 en `v0.1.3` (las diez de más son de la pantalla «Actas»), y la de `v0.1.3` es la cuenta que vale para tu corrida.
+ 
+-**5. Qué no prueba.** El guion lo dice: no prueba el contenedor nativo real, el WebView de Android ni el transporte de `HybridWebView` (`README.md`, «Qué NO prueba»). El servidor estático del recorrido reemplaza al servidor de contenido del teléfono ([T-N13.3.3](#t-n13-3-3), parte 4, punto 4). Eso queda para la integración en el teléfono ([U-N13.8](#u-n13-8)), y el uso del ejercicio 8 dentro de la compuerta de pruebas, para [T-N13.7.3](#t-n13-7-3).
++**5. Qué no prueba.** El guion lo dice: no prueba el contenedor nativo real, el WebView de Android ni el transporte de `HybridWebView` (`README.md`, «Qué NO prueba»). El servidor estático del recorrido reemplaza al servidor de contenido del teléfono ([T-N13.3.3](#t-n13-3-3), parte 4, punto 4). Eso queda para la integración en el teléfono (U-N13.8, A CONSTRUIR), y el uso del ejercicio 8 dentro de la compuerta del framework, para [T-N13.7.3](#t-n13-7-3).
+ 
+ #### 5. Preguntas guía
+ 
+@@ -727,7 +727,7 @@
+ 
+ **Respuesta: el `Program.cs` del contenido, que crea un `WebAssemblyHostBuilder`, monta el componente raíz `App` en el elemento `#app` de la página, registra los servicios y arranca con `Build().RunAsync()`.**
+ 
+-Resuelve dónde se arma el contenido antes de dibujar la primera pantalla. La página lo dispara con su último script, `_framework/blazor.webassembly.js` (`index.html` en `e63fe48`, L31), y Microsoft describe lo que hace ese script: «Downloading the .NET runtime, Razor components, and dependencies» y «Runtime initialization» (`MS-HOST`, «Blazor WebAssembly»). Después corre el `Program.cs`, que en el contenido de UICascaron se presenta así: «Punto de entrada del contenido. Corre dentro del HybridWebView del cascarón, como Blazor WebAssembly» (`Demo/src/UICascaron.Content/Program.cs` en `e63fe48`, L9). Microsoft muestra la misma forma para registrar servicios del lado del cliente: `var builder = WebAssemblyHostBuilder.CreateDefault(args);`, los registros en `builder.Services`, y `await builder.Build().RunAsync();` (Microsoft Learn, *ASP.NET Core Blazor dependency injection*, en adelante `MS-BDI`, «Add client-side services»). **Qué no es:** `MauiProgram`, que arma el contenedor nativo en el proceso de la app ([T-N13.2.1](#t-n13-2-1)), ni el `WebApplication.CreateBuilder` de la API ([T-N1.10.1](#t-n1-10-1)<!-- etapa 6 -->). Este constructor no levanta un servidor ni una cadena de *middleware*, los pasos por los que pasa cada pedido HTTP en la API ([T-N1.10.2](#t-n1-10-2)<!-- etapa 6 -->): monta componentes en una página. Son tres contenedores de servicios distintos, y el del contenido vive dentro del WebView.
++Resuelve dónde se arma el contenido antes de dibujar la primera pantalla. La página lo dispara con su último script, `_framework/blazor.webassembly.js` (`index.html` en `e63fe48`, L31), y Microsoft describe lo que hace ese script: «Downloading the .NET runtime, Razor components, and dependencies» y «Runtime initialization» (`MS-HOST`, «Blazor WebAssembly»). Después corre el `Program.cs`, que en el contenido de UICascaron se presenta así: «Punto de entrada del contenido. Corre dentro del HybridWebView del cascarón, como Blazor WebAssembly» (`Demo/src/UICascaron.Content/Program.cs` en `e63fe48`, L9). Microsoft muestra la misma forma para registrar servicios del lado del cliente: `var builder = WebAssemblyHostBuilder.CreateDefault(args);`, los registros en `builder.Services`, y `await builder.Build().RunAsync();` (`MS-BDI`, «Add client-side services»). **Qué no es:** `MauiProgram`, que arma el contenedor nativo en el proceso de la app ([T-N13.2.1](#t-n13-2-1)), ni el `WebApplication.CreateBuilder` de la API ([T-N1.10.1](#t-n1-10-1)<!-- etapa 6 -->). Este constructor no levanta un servidor ni una cadena de *middleware*, los pasos por los que pasa cada pedido HTTP en la API ([T-N1.10.2](#t-n1-10-2)<!-- etapa 6 -->): monta componentes en una página. Son tres contenedores de servicios distintos, y el del contenido vive dentro del WebView.
+ 
+ **¿Cuántas instancias de un servicio del puente ven dos pantallas del contenido, y cuándo nace una nueva?**
+ 
+--- a/U-N13.4.md
++++ b/U-N13.4.md
+@@ -15,7 +15,7 @@
+ - Leer un JSON (objetos, listas, textos): [T-N3.1.1](#t-n3-1-1)<!-- etapa 6 --> (guía 1, «HTTP y REST»).
+ - Con el método B, la historia con criterios: [U-N7.3](#u-n7-3)<!-- etapa 6 --> (guía 3). Con el método C, la especificación: [U-N8.2](#u-n8-2)<!-- etapa 6 --> (guía 5). Quien no leyó esas guías tiene el resumen en una línea en [T-N13.4.2](#t-n13-4-2), parte 3.
+ 
+-**Temas.** [T-N13.4.1 Un solo método](#t-n13-4-1) · [T-N13.4.2 Catálogo, `requires`, `optional`](#t-n13-4-2) · [T-N13.4.3 El contrato](#t-n13-4-3) · [T-N13.4.4 Cámara, audio y GPS](#t-n13-4-4)
++**Temas.** [T-N13.4.1 Un solo método](#t-n13-4-1) · [T-N13.4.2 Catálogo, `requires`, `optional`](#t-n13-4-2) · [T-N13.4.3 El contrato](#t-n13-4-3) · T-N13.4.4 Cámara, audio y GPS (A CONSTRUIR)
+ 
+ La versión de UICascaron que lee este capítulo es el commit `e63fe48` del repositorio público `UICascaron-Framework/UICascaron`: el framework está en borrador, así que cada fragmento de código va citado «en `e63fe48`» y se lee por su concepto, no como una interfaz estable. Donde la plantilla de la app que usa la guía, la etiqueta `v0.1.3`, dice otra cosa, se avisa en el lugar.
+ 
+@@ -38,7 +38,7 @@
+ 
+ **Respuesta: por el puente, un único objeto de C# con un único método, `Call(sobre)`, que el contenedor nativo registra en el `HybridWebView`.**
+ 
+-Resuelve que el contenido, que se baja por la red y cambia seguido, use funciones del teléfono sin tener código nativo propio. El puente es, en palabras del framework, «el único canal por el que el contenido del WebView le pide algo al cascarón» (`02-Cascaron-Puente-Y-Capacidades.md` en `e63fe48`, L45; «cascarón» es el nombre de jerga del contenedor nativo). El control de MAUI trae el mecanismo: el código C# define métodos públicos y llama a `SetInvokeJavaScriptTarget` «to set the object that will be the target of JavaScript calls from the HybridWebView» (Microsoft Learn, *HybridWebView*, sección «Invoke C# from JavaScript»). UICascaron registra ahí un objeto con un solo método. **Qué no es:** la API del navegador. `navigator.geolocation` o `getUserMedia` existen en cualquier página web, pero en UICascaron están «prohibidas para el contenido: toda capacidad pasa por el puente, y la compuerta lo prueba» (`02-Cascaron-Puente-Y-Capacidades.md` en `e63fe48`, L94). Tampoco es la interop de JavaScript del panel ([U-N4.6](#u-n4-6)<!-- etapa 6 -->, guía 1): aquella llama de C# a un módulo de JavaScript dentro de la misma página; el puente cruza de la página al programa nativo que la hospeda.
++Resuelve que el contenido, que se baja por la red y cambia seguido, use funciones del teléfono sin tener código nativo propio. El puente es, en palabras del framework, «el único canal por el que el contenido del WebView le pide algo al cascarón» (`02-Cascaron-Puente-Y-Capacidades.md` en `e63fe48`, L45). El control de MAUI trae el mecanismo: el código C# define métodos públicos y llama a `SetInvokeJavaScriptTarget` «to set the object that will be the target of JavaScript calls from the HybridWebView» (Microsoft Learn, *HybridWebView*, sección «Invoke C# from JavaScript»). UICascaron registra ahí un objeto con un solo método. **Qué no es:** la API del navegador. `navigator.geolocation` o `getUserMedia` existen en cualquier página web, pero en UICascaron están «prohibidas para el contenido: toda capacidad pasa por el puente, y la compuerta lo prueba» (`02-Cascaron-Puente-Y-Capacidades.md` en `e63fe48`, L94; la compuerta del framework es [T-N13.7.1](#t-n13-7-1)). Tampoco es la interop de JavaScript del panel ([U-N4.6](#u-n4-6)<!-- etapa 6 -->, guía 1): aquella llama de C# a un módulo de JavaScript dentro de la misma página; el puente cruza de la página al programa nativo que la hospeda.
+ 
+ **¿Cómo sabe el contenedor qué le piden, si el método que se llama es siempre el mismo?**
+ 
+@@ -70,7 +70,7 @@
+ 
+ | Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
+ | --- | --- | --- |
+-| E5 | Todo lo que la captura le pide al teléfono (estado de la red, guardar el hallazgo, más adelante ubicación y foto) pasa por `Call` | C2: es lo que hace posible trabajar sin señal, porque la base local y la cola de envío son del contenedor ([U-N13.6](#u-n13-6)) |
++| E5 | Todo lo que la captura le pide al teléfono (estado de la red, guardar el hallazgo, más adelante ubicación y foto) pasa por `Call` | C2: es lo que hace posible trabajar sin señal, porque la base local y el outbox son del contenedor ([U-N13.6](#u-n13-6)) |
+ | E2 | El alta de un activo desde la app guarda su documento por el puente | C5: el dato queda «pendiente de subir» hasta que haya señal ([U-N13.6](#u-n13-6)) |
+ | E1 | Los tramos que la app baja se leen por el puente, no con un pedido HTTP propio de la pantalla | — |
+ | E4 | La compuerta del framework comprueba que el contenido no use API del navegador que piden permisos ([T-N13.7.1](#t-n13-7-1)) | — |
+@@ -97,7 +97,7 @@
+ }
+ ```
+ 
+-Una línea de trabajo: recibe un texto y se lo pasa al despachador. La página que lo registra lo dice en su comentario: `vista.SetInvokeJavaScriptTarget(puente);   // P3 — un solo objeto, un solo método: Call(sobre)` (`Demo/src/UICascaron.Shell/Pages/ContenidoPage.xaml.cs` en `e63fe48`, L44).
++Una línea de trabajo: recibe un texto y se lo pasa al despachador. La página que lo registra, con `vista.SetInvokeJavaScriptTarget(puente);`, lo dice en su comentario: «un solo objeto, un solo método: Call(sobre)» (`Demo/src/UICascaron.Shell/Pages/ContenidoPage.xaml.cs` en `e63fe48`, L44).
+ 
+ **2. El llamado, del lado del contenido.** Las pantallas no llaman al puente directo: lo hace un cliente de C# del contenido, que usa un archivo de JavaScript, `puente.js`. Su comentario describe el viaje: arma «el sobre JSON-RPC 2.0 con «v»» y lo entrega con `window.HybridWebView.InvokeDotNet('Call', [sobreComoTexto])`, que viaja «como POST /__hwvInvokeDotNet al mismo origen» (`Demo/src/UICascaron.Content/wwwroot/js/puente.js` en `e63fe48`, L3-L6). En la etiqueta `v0.1.3`, que es la que usa la app de la plantilla, ese archivo se mudó al paquete `UICascaron.Content.Kit` (`Demo/src/UICascaron.Content.Kit/wwwroot/js/puente.js`); el concepto es el mismo.
+ 
+@@ -140,7 +140,7 @@
+ | Malo | Bueno |
+ | --- | --- |
+ | Un método del puente por función, sin versión | Un solo método `Call(sobre)` y una tabla de métodos versionada |
+-| La pantalla usa `navigator.geolocation` «porque anda en el navegador» | La pantalla pide la ubicación por el puente cuando el contenedor la ofrezca ([T-N13.4.4](#t-n13-4-4)), y la compuerta lo vigila |
++| La pantalla usa `navigator.geolocation` «porque anda en el navegador» | La pantalla pide la ubicación por el puente cuando el contenedor la ofrezca (T-N13.4.4, A CONSTRUIR), y la compuerta lo vigila |
+ | La pantalla trata cualquier error del puente como «falló» | Lee el código: -32002 (falta la capacidad) no se arregla reintentando; -32005 (acción bloqueada) puede cambiar cuando vuelva la señal |
+ 
+ La primera fila es del framework (`02-Cascaron-Puente-Y-Capacidades.md` en `e63fe48`, L252); la segunda se apoya en la L94 del mismo archivo, y ella y la tercera son criterio de esta guía.
+@@ -235,8 +235,8 @@
+ 
+ | Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
+ | --- | --- | --- |
+-| E5 | La pantalla de captura declara lo que usa del teléfono y sabe qué hacer si falta. Qué capacidades nuevas pide la captura (cámara, audio, GPS) es de [T-N13.4.4](#t-n13-4-4) | C2: sin señal la declaración no cambia; las capacidades son del teléfono, no de la red |
+-| E2 | El alta de un activo con valores de catálogo usa sólo servicios del contenedor (documentos y cola de envío): no declara capacidades del dispositivo | C5: el «pendiente de subir» se lee con `outbox.status`, un servicio; si la pantalla además muestra si hay señal, usa `network.status`, que sí es una capacidad y va en `optional` |
++| E5 | La pantalla de captura declara lo que usa del teléfono y sabe qué hacer si falta. Qué capacidades nuevas pide la captura (cámara, audio, GPS) es de T-N13.4.4 (A CONSTRUIR) | C2: sin señal la declaración no cambia; las capacidades son del teléfono, no de la red |
++| E2 | El alta de un activo con valores de catálogo usa sólo servicios del contenedor (documentos y outbox): no declara capacidades del dispositivo | C5: el «pendiente de subir» se lee con `outbox.status`, un servicio; si la pantalla además muestra si hay señal, usa `network.status`, que sí es una capacidad y va en `optional` |
+ | E1 | Los tramos bajados se leen con servicios del contenedor, sin capacidades | — |
+ | E4 | La compuerta compara el catálogo con el manifiesto de Android ([T-N13.7.1](#t-n13-7-1)) | — |
+ | E3, E6, E7 | No aplica: no corren en el teléfono | — |
+@@ -311,7 +311,7 @@
+ 
+ Es el contenido en un Chromium sin ventana, no el teléfono: en el contenedor nativo real la capacidad tampoco está en el catálogo (punto 1), pero esa pantalla no se capturó en un emulador.
+ 
+-**4. La misma falta, vista en una corrida.** Al publicar el contenido, la herramienta del framework compara la declaración con el catálogo y avisa. Lo muestra la corrida de EJ-N13.7, que se describe en [T-N13.5.3](#t-n13-5-3): la app que crea la plantilla 0.1.2 (`GuiaMovil`, puente 1.4.0), compilada con la imagen del framework `fc-demo-build:f327f6144f9b` (SDK de .NET 10.0.400), el 2026-12-09. Al correr `scripts/guion.sh publicar v1`, salió:
++**4. La misma falta, vista en una corrida.** Al publicar el contenido, la herramienta del framework compara la declaración con el catálogo y avisa. Lo muestra la corrida de EJ-N13.7, que se describe en [T-N13.5.3](#t-n13-5-3): la app que crea la plantilla 0.1.2 (`GuiaMovil`, puente 1.4.0), compilada con la imagen del framework `fc-demo-build:f327f6144f9b` (SDK de .NET 10.0.400), el 2026-12-09; su `SALIDA.md` §7 la repite con la 0.1.3. Al correr `scripts/guion.sh publicar v1`, salió:
+ 
+ ```text
+   aviso P12: optional «camera.capture» no está en el catálogo de este cascarón: el contenido oculta esa función.
+@@ -333,7 +333,7 @@
+ scripts/guion.sh publicar v1
+ ```
+ 
+-La corrida usó un repositorio local de paquetes en lugar de GitHub Packages: el primer paso, con el token de GitHub con permiso `read:packages`, queda SIN VERIFICAR. Si una capacidad faltante estuviera en `requires`, el mismo programa avisa que «el actualizador no activará el paquete en él» (`Demo/tools/UICascaron.Tools/Empaquetador.cs` en `v0.1.3`, L199); ese aviso no salió en ninguna corrida: SIN VERIFICAR.
++El primer paso, con el token de GitHub, queda SIN VERIFICAR, por lo que dice [T-N13.1.2](#t-n13-1-2). Si una capacidad faltante estuviera en `requires`, el mismo programa avisa que «el actualizador no activará el paquete en él» (`Demo/tools/UICascaron.Tools/Empaquetador.cs` en `v0.1.3`, L199); ese aviso no salió en ninguna corrida: SIN VERIFICAR.
+ 
+ **Para practicar.** Escribí la declaración de una pantalla «Hallazgo con foto» (ILUSTRATIVO) para este contenedor: guarda el hallazgo, muestra si hay señal y, si el teléfono lo permite, adjunta una foto. Decidí cada capacidad y revisala contra el catálogo del punto 1 con la lista de la parte 7. No hace falta compilar: la evaluación es la revisión.
+ 
+@@ -347,7 +347,7 @@
+   - *Pista:* el catálogo del punto 1 de la parte 4 y la lista de verificación de la parte 7.
+ - ¿Por qué el formulario del punto 3 dice por qué falta la foto en lugar de esconderla sin aviso?
+   - *Pista:* el motivo que arma `BridgeSession.cs`, citado debajo del punto 3.
+-- ¿Cuándo no aplica? Cuando la pantalla sólo usa servicios del contenedor (documentos, cola de envío, el saludo): no hay capacidad que declarar, como en el alta de E2.
++- ¿Cuándo no aplica? Cuando la pantalla sólo usa servicios del contenedor (documentos, outbox, el saludo): no hay capacidad que declarar, como en el alta de E2.
+   - *Pista:* el «Qué no es» del primer bloque de la parte 2 y la fila E2 de la parte 3.
+ 
+ #### 6. Criterios de calidad
+--- a/U-N13.5.md
++++ b/U-N13.5.md
+@@ -20,7 +20,7 @@
+ 
+ T-N13.5.4 va antes de T-N13.5.2 a propósito: para entender por qué el teléfono no acepta nada sin firma hay que saber antes qué es una firma.
+ 
+-**Versiones y fuentes de este capítulo.** Los conceptos se leen en UICascaron, repositorio público `UICascaron-Framework/UICascaron`, commit `e63fe48`: la guía del desarrollador (`Developer-Guide.md`, en adelante `DG`), el libro del framework (`MAUI-Framework-Developer-Guide.md`, en adelante `MFG`) y el capítulo de la actualización sin tienda (`01-Actualizacion-Sin-Tienda.md`, en adelante `T01`). El framework está en borrador: cada nombre y cada fragmento de código vale «en `e63fe48`» y se lee por su concepto. Las corridas usan la app que genera la plantilla de UICascaron, etiqueta `v0.1.3` (commit `c7b7ff4`), salvo el recorrido v1 → v2 de [T-N13.5.1](#t-n13-5-1), que se corrió con la `v0.1.2` (commit `fc9615f`). Todo se compiló dentro de la imagen de compilación del framework, `fc-demo-build:f327f6144f9b`, con el SDK de .NET 10.0.400; el teléfono es un emulador Android 13 (API 33, x86_64) con el WebView 109.0.5414.123. Más adelante se dicen en forma corta: «la `v0.1.3`, en la imagen del framework».
++**Versiones y fuentes de este capítulo.** Los conceptos se leen en UICascaron, repositorio público `UICascaron-Framework/UICascaron`, commit `e63fe48`: la guía del desarrollador (`DG`), el libro del framework (`MFG`) y el capítulo de la actualización sin tienda (`T01`). El framework está en borrador: cada nombre y cada fragmento de código vale «en `e63fe48`» y se lee por su concepto. Las corridas usan la app que genera la plantilla de UICascaron, etiqueta `v0.1.3` (commit `c7b7ff4`), salvo el recorrido v1 → v2 de [T-N13.5.1](#t-n13-5-1), que se corrió con la `v0.1.2` (commit `fc9615f`). Todo se compiló dentro de la imagen de compilación del framework, `fc-demo-build:f327f6144f9b`, con el SDK de .NET 10.0.400; el teléfono es un emulador Android 13 (API 33, x86_64) con el WebView 109.0.5414.123. Más adelante se dicen en forma corta: «la `v0.1.3`, en la imagen del framework».
+ 
+ <a id="t-n13-5-1"></a>
+ ### T-N13.5.1 Bajar no es aplicar
+@@ -73,8 +73,6 @@
+     T->>V: carga 1.1.0
+ ```
+ 
+-Glosario: *staging*, puntero, `current` y `previous` van al glosario común de la guía.
+-
+ #### 3. Aplicación por escenario
+ 
+ | Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
+@@ -89,9 +87,9 @@
+ 
+ #### 4. Ejemplos concretos
+ 
+-**EJ-N13.7 (E\*).** Demuestra que la app baja una versión nueva del contenido sin mostrarla, la deja en *staging* y la activa en el arranque en frío siguiente, sin reinstalar nada; y que, después del cambio, la versión anterior queda como `previous`. Es el ejercicio 9 de `DG` («El recorrido v1 → v2 en un dispositivo», L410-L430), adaptado a la app de la plantilla: como la plantilla no trae una versión 2, la versión 2 es una línea agregada a mano. Precondiciones: Docker, `adb`, un emulador Android x86_64 con API 33 que pueda llegar a tu máquina por el nombre que va en la URL del canal, .NET 10 en tu máquina para `dotnet new` y un token de GitHub con permiso `read:packages` para bajar los paquetes de UICascaron (ese acceso, SIN VERIFICAR). Resultado esperado: en el segundo arranque la pantalla sigue en 1.0.0 y la versión 1.1.0 queda en *staging*; en el tercero se ve 1.1.0, y «Diagnóstico» muestra 1.1.0 como `current` y 1.0.0 como `previous`. Dónde: `Ejemplos/07-Movil/EJ-N13.7-V1-A-V2/SALIDA.md` (§2, §3 y §6) y las capturas `capturas/1-v1.png` a `capturas/4-v2.png` (plantilla `v0.1.2`, 2026-12-09); `SALIDA.md` §7 y las capturas `capturas/0.1.3-1-v1.png` y `capturas/0.1.3-2-v2-current-previous.png` (plantilla `v0.1.3`, 2026-12-09).
++**EJ-N13.7 (E\*).** Demuestra que la app baja una versión nueva del contenido sin mostrarla, la deja en *staging* y la activa en el arranque en frío siguiente, sin reinstalar nada; y que, después del cambio, la versión anterior queda como `previous`. Es el ejercicio 9 de `DG` («El recorrido v1 → v2 en un dispositivo», L410-L430), adaptado a la app de la plantilla: como la plantilla no trae una versión 2, la versión 2 es una línea agregada a mano. Precondiciones: Docker, `adb`, un emulador Android x86_64 con API 33 que pueda llegar a tu máquina por el nombre que va en la URL del canal, .NET 10 en tu máquina para `dotnet new` y un token de GitHub con permiso `read:packages` para bajar los paquetes de UICascaron (ese acceso, SIN VERIFICAR: [T-N13.1.2](#t-n13-1-2)). Resultado esperado: en el segundo arranque la pantalla sigue en 1.0.0 y la versión 1.1.0 queda en *staging*; en el tercero se ve 1.1.0, y «Diagnóstico» muestra 1.1.0 como `current` y 1.0.0 como `previous`. Dónde: `Ejemplos/07-Movil/EJ-N13.7-V1-A-V2/SALIDA.md` (§2, §3 y §6) y las capturas `capturas/1-v1.png` a `capturas/4-v2.png` (plantilla `v0.1.2`, 2026-12-09); `SALIDA.md` §7 y las capturas `capturas/0.1.3-1-v1.png` y `capturas/0.1.3-2-v2-current-previous.png` (plantilla `v0.1.3`, 2026-12-09).
+ 
+-La app se crea, se publica su v1 con la semilla y se instala con las órdenes de `SALIDA.md` §7.3, pasos 1 a 6, las de la plantilla `v0.1.3` (las de §3 son las de la `v0.1.2`, con la que se tomaron las capturas 1 a 4): claves, `publicar v1`, `firmar`, `semilla`, `verificar`, el certificado de demostración, el APK (el archivo instalable de una app de Android) y el receptor que sirve el canal. Lo nuevo de esta sección empieza después. La versión 2 es esta línea, que escribís a mano en `src/GuiaMovil.Content/Pages/Inicio.razor`, antes de `<section class="fc-tarjeta">`:
++La app se crea, se publica su v1 con la semilla y se instala con las órdenes de `SALIDA.md` §7.3, pasos 1 a 6, las de la plantilla `v0.1.3` (las de §3 son las de la `v0.1.2`, con la que se tomaron las capturas 1 a 4): claves, `publicar v1`, `firmar`, `semilla`, `verificar`, el certificado de demostración, el APK (el archivo instalable de una app de Android) y el receptor, el servidor de ensayo del framework (`Demo/tools/UICascaron.Receptor`), que sirve el canal y recibe los envíos de la app; el receptor de EJ-N13.14 ([T-N13.6.3](#t-n13-6-3)) es otro. Lo nuevo de esta sección empieza después. La versión 2 es esta línea, que escribís a mano en `src/GuiaMovil.Content/Pages/Inicio.razor`, antes de `<section class="fc-tarjeta">`:
+ 
+ ```razor
+ <p class="fc-novedad" data-testid="novedad-v2"><strong>Novedad de la versión 2:</strong> esta línea llegó por el canal, firmada, sin pasar por la tienda.</p>
+@@ -214,7 +212,7 @@
+ 
+ **Respuesta: el hash; UICascaron usa SHA-256, que da 32 bytes, escritos como 64 caracteres hexadecimales.**
+ 
+-Resuelve comprobar que un archivo grande no cambió sin compararlo byte por byte: «If you hash a paragraph of plaintext and change even one letter of the paragraph, a subsequent hash will produce a different value», y aunque muchas entradas den el mismo valor, «it is computationally infeasible to find two distinct inputs that hash to the same value» (Microsoft Learn, *Overview of encryption, signatures, and hash algorithms in .NET*, en adelante `MS-CRIPTO`, «Hash Values»). En EJ-N13.6, el paquete de 3.804.926 bytes tenía el hash `eaeb95af…54ee`; con un solo byte invertido, el mismo tamaño dio `e2b08717…0dc5`. **Qué no es:** una firma. Cualquiera puede calcular un hash: quien cambia un archivo puede calcular el hash nuevo y ponerlo al lado. Comparar hashes dice que el archivo coincide con ese valor, pero no quién escribió el valor: ese método «does not establish the authenticity of the sender» (`MS-CRIPTO`, «Hash Values»).
++Resuelve comprobar que un archivo grande no cambió sin compararlo byte por byte: «If you hash a paragraph of plaintext and change even one letter of the paragraph, a subsequent hash will produce a different value», y aunque muchas entradas den el mismo valor, «it is computationally infeasible to find two distinct inputs that hash to the same value» (`MS-CRIPTO`, «Hash Values»). En EJ-N13.6, el paquete de 3.804.926 bytes tenía el hash `eaeb95af…54ee`; con un solo byte invertido, el mismo tamaño dio `e2b08717…0dc5`. **Qué no es:** una firma. Cualquiera puede calcular un hash: quien cambia un archivo puede calcular el hash nuevo y ponerlo al lado. Comparar hashes dice que el archivo coincide con ese valor, pero no quién escribió el valor: ese método «does not establish the authenticity of the sender» (`MS-CRIPTO`, «Hash Values»).
+ 
+ **¿Qué necesita quien publica para dejar una marca que nadie más pueda producir, y qué necesita el teléfono para comprobarla sin poder producirla?**
+ 
+@@ -253,8 +251,6 @@
+     PU -- verifica --> S
+ ```
+ 
+-Glosario: hash, SHA-256, par de claves, clave privada, clave pública, firma digital, ECDSA, ES256, `keyId`, índice del canal.
+-
+ #### 3. Aplicación por escenario
+ 
+ | Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
+@@ -274,7 +270,7 @@
+ 
+ ```bash
+ # 1. Acceso a los paquetes de UICascaron: GitHub Packages pide un token con read:packages aunque sean públicos
+-#    (este paso, SIN VERIFICAR)
++#    (este paso, SIN VERIFICAR: ver T-N13.1.2)
+ export GITHUB_PACKAGES_USUARIO=<tu-usuario-de-github>
+ export GITHUB_PACKAGES_TOKEN=<tu-token-con-read:packages>
+ 
+@@ -387,7 +383,7 @@
+ - ¿Qué pasa si generás un par de claves nuevo y no recompilás la app? *Pista:* la trampa de la parte 4.
+ - `firma-invalida` sólo cambió una fecha: ¿por qué alcanza para que la verificación rechace el índice? *Pista:* la tercera pregunta de la parte 2: la firma va sobre los bytes exactos.
+ - Si un intermediario cambia el paquete y también su `sha256` en el índice, ¿qué rojo aparece, el de la firma o el del hash? *Pista:* la cuarta pregunta de la parte 2 y el orden de las verificaciones en [T-N13.5.2](#t-n13-5-2).
+-- ¿Cuándo no aplica? Cuando lo que cambia viaja dentro de la app por la tienda: no pasa por este canal ([T-N13.1.3](#t-n13-1-3)). Y no conviene un canal OTA si nadie va a custodiar la clave privada: el conocimiento público de UICascaron lo pone entre los casos en que no usarlo, «no habrá quien custodie claves de firma: sin eso, OTA es un canal de ataque» (`Conocimientos/Knowledge-App-Hibrida-OTA-Offline-First.md` en `e63fe48`, en adelante `KUIC`, L65).
++- ¿Cuándo no aplica? Cuando lo que cambia viaja dentro de la app por la tienda: no pasa por este canal ([T-N13.1.3](#t-n13-1-3)). Y no conviene un canal OTA si nadie va a custodiar la clave privada: el conocimiento público de UICascaron lo pone entre los casos en que no usarlo, «no habrá quien custodie claves de firma: sin eso, OTA es un canal de ataque» (`KUIC` L65).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -485,7 +481,7 @@
+     E -- sí --> F["a staging (T-N13.5.1)"]
+ ```
+ 
+-Los nombres de los rechazos son los de `Verificador.cs` (`v0.1.3`, L29-L49). De ellos, en EJ-N13.6 se vieron corridos dos, `FirmaInvalida` y `HashDistinto`; los demás son lectura del código. Glosario: semilla, ataque de congelamiento, vencimiento del índice.
++Los nombres de los rechazos son los de `Verificador.cs` (`v0.1.3`, L29-L49). De ellos, en EJ-N13.6 se vieron corridos dos, `FirmaInvalida` y `HashDistinto`; los demás son lectura del código.
+ 
+ #### 3. Aplicación por escenario
+ 
+@@ -509,7 +505,7 @@
+ 
+ `firma-invalida` cambió `expires` de 2027-01-08 a 2028-01-08: un año más de vigencia. Si la verificación leyera el índice antes de comprobar la firma, aceptaría una fecha que nadie firmó; como verifica primero, el rechazo es por la firma, no por la fecha: «RECHAZADO — FirmaInvalida: la firma no corresponde a los bytes de indice.json» (`SALIDA.md` §6). En el paso 5 la firma es buena y el rechazo llega al final, en la comprobación de cada paquete: «RECHAZADO — HashDistinto: paquetes/contenido-1.0.0.zip». Los dos rechazos aparecen en el orden del diagrama de la parte 2.
+ 
+-Lo que hace el teléfono con un índice rechazado no se corrió en las corridas de esta guía: queda SIN VERIFICAR aquí. La corrida del framework, con su demo, lo registró en el paso 6 de su recorrido: «`Rechazado FirmaInvalida`; sigue 1.1.0» (`DG`, L224, corrida E02 del framework).
++Lo que hace el teléfono con un índice rechazado no se corrió en las corridas de esta guía: queda SIN VERIFICAR aquí. La corrida del framework, con su demo, lo registró en el paso 6 de su recorrido: «`Rechazado FirmaInvalida`; sigue 1.1.0» (`DG`, L224, en una corrida del framework).
+ 
+ **EJ-N13.7 (E\*, ver [T-N13.5.1](#t-n13-5-1)).** De este ejemplo, esta sección usa el primer arranque: la app recién instalada carga su clave pública y activa la semilla, la versión que trae adentro, sin bajar nada del canal. Se reproduce con las órdenes de `SALIDA.md` §3, pasos 1 a 6; el paso 3 arma la semilla con `scripts/guion.sh semilla`, después de `firmar`. Lo que salió (`SALIDA.md` §6.2, `v0.1.2`):
+ 
+@@ -522,7 +518,7 @@
+ 
+ y la pantalla dice «Contenido 1.0.0+local» (`capturas/1-v1.png`; con la `v0.1.3`, `capturas/0.1.3-1-v1.png`). En el segundo arranque, la semilla ya no se vuelve a cargar: «actualizador: semilla: ya revisada para esta instalación del cascarón; no se carga» (`SALIDA.md` §6.4).
+ 
+-⚠ **Trampa:** `semilla` copia a la carpeta `semilla/` lo que ofrece el índice firmado en ese momento (`MFG`, L2163). Si después regenerás las claves y compilás la app sin rehacer `publicar`, `firmar` y `semilla`, la app trae una semilla firmada con la clave vieja y una clave pública nueva: «el contenedor nativo descarta la semilla y arranca sin contenido». El framework lo frena en su compuerta con una prueba de la semilla (`MFG`, L2171).
++⚠ **Trampa:** `semilla` copia a la carpeta `semilla/` lo que ofrece el índice firmado en ese momento (`MFG`, L2163). Si después regenerás las claves y compilás la app sin rehacer `publicar`, `firmar` y `semilla`, la app trae una semilla firmada con la clave vieja y una clave pública nueva: «el contenedor nativo descarta la semilla y arranca sin contenido». El framework lo frena en su compuerta ([T-N13.7.1](#t-n13-7-1)) con una prueba de la semilla (`MFG`, L2171).
+ 
+ #### 5. Preguntas guía
+ 
+@@ -615,8 +611,6 @@
+ 
+ **En la industria.** Android usa la misma idea para el sistema operativo entero, con dos ranuras: «If an OTA update is applied but fails to boot, the device will reboot back into the old partition and remains usable», y la ranura nueva se marca como exitosa sólo después de unas comprobaciones al arrancar (Android Open Source Project, *A/B (seamless) system updates*). `current`, `previous` y «Listo» es esa idea llevada al contenido.
+ 
+-Glosario: «Listo», marca pendiente, versión fallida, versión retirada, vuelta atrás (*rollback*), corrección hacia adelante.
+-
+ #### 3. Aplicación por escenario
+ 
+ | Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
+@@ -708,7 +702,7 @@
+ 
+ #### 7. Anexo
+ 
+-La guía trae la plantilla `Plantilla-Publicacion-De-Contenido.md`, que se copia y se completa cada vez que se publica una versión del contenido, y que revisa un compañero antes de firmar para prod. El archivo es la plantilla; aquí se recorre entera, en su orden: seis apartados, cada uno con una tabla y, encima, en un comentario, las preguntas que la completan. Algunos campos se comentan en los temas que los enseñan.
++La guía trae la plantilla `Plantilla-Publicacion-De-Contenido.md`, que se copia y se completa cada vez que se publica una versión del contenido, y que revisa un compañero antes de firmar para `prod`. `dev`, `beta` y `prod` son los canales del framework: «un puntero con nombre (`dev`, `beta`, `prod`) que apunta a un artefacto publicado», y promover es «mover el puntero al **mismo** artefacto ya firmado, sin reconstruirlo» (`MFG` L1657). El archivo es la plantilla; aquí se recorre entera, en su orden: seis apartados, cada uno con una tabla y, encima, en un comentario, las preguntas que la completan. Algunos campos se comentan en los temas que los enseñan.
+ 
+ | Apartado | Campos, en su orden | Se comenta en |
+ | --- | --- | --- |
+--- a/U-N13.6.md
++++ b/U-N13.6.md
+@@ -3,7 +3,7 @@
+ 
+ Marca PPS: opcional<!-- etapa 6: PM:L95-L97; PA:L72; PC:L231 -->
+ 
+-**Qué es.** En el camino no hay señal, y un hallazgo que la cuadrilla registra no puede esperar a que la haya, ni perderse si el teléfono se apaga, ni llegar dos veces al servidor porque el envío se repitió. Esta unidad enseña dónde queda guardado el hallazgo en el teléfono, dónde espera hasta que vuelve el servidor, por qué llega una sola vez, qué se puede hacer sin señal y en nombre de quién se envía. Son los capítulos 5, «Trabajo sin red: base local y outbox», y 6, «Red y sesión del dispositivo», del libro de UICascaron (L1099 y L1295). Del lado del servidor, el capítulo construye un receptor que no duplica; meterlo en la API de la guía 1, con su base y su identidad, es la integración de [U-N13.8](#u-n13-8).
++**Qué es.** En el camino no hay señal, y un hallazgo que la cuadrilla registra no puede esperar a que la haya, ni perderse si el teléfono se apaga, ni llegar dos veces al servidor porque el envío se repitió. Esta unidad enseña dónde queda guardado el hallazgo en el teléfono, dónde espera hasta que vuelve el servidor, por qué llega una sola vez, qué se puede hacer sin señal y en nombre de quién se envía. Son los capítulos 5, «Trabajo sin red: base local y outbox», y 6, «Red y sesión del dispositivo», del libro de UICascaron (L1099 y L1295). Del lado del servidor, el capítulo construye un receptor que no duplica; meterlo en la API de la guía 1, con su base y su identidad, es la integración de U-N13.8 (A CONSTRUIR).
+ 
+ **Para quién.** El practicante que escribe la captura del caso: el escenario E5, «Relevamiento sin señal: un toque crea el hallazgo», y el E2, el alta de un activo con valores de catálogo, cuando se hace desde el teléfono. Los contextos que cambian algo son C2, en su rama «captura MAUI sin conexión», y C5, el estado de carga del dato, que aquí suma «pendiente de subir». Los escenarios E1 a E7 y los contextos C1 a C5 están en el marco de referencia: [§2](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-escenarios) y [§3](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-contextos); C1 es el método, tradicional (B) o con SDD (C). También le sirve a quien escribe la API que recibe lo que manda el teléfono.
+ 
+@@ -43,9 +43,9 @@
+ 
+ **¿Quién escribe en esa base, si las pantallas de negocio se bajan por la red y cambian seguido?**
+ 
+-**Respuesta: sólo el contenedor nativo: el contenido le pide por el puente que guarde un documento, y las tablas son fijas y viajan por tienda con el contenedor.**
++**Respuesta: sólo el contenedor nativo: el contenido le pide por el puente que guarde un documento, y las tablas son fijas y viajan por tienda con el contenedor nativo.**
+ 
+-Resuelve que una versión nueva del contenido no pueda romper los datos que ya están en el teléfono. «El contenido no habla con el servidor: le pide al contenedor nativo que guarde, y el contenedor nativo decide cuándo enviar» (libro, L354-L355). El código de las tablas lo dice desde el otro lado: «El cascarón es su dueño: el contenido no hace DDL, sólo guarda documentos JSON por el puente», y el esquema es «un "sobre fijo" de columnas estables. Una actualización de contenido nunca necesita migración» (`Demo/src/UICascaron.Shell/Data/Tablas.cs` en `e63fe48`, L3-L5; «cascarón» es la jerga del framework para el contenedor nativo, y DDL son las órdenes que crean o cambian tablas). Un **documento** es un JSON guardado con su colección y su id, como una fila de una tabla genérica. **Qué no es:** la base del servidor de la guía 1. Allá el esquema cambia con migraciones a medida que crece el modelo; aquí, el capítulo del puente del framework lo deja explícito: «El esquema es del cascarón y fijo […]; una actualización de contenido nunca migra» (`02-Cascaron-Puente-Y-Capacidades.md` en `e63fe48`, L96). Si hace falta una columna nueva, sale una versión nueva del contenedor nativo por tienda ([T-N13.1.3](#t-n13-1-3)).
++Resuelve que una versión nueva del contenido no pueda romper los datos que ya están en el teléfono. «El contenido no habla con el servidor: le pide al contenedor nativo que guarde, y el contenedor nativo decide cuándo enviar» (libro, L354-L355). El código de las tablas lo dice desde el otro lado: «El cascarón es su dueño: el contenido no hace DDL, sólo guarda documentos JSON por el puente», y el esquema es «un "sobre fijo" de columnas estables. Una actualización de contenido nunca necesita migración» (`Demo/src/UICascaron.Shell/Data/Tablas.cs` en `e63fe48`, L3-L5; DDL son las órdenes que crean o cambian tablas). Un **documento** es un JSON guardado con su colección y su id, como una fila de una tabla genérica. **Qué no es:** la base del servidor de la guía 1. Allá el esquema cambia con migraciones a medida que crece el modelo; aquí, el capítulo del puente del framework lo deja explícito: «El esquema es del cascarón y fijo […]; una actualización de contenido nunca migra» (`02-Cascaron-Puente-Y-Capacidades.md` en `e63fe48`, L96). Si hace falta una columna nueva, sale una versión nueva del contenedor nativo por tienda ([T-N13.1.3](#t-n13-1-3)).
+ 
+ ```mermaid
+ flowchart LR
+@@ -54,7 +54,7 @@
+     K -. "cuando haya red<br/>(T-N13.6.2)" .-> S["Servidor"]
+ ```
+ 
+-La pantalla nunca llega a la base ni al servidor: llega al contenedor, y el contenedor decide. Lo que deja esta sección es el documento guardado en la base del teléfono. La pregunta siguiente es cómo sale de ahí hacia el servidor sin perderse: ahí entra el outbox ([T-N13.6.2](#t-n13-6-2)).
++La pantalla nunca llega a la base ni al servidor: llega al contenedor nativo, y el contenedor nativo decide. Lo que deja esta sección es el documento guardado en la base del teléfono. La pregunta siguiente es cómo sale de ahí hacia el servidor sin perderse: ahí entra el outbox ([T-N13.6.2](#t-n13-6-2)).
+ 
+ #### 3. Aplicación por escenario
+ 
+@@ -113,7 +113,7 @@
+   - *Pista:* el segundo bloque de la parte 2 y el punto 1 de la parte 4 (`VersionDeForma`).
+ - Un compañero propone que la pantalla guarde el hallazgo en una variable y lo mande al servidor «cuando pueda». ¿Qué se pierde si la app se cierra antes?
+   - *Pista:* el primer bloque de la parte 2.
+-- ¿Por qué el contenedor abre un `DbContext` por operación y no uno para toda la app?
++- ¿Por qué el contenedor nativo abre un `DbContext` por operación y no uno para toda la app?
+   - *Pista:* el punto 2 de la parte 4.
+ - ¿Cuándo no aplica? Cuando la pantalla sólo muestra lo que el servidor tiene ahora y no tiene sentido sin señal, como un tablero de la oficina: ese lugar es del panel de la guía 1.
+   - *Pista:* la fila E5 de la parte 3 y [T-N13.1.1](#t-n13-1-1).
+@@ -145,9 +145,9 @@
+ | `Coleccion` | ¿A qué conjunto de documentos pertenece? («hallazgos»). No empieza con «_»: esas colecciones son del contenedor |
+ | `Id` | ¿Qué documento es? Uno por hallazgo, generado en el teléfono, porque sin red no hay servidor que lo asigne |
+ | `VersionDeForma` | ¿Con qué forma de JSON se escribió? Sube cuando el contenido cambia la forma |
+-| `Version` | ¿Cuántas veces cambió? La pone el contenedor |
++| `Version` | ¿Cuántas veces cambió? La pone el contenedor nativo |
+ | `Json` | ¿Qué registró la persona? Los datos, tal cual |
+-| `ActualizadoEn` | ¿Cuándo cambió por última vez? La pone el contenedor |
++| `ActualizadoEn` | ¿Cuándo cambió por última vez? La pone el contenedor nativo |
+ 
+ **Lista de verificación.**
+ - [ ] La pantalla guarda por el puente, nunca con un pedido HTTP propio.
+@@ -286,7 +286,7 @@
+ 
+ `<<` corre los bits a la izquierda: cada lugar duplica el número. Con un intento fallido la espera es 5 s; con dos, 10 s; con tres, 20 s; y desde el octavo, 5 s × 2⁷ = 640 s pasa el tope y queda en 10 minutos. Es la cuenta del código, no una medición. Las filas aceptadas no se borran: quedan como `Enviada`, con la hora. Las rechazadas tampoco: son la carta muerta de [T-N13.6.3](#t-n13-6-3).
+ 
+-**Lo que corrió el framework.** El «Por enviar: 1» del diagrama es la captura que registró UICascaron en su recorrido de la demo anterior: con el receptor parado, una encuesta quedó «Por enviar: 1» y `Pendiente (Connection failure)`, y al levantarlo salió `Enviada (HTTP 201)` (guía del framework en `e63fe48`, L220-L221). El capítulo de red registra otra corrida: con el receptor de nuevo en marcha, «la app pasó sola a `EnLinea` en 6,4 s y la fila se envió a +0,57 s, con dueño `encuestador`» (`07-Red-Y-Autenticacion.md` en `e63fe48`, L249-L250). Son corridas del framework sobre su demo anterior, que esta guía cita como historia. En la corrida de esta guía con la app de la plantilla, «Por enviar» quedó en 0 en todos los pasos, porque la plantilla no trae un formulario que encole envíos (`Ejemplos/07-Movil/EJ-N13.9-Red-Y-Cuenta/SALIDA.md`, §4): ver una fila propia pendiente y salir queda para la integración, [U-N13.8](#u-n13-8).
++**Lo que corrió el framework.** El «Por enviar: 1» del diagrama es la captura que registró UICascaron en su recorrido de la demo anterior: con el receptor parado, una encuesta quedó «Por enviar: 1» y `Pendiente (Connection failure)`, y al levantarlo salió `Enviada (HTTP 201)` (guía del framework en `e63fe48`, L220-L221). El capítulo de red registra otra corrida: con el receptor de nuevo en marcha, «la app pasó sola a `EnLinea` en 6,4 s y la fila se envió a +0,57 s, con dueño `encuestador`» (`07-Red-Y-Autenticacion.md` en `e63fe48`, L249-L250). Son corridas del framework sobre su demo anterior, que esta guía cita como historia. En la corrida de esta guía con la app de la plantilla, «Por enviar» quedó en 0 en todos los pasos, porque la plantilla no trae un formulario que encole envíos (`Ejemplos/07-Movil/EJ-N13.9-Red-Y-Cuenta/SALIDA.md`, §4): ver una fila propia pendiente y salir queda para la integración, U-N13.8 (A CONSTRUIR).
+ 
+ #### 5. Preguntas guía
+ 
+@@ -362,7 +362,7 @@
+ 
+ **Qué se necesita.** [T-N13.6.2](#t-n13-6-2): cada fila del outbox lleva una clave. [T-N3.1.3](#t-n3-1-3)<!-- etapa 6 --> (guía 1): los códigos de respuesta HTTP y `ProblemDetails`. Leer C# básico y un endpoint de ASP.NET Core ([U-N3.1](#u-n3-1)<!-- etapa 6 -->, guía 1).
+ 
+-El sincronizador reintenta hasta que el servidor acepta. Eso tiene un costo: si el servidor guardó el hallazgo y la respuesta se perdió en el camino, el teléfono no se entera y lo vuelve a mandar. Sin una defensa, el servidor termina con dos baches donde hubo uno. Esta sección muestra la defensa, una clave por envío, y la construye en un receptor de ASP.NET Core: el mismo envío dos veces deja un solo registro. Muestra también qué hace el teléfono con lo que el servidor rechaza: no lo reintenta ni lo borra, lo deja a la vista. El artefacto que deja, el receptor que no duplica, es el que la sección [T-N13.6.5](#t-n13-6-5) completa con el autor y la integración de [U-N13.8](#u-n13-8) mete en la API de la guía 1.
++El sincronizador reintenta hasta que el servidor acepta. Eso tiene un costo: si el servidor guardó el hallazgo y la respuesta se perdió en el camino, el teléfono no se entera y lo vuelve a mandar. Sin una defensa, el servidor termina con dos baches donde hubo uno. Esta sección muestra la defensa, una clave por envío, y la construye en un receptor de ASP.NET Core: el mismo envío dos veces deja un solo registro. Muestra también qué hace el teléfono con lo que el servidor rechaza: no lo reintenta ni lo borra, lo deja a la vista. El artefacto que deja, el receptor que no duplica, es el que la sección [T-N13.6.5](#t-n13-6-5) completa con el autor y la integración de U-N13.8 (A CONSTRUIR) mete en la API de la guía 1.
+ 
+ #### 2. Definición
+ 
+@@ -370,7 +370,7 @@
+ 
+ **Respuesta: una clave de idempotencia, un valor único por envío que viaja con cada intento y por el que el servidor reconoce que ya lo recibió: responde lo que guardó la primera vez y no escribe otra vez.**
+ 
+-Resuelve que el teléfono pueda reintentar sin miedo. El libro lo dice así: «Cada fila lleva una `ClaveIdempotencia` única y el receptor deduplica por ella, así que reenviar nunca duplica […]. Esto permite reintentar sin miedo: si el servidor recibió el POST pero la respuesta se perdió, el segundo envío se descarta del lado del servidor» (libro en `e63fe48`, L1215). Una operación es **idempotente** si hacerla dos veces deja lo mismo que hacerla una; HTTP lo define así: «A request method is considered "idempotent" if the intended effect on the server of multiple identical requests with that method is the same as the effect for a single such request», y nombra como tales a `PUT`, `DELETE` y los métodos seguros, como `GET` (RFC 9110, §9.2.2). `POST` no está en la lista: la clave lo vuelve idempotente. Hay un borrador del IETF que lo estandariza con un encabezado, `Idempotency-Key`, que «can be used to make non-idempotent HTTP methods such as POST or PATCH fault-tolerant» (IETF, *The Idempotency-Key HTTP Header Field*, borrador 09, 2026-11-21; es un borrador, no un estándar). El cliente de UICascaron manda la clave en ese encabezado (`ClienteDelReceptor.cs` en `v0.1.3`, L59) y también en el cuerpo, en `ClaveIdempotencia` (`Demo/src/UICascaron.Core/Red/Referencias.cs` en `v0.1.3`, L27-L38). **Qué no es:** el id del documento. Dos acciones sobre el mismo hallazgo, por ejemplo el alta y una anulación, son dos envíos con dos claves: «La clave no es el id del documento: dos acciones sobre la misma acta (alta y anulación) son dos envíos» (diseño de red en `b5a215a`, L414). Tampoco es «buscar antes de insertar»: la búsqueda sola no alcanza, como muestra la pregunta siguiente.
++Resuelve que el teléfono pueda reintentar sin miedo. El libro lo dice así: «Cada fila lleva una `ClaveIdempotencia` única y el receptor deduplica por ella, así que reenviar nunca duplica […]. Esto permite reintentar sin miedo: si el servidor recibió el POST pero la respuesta se perdió, el segundo envío se descarta del lado del servidor» (libro en `e63fe48`, L1215). Una operación es **idempotente** si hacerla dos veces deja lo mismo que hacerla una; la definición de HTTP y sus métodos están en [T-N3.1.1](#t-n3-1-1)<!-- etapa 6 --> (guía 1). `POST` no es idempotente: la clave lo vuelve idempotente. Hay un borrador del IETF que lo estandariza con un encabezado, `Idempotency-Key`, que «can be used to make non-idempotent HTTP methods such as POST or PATCH fault-tolerant» (IETF, *The Idempotency-Key HTTP Header Field*, borrador 09, 2026-11-21; es un borrador, no un estándar). El cliente de UICascaron manda la clave en ese encabezado (`ClienteDelReceptor.cs` en `v0.1.3`, L59) y también en el cuerpo, en `ClaveIdempotencia` (`Demo/src/UICascaron.Core/Red/Referencias.cs` en `v0.1.3`, L27-L38). **Qué no es:** el id del documento. Dos acciones sobre el mismo hallazgo, por ejemplo el alta y una anulación, son dos envíos con dos claves: «La clave no es el id del documento: dos acciones sobre la misma acta (alta y anulación) son dos envíos» (diseño de red en `b5a215a`, L414). Tampoco es «buscar antes de insertar»: la búsqueda sola no alcanza, como muestra la pregunta siguiente.
+ 
+ **¿Qué garantiza que haya un solo registro si dos reenvíos con la misma clave llegan al mismo tiempo y los dos buscan antes de que el otro escriba?**
+ 
+@@ -516,7 +516,7 @@
+ 
+ Las dos defensas están a la vista: la búsqueda (el atajo) y el `catch` del `DbUpdateException`, que es lo que pasa cuando el índice único frena el segundo `INSERT`.
+ 
+-**4. Las rutas** (`src/EJ-N13.14.Hallazgos.Receptor/Program.cs`):
++**4. Las rutas** (`src/EJ-N13.14.Hallazgos.Receptor/Program.cs`). El token Bearer (JWT), su claim `sub` y `dotnet user-jwts` se explican en [T-N13.6.5](#t-n13-6-5):
+ 
+ ```csharp
+ using System.Text.Json;
+@@ -626,120 +626,9 @@
+ 
+ `AutorDelToken`, en `Identidad/AutorDelToken.cs`, es de [T-N13.6.5](#t-n13-6-5).
+ 
+-**Los contratos: lo que llega y lo que vuelve** (`src/EJ-N13.14.Hallazgos.Receptor/Envios/Contratos.cs`). Siguen la forma del envío de UICascaron, sin campo de autor; `Recibo` es la forma de las respuestas del punto 7:
++**Los contratos: lo que llega y lo que vuelve** (`src/EJ-N13.14.Hallazgos.Receptor/Envios/Contratos.cs`, entero en la carpeta del ejemplo). `EnvioDeAccion` y `EnvioDeRespuesta` siguen la forma del envío de UICascaron, con su `ClaveIdempotencia` y sin campo de autor, porque el autor sale del token; `Recibo` es la forma de las respuestas del punto 7: la clave, la ruta, el autor, la hora de recepción y el estado.
+ 
+-```csharp
+-using System.Text.Json;
+-
+-namespace Hallazgos.Receptor.Envios;
+-
+-/// <summary>
+-/// Lo que manda la app por una acción propia (POST acciones/{accion}): la misma forma que el envío de acción de
+-/// UICascaron, en JSON con nombres en camelCase. No hay campo de autor: el autor sale del token.
+-/// </summary>
+-/// <param name="Accion">El id de la acción («hallazgos.alta»); tiene que ser el de la ruta.</param>
+-/// <param name="Coleccion">La colección local donde la app guardó el documento («hallazgos»).</param>
+-/// <param name="IdDelDocumento">El documento que la acción crea o cambia. Dos acciones sobre el mismo documento
+-/// (alta y anulación) llevan el mismo id y claves distintas.</param>
+-/// <param name="ClaveIdempotencia">Una por ejecución de la acción: reenviar con la misma clave no duplica.</param>
+-/// <param name="VersionContenido">La versión del contenido que tomó el dato.</param>
+-/// <param name="VersionesDeReferencia">Conjunto → versión con que se tomó («plan» → 3).</param>
+-/// <param name="Datos">Los datos de la acción, tal cual.</param>
+-public sealed record EnvioDeAccion(
+-    string Accion,
+-    string Coleccion,
+-    string IdDelDocumento,
+-    string ClaveIdempotencia,
+-    string VersionContenido,
+-    Dictionary<string, int>? VersionesDeReferencia,
+-    JsonElement Datos);
+-
+-/// <summary>Lo que manda la app por una respuesta a un formulario del framework (POST respuestas).</summary>
+-public sealed record EnvioDeRespuesta(
+-    string ClaveIdempotencia,
+-    string EncuestaId,
+-    int VersionDefinicion,
+-    string VersionContenido,
+-    DateTimeOffset RegistradaEn,
+-    Dictionary<string, JsonElement> Valores);
+-
+-/// <summary>Lo que devuelve el receptor por cada envío guardado.</summary>
+-public sealed record Recibo(string Clave, string Ruta, string Autor, DateTimeOffset RecibidoEl, string Estado)
+-{
+-    public static Recibo De(EnvioRecibido envio, string estado) =>
+-        new(envio.Clave, envio.Ruta, envio.Autor, envio.RecibidoEl, estado);
+-}
+-```
+-
+-Las 10 pruebas (`tests/EJ-N13.14.Hallazgos.Receptor.Tests/EnvioIdempotenteTests.cs`) levantan el receptor dentro de la prueba; una manda cuatro pedidos a la vez con la misma clave y espera un 201, tres 200 y un registro. Las levanta este ayudante, con una base propia por prueba y un emisor de tokens de prueba (el **emisor** es quien firma los tokens; en producción, el servidor de identidad de [T-N13.6.5](#t-n13-6-5)) (`tests/EJ-N13.14.Hallazgos.Receptor.Tests/ReceptorDePrueba.cs`):
+-
+-```csharp
+-using System.Net.Http.Headers;
+-using System.Security.Cryptography;
+-using Microsoft.AspNetCore.Authentication.JwtBearer;
+-using Microsoft.AspNetCore.Hosting;
+-using Microsoft.AspNetCore.Mvc.Testing;
+-using Microsoft.AspNetCore.TestHost;
+-using Microsoft.Data.Sqlite;
+-using Microsoft.Extensions.DependencyInjection;
+-using Microsoft.IdentityModel.JsonWebTokens;
+-using Microsoft.IdentityModel.Tokens;
+-
+-namespace Hallazgos.Receptor.Tests;
+-
+-/// <summary>
+-/// El receptor entero, dentro del proceso de la prueba, con una base SQLite propia y un emisor de tokens de prueba:
+-/// una clave inventada en cada corrida firma los tokens, y el receptor los valida con ella.
+-/// </summary>
+-public sealed class ReceptorDePrueba : WebApplicationFactory<Program>
+-{
+-    private const string Emisor = "emisor-de-prueba";
+-    private const string Audiencia = "receptor-de-prueba";
+-    private static readonly SymmetricSecurityKey Clave = new(RandomNumberGenerator.GetBytes(32));
+-
+-    private readonly string _base = Path.Combine(Path.GetTempPath(), $"envios-{Guid.NewGuid():N}.db");
+-
+-    protected override void ConfigureWebHost(IWebHostBuilder builder)
+-    {
+-        builder.UseSetting("ConnectionStrings:Envios", $"Data Source={_base}");
+-        builder.ConfigureTestServices(servicios =>
+-            servicios.PostConfigure<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme, opciones =>
+-                opciones.TokenValidationParameters = new TokenValidationParameters
+-                {
+-                    ValidIssuer = Emisor,
+-                    ValidAudience = Audiencia,
+-                    IssuerSigningKey = Clave
+-                }));
+-    }
+-
+-    /// <summary>Un cliente que manda el token de <paramref name="sub"/>; sin <paramref name="sub"/>, sin token.</summary>
+-    public HttpClient ClienteDe(string? sub)
+-    {
+-        var cliente = CreateClient();
+-        if (sub is not null)
+-            cliente.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", TokenDe(sub));
+-        return cliente;
+-    }
+-
+-    private static string TokenDe(string sub) => new JsonWebTokenHandler().CreateToken(new SecurityTokenDescriptor
+-    {
+-        Issuer = Emisor,
+-        Audience = Audiencia,
+-        Expires = DateTime.UtcNow.AddMinutes(5),
+-        Claims = new Dictionary<string, object> { ["sub"] = sub },
+-        SigningCredentials = new SigningCredentials(Clave, SecurityAlgorithms.HmacSha256)
+-    });
+-
+-    protected override void Dispose(bool disposing)
+-    {
+-        base.Dispose(disposing);
+-        SqliteConnection.ClearAllPools();
+-        File.Delete(_base);
+-    }
+-}
+-```
+-
+-Todos los tokens que emite duran 5 minutos: ninguna de las 10 pruebas usa un token vencido.
++Las 10 pruebas (`tests/EJ-N13.14.Hallazgos.Receptor.Tests/EnvioIdempotenteTests.cs`) levantan el receptor dentro de la prueba; una manda cuatro pedidos a la vez con la misma clave y espera un 201, tres 200 y un registro. Las levanta un ayudante, con una base propia por prueba y un emisor de tokens de prueba (el **emisor** es quien firma los tokens; en producción, el servidor de identidad de [T-N13.6.5](#t-n13-6-5)) (`tests/EJ-N13.14.Hallazgos.Receptor.Tests/ReceptorDePrueba.cs`, entero en la carpeta del ejemplo): es una `WebApplicationFactory<Program>` que apunta la base a un archivo SQLite temporal y valida los tokens con un emisor, una audiencia y una clave de prueba; `ClienteDe(sub)` da un cliente que manda el token de ese `sub`, o ninguno si `sub` es nulo. Todos los tokens que emite duran 5 minutos: ninguna de las 10 pruebas usa un token vencido.
+ 
+ **5. Lo que el receptor responde, y qué hace el teléfono con eso:**
+ 
+@@ -751,7 +640,7 @@
+ | ya guardada, con otro cuerpo | 409 | carta muerta |
+ | sin token, o con uno vencido (los dos, corridos) | 401 | con cuenta, se reintenta: la sesión dejó de valer, la fila no tiene la culpa |
+ 
+-**Un límite: este receptor pide cuenta.** Exige token en todas las rutas salvo `/salud` (`Program.cs`, el grupo `RequireAuthorization()`). Una app sin cuenta, como la de la plantilla de esta guía (captura 5 de EJ-N13.9, en [T-N13.6.4](#t-n13-6-4)), manda sin token: el cliente sólo pone el encabezado `Authorization` si hay un token del dueño, y en modo sin cuenta no lo hay (`ClienteDelReceptor.cs` en `v0.1.3`, L49 y L60-L61). Según el código, contra este receptor cada fila recibiría 401, que el cliente reintenta (L75): quedaría pendiente sin fin, sin llegar nunca a carta muerta (SIN VERIFICAR: ninguna corrida de la guía juntó la app con este receptor). El receptor de prueba de UICascaron, en cambio, exige token sólo cuando se configura con un emisor (`RecepcionDeAcciones.cs` en `v0.1.3`, L72-L77). Cómo se junta la app sin cuenta con un receptor que toma el autor del token se decide en la integración de [U-N13.8](#u-n13-8).
++**Un límite: este receptor pide cuenta.** Exige token en todas las rutas salvo `/salud` (`Program.cs`, el grupo `RequireAuthorization()`). Una app sin cuenta, como la de la plantilla de esta guía (captura 5 de EJ-N13.9, en [T-N13.6.4](#t-n13-6-4)), manda sin token: el cliente sólo pone el encabezado `Authorization` si hay un token del dueño, y en modo sin cuenta no lo hay (`ClienteDelReceptor.cs` en `v0.1.3`, L49 y L60-L61). Según el código, contra este receptor cada fila recibiría 401, que el cliente reintenta (L75): quedaría pendiente sin fin, sin llegar nunca a carta muerta (SIN VERIFICAR: ninguna corrida de la guía juntó la app con este receptor). El receptor de prueba de UICascaron, en cambio, exige token sólo cuando se configura con un emisor (`RecepcionDeAcciones.cs` en `v0.1.3`, L72-L77). Cómo se junta la app sin cuenta con un receptor que toma el autor del token se decide en la integración de U-N13.8 (A CONSTRUIR).
+ 
+ Una diferencia que conviene conocer. Para «misma clave, otro cuerpo», el borrador del IETF dice: «If there is an attempt to reuse an idempotency key with a different request payload, the resource SHOULD reply with an HTTP 422 status code»; y para un reintento que llega mientras el primero se procesa, 409. El receptor de prueba de UICascaron responde 428 (`Demo/tools/UICascaron.Receptor/RecepcionDeAcciones.cs` en `v0.1.3`, L52-L57), y este ejemplo, 409. Para el teléfono los tres son «otro 4xx» y van a carta muerta. Elegir 409 es criterio de este ejemplo; un receptor nuevo puede seguir el borrador. El caso simultáneo, este ejemplo lo resuelve sin 409: espera al índice y responde como a un reenvío.
+ 
+@@ -888,7 +777,7 @@
+ 
+ #### 7. Anexo
+ 
+-El contrato de un receptor que no duplica, comentado con la pregunta que completa cada punto. Sirve para revisar el de la guía 1 en [U-N13.8](#u-n13-8):
++El contrato de un receptor que no duplica, comentado con la pregunta que completa cada punto. Sirve para revisar el de la guía 1 en U-N13.8 (A CONSTRUIR):
+ 
+ | Punto | Pregunta |
+ | --- | --- |
+@@ -919,7 +808,7 @@
+ <a id="t-n13-6-4"></a>
+ ### T-N13.6.4 Clases de acción y red
+ 
+-Marca PPS: opcional · Escenarios: E5, E2 · Ejemplos: EJ-N13.9 (E\*: sin red, con red sin servidor y de vuelta en línea, capturado con la app de la plantilla `v0.1.2` en un emulador, 2026-12-09)
++Marca PPS: opcional · Escenarios: E5, E2 · Ejemplos: EJ-N13.9 (E\*: sin red, con red sin servidor y de vuelta en línea, capturado con la app de la plantilla `v0.1.2` en un emulador, 2026-12-09; con la `v0.1.3` no se repitió)
+ 
+ #### 1. Resumen ejecutivo
+ 
+@@ -990,7 +879,7 @@
+ 
+ #### 4. Ejemplos concretos
+ 
+-**EJ-N13.9 (E\*).** Demuestra que la app pasa sola por sin red, red sin servidor y en línea, que una acción `SoloLocal` se hace igual sin red y que el contenedor dice, acción por acción, qué se permite en cada estado. Es la parte de red del ejercicio 10 de la guía del framework (`e63fe48`, L431-L474), adaptada a la app de la plantilla, que guarda notas en el teléfono. Precondiciones: la app de EJ-N13.7 instalada en el emulador y en línea (los pasos 1 a 6 de `Ejemplos/07-Movil/EJ-N13.7-V1-A-V2/SALIDA.md`, §3, que son de [T-N13.5.3](#t-n13-5-3)); UICascaron en la etiqueta `v0.1.2` (`fc9615f`), con sus paquetes armados en un feed local; la imagen de compilación del framework `fc-demo-build:f327f6144f9b`; el emulador y el WebView de la apertura (x86_64; WebView 109.0.5414.123, y la app pide 94 o más); el receptor del repositorio del framework en un contenedor Docker. Resultado esperado: las cinco capturas y el registro de abajo. Dónde: `Ejemplos/07-Movil/EJ-N13.9-Red-Y-Cuenta/` (`README.md`, `SALIDA.md`, `capturas/1-sin-red.png` a `capturas/5-cuenta.png`).
++**EJ-N13.9 (E\*).** Demuestra que la app pasa sola por sin red, red sin servidor y en línea, que una acción `SoloLocal` se hace igual sin red y que el contenedor nativo dice, acción por acción, qué se permite en cada estado. Es la parte de red del ejercicio 10 de la guía del framework (`e63fe48`, L431-L474), adaptada a la app de la plantilla, que guarda notas en el teléfono. Precondiciones: la app de EJ-N13.7 instalada en el emulador y en línea (los pasos 1 a 6 de `Ejemplos/07-Movil/EJ-N13.7-V1-A-V2/SALIDA.md`, §3, que son de [T-N13.5.3](#t-n13-5-3)); UICascaron en la etiqueta `v0.1.2` (`fc9615f`), con sus paquetes armados en un feed local; la imagen de compilación del framework `fc-demo-build:f327f6144f9b`; el emulador y el WebView de la apertura (x86_64; WebView 109.0.5414.123, y la app pide 94 o más); el receptor del repositorio del framework en un contenedor Docker. Resultado esperado: las cinco capturas y el registro de abajo. Dónde: `Ejemplos/07-Movil/EJ-N13.9-Red-Y-Cuenta/` (`README.md`, `SALIDA.md`, `capturas/1-sin-red.png` a `capturas/5-cuenta.png`).
+ 
+ Las órdenes (`SALIDA.md`, §3):
+ 
+@@ -1084,7 +973,7 @@
+ | Requisitos | <DatosVigentes: qué conjuntos y con qué plazo · OutboxVacio: sí o no> |
+ ```
+ 
+-- **Id:** ¿con qué nombre la reconoce el contenedor, la pantalla y el servidor? No cambia entre versiones.
++- **Id:** ¿con qué nombre la reconoce el contenedor nativo, la pantalla y el servidor? No cambia entre versiones.
+ - **Clase:** ¿qué pasa con esta acción sin red? Si duda entre dos, la más estricta.
+ - **Métodos del puente:** ¿qué pedidos del contenido hace cumplir el despachador con esta clase?
+ - **Motivo:** ¿qué entiende la persona en el camino al leerlo, sin conocer el sistema?
+@@ -1220,7 +1109,7 @@
+ {"unique_name":"agente.norte","sub":"agente.norte","jti":"9b95f5f4","aud":"http://localhost:5080","nbf":1796839635,"exp":1804615635,"iat":1796839635,"iss":"dotnet-user-jwts"}
+ ```
+ 
+-Tres cosas para leer juntas. Sin token, 401 y nada escrito. En una app con cuenta, el teléfono lo reintenta, porque la sesión dejó de valer y la fila no tiene la culpa (`ClienteDelReceptor.cs` en `v0.1.3`, L73-L75); en una app sin cuenta, como la de la captura 5, no hay sesión que renovar, y el envío quedaría reintentando: es el límite de [T-N13.6.3](#t-n13-6-3), parte 4, punto 5. Con la cuenta de otra persona y la misma clave, 403: no puede apropiarse del envío ajeno, y en el teléfono va a carta muerta. Y el registro que quedó del paso 4a dice `"autor":"agente.norte"` aunque el cuerpo no tenga ningún campo de autor ([T-N13.6.3](#t-n13-6-3), parte 4, punto 7). Una de las 10 pruebas lo confirma al revés: manda un cuerpo con un campo `autor` inventado y el recibo vuelve con el del token (`El_autor_sale_del_token_aunque_el_cuerpo_traiga_otro`, en `SALIDA.md`, paso 3).
++Tres cosas para leer juntas. Sin token, 401 y nada escrito; qué hace el teléfono con ese 401, con cuenta y sin ella, está en [T-N13.6.3](#t-n13-6-3), parte 4, punto 5. Con la cuenta de otra persona y la misma clave, 403: no puede apropiarse del envío ajeno, y en el teléfono va a carta muerta. Y el registro que quedó del paso 4a dice `"autor":"agente.norte"` aunque el cuerpo no tenga ningún campo de autor ([T-N13.6.3](#t-n13-6-3), parte 4, punto 7). Una de las 10 pruebas lo confirma al revés: manda un cuerpo con un campo `autor` inventado y el recibo vuelve con el del token (`El_autor_sale_del_token_aunque_el_cuerpo_traiga_otro`, en `SALIDA.md`, paso 3).
+ 
+ #### 5. Preguntas guía
+ 
+@@ -1242,7 +1131,7 @@
+ | Malo | Bueno |
+ | --- | --- |
+ | El cuerpo del envío trae «autor» y el servidor lo guarda | El servidor toma el autor del token validado; el contrato no tiene ese campo |
+-| El contenido guarda el token para mandar pedidos | Sólo el contenedor tiene los tokens; el contenido recibe el estado |
++| El contenido guarda el token para mandar pedidos | Sólo el contenedor nativo tiene los tokens; el contenido recibe el estado |
+ | La huella «es el login» | La huella abre el token de renovación; la identidad la da el emisor |
+ | Formulario propio con ROPC en producción | Navegador del sistema con código de autorización y PKCE |
+ | Al cerrar sesión se borran las filas pendientes | Se conservan y salen cuando su dueño vuelve a ingresar |
+--- a/U-N13.7.md
++++ b/U-N13.7.md
+@@ -20,7 +20,7 @@
+ 
+ **Temas.** [T-N13.7.1 La compuerta](#t-n13-7-1) · [T-N13.7.2 Rojo provocado](#t-n13-7-2) · [T-N13.7.3 Contenido sin teléfono](#t-n13-7-3)
+ 
+-**Versiones y entorno de este capítulo.** UICascaron es el repositorio público `UICascaron-Framework/UICascaron`, en borrador: cada fragmento va con su revisión y se lee por su concepto, no como una interfaz estable. La compuerta se corrió sobre la demo del commit `e63fe48`; en la etiqueta `v0.1.3` (commit `c7b7ff4`), la de la plantilla de esta guía, el guion de la compuerta y los tres parches son iguales, pero cambian cinco archivos de pruebas, así que con la 0.1.3 los totales pueden ser otros: valen los de tu corrida. La compuerta corrió el 2026-12-09 en un contenedor Docker de 2 CPU y 4 GB, con la imagen de compilación del framework, `fc-demo-build:f327f6144f9b` (SDK de .NET 10.0.400, el que fija `Demo/global.json`), y GNU `patch` fuera del contenedor. `ci-local.sh` corrió dentro de esa imagen, y no desde la máquina con `scripts/contenedor.sh`, como lo corre el lector: ese camino queda SIN VERIFICAR (`SALIDA.md` de EJ-N13.10, §4). El contenido en el navegador es el de [T-N13.3.4](#t-n13-3-4): Chromium sin ventana manejado por Playwright 1.62.1, en la imagen oficial `mcr.microsoft.com/playwright:v1.62.1-noble`, sobre `v0.1.3`. Las fuentes del framework que se citan son dos documentos de su repositorio: la guía del desarrollador, `Developer-Guide.md` (`DG` en adelante), y la estrategia de pruebas, `04-Estrategia-De-Pruebas.md` (`T04` en adelante), los dos en `e63fe48`.
++**Versiones y entorno de este capítulo.** UICascaron es el repositorio público `UICascaron-Framework/UICascaron`, en borrador: cada fragmento va con su revisión y se lee por su concepto, no como una interfaz estable. La compuerta se corrió sobre la demo del commit `e63fe48`; en la etiqueta `v0.1.3` (commit `c7b7ff4`), la de la plantilla de esta guía, el guion de la compuerta y los tres parches son iguales, pero cambian cinco archivos de pruebas, así que con la 0.1.3 los totales pueden ser otros: valen los de tu corrida. La compuerta corrió el 2026-12-09 en un contenedor Docker de 2 CPU y 4 GB, con la imagen de compilación del framework, `fc-demo-build:f327f6144f9b` (SDK de .NET 10.0.400, el que fija `Demo/global.json`), y GNU `patch` fuera del contenedor. `ci-local.sh` corrió dentro de esa imagen, y no desde la máquina con `scripts/contenedor.sh`, como lo corre el lector: ese camino queda SIN VERIFICAR (`SALIDA.md` de EJ-N13.10, §4). El contenido en el navegador es el de [T-N13.3.4](#t-n13-3-4): Chromium sin ventana manejado por Playwright 1.62.1, en la imagen oficial `mcr.microsoft.com/playwright:v1.62.1-noble`, sobre `v0.1.3`. Las fuentes del framework que se citan son dos documentos de su repositorio: la guía del desarrollador (`DG`) y la estrategia de pruebas (`T04`), los dos en `e63fe48`.
+ 
+ <a id="t-n13-7-1"></a>
+ ### T-N13.7.1 La compuerta
+@@ -59,7 +59,7 @@
+ | 5 | «contenido»: `dotnet publish` del contenido Blazor y «empaquetar» | Que el contenido se publique ([U-N13.5](#u-n13-5)) |
+ | 6 | «APK»: el contenedor nativo para `android-arm64` | Que el contenedor nativo compile ([U-N13.2](#u-n13-2)) |
+ 
+-Los pasos 2 a 4 corren cada uno una **suite**, el conjunto de pruebas de un proyecto de pruebas. «Sin AOT» quiere decir publicado sin compilación anticipada (*ahead-of-time*) a código nativo: [T-N13.3.4](#t-n13-3-4) explica por qué. Un **archivo `.slnf`** es un filtro de solución: nombra qué proyectos de la solución se compilan. El de la demo lista ocho proyectos y no incluye `UICascaron.Shell`, el contenedor nativo (`Demo/UICascaron.Demo.SinMaui.slnf` en `e63fe48`); por eso los pasos 1 a 4 corren sin MAUI y en segundos. **Avisos como error** quiere decir que, con la variable `CI` en `true`, un aviso del compilador detiene la compilación igual que un error (`Demo/Directory.Build.props` en `e63fe48`, L18: `TreatWarningsAsErrors` con la condición `'$(CI)' == 'true'`); el guion la fija siempre (`ci-local.sh` L44). **Qué no es:** un guion «parecido» al de la integración continua. `T04` pone en la columna pobre «Un local "parecido" al CI» y en la buena «`ci-local.sh` y el workflow con los mismos pasos en el mismo orden» (§6). Y hay un detalle que no se ve en la tabla: el workflow del repositorio corre sólo los pasos 0 a 4. Lo dice su encabezado, «El APK y el contenido no van acá todavía» (`.github/workflows/compuerta.yml` en `e63fe48`, L2-L3), y su último paso es `bash Demo/scripts/ci-local.sh --hasta 4` (L40-L41); en `v0.1.3` ese paso sigue igual. El paso 6 lo tenés que correr vos ([T-N13.7.2](#t-n13-7-2) muestra qué pasa si no).
++Los pasos 2 a 4 corren cada uno una **suite**, el conjunto de pruebas de un proyecto de pruebas. «Sin AOT» quiere decir publicado sin compilación anticipada: AOT se define en [T-N13.1.3](#t-n13-1-3), y [T-N13.3.4](#t-n13-3-4) explica por qué el contenido va sin ella. Un **archivo `.slnf`** es un filtro de solución: nombra qué proyectos de la solución se compilan. El de la demo lista ocho proyectos y no incluye `UICascaron.Shell`, el contenedor nativo (`Demo/UICascaron.Demo.SinMaui.slnf` en `e63fe48`); por eso los pasos 1 a 4 corren sin MAUI y en segundos. **Avisos como error** quiere decir que, con la variable `CI` en `true`, un aviso del compilador detiene la compilación igual que un error (`Demo/Directory.Build.props` en `e63fe48`, L18: `TreatWarningsAsErrors` con la condición `'$(CI)' == 'true'`); el guion la fija siempre (`ci-local.sh` L44). **Qué no es:** un guion «parecido» al de la integración continua. `T04` pone en la columna pobre «Un local "parecido" al CI» y en la buena «`ci-local.sh` y el workflow con los mismos pasos en el mismo orden» (§6). Y hay un detalle que no se ve en la tabla: el workflow del repositorio corre sólo los pasos 0 a 4. Lo dice su encabezado, «El APK y el contenido no van acá todavía» (`.github/workflows/compuerta.yml` en `e63fe48`, L2-L3), y su último paso es `bash Demo/scripts/ci-local.sh --hasta 4` (L40-L41); en `v0.1.3` ese paso sigue igual. El paso 6 lo tenés que correr vos ([T-N13.7.2](#t-n13-7-2) muestra qué pasa si no).
+ 
+ **¿Contra qué compara la compuerta un cambio en el contrato del puente o en una pregunta del formulario?**
+ 
+@@ -136,7 +136,7 @@
+ -rw-r--r-- 1 ubuntu ubuntu 53139751 dic  9 18:15 src/UICascaron.Shell/bin/Debug/net10.0-android/android-arm64/com.uicascaron.demo-Signed.apk
+ ```
+ 
+-Código de salida 0, en 1 min 50 s. «Cascarón» es el nombre que el framework le da al contenedor nativo.
++Código de salida 0, en 1 min 50 s.
+ 
+ **4. Si comparás con la guía del framework.** El ejercicio 2 de `DG` registra 211, 102 y 52 pruebas, de una corrida del 2026-10-26 (L292-L301). Sobre `e63fe48` son 194, 102 y 71: las cifras de `DG` son de una versión anterior de la demo. Valen las de tu corrida. Con `v0.1.3`, los totales pueden ser otros, porque cambian cinco archivos de pruebas (`SALIDA.md`, §1): valen también los de tu corrida.
+ 
+@@ -550,7 +550,7 @@
+ 
+ Las dos primeras son del recorrido: en esa revisión espera el puente 1.2.0, y el contrato ya está en 1.3.0. La tercera es una comprobación del ingreso con usuario y clave. En `v0.1.3` las tres pasan. Es el caso que nombra el apartado de fallas de [T-N13.7.2](#t-n13-7-2): un rojo que no provocaste y que no es de tu código. Y la guía del framework dice «76 de 76 comprobaciones» (`DG` L407), cuando el recorrido hace 87 en `e63fe48` y 97 en `v0.1.3`: vale la cuenta de tu corrida.
+ 
+-**4. Lo que queda para el emulador.** En esta guía, la actualización con vuelta atrás en un emulador Android 13 (API 33) con WebView 109 es EJ-N13.7: se presenta y se lee en [T-N13.5.3](#t-n13-5-3). La captura en el teléfono del caso, de punta a punta, con la API de la guía 1, es de [U-N13.8](#u-n13-8).
++**4. Lo que queda para el emulador.** En esta guía, la actualización con vuelta atrás en un emulador Android 13 (API 33) con WebView 109 es EJ-N13.7: se presenta y se lee en [T-N13.5.3](#t-n13-5-3). La captura en el teléfono del caso, de punta a punta, con la API de la guía 1, es de U-N13.8 (A CONSTRUIR).
+ 
+ #### 5. Preguntas guía
+ 

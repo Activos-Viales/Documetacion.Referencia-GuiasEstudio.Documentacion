@@ -1,0 +1,11 @@
+orden: cd /vm/wt/pdc9/repo; git show id1-i5:Integracion/ID-1-Compromiso-Desde-Cero/README.md | grep -nE 'todavía describe I2|defecto propio' | cut -c1-260; for t in id1-i3 id1-i4 id1-i5; do echo "$t secciones I3/I4: $(git show $t:Integracion/ID-1-Compromiso-Desde-Cero/README.md | grep -cE '^#+ .*I[345]\b')"; done; git branch -r; git diff --stat id1-i5 origin/HEAD -- Integracion/ID-1-Compromiso-Desde-Cero/README.md | tail -2; git log --oneline -1 origin/HEAD
+hora: 2026-12-22 11:24:18
+5:**Estado:** I0 a I4, construidos y corridos el 2026-12-09. I5, construido y compilado el mismo día, y corrido desde cero el 2026-12-10, con PdC-1: el sistema levanta y `probar.sh` da 96 de 96; la aceptación no da el compromiso por cumplido, porque la prueb
+22:La documentación de I3 a I5 está en la rama, no en sus etiquetas: este `README.md`, las secciones 7 y 8 de `INSTALACION.md` y los `README.md` de PdC-1 y PdC-3. En `id1-i3`, `id1-i4` e `id1-i5`, el `README.md` todavía describe I2. Las órdenes de cada eta
+id1-i3 secciones I3/I4: 0
+id1-i4 secciones I3/I4: 0
+id1-i5 secciones I3/I4: 3
+  origin/HEAD -> origin/main
+  origin/main
+00d90e9 Merge pull request #9 from Activos-Viales/construccion/2.8
+salida: 0

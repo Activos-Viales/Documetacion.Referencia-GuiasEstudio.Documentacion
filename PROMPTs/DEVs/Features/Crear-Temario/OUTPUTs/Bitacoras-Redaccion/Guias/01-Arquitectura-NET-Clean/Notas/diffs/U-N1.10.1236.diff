@@ -1,0 +1,406 @@
+--- a/U-N1.10.md
++++ b/U-N1.10.md
+@@ -5,7 +5,7 @@
+ 
+ **Qué es.** En [U-N1.1](#u-n1-1) quedó una solución que compila. Pero una aplicación web no es sólo código que compila: alguien tiene que leer la configuración, crear los objetos que el alta del tramo necesita, abrir un puerto y quedarse esperando pedidos. Esta unidad responde quién hace ese trabajo antes del primer pedido, qué hace cada mitad de `Program.cs` y cómo le pide una clase a .NET un objeto que nadie construyó a mano. Se lee en dos bloques: el núcleo, acá, después de U-N1.1; el cierre, que registra por capa y detecta un ciclo de vida equivocado, después de [U-N1.3](#u-n1-3). El porqué de todo esto (la inversión de dependencias y el *composition root*) es de [U-N1.3](#u-n1-3); acá queda el cómo de .NET.
+ 
+-**Para quién.** El practicante (perfiles A, B y C) que arma el alta del tramo (E1) y tiene que demostrar que el sistema levanta en otra computadora (E4). Sirve igual con el método tradicional o con SDD (C1). Vale para la API y para el panel (C2): cada aplicación que arranca tiene su propio `Program.cs`. En el compromiso (C3), el arranque es el mismo desde el esqueleto de I1 hasta el final.
++**Para quién.** El practicante (perfiles A, B y C) que arma el alta del tramo (E1) y tiene que demostrar que el sistema levanta en otra computadora (E4). Sirve igual con el método tradicional o con SDD (C1). Vale para la API y para el panel (C2): cada aplicación que arranca tiene su propio `Program.cs`. En el compromiso (C3), el arranque es el mismo desde el esqueleto de I1 hasta el final. E1 a E7 son los escenarios del caso; C1 a C5, sus contextos; I1, un incremento, y N2, el segundo núcleo de esta guía: los define el [marco de referencia](#mr-escenarios)<!-- etapa 6 --> ([contextos](#mr-contextos)<!-- etapa 6 -->, [núcleos](#mr-lectura)<!-- etapa 6 -->, [incrementos](#mr-incrementos)<!-- etapa 6 -->); en C1, B es el método tradicional y C, SDD.
+ 
+ **Qué deja.** Núcleo: en el `Program.cs` de EJ-N1.3, decir en qué mitad va cada línea y si su orden importa, y provocar y leer un error de registro. Cierre: registrar lo de cada capa en su proyecto y detectar un ciclo de vida equivocado antes de producción. Se comprueba con el punto 4 de la definición de terminado del Plan de Trabajo de la PPS (Anexo B): la historia «Fue revisada por un compañero —por los dos, cuando corresponde (Anexo D.3)— e integrada a la rama principal, y el sistema completo levanta con contenedores desde cero». Y con la pregunta de identificación de la unidad que fija el temario: dada una línea de `Program.cs`, decir en qué mitad va y qué pasa si se mueve<!-- etapa 6: ART §5.1.2, ficha de U-N1.10 -->. El `Program.cs` del alta completa, comentado línea por línea, se escribe en [T-N3.1.2](#t-n3-1-2)<!-- etapa 6 -->, parte 4, con EJ-N1.20.
+ 
+@@ -82,7 +82,7 @@
+ 
+ **Respuesta: el host, que en una aplicación web de .NET 10 se arma con `WebApplication.CreateBuilder(args)` y se construye con `builder.Build()`.**
+ 
+-Resuelve que todas esas piezas, que dependen unas de otras, arranquen y se detengan en orden. Microsoft lo define así: «A *host* is an object that encapsulates an application's resources», y nombra cuatro: la inyección de dependencias, el registro de mensajes (*logging*), la configuración y las implementaciones de `IHostedService`, que son tareas que arrancan con la aplicación. Y agrega: «By including all of the app's interdependent resources in a single object, the host enables control of application startup and graceful shutdown» ([Microsoft Learn, *.NET Generic Host in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/generic-host?view=aspnetcore-10.0), consultada el 2026-12-09). **Qué no es:** el servidor web. El servidor que abre el puerto y recibe los pedidos HTTP es Kestrel, y el host lo arranca como una de sus tareas: «In a web app, one of the `IHostedService` implementations is a web service that starts an HTTP server implementation» (misma página). Tampoco es `Program.cs`: `Program.cs` es el archivo que crea el host; el host es el objeto que queda vivo mientras la aplicación corre.
++Resuelve que todas esas piezas, que dependen unas de otras, arranquen y se detengan en orden. Microsoft lo define así: «A *host* is an object that encapsulates an application's resources», y nombra cuatro: la inyección de dependencias, el registro de mensajes (*logging*), la configuración y las implementaciones de `IHostedService`, que son tareas que arrancan con la aplicación. Y agrega: «By including all of the app's interdependent resources in a single object, the host enables control of application startup and graceful shutdown» ([Microsoft Learn, *.NET Generic Host in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/generic-host?view=aspnetcore-10.0)). **Qué no es:** el servidor web. El servidor que abre el puerto y recibe los pedidos HTTP es Kestrel, y el host lo arranca como una de sus tareas: «In a web app, one of the `IHostedService` implementations is a web service that starts an HTTP server implementation» (misma página). Tampoco es `Program.cs`: `Program.cs` es el archivo que crea el host; el host es el objeto que queda vivo mientras la aplicación corre.
+ 
+ **¿Qué línea crea ese objeto con todo lo de siempre ya cargado, sin que tenga que escribir una clase de arranque?**
+ 
+@@ -110,8 +110,6 @@
+ | E5, E6 · No aplica | La captura sin conexión y la revisión en oficina no agregan un host propio a esta guía; la app móvil tiene su propio arranque, que es de la guía 7 ([T-N13.2.1](#t-n13-2-1)<!-- etapa 6 -->) | C2: cliente MAUI |
+ | E7 | Antes de escribir código: la tarea «el sistema levanta» empieza por una aplicación vacía que arranca y se baja | C1: igual con B y con C |
+ 
+-En C1 no hay diferencia: con el método tradicional o con SDD, el host es el mismo.
+-
+ #### 4. Ejemplos concretos
+ 
+ **EJ-N1.21, versión 1 (AC; ejemplo base del capítulo).** Demuestra un host que arranca, atiende el alta y la consulta, y se baja con Ctrl+C. Precondiciones y dónde: los del ejemplo base. El proyecto es una aplicación web vacía (`dotnet new web`); su `.csproj` usa el SDK `Microsoft.NET.Sdk.Web`, que trae ASP.NET Core sin otro paquete. Los tres archivos que se escriben a mano son `Program.cs`, `Tramos.cs` y `appsettings.json`.
+@@ -269,9 +267,13 @@
+ #### 5. Preguntas guía
+ 
+ - Corrés la API en otra computadora y no responde. ¿Qué tres líneas del registro del host mirás primero, y qué te dice cada una?
++  - *Pista:* lo que el host escribe al arrancar, en [T-N1.10.1, parte 4](#t-n1-10-1), y la primera fila de la parte 6.
+ - En `Program.cs` de la versión 1, ¿qué líneas corren una sola vez al arrancar, y cuáles corren en cada pedido?
++  - *Pista:* los comentarios del `Program.cs` de la versión 1, en [T-N1.10.1, parte 4](#t-n1-10-1), y el «Qué no es» de [T-N1.10.2, parte 2](#t-n1-10-2).
+ - Te muestran un `Program.cs` con una clase `Startup` y un método `ConfigureServices`. ¿Es otra forma de crear el host o otra cosa? ¿Dónde lo comprobás?
++  - *Pista:* el «Qué no es» de la segunda respuesta de [T-N1.10.1, parte 2](#t-n1-10-1) y la página que cita, en «Fuentes».
+ - ¿Cuándo no aplica? En un programa de consola que hace su trabajo y termina no hace falta un host web: alcanza con instrucciones de nivel superior, como el `Program.cs` de EJ-N1.1 ([T-N1.1.2](#t-n1-1-2)). Si el programa no atiende pedidos ni corre tareas de fondo, el host sólo agrega piezas.
++  - *Pista:* la definición del host en [T-N1.10.1, parte 2](#t-n1-10-1).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -345,7 +347,7 @@
+ 
+ **Respuesta: cada pieza es un *middleware*, y actúan en el orden en que `Program.cs` las agrega.**
+ 
+-Microsoft lo define: «Middleware is software that's assembled into an app pipeline to handle requests and responses», y cada middleware «Chooses whether to pass the request to the next middleware in the pipeline» y «Can perform work before and after the next middleware». Sobre el orden: «The order that middleware appears in the app's `Program` file defines the order in which middleware are invoked on a request with the reverse order for the response», y ese orden «can be critical for security, performance, and functionality» ([Microsoft Learn, *ASP.NET Core middleware*](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/?view=aspnetcore-10.0), consultada el 2026-12-09). Los `Map…` (`MapPost`, `MapGet`, `MapControllers`) publican los *endpoints*: el final del camino, el código que responde una ruta. **Qué no es:** el registro de servicios. `AddAuthentication()` (primera mitad) deja disponible la autenticación; `UseAuthentication()` (segunda mitad) la pone en el camino de los pedidos. Las dos se escriben y no se reemplazan. En la primera mitad, el orden de dos registros de tipos distintos no cambia lo que se entrega, porque nada se crea hasta que alguien lo pide (criterio de esta guía: las versiones 2 y 3 de EJ-N1.21 registran el alta antes y después de lo que el alta pide, y responden lo mismo). Lo que sí está documentado es el caso en que dos líneas registran lo mismo: gana la segunda ([T-N1.10.3](#t-n1-10-3)).
++Microsoft lo define: «Middleware is software that's assembled into an app pipeline to handle requests and responses», y cada middleware «Chooses whether to pass the request to the next middleware in the pipeline» y «Can perform work before and after the next middleware». Sobre el orden: «The order that middleware appears in the app's `Program` file defines the order in which middleware are invoked on a request with the reverse order for the response», y ese orden «can be critical for security, performance, and functionality» ([Microsoft Learn, *ASP.NET Core middleware*](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/?view=aspnetcore-10.0)). Los `Map…` (`MapPost`, `MapGet`, `MapControllers`) publican los *endpoints*: el final del camino, el código que responde una ruta. **Qué no es:** el registro de servicios. `AddAuthentication()` (primera mitad) deja disponible la autenticación; `UseAuthentication()` (segunda mitad) la pone en el camino de los pedidos. Las dos se escriben y no se reemplazan. En la primera mitad, el orden de dos registros de tipos distintos no cambia lo que se entrega, porque nada se crea hasta que alguien lo pide (criterio de esta guía: las versiones 2 y 3 de EJ-N1.21 registran el alta antes y después de lo que el alta pide, y responden lo mismo). Lo que sí está documentado es el caso en que dos líneas registran lo mismo: gana la segunda ([T-N1.10.3](#t-n1-10-3)).
+ 
+ ```mermaid
+ flowchart TB
+@@ -393,16 +395,20 @@
+ | 31 | `app.MapControllers();` | segunda: los endpoints de los controladores | Al final del camino |
+ | 32 | `app.Run();` | arranca | Última |
+ 
+-La línea 24 sigue la regla de Microsoft: «Exception-handling delegates should be called early in the pipeline, so they can catch exceptions that occur in later stages of the pipeline» ([*ASP.NET Core middleware*](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/?view=aspnetcore-10.0), 2026-12-09). La línea 22 es una salvedad: crear la base al arrancar con `EnsureCreated` es lo que [T-N2.3.3](#t-n2-3-3)<!-- etapa 6 --> desaconseja, y el propio laboratorio lo avisa: «En un proyecto real se usan migraciones» (`…/MyProject.Infrastructure/DependencyInjection.cs:L18`).
++La línea 24 sigue la regla de Microsoft: «Exception-handling delegates should be called early in the pipeline, so they can catch exceptions that occur in later stages of the pipeline» ([*ASP.NET Core middleware*](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/?view=aspnetcore-10.0)). La línea 22 es una salvedad: crear la base al arrancar con `EnsureCreated` es lo que [T-N2.3.3](#t-n2-3-3)<!-- etapa 6 --> desaconseja, y el propio laboratorio lo avisa: «En un proyecto real se usan migraciones» (`…/MyProject.Infrastructure/DependencyInjection.cs:L18`).
+ 
+-**Mover dos líneas de la segunda mitad cambia la respuesta: lo midió EJ-N1.22 (AC, con `SALIDA.md`).** EJ-N1.22 es la versión 2 de EJ-N1.21 con un dato más, quién hizo el alta, y con tres errores que se provocan cambiando una línea; se estudia entero en el cierre ([T-N1.10.7](#t-n1-10-7)). Para saber quién pide, el ejemplo lee un encabezado del pedido, `X-Usuario`: es una autenticación de juguete (ILUSTRATIVA, no es seguridad). `ana` y `beto` son dos usuarios inventados que mandan ese encabezado; un pedido sin él no tiene usuario, y el alta le responde 401, «no autenticado». Su tercer caso invierte `app.UseAuthentication()` y `app.UseAuthorization()`. Compila con 0 errores y la aplicación arranca, pero `ana` y `beto`, que mandan su usuario, reciben 401, en Development y en Production (`Ejemplos/01-Clean/EJ-N1.22-Errores-De-Arranque/SALIDA.md`, paso 5). La autorización mira al usuario antes de que la autenticación lo arme. Microsoft fija ese orden para la autorización: «Immediately after the authentication middleware» (*ASP.NET Core middleware*, tabla «Built-in middleware», 2026-12-09). El caso se estudia entero en [U-N3.4](#u-n3-4)<!-- etapa 6 -->, cuando hay identidad de verdad. Acá alcanza con lo que muestra: el orden de la segunda mitad no es estética.
++**Mover dos líneas de la segunda mitad cambia la respuesta: lo midió EJ-N1.22 (AC, con `SALIDA.md`).** EJ-N1.22 es la versión 2 de EJ-N1.21 con un dato más, quién hizo el alta, y con tres errores que se provocan cambiando una línea; se estudia entero en el cierre ([T-N1.10.7](#t-n1-10-7)). Para saber quién pide, el ejemplo lee un encabezado del pedido, `X-Usuario`: es una autenticación de juguete (ILUSTRATIVA, no es seguridad). `ana` y `beto` son dos usuarios inventados que mandan ese encabezado; un pedido sin él no tiene usuario, y el alta le responde 401, «no autenticado». Su tercer caso invierte `app.UseAuthentication()` y `app.UseAuthorization()`. Compila con 0 errores y la aplicación arranca, pero `ana` y `beto`, que mandan su usuario, reciben 401, en Development y en Production (`Ejemplos/01-Clean/EJ-N1.22-Errores-De-Arranque/SALIDA.md`, paso 5). La autorización mira al usuario antes de que la autenticación lo arme. Microsoft fija ese orden para la autorización: «Immediately after the authentication middleware» (*ASP.NET Core middleware*, tabla «Built-in middleware»). El caso se estudia entero en [U-N3.4](#u-n3-4)<!-- etapa 6 -->, cuando hay identidad de verdad. Acá alcanza con lo que muestra: el orden de la segunda mitad no es estética.
+ 
+ #### 5. Preguntas guía
+ 
+ - En el `Program.cs` de EJ-N1.3, ¿qué línea moverías de lugar sin cambiar nada, y cuál no? Decí por qué en cada caso.
++  - *Pista:* la columna «¿Importa el orden?» de la tabla de EJ-N1.3, en [T-N1.10.2, parte 4](#t-n1-10-2).
+ - Agregás un registro nuevo después de `builder.Build()`. ¿En qué mitad quedó, y por qué está mal?
++  - *Pista:* la primera respuesta de [T-N1.10.2, parte 2](#t-n1-10-2). Qué hace .NET con ese registro al correr no se midió en la guía.
+ - Un compañero dice que `Program.cs` «corre en cada pedido». ¿Qué salida de EJ-N1.21 le mostrás para discutirlo?
++  - *Pista:* el 422 del segundo alta, en [T-N1.10.2, parte 4](#t-n1-10-2).
+ - ¿Cuándo no aplica? En un programa de consola sin host, como el `Paso2` de EJ-N1.2, no hay pipeline: hay registros y llamadas directas, y la segunda mitad no existe ([T-N1.10.3](#t-n1-10-3)).
++  - *Pista:* `Paso2` de EJ-N1.2, en [T-N1.10.3, parte 4](#t-n1-10-3).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -452,7 +458,7 @@
+ - [ ] `UseAuthorization()` va inmediatamente después de `UseAuthentication()`.
+ - [ ] Cada línea de la segunda mitad que depende del entorno está a la vista, en un `if`.
+ 
+-**Fuentes.** Microsoft Learn, *ASP.NET Core middleware*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/?view=aspnetcore-10.0 (consultada el 2026-12-09; actualizada el 2026-12-03). Lab-Documentos, repositorio público, revisión `19fa5b9`: https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/MyProject/src/Backend/MyProject.WebAPI/Program.cs y https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/MyProject/src/Backend/MyProject.Infrastructure/DependencyInjection.cs. `Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.22-Errores-De-Arranque/SALIDA.md` del repositorio de guías (revisión `aa7a889`).
++**Fuentes.** Microsoft Learn, *ASP.NET Core middleware*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/?view=aspnetcore-10.0 (consultada el 2026-12-09; actualizada el 2026-12-03). Lab-Documentos, repositorio público, revisión `19fa5b9`: `…/MyProject.WebAPI/Program.cs` ([T-N1.10.1](#t-n1-10-1)) y https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/MyProject/src/Backend/MyProject.Infrastructure/DependencyInjection.cs. `Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.22-Errores-De-Arranque/SALIDA.md` del repositorio de guías (revisión `aa7a889`).
+ 
+ <a id="t-n1-10-3"></a>
+ ### T-N1.10.3 Registrar
+@@ -473,7 +479,7 @@
+ 
+ **Respuesta: lo registro como servicio en `builder.Services`, con un método `Add…` que dice la clase y cuánto vive: `builder.Services.AddScoped<AltaDeTramo>();`.**
+ 
+-Resuelve que `Program.cs` deje de saber cómo se arma cada objeto. Un **servicio**, en esta jerga, es cualquier objeto que el contenedor entrega; no tiene que ver con un servicio web. `builder.Services` es la lista de servicios (un `IServiceCollection`), y `builder.Build()` la convierte en el **contenedor de servicios**: «ASP.NET Core provides a built-in service container, `IServiceProvider`» ([Microsoft Learn, *Dependency injection in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0), consultada el 2026-12-09). El nombre del método dice la vida del objeto: `AddSingleton`, uno para toda la aplicación; `AddScoped`, uno por pedido; `AddTransient`, uno nuevo cada vez que se pide. Cuál elegir y por qué es de [T-N1.3.3](#t-n1-3-3). **Qué no es:** crear el objeto. Registrar no ejecuta ningún constructor; el contenedor crea el objeto cuando alguien lo pide, y también lo libera: «The dependency is created and disposed by the service container» (misma página). Tampoco es el contenedor de Docker (ver la apertura del capítulo).
++Resuelve que `Program.cs` deje de saber cómo se arma cada objeto. Un **servicio**, en esta jerga, es cualquier objeto que el contenedor entrega; no tiene que ver con un servicio web. `builder.Services` es la lista de servicios (un `IServiceCollection`), y `builder.Build()` la convierte en el **contenedor de servicios**: «ASP.NET Core provides a built-in service container, `IServiceProvider`» ([Microsoft Learn, *Dependency injection in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0)). El nombre del método dice la vida del objeto: `AddSingleton`, uno para toda la aplicación; `AddScoped`, uno por pedido; `AddTransient`, uno nuevo cada vez que se pide. Cuál elegir y por qué es de [T-N1.3.3](#t-n1-3-3). **Qué no es:** crear el objeto. Registrar no ejecuta ningún constructor; el contenedor crea el objeto cuando alguien lo pide, y también lo libera: «The dependency is created and disposed by the service container» (misma página). Tampoco es el contenedor de Docker (ver la apertura del capítulo).
+ 
+ **¿Y si el objeto ya lo tengo creado, porque necesita un dato que el contenedor no conoce?**
+ 
+@@ -485,19 +491,19 @@
+ 
+ **Respuesta: al pedirlo, gana el último registro; `TryAdd…` registra sólo si no había otro.**
+ 
+-Microsoft: la segunda llamada a `AddSingleton` con el mismo tipo «overrides the previous one when resolved as `IMyDependency` and adds to the previous one when multiple services are resolved via `IEnumerable<IMyDependency>`» (*Dependency injection in ASP.NET Core*, «Service registration methods», 2026-12-09). La variante `TryAdd{LIFETIME}` registra «only if there isn't already an implementation registered» ([Microsoft Learn, *Service registration*](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/service-registration), consultada el 2026-12-08<!-- etapa 6: citada en ART §5.1.2 -->). Este capítulo no corrió un registro doble: el comportamiento es el documentado. **Qué no es:** un error. Registrar dos veces no falla al compilar ni al arrancar; el resultado depende de cómo se pida.
++Microsoft: la segunda llamada a `AddSingleton` con el mismo tipo «overrides the previous one when resolved as `IMyDependency` and adds to the previous one when multiple services are resolved via `IEnumerable<IMyDependency>`» (*Dependency injection in ASP.NET Core*, «Service registration methods»). La variante `TryAdd{LIFETIME}` registra «only if there isn't already an implementation registered» ([Microsoft Learn, *Service registration*](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/service-registration)<!-- etapa 6: citada en ART §5.1.2 -->). Este capítulo no corrió un registro doble: el comportamiento es el documentado. **Qué no es:** un error. Registrar dos veces no falla al compilar ni al arrancar; el resultado depende de cómo se pida.
+ 
+ **¿Cómo registra el framework sus propias piezas sin que yo tenga que saber cuáles son?**
+ 
+ **Respuesta: con un método `Add{GRUPO}` por función: `AddControllers()`, `AddAuthentication()`, `AddOpenApi()`.**
+ 
+-Microsoft lo da como convención: «use a single `Add{GROUP NAME}` extension method to register all of the services required by a framework feature» (*Dependency injection in ASP.NET Core*, «Register groups of services with extension methods», 2026-12-09). Las líneas 9 a 12 de EJ-N1.3 son cuatro de esos. **Qué no es:** magia del framework: cada `Add…` es un método de extensión ([T-N1.0.2](#t-n1-0-2)) que hace los mismos `AddScoped` y `AddSingleton` que vos. El cierre escribe uno propio por capa ([T-N1.10.4](#t-n1-10-4)).
++Microsoft lo da como convención: «use a single `Add{GROUP NAME}` extension method to register all of the services required by a framework feature» (*Dependency injection in ASP.NET Core*, «Register groups of services with extension methods»). Las líneas 9 a 12 de EJ-N1.3 son cuatro de esos. **Qué no es:** magia del framework: cada `Add…` es un método de extensión ([T-N1.0.2](#t-n1-0-2)) que hace los mismos `AddScoped` y `AddSingleton` que vos. El cierre escribe uno propio por capa ([T-N1.10.4](#t-n1-10-4)).
+ 
+ **(Opcional) ¿Cómo pido una de dos implementaciones registradas para lo mismo?**
+ 
+ **Respuesta: con servicios con clave: `AddKeyedSingleton<T, Impl>("clave")` al registrar y `[FromKeyedServices("clave")]` al pedir.**
+ 
+-Microsoft: «*Keyed services* registers and retrieves services using keys» (*Dependency injection in ASP.NET Core*, «Keyed services», 2026-12-09). Sirve cuando hay dos implementaciones vivas a la vez y cada consumidor elige una. **Qué no es:** la forma de cambiar de implementación entre desarrollo y producción; para eso alcanza con registrar otra ([T-N1.10.4](#t-n1-10-4)). El caso de estudio no tiene dos implementaciones a la vez: el tema queda sin ejemplo propio.
++Microsoft: «*Keyed services* registers and retrieves services using keys» (*Dependency injection in ASP.NET Core*, «Keyed services»). Sirve cuando hay dos implementaciones vivas a la vez y cada consumidor elige una. **Qué no es:** la forma de cambiar de implementación entre desarrollo y producción; para eso alcanza con registrar otra ([T-N1.10.4](#t-n1-10-4)). El caso de estudio no tiene dos implementaciones a la vez: el tema queda sin ejemplo propio.
+ 
+ El artefacto de esta sección es la primera mitad de `Program.cs` con un registro por clase. La pregunta siguiente es cómo llega cada objeto registrado a la clase que lo necesita ([T-N1.10.5](#t-n1-10-5)).
+ 
+@@ -557,7 +563,7 @@
+ var alta = provider.GetRequiredService<AltaDeProducto>();       // el contenedor hace los new
+ ```
+ 
+-La línea 5 registra por tipo, como la versión 2 del alta del tramo. La línea 4 registra por interfaz, que es del cierre ([T-N1.10.4](#t-n1-10-4)). Fuera de ASP.NET Core, la consola necesita el paquete `Microsoft.Extensions.DependencyInjection` (10.0.12, fijado en el `.csproj` del paso; publicada en nuget.org el 2026-09-08, https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection/10.0.12, consultada el 2026-12-09). En una aplicación web no hace falta sumarlo: el SDK `Microsoft.NET.Sdk.Web` ya trae ASP.NET Core (la versión 2 de EJ-N1.21 no pide ningún paquete), y `builder.Services` es la lista de registros, una `IServiceCollection`, que la aplicación recibe ya cargada: «Initially, the `IServiceCollection` has services defined by the framework depending on how the host was configured» (*Dependency injection in ASP.NET Core*, «Framework-provided services», 2026-12-09). Resultado de la corrida del 2026-12-09: los tres pasos escriben `Mate;3500`.
++La línea 5 registra por tipo, como la versión 2 del alta del tramo. La línea 4 registra por interfaz, que es del cierre ([T-N1.10.4](#t-n1-10-4)). Fuera de ASP.NET Core, la consola necesita el paquete `Microsoft.Extensions.DependencyInjection` (10.0.12, fijado en el `.csproj` del paso; publicada en nuget.org el 2026-09-08, https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection/10.0.12). En una aplicación web no hace falta sumarlo: el SDK `Microsoft.NET.Sdk.Web` ya trae ASP.NET Core (la versión 2 de EJ-N1.21 no pide ningún paquete), y `builder.Services` es la lista de registros, una `IServiceCollection`, que la aplicación recibe ya cargada: «Initially, the `IServiceCollection` has services defined by the framework depending on how the host was configured» (*Dependency injection in ASP.NET Core*, «Framework-provided services»). Resultado de la corrida del 2026-12-09: los tres pasos escriben `Mate;3500`.
+ 
+ **La falla provocada.** Sin la línea 4, `Paso2` compila, pero al correr sale con código 134 (distinto de 0: el proceso terminó por una excepción que nadie atrapó) y escribe:
+ 
+@@ -570,10 +576,15 @@
+ #### 5. Preguntas guía
+ 
+ - Tu clase nueva pide en su constructor un `string` con una ruta de archivo. ¿La registrás por tipo o por instancia? ¿Por qué?
++  - *Pista:* la segunda respuesta de [T-N1.10.3, parte 2](#t-n1-10-3) y su «Qué no es».
+ - En la versión 2, ¿qué cambiaría en las respuestas si `TramosEnMemoria` fuera Scoped? Respondelo sin correrlo, y después leé [T-N1.3.3](#t-n1-3-3).
++  - *Pista:* el resultado de la versión 2, en [T-N1.10.3, parte 4](#t-n1-10-3).
+ - Leés `Unable to resolve service for type 'X' while attempting to activate 'Y'`. ¿Qué clase falta registrar, y en qué archivo la buscás?
++  - *Pista:* la falla provocada de EJ-N1.2, en [T-N1.10.3, parte 4](#t-n1-10-3), y «Cómo leer el error», en [T-N1.10.7, parte 4](#t-n1-10-7).
+ - ¿Qué pasa si dos `Add…` registran la misma clase? ¿Cómo lo averiguás sin correrlo?
++  - *Pista:* la tercera respuesta de [T-N1.10.3, parte 2](#t-n1-10-3) y la cita que la sigue.
+ - ¿Cuándo no aplica? Cuando las piezas son dos o tres y no cambian: el `new` a mano de la versión 1 (o de `Paso1` en EJ-N1.2) es más corto y se lee mejor. El contenedor paga cuando los constructores crecen o cuando una pieza tiene que cambiar sin tocar a las demás.
++  - *Pista:* la tabla de [T-N1.10.8, parte 2](#t-n1-10-8).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -637,18 +648,18 @@
+ 
+ **Respuesta: lo declara como parámetro de su constructor, y el contenedor, al crearla, resuelve cada parámetro con lo registrado y se lo pasa.**
+ 
+-Resuelve que la clase no sepa de dónde vienen sus piezas. En la versión 2, `AltaDeTramo` pide `TramosEnMemoria` y `RutasConocidas` en su constructor (`Tramos.cs`, líneas 37 a 41); cuando llega un `POST`, el contenedor crea un `AltaDeTramo` y, para eso, resuelve antes esas dos. La resolución es en cadena: «Each requested dependency in turn requests its own dependencies. The container resolves the dependencies in the graph and returns the fully resolved service» ([Microsoft Learn, *Dependency injection in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0), consultada el 2026-12-09). Para el contenedor, el constructor tiene que ser público: «constructor injection requires a *public* constructor» ([Microsoft Learn, *Dependency injection - .NET*](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview), consultada el 2026-12-09). **Qué no es:** salir a buscar la dependencia. Pedirle el objeto al contenedor desde adentro de la clase (`GetService`, `GetRequiredService`) es el localizador de servicios, que Microsoft desaconseja: «Avoid using the *service locator pattern*. For example, don't invoke `GetService` to obtain a service instance when you can use DI instead» (*Dependency injection in ASP.NET Core*, «Recommendations», 2026-12-09). Por qué esconde lo que la clase necesita es de [T-N1.3.1](#t-n1-3-1).
++Resuelve que la clase no sepa de dónde vienen sus piezas. En la versión 2, `AltaDeTramo` pide `TramosEnMemoria` y `RutasConocidas` en su constructor (`Tramos.cs`, líneas 37 a 41); cuando llega un `POST`, el contenedor crea un `AltaDeTramo` y, para eso, resuelve antes esas dos. La resolución es en cadena: «Each requested dependency in turn requests its own dependencies. The container resolves the dependencies in the graph and returns the fully resolved service» ([Microsoft Learn, *Dependency injection in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0)). Para el contenedor, el constructor tiene que ser público: «constructor injection requires a *public* constructor» ([Microsoft Learn, *Dependency injection - .NET*](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview)). **Qué no es:** salir a buscar la dependencia. Pedirle el objeto al contenedor desde adentro de la clase (`GetService`, `GetRequiredService`) es el localizador de servicios, que Microsoft desaconseja: «Avoid using the *service locator pattern*. For example, don't invoke `GetService` to obtain a service instance when you can use DI instead» (*Dependency injection in ASP.NET Core*, «Recommendations»). Por qué esconde lo que la clase necesita es de [T-N1.3.1](#t-n1-3-1).
+ 
+ **¿Y si quien necesita el objeto no es una clase que crea el contenedor, sino un endpoint, una página o una tarea de fondo?**
+ 
+ **Respuesta: cada uno lo declara a su modo: el endpoint, como parámetro de su función; la página Razor, con `@inject` o `[Inject]`; la acción de un controlador, en su constructor o con `[FromServices]`; la tarea de fondo, creando un ámbito.**
+ 
+ - **Endpoint.** En la versión 2, `(AltaDeTramoRequest pedido, AltaDeTramo alta)`: el contenedor entrega `alta`, y `pedido` llega del cuerpo JSON. Que ASP.NET Core distinga los dos por si el tipo está registrado lo dice el comentario del ejemplo y lo confirma la corrida (201 y 422 como en la versión 1); la regla completa de dónde sale cada parámetro queda SIN VERIFICAR en este capítulo y es de [U-N3.1](#u-n3-1)<!-- etapa 6 -->.
+-- **Página Razor.** `@inject IMyDependency Dependency` en la página, o una propiedad con `[Inject]` (*Dependency injection in ASP.NET Core*, 2026-12-09). EJ-N1.7 tiene una: la página `/localidades` pide `LocalidadService` con `[Inject]`. El panel lo usa en [U-N4.1](#u-n4-1)<!-- etapa 6 -->.
+-- **Acción de un controlador.** Por constructor, o en un solo método: «Action injection with `FromServices`», con `About([FromServices] IDateTime dateTime)` ([Microsoft Learn, *Dependency injection into controllers*](https://learn.microsoft.com/en-us/aspnet/core/mvc/controllers/dependency-injection?view=aspnetcore-10.0), consultada el 2026-12-08<!-- etapa 6: citada en ART §5.1.2 -->). Los controladores son de [U-N3.1](#u-n3-1)<!-- etapa 6 -->.
+-- **Tarea de fondo.** Una tarea que vive toda la aplicación no puede recibir por constructor un servicio de un pedido. Microsoft: «inject `IServiceScopeFactory`, create a scope, then resolve dependencies from the scope to use the appropriate service lifetime» (*Dependency injection - .NET*, «Scope scenarios», 2026-12-09). Un **ámbito** (*scope*) es lo que en una aplicación web hace cada pedido: el período en que vive un servicio Scoped.
++- **Página Razor.** `@inject IMyDependency Dependency` en la página, o una propiedad con `[Inject]` (*Dependency injection in ASP.NET Core*). EJ-N1.7 tiene una: la página `/localidades` pide `LocalidadService` con `[Inject]`. El panel lo usa en [U-N4.1](#u-n4-1)<!-- etapa 6 -->.
++- **Acción de un controlador.** Por constructor, o en un solo método: «Action injection with `FromServices`», con `About([FromServices] IDateTime dateTime)` ([Microsoft Learn, *Dependency injection into controllers*](https://learn.microsoft.com/en-us/aspnet/core/mvc/controllers/dependency-injection?view=aspnetcore-10.0)<!-- etapa 6: citada en ART §5.1.2 -->). Los controladores son de [U-N3.1](#u-n3-1)<!-- etapa 6 -->.
++- **Tarea de fondo.** Una tarea que vive toda la aplicación no puede recibir por constructor un servicio de un pedido. Microsoft: «inject `IServiceScopeFactory`, create a scope, then resolve dependencies from the scope to use the appropriate service lifetime» (*Dependency injection - .NET*, «Scope scenarios»). Un **ámbito** (*scope*) es lo que en una aplicación web hace cada pedido: el período en que vive un servicio Scoped.
+ 
+-**Qué no es:** una excepción a la regla anterior. En los cuatro casos el código declara qué necesita; el único lugar donde está bien pedirle algo al contenedor a mano es el arranque, fuera de un pedido. EJ-N1.3 lo hace: `EnsureDatabaseCreated` crea un ámbito y pide el contexto de la base (`…/MyProject.Infrastructure/DependencyInjection.cs:L21-L22`), que es la forma que Microsoft da para «Resolve a service at app startup» (*Dependency injection in ASP.NET Core*, 2026-12-09).
++**Qué no es:** una excepción a la regla anterior. En los cuatro casos el código declara qué necesita; el único lugar donde está bien pedirle algo al contenedor a mano es el arranque, fuera de un pedido. EJ-N1.3 lo hace: `EnsureDatabaseCreated` crea un ámbito y pide el contexto de la base (`…/MyProject.Infrastructure/DependencyInjection.cs:L21-L22`), que es la forma que Microsoft da para «Resolve a service at app startup» (*Dependency injection in ASP.NET Core*).
+ 
+ ```mermaid
+ flowchart LR
+@@ -671,8 +682,6 @@
+ | E5, E6 · No aplica | No agregan una forma de resolver propia en esta guía; la app móvil resuelve en su `MauiProgram` y sus páginas (guía 7) | C2: cliente MAUI |
+ | E7 | Al escribir la tarea de una clase nueva, su constructor ya es la lista de lo que necesita: sirve para estimar | C1: igual con B y con C |
+ 
+-En C1 no hay diferencia de contenido.
+-
+ #### 4. Ejemplos concretos
+ 
+ **EJ-N1.21, versión 2 (AC; ver [T-N1.10.3](#t-n1-10-3)).** De él, esta sección usa el endpoint del alta, `app.MapPost("/tramos", (AltaDeTramoRequest pedido, AltaDeTramo alta) => …)` (línea 16), el de la consulta, `(ConsultaDeTramos consulta) => consulta.Todos()` (línea 19), y el constructor de `AltaDeTramo` en `Tramos.cs` (líneas 37 a 41). Resultado medido: las seis respuestas son las de la versión 1 (`SALIDA.md`, paso 5). Lo que antes hacía el `new` de la línea 14 de la versión 1 ahora lo hace el contenedor, en cada pedido.
+@@ -694,9 +703,13 @@
+ #### 5. Preguntas guía
+ 
+ - Leés una clase con un constructor vacío y, adentro de un método, `provider.GetRequiredService<ITramoRepository>()`. ¿Qué le falta a esa clase para que se pueda probar sin el contenedor?
++  - *Pista:* el «Qué no es» de la primera respuesta de [T-N1.10.5, parte 2](#t-n1-10-5).
+ - En la versión 2, ¿cuántos objetos `AltaDeTramo` se crean en los seis pedidos de `pedidos.sh`? ¿Y `TramosEnMemoria`?
++  - *Pista:* el ciclo de vida de cada registro, en [T-N1.10.3, parte 4](#t-n1-10-3), y los seis pedidos de `pedidos.sh` en la apertura. La corrida no cuenta objetos: se razona.
+ - Necesitás una tarea que cada hora limpie algo de la base. ¿Por qué no puede recibir el contexto de la base en su constructor?
++  - *Pista:* «Tarea de fondo», en [T-N1.10.5, parte 2](#t-n1-10-5).
+ - ¿Cuándo no aplica? En el arranque, para algo que corre una vez antes del primer pedido (crear la base de un laboratorio, sembrar datos), se resuelve a mano con un ámbito, como `EnsureDatabaseCreated`. Fuera del arranque, no.
++  - *Pista:* el último «Qué no es» de [T-N1.10.5, parte 2](#t-n1-10-5) y EJ-N1.3 en la parte 4.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -744,7 +757,7 @@
+ - [ ] Cada parámetro de constructor corresponde a un registro.
+ - [ ] Todo `GetRequiredService` escrito a mano está en el arranque y dentro de un `CreateScope()`.
+ 
+-**Fuentes.** Microsoft Learn, *Dependency injection in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0 (consultada el 2026-12-09). Microsoft Learn, *Dependency injection - .NET*, https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview (consultada el 2026-12-09; actualizada el 2026-04-23). Microsoft Learn, *Dependency injection into controllers in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/mvc/controllers/dependency-injection?view=aspnetcore-10.0 (consultada el 2026-12-08). Lab-Documentos, repositorio público, revisión `19fa5b9`: https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/MyProject/src/Backend/MyProject.Infrastructure/DependencyInjection.cs. Lab-E2E.WebBlazor, repositorio público, revisión `59399ba`: https://github.com/hdcm-dev/Lab-E2E.WebBlazor/tree/59399ba/src/MovilidadUrbana.Web. `Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.7-AddApplication/SALIDA.md` del repositorio de guías (revisiones `aa7a889` y `264647b`).
++**Fuentes.** Microsoft Learn, *Dependency injection in ASP.NET Core* ([T-N1.10.3](#t-n1-10-3)). Microsoft Learn, *Dependency injection - .NET*, https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview (consultada el 2026-12-09; actualizada el 2026-04-23). Microsoft Learn, *Dependency injection into controllers in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/mvc/controllers/dependency-injection?view=aspnetcore-10.0 (consultada el 2026-12-08). Lab-Documentos, repositorio público, revisión `19fa5b9`: `…/MyProject.Infrastructure/DependencyInjection.cs` ([T-N1.10.2](#t-n1-10-2)). Lab-E2E.WebBlazor, repositorio público, revisión `59399ba`: https://github.com/hdcm-dev/Lab-E2E.WebBlazor/tree/59399ba/src/MovilidadUrbana.Web. `Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.7-AddApplication/SALIDA.md` del repositorio de guías (revisiones `aa7a889` y `264647b`).
+ 
+ <a id="t-n1-10-6"></a>
+ ### T-N1.10.6 Configuración y opciones
+@@ -765,19 +778,19 @@
+ 
+ **Respuesta: de la configuración, `builder.Configuration`, que junta varias fuentes; si dos dicen algo distinto para la misma clave, gana la de más prioridad.**
+ 
+-Resuelve tener un solo código para todas las computadoras. Microsoft da el orden, de mayor a menor prioridad: los argumentos de la línea de órdenes; las variables de entorno sin prefijo `ASPNETCORE_` ni `DOTNET_`; los secretos de usuario en Development; `appsettings.{ENVIRONMENT}.json`; y `appsettings.json` ([Microsoft Learn, *Configuration in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-10.0), «Default app configuration sources», consultada el 2026-12-09). Por eso, «key values read from the environment override values read from `appsettings.json`, `appsettings.{ENVIRONMENT}.json`, and user secrets» (misma página). Las claves son jerárquicas y se escriben con dos puntos: `Rutas:Conocidas`. En una variable de entorno se usan dos guiones bajos, porque el `:` no anda en todas las plataformas: «A double underscore (`__`) is supported by all platforms and is automatically converted into a colon (`:`) when the configuration is read by the app» (misma página). **Qué no es:** el lugar de los secretos. «Never store passwords or other sensitive data in configuration provider code or in plain text configuration files» (misma página, «Security and user secrets»). La clave de la base y la del token van fuera del repositorio: [T-N3.5.2](#t-n3-5-2)<!-- etapa 6 --> y [T-N3.5.3](#t-n3-5-3)<!-- etapa 6 -->.
++Resuelve tener un solo código para todas las computadoras. Microsoft da el orden, de mayor a menor prioridad: los argumentos de la línea de órdenes; las variables de entorno sin prefijo `ASPNETCORE_` ni `DOTNET_`; los secretos de usuario en Development; `appsettings.{ENVIRONMENT}.json`; y `appsettings.json` ([Microsoft Learn, *Configuration in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-10.0), «Default app configuration sources»). Por eso, «key values read from the environment override values read from `appsettings.json`, `appsettings.{ENVIRONMENT}.json`, and user secrets» (misma página). Las claves son jerárquicas y se escriben con dos puntos: `Rutas:Conocidas`. En una variable de entorno se usan dos guiones bajos, porque el `:` no anda en todas las plataformas: «A double underscore (`__`) is supported by all platforms and is automatically converted into a colon (`:`) when the configuration is read by the app» (misma página). **Qué no es:** el lugar de los secretos. «Never store passwords or other sensitive data in configuration provider code or in plain text configuration files» (misma página, «Security and user secrets»). La clave de la base y la del token van fuera del repositorio: [T-N3.5.2](#t-n3-5-2)<!-- etapa 6 --> y [T-N3.5.3](#t-n3-5-3)<!-- etapa 6 -->.
+ 
+ **¿Cómo sabe la aplicación si corre en la máquina de desarrollo o en el servidor?**
+ 
+ **Respuesta: por su entorno, que se fija con la variable `ASPNETCORE_ENVIRONMENT` y que, si nadie la fija, vale `Production`.**
+ 
+-Resuelve que una misma aplicación cambie de comportamiento según dónde corre sin cambiar el código. El nombre del entorno es una clave más de la configuración del host: «Default: `Production`», y los valores que define el framework son «`Development`, `Staging`, and `Production`» ([Microsoft Learn, *.NET Generic Host in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/generic-host?view=aspnetcore-10.0), «Environment name», consultada el 2026-12-09). El entorno elige qué `appsettings.{ENVIRONMENT}.json` se carga y qué ramas de `Program.cs` se ejecutan (`if (app.Environment.IsDevelopment())`, EJ-N1.3, línea 26). **Qué no es:** un detalle cosmético. En Development, el contenedor revisa los registros al arrancar; en Production, no ([T-N1.10.7](#t-n1-10-7)). Correr siempre en Production «porque es lo que va al servidor» esconde errores que Development encuentra.
++Resuelve que una misma aplicación cambie de comportamiento según dónde corre sin cambiar el código. El nombre del entorno es una clave más de la configuración del host: «Default: `Production`», y los valores que define el framework son «`Development`, `Staging`, and `Production`» ([Microsoft Learn, *.NET Generic Host in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/generic-host?view=aspnetcore-10.0), «Environment name»). El entorno elige qué `appsettings.{ENVIRONMENT}.json` se carga y qué ramas de `Program.cs` se ejecutan (`if (app.Environment.IsDevelopment())`, EJ-N1.3, línea 26). **Qué no es:** un detalle cosmético. En Development, el contenedor revisa los registros al arrancar; en Production, no ([T-N1.10.7](#t-n1-10-7)). Correr siempre en Production «porque es lo que va al servidor» esconde errores que Development encuentra.
+ 
+ **¿Cómo llega un valor de la configuración a la clase que lo usa?**
+ 
+ **Respuesta: en el núcleo, leyéndolo en el arranque y pasándolo al registro: `GetSection("Rutas:Conocidas").Get<string[]>()` y `AddSingleton(new RutasConocidas(rutas))`. Con opciones tipadas, `builder.Services.Configure<T>(…)` lo hace por vos.**
+ 
+-Lo primero es lo que hace EJ-N1.21: lee la sección como un arreglo y la entrega a la instancia registrada. Lo segundo es el patrón de opciones: una clase con las propiedades de la sección, que se registra con `builder.Services.Configure<PositionOptions>(builder.Configuration.GetSection(PositionOptions.Position));` (*Dependency injection in ASP.NET Core*, «Register groups of services with extension methods», https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0, consultada el 2026-12-09) y que la clase recibe ya completa. Cómo se escribe y se valida es de [U-N3.5](#u-n3-5)<!-- etapa 6 -->. **Qué no es:** leer la configuración desde adentro de la regla del alta. `AltaDeTramo` recibe `RutasConocidas` y no sabe que existe un `appsettings.json`.
++Lo primero es lo que hace EJ-N1.21: lee la sección como un arreglo y la entrega a la instancia registrada. Lo segundo es el patrón de opciones: una clase con las propiedades de la sección, que se registra con `builder.Services.Configure<PositionOptions>(builder.Configuration.GetSection(PositionOptions.Position));` (*Dependency injection in ASP.NET Core*, «Register groups of services with extension methods») y que la clase recibe ya completa. Cómo se escribe y se valida es de [U-N3.5](#u-n3-5)<!-- etapa 6 -->. **Qué no es:** leer la configuración desde adentro de la regla del alta. `AltaDeTramo` recibe `RutasConocidas` y no sabe que existe un `appsettings.json`.
+ 
+ El artefacto de esta sección es un `appsettings.json` con los valores que cambian, y un arranque que los lee. La pregunta siguiente compara lo que hizo todo el núcleo con lo que el lector tal vez vio en Spring ([T-N1.10.8](#t-n1-10-8)).
+ 
+@@ -792,8 +805,6 @@
+ | E5, E6 · No aplica | No agregan configuración propia en esta guía | — |
+ | E7 | Al escribir la tarea «el sistema levanta», la lista de valores que cambian entre computadoras es parte del criterio de terminado | C1: igual con B y con C |
+ 
+-En C1 no hay diferencia de contenido.
+-
+ #### 4. Ejemplos concretos
+ 
+ **EJ-N1.21 (AC; ver [T-N1.10.1](#t-n1-10-1)).** Demuestra la lectura de una sección y una variable de entorno que la completa. El `appsettings.json` de las tres versiones trae las rutas en `Rutas:Conocidas` (ver [T-N1.10.1](#t-n1-10-1)), y la línea que las lee es la misma en las tres:
+@@ -821,9 +832,13 @@
+ #### 5. Preguntas guía
+ 
+ - La API levanta en el servidor pero rechaza todas las rutas. ¿Qué tres lugares mirás para saber qué lista de rutas leyó, y en qué orden?
++  - *Pista:* el orden de las fuentes, en la primera respuesta de [T-N1.10.6, parte 2](#t-n1-10-6), y el paso 6 de la parte 4.
+ - ¿Qué valor de tu `appsettings.json` no tendría que estar en el repositorio? ¿Dónde va?
++  - *Pista:* la fila de la cadena de conexión en [T-N1.10.6, parte 6](#t-n1-10-6) y [U-N3.5](#u-n3-5)<!-- etapa 6 -->.
+ - Corriste la API desde Visual Studio Code y dice «Hosting environment: Development»; en Docker dice «Production». ¿Qué fijó el entorno en cada caso?
++  - *Pista:* la segunda respuesta de [T-N1.10.6, parte 2](#t-n1-10-6) y «El entorno, medido», en la parte 4.
+ - ¿Cuándo no aplica? Un valor que no cambia nunca entre computadoras (el formato del código de tramo, la regla de las progresivas) no es configuración: es una regla del dominio y vive en el código ([U-N1.4](#u-n1-4)).
++  - *Pista:* la primera respuesta de [T-N1.10.6, parte 2](#t-n1-10-6).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -874,7 +889,7 @@
+ - [ ] Se sabe qué entorno usa cada forma de correr la aplicación (terminal, Docker, servidor).
+ - [ ] Las clases del dominio y de la aplicación no reciben `IConfiguration`.
+ 
+-**Fuentes.** Microsoft Learn, *Configuration in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-10.0 (consultada el 2026-12-09; actualizada el 2026-12-08). Microsoft Learn, *.NET Generic Host in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/generic-host?view=aspnetcore-10.0 (consultada el 2026-12-09). Microsoft Learn, *Dependency injection in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0 (consultada el 2026-12-09). `Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.22-Errores-De-Arranque/SALIDA.md` del repositorio de guías (revisión `aa7a889`).
++**Fuentes.** Microsoft Learn, *Configuration in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-10.0 (consultada el 2026-12-09; actualizada el 2026-12-08). Microsoft Learn, *.NET Generic Host in ASP.NET Core* ([T-N1.10.1](#t-n1-10-1)). Microsoft Learn, *Dependency injection in ASP.NET Core* ([T-N1.10.3](#t-n1-10-3)). `Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.22-Errores-De-Arranque/SALIDA.md` del repositorio de guías (revisión `aa7a889`).
+ 
+ <a id="t-n1-10-8"></a>
+ ### T-N1.10.8 Si ya viste la inyección en Spring
+@@ -904,15 +919,15 @@
+ | Crear un `AltaDeTramo` por pedido y pasarle sus piezas | `new AltaDeTramo(tramos, rutasConocidas)` dentro del endpoint | `AddScoped<AltaDeTramo>()` y el endpoint lo pide como parámetro |
+ | Saber qué pide cada constructor | `Program.cs` | el contenedor, que lee el constructor |
+ 
+-Microsoft lo dice en una línea: «ASP.NET Core provides a built-in service container, `IServiceProvider`», y «The framework creates instances of dependencies and disposes of them when they're no longer required» ([Microsoft Learn, *Dependency injection in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0), consultada el 2026-12-09). **Qué no es:** otra arquitectura. `Tramos.cs` es el mismo archivo en las dos versiones; las clases no se enteraron del cambio. Tampoco es obligatorio: la versión 1 funciona, y en un programa chico es la mejor opción ([T-N1.10.3](#t-n1-10-3), «¿Cuándo no aplica?»).
++Microsoft lo dice en una línea: «ASP.NET Core provides a built-in service container, `IServiceProvider`», y «The framework creates instances of dependencies and disposes of them when they're no longer required» ([Microsoft Learn, *Dependency injection in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0)). **Qué no es:** otra arquitectura. `Tramos.cs` es el mismo archivo en las dos versiones; las clases no se enteraron del cambio. Tampoco es obligatorio: la versión 1 funciona, y en un programa chico es la mejor opción ([T-N1.10.3](#t-n1-10-3), «¿Cuándo no aplica?»).
+ 
+ **Si vi Spring, ¿qué pieza de Spring hace lo que hace el contenedor de `Program.cs`, y qué no conviene trasladar?**
+ 
+ **Respuesta: el contenedor de Spring, que crea los *beans* y les inyecta sus dependencias; en los dos, la dependencia puede entrar por el constructor, que es la forma que usa esta guía.**
+ 
+-Spring lo define así: «Dependency injection (DI) is a process whereby objects define their dependencies (that is, the other objects with which they work) only through constructor arguments, arguments to a factory method, or properties that are set on the object instance after it is constructed or returned from a factory method. The container then injects those dependencies when it creates the bean» ([Spring Framework, *Dependency Injection*](https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html), Spring Framework 7.1.0, consultada el 2026-12-08). El *bean* de Spring es lo que acá se llama servicio registrado, y el contenedor de Spring es lo que acá es `IServiceProvider`. Lo mismo en los dos: el objeto declara qué necesita en su constructor y el contenedor se lo pasa al crearlo; `AltaDeTramo` sería igual en Java. **Qué no es:** «lo mismo con otro nombre». En este capítulo, cada servicio se registra con una línea explícita en `Program.cs` o en un `Add…` de su capa ([T-N1.10.4](#t-n1-10-4)), y su vida se elige en esa línea ([T-N1.3.3](#t-n1-3-3)). Cómo descubre Spring sus *beans* y cómo nombra sus vidas no se trata en esta guía: trasladar esas reglas a .NET sin la documentación de .NET a la vista queda SIN VERIFICAR.
++Spring lo define así: «Dependency injection (DI) is a process whereby objects define their dependencies (that is, the other objects with which they work) only through constructor arguments, arguments to a factory method, or properties that are set on the object instance after it is constructed or returned from a factory method. The container then injects those dependencies when it creates the bean» ([Spring Framework, *Dependency Injection*](https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html), Spring Framework 7.1.0). El *bean* de Spring es lo que acá se llama servicio registrado, y el contenedor de Spring es lo que acá es `IServiceProvider`. Lo mismo en los dos: el objeto declara qué necesita en su constructor y el contenedor se lo pasa al crearlo; `AltaDeTramo` sería igual en Java. **Qué no es:** «lo mismo con otro nombre». En este capítulo, cada servicio se registra con una línea explícita en `Program.cs` o en un `Add…` de su capa ([T-N1.10.4](#t-n1-10-4)), y su vida se elige en esa línea ([T-N1.3.3](#t-n1-3-3)). Cómo descubre Spring sus *beans* y cómo nombra sus vidas no se trata en esta guía: trasladar esas reglas a .NET sin la documentación de .NET a la vista queda SIN VERIFICAR.
+ 
+-**Nota para quien vio algo de React.** El *context* de React «lets the parent component make some information available to any component in the tree below it» ([React, *Passing Data Deeply with Context*](https://react.dev/learn/passing-data-deeply-with-context), consultada el 2026-12-08). Se parece en que el componente recibe algo sin que se lo pasen a mano en cada nivel, pero no es un contenedor de servicios: no crea objetos a partir de su constructor ni les da una vida de pedido o de aplicación (criterio de esta guía).
++**Nota para quien vio algo de React.** El *context* de React «lets the parent component make some information available to any component in the tree below it» ([React, *Passing Data Deeply with Context*](https://react.dev/learn/passing-data-deeply-with-context)). Se parece en que el componente recibe algo sin que se lo pasen a mano en cada nivel, pero no es un contenedor de servicios: no crea objetos a partir de su constructor ni les da una vida de pedido o de aplicación (criterio de esta guía).
+ 
+ El artefacto de esta sección es la tabla de arriba, completada para cualquier objeto nuevo. Con ella se cierra el núcleo; el cierre del capítulo, después de [U-N1.3](#u-n1-3), registra por interfaz y por capa ([T-N1.10.4](#t-n1-10-4)).
+ 
+@@ -936,9 +951,13 @@
+ #### 5. Preguntas guía
+ 
+ - Completá la tabla de la parte 2 para `ConsultaDeTramos`. ¿Qué fila cambia?
++  - *Pista:* la tabla de [T-N1.10.8, parte 2](#t-n1-10-8) y el registro de `ConsultaDeTramos` en la versión 2 ([T-N1.10.3, parte 4](#t-n1-10-3)).
+ - Un compañero que viene de Spring busca «dónde se escanean los componentes». ¿Qué le mostrás en `Program.cs`?
++  - *Pista:* el «Qué no es» de la segunda respuesta de [T-N1.10.8, parte 2](#t-n1-10-8).
+ - ¿Qué tendrías que cambiar en la versión 1 si `AltaDeTramo` pidiera una tercera pieza? ¿Y en la versión 2?
++  - *Pista:* la última fila de la tabla de [T-N1.10.8, parte 2](#t-n1-10-8) y el resumen de [T-N1.10.3](#t-n1-10-3).
+ - ¿Cuándo no aplica? Si nunca usaste Spring, la segunda pregunta de la parte 2 no te hace falta: la primera alcanza. Y si el programa tiene dos o tres piezas que no cambian, el `new` a mano sigue siendo la opción más clara.
++  - *Pista:* el «¿Cuándo no aplica?» de [T-N1.10.3](#t-n1-10-3).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -970,7 +989,7 @@
+ - [ ] La vida del registro coincide con cuántas veces corría el `new`.
+ - [ ] Ninguna afirmación sobre Spring o React va sin su documentación.
+ 
+-**Fuentes.** Microsoft Learn, *Dependency injection in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0 (consultada el 2026-12-09). Spring Framework 7.1.0, *Dependency Injection*, https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html (consultada el 2026-12-08). React, *Passing Data Deeply with Context*, https://react.dev/learn/passing-data-deeply-with-context (consultada el 2026-12-08). Lab-Documentos, repositorio público, revisión `19fa5b9`: `…/Dot-NET-Arquitectura-Lab/Conceptos-DI/`. `Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.2-Conceptos-DI/SALIDA.md` del repositorio de guías (revisiones `aa7a889` y `264647b`).
++**Fuentes.** Microsoft Learn, *Dependency injection in ASP.NET Core* ([T-N1.10.3](#t-n1-10-3)). Spring Framework 7.1.0, *Dependency Injection*, https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html (consultada el 2026-12-08). React, *Passing Data Deeply with Context*, https://react.dev/learn/passing-data-deeply-with-context (consultada el 2026-12-08). Lab-Documentos, repositorio público, revisión `19fa5b9`: `…/Dot-NET-Arquitectura-Lab/Conceptos-DI/`. `Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.2-Conceptos-DI/SALIDA.md` del repositorio de guías (revisiones `aa7a889` y `264647b`).
+ 
+ <a id="u-n1-10-cierre"></a>
+ ## U-N1.10 (cierre) El arranque de una aplicación .NET: el host, `Program.cs` y el contenedor de servicios
+@@ -996,13 +1015,13 @@
+ 
+ **Respuesta: registrando el par interfaz e implementación, `AddSingleton<ITramoRepository, TramosEnMemoria>()`, o una fábrica que la crea, `AddSingleton<IConsultaDeRutas>(sp => new RutasConocidas(rutas))`.**
+ 
+-Resuelve que la clase que pide (el alta, en Application) no nombre la que recibe (el repositorio en memoria, en Infrastructure). Microsoft da las dos formas: por interfaz, `builder.Services.AddScoped<IMyDependency, MyDependency>();`, y por fábrica, `builder.Services.AddSingleton<IService3>(sp => new Service3(key));` ([Microsoft Learn, *Dependency injection in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0), consultada el 2026-12-09). La fábrica es una lambda que el contenedor llama cuando hace falta el objeto; `sp` es el propio contenedor, por si la fábrica necesita pedirle otra pieza. **Qué no es:** registrar la clase sola. Con `AddSingleton<TramosEnMemoria>()`, quien pida `ITramoRepository` no recibe nada: el contenedor busca por el tipo pedido, no por las interfaces que la clase implementa. Microsoft: «Registering a service with only an implementation type is equivalent to registering the service with the same implementation and service type» (misma página); el servicio registrado es `TramosEnMemoria`, no la interfaz. A diferencia del registro por instancia de [T-N1.10.3](#t-n1-10-3), en la fábrica el objeto lo crea el contenedor, cuando alguien lo pide.
++Resuelve que la clase que pide (el alta, en Application) no nombre la que recibe (el repositorio en memoria, en Infrastructure). Microsoft da las dos formas: por interfaz, `builder.Services.AddScoped<IMyDependency, MyDependency>();`, y por fábrica, `builder.Services.AddSingleton<IService3>(sp => new Service3(key));` ([Microsoft Learn, *Dependency injection in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0)). La fábrica es una lambda que el contenedor llama cuando hace falta el objeto; `sp` es el propio contenedor, por si la fábrica necesita pedirle otra pieza. **Qué no es:** registrar la clase sola. Con `AddSingleton<TramosEnMemoria>()`, quien pida `ITramoRepository` no recibe nada: el contenedor busca por el tipo pedido, no por las interfaces que la clase implementa. Microsoft: «Registering a service with only an implementation type is equivalent to registering the service with the same implementation and service type» (misma página); el servicio registrado es `TramosEnMemoria`, no la interfaz. A diferencia del registro por instancia de [T-N1.10.3](#t-n1-10-3), en la fábrica el objeto lo crea el contenedor, cuando alguien lo pide.
+ 
+ **¿Dónde vive el registro de lo que aporta cada proyecto, para que `Program.cs` no sepa sus detalles?**
+ 
+ **Respuesta: en un método de extensión de cada proyecto, `AddApplication()` o `AddInfrastructure(...)`, que registra sus clases; `Program.cs` llama a uno por capa.**
+ 
+-Resuelve que agregar una clase a Infrastructure no obligue a tocar `Program.cs`. Es la convención que Microsoft usa para sus propias piezas, «a single `Add{GROUP NAME}` extension method» ([T-N1.10.3](#t-n1-10-3)), aplicada a cada capa, y la página recomienda poner esos métodos en el espacio de nombres `Microsoft.Extensions.DependencyInjection` (*Dependency injection in ASP.NET Core*, 2026-12-09); el caso de estudio y el laboratorio los dejan en el de su proyecto, y se importan con un `using`. **Qué no es:** esconder Infrastructure. `Program.cs` sigue siendo el único lugar que la nombra (`using Tramos.Infrastructure;` y `AddInfrastructure`), porque es el *composition root* ([T-N1.3.2](#t-n1-3-2)). El `Add…` ordena dónde se escriben los registros; no cambia quién decide qué implementación recibe cada interfaz.
++Resuelve que agregar una clase a Infrastructure no obligue a tocar `Program.cs`. Es la convención que Microsoft usa para sus propias piezas, «a single `Add{GROUP NAME}` extension method» ([T-N1.10.3](#t-n1-10-3)), aplicada a cada capa, y la página recomienda poner esos métodos en el espacio de nombres `Microsoft.Extensions.DependencyInjection` (*Dependency injection in ASP.NET Core*); el caso de estudio y el laboratorio los dejan en el de su proyecto, y se importan con un `using`. **Qué no es:** esconder Infrastructure. `Program.cs` sigue siendo el único lugar que la nombra (`using Tramos.Infrastructure;` y `AddInfrastructure`), porque es el *composition root* ([T-N1.3.2](#t-n1-3-2)). El `Add…` ordena dónde se escriben los registros; no cambia quién decide qué implementación recibe cada interfaz.
+ 
+ ```mermaid
+ flowchart LR
+@@ -1231,7 +1250,7 @@
+ </ItemGroup>
+ ```
+ 
+-Una biblioteca de clases no trae ASP.NET Core: para escribir `IServiceCollection` y `AddScoped`, Application suma el paquete `Microsoft.Extensions.DependencyInjection.Abstractions`. Su versión no va en el `.csproj` sino en el `Directory.Packages.props` de la raíz del repositorio de guías, que la fija en 10.0.12 ([T-N1.7.3](#t-n1-7-3)): publicada en nuget.org el 2026-09-08, https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection.Abstractions/10.0.12 (consultada el 2026-12-09, según el propio `Directory.Packages.props`). Infrastructure lo recibe a través de Application, porque las referencias son transitivas.
++Una biblioteca de clases no trae ASP.NET Core: para escribir `IServiceCollection` y `AddScoped`, Application suma el paquete `Microsoft.Extensions.DependencyInjection.Abstractions`. Su versión no va en el `.csproj` sino en el `Directory.Packages.props` de la raíz del repositorio de guías, que la fija en 10.0.12 ([T-N1.7.3](#t-n1-7-3)): publicada en nuget.org el 2026-09-08, https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection.Abstractions/10.0.12. Infrastructure lo recibe a través de Application, porque las referencias son transitivas.
+ 
+ Resultado esperado, de la corrida del 2026-12-09: los seis pedidos responden lo mismo que en las versiones 1 y 2, y `diff /tmp/v1.txt /tmp/v3.txt` sale con código 0 (`SALIDA.md`, pasos 4 y 5). Lo que cambió es dónde se escribe cada registro, no lo que la aplicación hace.
+ 
+@@ -1255,9 +1274,13 @@
+ #### 5. Preguntas guía
+ 
+ - Sumás un `RepositorioDeBacheos : IBacheoRepository` en Infrastructure. ¿Qué archivos tocás, y por qué `Program.cs` no es uno de ellos?
++  - *Pista:* la segunda respuesta de [T-N1.10.4, parte 2](#t-n1-10-4) y `AddInfrastructure` en la versión 3 (parte 4).
+ - ¿Qué pasa si dos `Add…` de capas distintas registran la misma interfaz? ¿Cuál gana, y cómo lo averiguás sin correrlo ([T-N1.10.3](#t-n1-10-3))?
++  - *Pista:* el orden de las llamadas en el `Program.cs` de la versión 3, en [T-N1.10.4, parte 4](#t-n1-10-4).
+ - La WebAPI referencia a Infrastructure. ¿Rompe la regla de dependencia? ¿Qué uso de esa referencia sí la rompería ([T-N1.3.2](#t-n1-3-2))?
++  - *Pista:* el segundo «Qué no es» de [T-N1.3.2, parte 2](#t-n1-3-2).
+ - ¿Cuándo no hace falta un `Add…` por proyecto? Cuando la solución tiene un solo proyecto o dos clases por capa, el `Add…` agrega un archivo sin ordenar nada; la decisión de cuántos proyectos tener es de [T-N1.7.1](#t-n1-7-1).
++  - *Pista:* la escalera de [T-N1.7.1](#t-n1-7-1).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -1313,7 +1336,7 @@
+ - [ ] Cada interfaz que alguien pide tiene un registro por interfaz o por fábrica.
+ - [ ] Ningún proyecto de adentro llama al `Add…` de uno de afuera.
+ 
+-**Fuentes.** Microsoft Learn, *Dependency injection in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0 (consultada el 2026-12-09). nuget.org, *Microsoft.Extensions.DependencyInjection.Abstractions* 10.0.12, https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection.Abstractions/10.0.12 (publicada el 2026-09-08). Lab-Documentos, repositorio público, revisión `19fa5b9`: https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/MyProject/src/Backend/MyProject.Infrastructure/DependencyInjection.cs y https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/MyProject/src/Backend/MyProject.WebAPI/Program.cs. Lab-E2E.WebBlazor, repositorio público, revisión `59399ba`: https://github.com/hdcm-dev/Lab-E2E.WebBlazor/blob/59399ba/src/MovilidadUrbana.Web/Application/DependencyInjection.cs, https://github.com/hdcm-dev/Lab-E2E.WebBlazor/blob/59399ba/src/MovilidadUrbana.Web/Program.cs, https://github.com/hdcm-dev/Lab-E2E.WebBlazor/blob/59399ba/src/MovilidadUrbana.ApiWeb/Program.cs y https://github.com/hdcm-dev/Lab-E2E.WebBlazor/blob/59399ba/README.md. `Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.7-AddApplication/SALIDA.md` del repositorio de guías (revisiones `aa7a889` y `264647b`). `Directory.Packages.props` de la raíz del repositorio de guías, revisión `73a6603`.
++**Fuentes.** Microsoft Learn, *Dependency injection in ASP.NET Core* ([T-N1.10.3](#t-n1-10-3)). nuget.org, *Microsoft.Extensions.DependencyInjection.Abstractions* 10.0.12, https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection.Abstractions/10.0.12 (publicada el 2026-09-08; consultada el 2026-12-09, según `Directory.Packages.props`). Lab-Documentos, repositorio público, revisión `19fa5b9`: `…/MyProject.Infrastructure/DependencyInjection.cs` ([T-N1.10.2](#t-n1-10-2)) y `…/MyProject.WebAPI/Program.cs` ([T-N1.10.1](#t-n1-10-1)). Lab-E2E.WebBlazor, repositorio público, revisión `59399ba`: https://github.com/hdcm-dev/Lab-E2E.WebBlazor/blob/59399ba/src/MovilidadUrbana.Web/Application/DependencyInjection.cs, https://github.com/hdcm-dev/Lab-E2E.WebBlazor/blob/59399ba/src/MovilidadUrbana.Web/Program.cs, https://github.com/hdcm-dev/Lab-E2E.WebBlazor/blob/59399ba/src/MovilidadUrbana.ApiWeb/Program.cs y https://github.com/hdcm-dev/Lab-E2E.WebBlazor/blob/59399ba/README.md. `Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.7-AddApplication/SALIDA.md` del repositorio de guías (revisiones `aa7a889` y `264647b`). `Directory.Packages.props` de la raíz del repositorio de guías, revisión `73a6603`.
+ 
+ <a id="t-n1-10-7"></a>
+ ### T-N1.10.7 Diagnóstico (cierre)
+@@ -1334,7 +1357,7 @@
+ 
+ **Respuesta: arrancando en Development, donde el contenedor revisa todos los registros al construirse y detiene `builder.Build()` si encuentra uno que no puede crear o un servicio de pedido dentro de uno de aplicación.**
+ 
+-Resuelve encontrar el error en la máquina del practicante y no en el servidor. Microsoft describe dos revisiones. Para la validación de ámbitos: «When an app runs in the development environment and calls `CreateApplicationBuilder` to build the host, the default service provider performs checks to verify that: Scoped services aren't resolved from the root service provider. Scoped services aren't injected into singletons» ([Microsoft Learn, *Dependency injection - .NET*](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview), «Scope validation», consultada el 2026-12-09). Y para el arranque genérico, `CreateDefaultBuilder` «Enables scope validation and dependency validation when the environment is `Development`», donde la validación de dependencias es `ValidateOnBuild` ([Microsoft Learn, *.NET Generic Host in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/generic-host?view=aspnetcore-10.0), consultada el 2026-12-09). Ninguna de las dos páginas lo dice para `WebApplication.CreateBuilder`, que es lo que usa la guía. **Lo midió EJ-N1.22** con el SDK 10.0.403: en Development, los dos errores detienen la aplicación en `builder.Build()`, antes de atender un pedido; en Production, la aplicación arranca (`Ejemplos/01-Clean/EJ-N1.22-Errores-De-Arranque/SALIDA.md`, pasos 3 y 4). **Qué no es:** un error de compilación. Las cinco compilaciones de EJ-N1.22 (la del arranque correcto, una por cada falla y la final, con `Program.cs` repuesto) dieron 0 avisos y 0 errores. Tampoco es la causa: que un servicio de pedido guardado en uno de aplicación se quede con el primer pedido (la dependencia cautiva) es de [T-N1.3.3](#t-n1-3-3). Este tema detecta; aquel explica.
++Resuelve encontrar el error en la máquina del practicante y no en el servidor. Microsoft describe dos revisiones. Para la validación de ámbitos: «When an app runs in the development environment and calls `CreateApplicationBuilder` to build the host, the default service provider performs checks to verify that: Scoped services aren't resolved from the root service provider. Scoped services aren't injected into singletons» ([Microsoft Learn, *Dependency injection - .NET*](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview), «Scope validation»). Y para el arranque genérico, `CreateDefaultBuilder` «Enables scope validation and dependency validation when the environment is `Development`», donde la validación de dependencias es `ValidateOnBuild` ([Microsoft Learn, *.NET Generic Host in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/generic-host?view=aspnetcore-10.0)). Ninguna de las dos páginas lo dice para `WebApplication.CreateBuilder`, que es lo que usa la guía. **Lo midió EJ-N1.22** con el SDK 10.0.403: en Development, los dos errores detienen la aplicación en `builder.Build()`, antes de atender un pedido; en Production, la aplicación arranca (`Ejemplos/01-Clean/EJ-N1.22-Errores-De-Arranque/SALIDA.md`, pasos 3 y 4). **Qué no es:** un error de compilación. Las cinco compilaciones de EJ-N1.22 (la del arranque correcto, una por cada falla y la final, con `Program.cs` repuesto) dieron 0 avisos y 0 errores. Tampoco es la causa: que un servicio de pedido guardado en uno de aplicación se quede con el primer pedido (la dependencia cautiva) es de [T-N1.3.3](#t-n1-3-3). Este tema detecta; aquel explica.
+ 
+ **¿Qué no ve esa revisión?**
+ 
+@@ -1549,7 +1572,16 @@
+ 
+ **El arranque correcto**, en Development (`SALIDA.md`, paso 2): `ana` recibe 201 con `"registradoPor":"ana"`, `beto` recibe 201 con `"registradoPor":"beto"`, el pedido sin usuario recibe 401 y la consulta, 200 con los dos tramos.
+ 
+-**Falla 1: servicio sin registrar.** Se comenta la línea de `AddSingleton<TramosEnMemoria>()`, que `AltaDeTramo` y `ConsultaDeTramos` piden. Compila con 0 errores.
++**Falla 1: servicio sin registrar.** Se comenta la línea de `AddSingleton<TramosEnMemoria>()`, que `AltaDeTramo` y `ConsultaDeTramos` piden, se compila y se corre como arriba, una vez con `Development` y otra con `Production` (`SALIDA.md`, paso 3):
++
++```bash
++# desde la carpeta del ejemplo; la corrida, una vez con Development y otra con Production
++sed -i 's|^builder.Services.AddSingleton<TramosEnMemoria>();|// builder.Services.AddSingleton<TramosEnMemoria>();|' src/EJ-N1.22.Arranque/Program.cs
++dotnet build EJ-N1.22-Errores-De-Arranque.slnx -v q -clp:NoSummary
++cd src/EJ-N1.22.Arranque && ASPNETCORE_ENVIRONMENT=Production dotnet run --no-build --urls http://localhost:5000
++```
++
++Compila con 0 errores.
+ - **En Development, no arranca.** `dotnet run` termina con código 134, sin atender un pedido, y el registro empieza así (`SALIDA.md`, paso 3; «…» marca una línea que se saltea acá, y la traza completa está ahí):
+ 
+ ```text
+@@ -1561,7 +1593,13 @@
+   La misma frase aparece en el segundo paréntesis para `ConsultaDeTramos`: la revisión junta todos los registros que no puede crear en un solo `AggregateException`.
+ - **En Production, arranca.** El host escribe «Now listening on» como siempre. Los pedidos de `ana` y `beto` y la consulta reciben 500; el pedido sin usuario sigue recibiendo 401, porque la autorización lo corta antes de que haga falta el alta. El registro de cada 500 nombra el servicio que no pudo crear: en los dos altas, «Unable to resolve service for type 'TramosEnMemoria' while attempting to activate 'AltaDeTramo'.»; en la consulta, «Unable to resolve service for type 'TramosEnMemoria' while attempting to activate 'ConsultaDeTramos'.»
+ 
+-**Falla 2: Scoped dentro de Singleton.** `AltaDeTramo` pasa de `AddScoped` a `AddSingleton`, y sigue pidiendo `UsuarioActual`, que es Scoped. Compila con 0 errores.
++**Falla 2: Scoped dentro de Singleton.** `AltaDeTramo` pasa de `AddScoped` a `AddSingleton`, y sigue pidiendo `UsuarioActual`, que es Scoped. Se compila y se corre como en la falla 1 (`SALIDA.md`, paso 4):
++
++```bash
++sed -i 's|^builder.Services.AddScoped<AltaDeTramo>();|builder.Services.AddSingleton<AltaDeTramo>();|' src/EJ-N1.22.Arranque/Program.cs
++```
++
++Compila con 0 errores.
+ - **En Development, no arranca.** Código 134 y:
+ 
+ ```text
+@@ -1586,10 +1624,15 @@
+ #### 5. Preguntas guía
+ 
+ - Sin correr nada: si se borra `builder.Services.AddSingleton(new RutasConocidas(rutas));` en EJ-N1.22, ¿quién se queja, cuándo y de qué, en Development y en Production? ¿Qué pedidos siguen respondiendo como antes?
++  - *Pista:* «Falla 1» y «Cómo leer el error», en [T-N1.10.7, parte 4](#t-n1-10-7); quién pide `RutasConocidas`, en [T-N1.10.5, parte 2](#t-n1-10-5).
+ - La API arranca en el servidor y un usuario reporta que sus altas aparecen con el nombre de otra persona. ¿Qué registros revisás primero, y cómo lo reproducís sin escribir pruebas, sólo arrancando la aplicación?
++  - *Pista:* «Falla 2», en [T-N1.10.7, parte 4](#t-n1-10-7), y la primera respuesta de la parte 2.
+ - ¿Por qué EJ-N1.7 arranca en Development sin `AddApplication`, si EJ-N1.22 no arranca sin `TramosEnMemoria`?
++  - *Pista:* la segunda respuesta de [T-N1.10.7, parte 2](#t-n1-10-7) y la falla provocada de EJ-N1.7, en [T-N1.10.4, parte 4](#t-n1-10-4).
+ - ¿Qué parte de la definición de terminado deja sin comprobar «arrancó en Development»?
++  - *Pista:* el «Qué no es» de [T-N1.10.7, parte 2](#t-n1-10-7) y la fila E4 de la parte 3.
+ - ¿Cuándo no aplica? En un programa sin host ni contenedor, como la versión 1 de EJ-N1.21, no hay registros que revisar: un `new` que falta es un error de compilación. Y en un contenedor armado a mano con `BuildServiceProvider()` sin opciones, la revisión no corre (EJ-N1.2).
++  - *Pista:* la falla provocada de EJ-N1.2, en [T-N1.10.3, parte 4](#t-n1-10-3).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -1627,4 +1670,4 @@
+ - [ ] Ningún servicio Singleton pide en su constructor uno Scoped.
+ - [ ] Cada escritura guarda el autor del pedido que la hizo, comprobado con dos usuarios distintos.
+ 
+-**Fuentes.** Microsoft Learn, *Dependency injection - .NET*, https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview (consultada el 2026-12-09; actualizada el 2026-04-23). Microsoft Learn, *.NET Generic Host in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/generic-host?view=aspnetcore-10.0 (consultada el 2026-12-09). `Ejemplos/01-Clean/EJ-N1.22-Errores-De-Arranque/SALIDA.md`, `Ejemplos/01-Clean/EJ-N1.7-AddApplication/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.2-Conceptos-DI/SALIDA.md` del repositorio de guías (revisión `aa7a889` la primera y `264647b` las otras dos). Plan de Trabajo de la PPS, Anexo B, «Definición de terminado», puntos 4 y 5.
++**Fuentes.** Microsoft Learn, *Dependency injection - .NET* ([T-N1.10.5](#t-n1-10-5)). Microsoft Learn, *.NET Generic Host in ASP.NET Core* ([T-N1.10.1](#t-n1-10-1)). `Ejemplos/01-Clean/EJ-N1.22-Errores-De-Arranque/SALIDA.md`, `Ejemplos/01-Clean/EJ-N1.7-AddApplication/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.2-Conceptos-DI/SALIDA.md` del repositorio de guías (revisión `aa7a889` la primera y `264647b` las otras dos). Plan de Trabajo de la PPS, Anexo B, «Definición de terminado», puntos 4 y 5.

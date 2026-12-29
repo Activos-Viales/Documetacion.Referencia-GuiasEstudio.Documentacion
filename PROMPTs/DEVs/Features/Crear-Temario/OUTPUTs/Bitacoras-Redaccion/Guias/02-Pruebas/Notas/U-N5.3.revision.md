@@ -1,0 +1,28 @@
+Método: mesa de revisión del capítulo (carta 019 §2.4; despacho 1149; carta 026 §3)
+Fecha-hora: 2026-12-09T12:xx-03:00
+Quién: revisión de U-N5.3 (fase 1149). Voces: revisor .NET que no escribió, V-EDL, V-NOV
+
+# U-N5.3 · Revisión
+
+**Contraste.** `RG@b2428a1` (EJ-N3.3/N3.16 en `883da15`, N3.15/N3.11 en `aa7a889`): `ApiConBase.cs` y `ContratoDelTramoTests.cs` iguales al repo (`diff` 0); salidas pegadas, iguales a las `SALIDA.md`. `MS-IT` abierta con `curl` (`updated_at` 2026-12-03): las cinco citas, literales. `PAN` §3.3, §5.2, §7.6 y las líneas de EJ-N5.2 en `LE@59399ba`, correctas. Versiones de nuget.org, correctas. **Sin P0:** nada privado nombrado (`PA`/`PC` sólo en comentario), ninguna salida predicha, nada dado por corrido sin `SALIDA.md`. Largo: sección 37.677 (parte 4: 22,7 k); la alarma (026, 13) queda; el motivo (026, 1 y 3) vale.
+
+## Hallazgos
+
+1. **P1 · L222, L353, L436, L474.** El artefacto del tema no está: ningún código pegado prueba el alta con 201, 400 y «sin escribir» (`TramosConCodigoAsync`); `ContratoDelTramoTests` es de T-N3.1.5 (201 como paso previo, 400 de la consulta), y U-N3.1 no muestra `AltaYConsultaTests` (grep: 0). **Dirección:** paso 1 = `EJ-N3.3/…/Api/AltaYConsultaTests.cs` entero (153 líneas, 6.869 car., `883da15`; `ApiConBase` idéntico, `diff` 0), con el tramo del paso 6 (201, `Falta_un_dato_400`, una 422 sin escribir) y la falla del paso 7 pegada; `ContratoDelTramo` y su falla, remitidos a T-N3.1.5. Largo casi neutro; sin corrida.
+2. **P1 · L84 (G2).** EJ-N5.2 (E) sin salida capturada. `LE` la tiene: `evidencia/2026-09-12-capas-y-api/api-tests.log` (13 de 13) y `api-falsificacion-201.log` (1 de 11 en rojo), en `3b53d14`, anterior a `946d023` (renombra `FabricaDeApi`; 56+/56− en las pruebas). **Dirección:** citarlas con su revisión y esa diferencia, o «pendiente de corrida» en `59399ba` con `git archive`, como los Er.
+3. **P2 · L387-L391 (R2).** La falla del 400 no discrimina: sin `MapControllers` todo da 404, y cualquier prueba que espere otro código se pone roja. Ninguna `SALIDA.md` de la cadena tumba la validación del contrato. **Dirección:** pendiente de corrida (p. ej., sin `[Required]` en la progresiva del request, capturando qué recibe `Falta_un_dato_400`); hasta entonces, declarar el límite.
+4. **P2 · L388.** Las órdenes de la falla 2 no corren en el contenedor abierto (`-w …/EJ-N3.16…`), y falta guardar la copia: `cp src/EJ-N3.3.Tramos.WebAPI/Program.cs /tmp/Program.cs` (el paso 7 hace `diff /tmp/Program.cs`). **Dirección:** abrir el SDK en `EJ-N3.3-Endpoints-Tramo` (su «Qué se corrió») y sumar el `cp` (026, 11). Con el 1 aplicado, se resuelve.
+5. **P2 · L393-L410.** El 403 que promete «Qué deja» no se ve, y la orden dada sólo da totales. **Dirección:** pegar el tramo de `EJ-N3.11/SALIDA.md` L259-L264 (`# Dar de alta un tramo · Nivel1` … `403 Forbidden`, `problem+json`) y su orden filtrada (L208), en la carpeta de EJ-N3.11.
+6. **P2 · L88.** «Lo demás es de la plantilla de NUnit», inexacto: sin versiones (CPM, `RG/Directory.Packages.props` L11), `RootNamespace`/`AssemblyName` propios (de ahí `Tramos.WebAPI.Tests.dll`) y `<Using Include="NUnit.Framework" />`. Qué genera `dotnet new nunit` 10.0.403 no se midió: [SIN VERIFICAR]; de memoria, trae `coverlet.collector` y `NUnit.Analyzers` con versión, que el props no declara. **Dirección:** el `.csproj` entero (28 líneas; M4, 026 l. 1).
+7. **P2 · L4, L41, L53.** La cita de `PA:L239` pierde el calificativo: el punto 3 dice «expuesta en la API y, si escribe, integración contra PostGIS antes de construir la pantalla». Es el argumento de la 3.ª pregunta (motor real). **Dirección:** cita textual (carta 019 §5; PL §7, M6).
+8. **P3 · L47.** Falta el porqué de `Program` sin declarar. Fuente oficial, abierta el 2026-12-09: «In .NET 10, a source generator is used to generate the public partial class Program declaration if the programmer didn't declare it explicitly» (https://learn.microsoft.com/en-us/aspnet/core/release-notes/aspnetcore-10.0). Evita que el novato lo copie de un tutorial viejo.
+9. **P3 · L301.** NUnit no paraleliza por omisión («By default, tests are not parallel», https://docs.nunit.org/articles/nunit/writing-tests/attributes/parallelizable.html, 2026-12-09); `[NonParallelizable]` protege si se activa. Lo que separa estas pruebas de las de Infrastructure, que `dotnet test` corre a la vez, es el `_api` (L116-L118). **Dirección:** precisarlo.
+10. **P3 · L25.** «AC, construido» no es una marca de PL §5.1, y TR §10 PL 5 da «(E, guía 1: ver …)». «DoD 3» y `LE@59399ba` no se explican (026, 9). **Dirección:** «E, guía 1» (o una forma única que fije la presidencia; hay precedente en U-N3.6), «definición de terminado, punto 3» y «Lab-E2E.WebBlazor, `59399ba`».
+11. **P3 · L330-L349, L481.** El tramo del paso 4 omite dos intercambios (`?ruta=RN9999`, `?ruta=RH0001`) sin marcarlo: `[…]`. En «Fuentes», `PAN` va sin revisión (`82b2fe1`) ni fecha.
+12. **P3 · G4 y V-EDL.** G4, como lectura crítica (umbral PROPUESTA, PP-2; no aprueba ni rechaza): las preguntas 1 y 2 discriminan. La 3 admite «con la variable `ConnectionStrings__Tramos`», que el propio `docker run` pone (L312). Propuesta: «…desde la propia prueba, sin tocar su código ni las variables de la aplicación?». V-EDL: «De qué va» tiene 5 frases (PL §4: 2 o 3); «acá» (L353) frente a «aquí»; dos «:» seguidos en L353.
+
+## V-NOV
+Se pierde en la falla 2 (carpeta), en el `.csproj` y en «DoD»/`LE`, que son los hallazgos 4, 6 y 10. `problem+json` se nombra sin decir qué es: una línea que remita a T-N3.1.3.
+
+## Lo que está bien
+El diagrama y el «sin puerto» del `Location`. El 400 frente al 422, con HC-2. La falla 1 pegada, que muestra que el código de estado solo no alcanza.

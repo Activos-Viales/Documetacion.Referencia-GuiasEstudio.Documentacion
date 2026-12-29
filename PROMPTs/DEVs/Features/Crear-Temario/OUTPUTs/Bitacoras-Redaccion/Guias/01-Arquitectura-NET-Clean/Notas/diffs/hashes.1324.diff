@@ -1,0 +1,819 @@
+--- a/U-N1.0.md
++++ b/U-N1.0.md
+@@ -70,7 +70,7 @@
+ **EJ-N1.12 (AC, con `SALIDA.md`; ver [U-N1.4](#u-n1-4)).** El tramo con sus reglas. Su corrida dio 25 pruebas en verde.
+ **EJ-N1.13 (AC, con `SALIDA.md`; ver [U-N1.5](#u-n1-5)).** El caso de uso del alta. Su corrida dio 32 pruebas en verde y 0 avisos del compilador.
+ 
+-Dónde: `Ejemplos/01-Clean/` del repositorio de guías. EJ-N1.11, EJ-N1.12 y EJ-N1.13 están en la revisión `883da15`, cada uno con su `SALIDA.md`. Las líneas de EJ-N1.14, EJ-N1.17, EJ-N1.21 y EJ-N1.22 son de la revisión `264647b`. En la columna «En el código del tramo», las rutas son relativas a `EJ-N1.13-Alta-De-Tramo/`, salvo donde se indica.
++Dónde: `Ejemplos/01-Clean/` del repositorio de guías. EJ-N1.11, EJ-N1.12 y EJ-N1.13 están en la revisión `aa7a889`, cada uno con su `SALIDA.md`. Las líneas de EJ-N1.14, EJ-N1.17, EJ-N1.21 y EJ-N1.22 son de la revisión `264647b`. En la columna «En el código del tramo», las rutas son relativas a `EJ-N1.13-Alta-De-Tramo/`, salvo donde se indica.
+ 
+ EJ-N1.17 es el alta escrita al modo clásico, que el capítulo 2 usa como contraste. Ahí aparece primero casi todo el C# de la tabla, así que conviene armar la ficha antes de leerlo.
+ 
+@@ -143,7 +143,7 @@
+ - [ ] Cada «me falta» tiene la sección donde se enseña.
+ 
+ **Fuentes.**
+-- Repositorio de guías, revisión `883da15`: `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/`, `Ejemplos/01-Clean/EJ-N1.12-Entidad-Tramo/` y `Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/`, con sus `SALIDA.md`; `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/`, `Ejemplos/01-Clean/EJ-N2.14-Seguimiento-Y-Relaciones/` y `Ejemplos/01-Clean/EJ-N3.3-Endpoints-Tramo/`, para los rasgos que aparecen después.
++- Repositorio de guías, revisión `aa7a889`: `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/`, `Ejemplos/01-Clean/EJ-N1.12-Entidad-Tramo/` y `Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/`, con sus `SALIDA.md`; `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/` (revisión `aa7a889`), `Ejemplos/01-Clean/EJ-N2.14-Seguimiento-Y-Relaciones/` (revisión `883da15`) y `Ejemplos/01-Clean/EJ-N3.3-Endpoints-Tramo/` (revisión pendiente), para los rasgos que aparecen después.
+ - Repositorio de guías, revisión `264647b`: `Ejemplos/01-Clean/EJ-N1.14-Ciclos-De-Vida/`, `EJ-N1.15-ADR-Capas/`, `EJ-N1.17-Alta-Esquema-Clasico/`, `EJ-N1.21-Arranque-Tres-Versiones/` y `EJ-N1.22-Errores-De-Arranque/`.
+ - Lab-Documentos (repositorio público), revisión `19fa5b9`: `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` (`ARQ`), §0.2; `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/Conceptos-DI/` (EJ-N1.2) y `…/MyProject/src/Backend/MyProject.WebAPI/Program.cs` (EJ-N1.3).
+ - Lab-E2E.WebBlazor (repositorio público), revisión `59399ba`: `src/MovilidadUrbana.ApiWeb/Application/DependencyInjection.cs` y `src/MovilidadUrbana.MAUI/Application/DependencyInjection.cs` (EJ-N1.7).
+@@ -315,7 +315,7 @@
+   But was:  1
+ ```
+ 
+-Dónde: los ejercicios no tienen carpeta propia; su salida es `Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/SALIDA-Ejercicios-CSharp.md` del repositorio de guías. Las líneas citadas son de la revisión `883da15`, y la captura del `enum`, de Lab-Documentos `19fa5b9`: `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/Variantes/capturas/V08-enum-y-valor.txt` (SDK 10.0.400, 2026-09-21).
++Dónde: los ejercicios no tienen carpeta propia; su salida es `Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/SALIDA-Ejercicios-CSharp.md` del repositorio de guías. Las líneas citadas son de la revisión `aa7a889`, y la captura del `enum`, de Lab-Documentos `19fa5b9`: `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/Variantes/capturas/V08-enum-y-valor.txt` (SDK 10.0.400, 2026-09-21).
+ 
+ #### 5. Preguntas guía
+ 
+@@ -374,4 +374,4 @@
+ - Microsoft Learn, consultadas el 2026-12-09: [*Lambda expressions*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/lambda-expressions); [*Nullable reference types*](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/null-safety/nullable-reference-types); [*Extension members*](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/extension-methods); [*Generic types and methods*](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/generics); [*Instance constructors*](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/instance-constructors); [*override*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/override); [*sealed*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/sealed); [*What's new in C# 14*](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14); [*Breaking change: C# 14 overload resolution with span parameters*](https://learn.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/10.0/csharp-overload-resolution).
+ - NUnit, consultadas el 2026-12-09: [*Assert.Throws*](https://docs.nunit.org/articles/nunit/writing-tests/assertions/classic-assertions/Assert.Throws.html); [NUnit 4.3.2 en nuget.org](https://www.nuget.org/packages/NUnit/4.3.2).
+ - Lab-Documentos (repositorio público), revisión `19fa5b9`: `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` (`ARQ`), L549, L993, L2739 y L2782; `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/Variantes/capturas/V08-enum-y-valor.txt`.
+-- Repositorio de guías, revisión `883da15`: `Ejemplos/01-Clean/EJ-N1.12-Entidad-Tramo/`, `Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/` (con sus `SALIDA.md`), `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/`, `Ejemplos/01-Clean/EJ-N3.3-Endpoints-Tramo/` y `Directory.Packages.props`; revisión `264647b`: `Ejemplos/01-Clean/EJ-N1.14-Ciclos-De-Vida/`, `EJ-N1.17-Alta-Esquema-Clasico/` y `EJ-N1.21-Arranque-Tres-Versiones/`; y la salida de los ejercicios, `Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/SALIDA-Ejercicios-CSharp.md`.
++- Repositorio de guías, revisión `aa7a889`: `Ejemplos/01-Clean/EJ-N1.12-Entidad-Tramo/`, `Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/` (con sus `SALIDA.md`) y `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/`; revisión pendiente: `Ejemplos/01-Clean/EJ-N3.3-Endpoints-Tramo/`; revisión `73a6603`: `Directory.Packages.props`; revisión `264647b`: `Ejemplos/01-Clean/EJ-N1.14-Ciclos-De-Vida/`, `EJ-N1.17-Alta-Esquema-Clasico/` y `EJ-N1.21-Arranque-Tres-Versiones/`; y la salida de los ejercicios, `Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/SALIDA-Ejercicios-CSharp.md`.
+--- a/U-N1.10.md
++++ b/U-N1.10.md
+@@ -23,7 +23,7 @@
+ - **Qué demuestra.** La misma aplicación, el alta y la consulta de tramos en memoria, arrancada de tres maneras y con la misma salida. En la versión 1, `Program.cs` crea cada objeto con `new` y no hay contenedor de servicios. En la 2, `Program.cs` registra cada clase y el contenedor crea los objetos. En la 3, cada proyecto registra lo suyo y `Program.cs` sólo junta las capas. Entre la 1 y la 2 cambia sólo `Program.cs`: `Tramos.cs` es el mismo archivo.
+ - **Precondiciones.** El SDK que fija `global.json` (10.0.403), o Docker con la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`; `curl`; red para el primer restore. No pide base: los tramos viven en una lista mientras la aplicación está levantada.
+ - **Resultado esperado.** El de la corrida del 2026-12-09: el build da 0 avisos y 0 errores (6 proyectos), y las tres versiones responden lo mismo a los seis pedidos de `pedidos.sh`: 200 con la lista vacía, 201 para `RN99990040`, tres 422 (código repetido, ruta `RN1234` inexistente, progresivas) y 200 con un tramo. `diff` entre las tres salidas: sin diferencias.
+-- **Dónde.** `Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/` del repositorio de guías, con `README.md`, `pedidos.sh` y `SALIDA.md`. La revisión es la del commit que versione la carpeta, todavía pendiente. Corrida con `mcr.microsoft.com/dotnet/sdk:10.0.403` (runtime de ASP.NET Core 10.0.14).
++- **Dónde.** `Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/` del repositorio de guías, con `README.md`, `pedidos.sh` y `SALIDA.md`. Revisión `aa7a889`. Corrida con `mcr.microsoft.com/dotnet/sdk:10.0.403` (runtime de ASP.NET Core 10.0.14).
+ - **Datos.** Los de la historia HC-2 del caso: las rutas `RN9999`, `RN9998` y `RH0001`; el tramo `RN99990040`, pavimentado, del km 20 al 31,5. Son ILUSTRATIVOS. Las reglas del alta son una versión reducida de las de la cadena (EJ-N1.13): acá importa el arranque, no el dominio. Por eso el ejemplo no valida la superficie, como sí lo hace el alta completa de [U-N1.5](#u-n1-5); sus pedidos usan sólo los dos valores del catálogo v1 del caso, `Pavimentada` y `NoPavimentada`.
+ 
+ Para correrlo sin instalar el SDK, desde la raíz del repositorio de guías:
+@@ -318,7 +318,7 @@
+ - [ ] Al arrancar, el registro muestra «Now listening on», «Hosting environment» y «Content root path».
+ - [ ] Con Ctrl+C, el registro muestra «Application is shutting down...».
+ 
+-**Fuentes.** Microsoft Learn, *.NET Generic Host in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/generic-host?view=aspnetcore-10.0 (consultada el 2026-12-09; actualizada el 2026-12-03). Lab-Documentos, repositorio público, revisión `19fa5b9`: https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/MyProject/src/Backend/MyProject.WebAPI/Program.cs y https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/capturas/L13-arranque.txt. `Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/SALIDA.md` del repositorio de guías (revisión pendiente). Plan de Trabajo de la PPS, Anexo B, «Definición de terminado», punto 4.
++**Fuentes.** Microsoft Learn, *.NET Generic Host in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/generic-host?view=aspnetcore-10.0 (consultada el 2026-12-09; actualizada el 2026-12-03). Lab-Documentos, repositorio público, revisión `19fa5b9`: https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/MyProject/src/Backend/MyProject.WebAPI/Program.cs y https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/capturas/L13-arranque.txt. `Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/SALIDA.md` del repositorio de guías (revisión `aa7a889`). Plan de Trabajo de la PPS, Anexo B, «Definición de terminado», punto 4.
+ 
+ <a id="t-n1-10-2"></a>
+ ### T-N1.10.2 Las dos mitades de `Program.cs`
+@@ -452,7 +452,7 @@
+ - [ ] `UseAuthorization()` va inmediatamente después de `UseAuthentication()`.
+ - [ ] Cada línea de la segunda mitad que depende del entorno está a la vista, en un `if`.
+ 
+-**Fuentes.** Microsoft Learn, *ASP.NET Core middleware*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/?view=aspnetcore-10.0 (consultada el 2026-12-09; actualizada el 2026-12-03). Lab-Documentos, repositorio público, revisión `19fa5b9`: https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/MyProject/src/Backend/MyProject.WebAPI/Program.cs y https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/MyProject/src/Backend/MyProject.Infrastructure/DependencyInjection.cs. `Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.22-Errores-De-Arranque/SALIDA.md` del repositorio de guías (revisión pendiente).
++**Fuentes.** Microsoft Learn, *ASP.NET Core middleware*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/?view=aspnetcore-10.0 (consultada el 2026-12-09; actualizada el 2026-12-03). Lab-Documentos, repositorio público, revisión `19fa5b9`: https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/MyProject/src/Backend/MyProject.WebAPI/Program.cs y https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/MyProject/src/Backend/MyProject.Infrastructure/DependencyInjection.cs. `Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.22-Errores-De-Arranque/SALIDA.md` del repositorio de guías (revisión `aa7a889`).
+ 
+ <a id="t-n1-10-3"></a>
+ ### T-N1.10.3 Registrar
+@@ -565,7 +565,7 @@
+ Unhandled exception. System.InvalidOperationException: Unable to resolve service for type 'IAlmacenDeProductos' while attempting to activate 'AltaDeProducto'.
+ ```
+ 
+-Se lee de atrás para adelante: para crear `AltaDeProducto` hacía falta un `IAlmacenDeProductos`, y nadie lo registró. Acá el error aparece al pedir el servicio, en `GetRequiredService`, porque `BuildServiceProvider()` sin opciones no revisa nada al construir. Con el host web en Development, el mismo error aparece antes, en `builder.Build()` ([T-N1.10.7](#t-n1-10-7)). Dónde: [Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos) (repositorio público), `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/Conceptos-DI/`, revisión `19fa5b9`; la salida, en `Ejemplos/01-Clean/EJ-N1.2-Conceptos-DI/SALIDA.md` del repositorio de guías (revisión pendiente), con el SDK 10.0.403.
++Se lee de atrás para adelante: para crear `AltaDeProducto` hacía falta un `IAlmacenDeProductos`, y nadie lo registró. Acá el error aparece al pedir el servicio, en `GetRequiredService`, porque `BuildServiceProvider()` sin opciones no revisa nada al construir. Con el host web en Development, el mismo error aparece antes, en `builder.Build()` ([T-N1.10.7](#t-n1-10-7)). Dónde: [Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos) (repositorio público), `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/Conceptos-DI/`, revisión `19fa5b9`; la salida, en `Ejemplos/01-Clean/EJ-N1.2-Conceptos-DI/SALIDA.md` del repositorio de guías (revisión `264647b`), con el SDK 10.0.403.
+ 
+ #### 5. Preguntas guía
+ 
+@@ -616,7 +616,7 @@
+ - [ ] Cada vida está elegida con un motivo, no por costumbre.
+ - [ ] Las instancias registradas son sólo las que necesitan un dato de afuera.
+ 
+-**Fuentes.** Microsoft Learn, *Dependency injection in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0 (consultada el 2026-12-09; actualizada el 2026-12-03). Microsoft Learn, *Service registration*, https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/service-registration (consultada el 2026-12-08). nuget.org, *Microsoft.Extensions.DependencyInjection* 10.0.12, https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection/10.0.12 (publicada el 2026-09-08; consultada el 2026-12-09). Lab-Documentos, repositorio público, revisión `19fa5b9`: https://github.com/hdcm-dev/Lab-Documentos/tree/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/Conceptos-DI. `Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.2-Conceptos-DI/SALIDA.md` del repositorio de guías (revisión pendiente).
++**Fuentes.** Microsoft Learn, *Dependency injection in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0 (consultada el 2026-12-09; actualizada el 2026-12-03). Microsoft Learn, *Service registration*, https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/service-registration (consultada el 2026-12-08). nuget.org, *Microsoft.Extensions.DependencyInjection* 10.0.12, https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection/10.0.12 (publicada el 2026-09-08; consultada el 2026-12-09). Lab-Documentos, repositorio público, revisión `19fa5b9`: https://github.com/hdcm-dev/Lab-Documentos/tree/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/Conceptos-DI. `Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.2-Conceptos-DI/SALIDA.md` del repositorio de guías (revisiones `aa7a889` y `264647b`).
+ 
+ <a id="t-n1-10-5"></a>
+ ### T-N1.10.5 Resolver
+@@ -744,7 +744,7 @@
+ - [ ] Cada parámetro de constructor corresponde a un registro.
+ - [ ] Todo `GetRequiredService` escrito a mano está en el arranque y dentro de un `CreateScope()`.
+ 
+-**Fuentes.** Microsoft Learn, *Dependency injection in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0 (consultada el 2026-12-09). Microsoft Learn, *Dependency injection - .NET*, https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview (consultada el 2026-12-09; actualizada el 2026-04-23). Microsoft Learn, *Dependency injection into controllers in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/mvc/controllers/dependency-injection?view=aspnetcore-10.0 (consultada el 2026-12-08). Lab-Documentos, repositorio público, revisión `19fa5b9`: https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/MyProject/src/Backend/MyProject.Infrastructure/DependencyInjection.cs. Lab-E2E.WebBlazor, repositorio público, revisión `59399ba`: https://github.com/hdcm-dev/Lab-E2E.WebBlazor/tree/59399ba/src/MovilidadUrbana.Web. `Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.7-AddApplication/SALIDA.md` del repositorio de guías (revisión pendiente).
++**Fuentes.** Microsoft Learn, *Dependency injection in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0 (consultada el 2026-12-09). Microsoft Learn, *Dependency injection - .NET*, https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview (consultada el 2026-12-09; actualizada el 2026-04-23). Microsoft Learn, *Dependency injection into controllers in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/mvc/controllers/dependency-injection?view=aspnetcore-10.0 (consultada el 2026-12-08). Lab-Documentos, repositorio público, revisión `19fa5b9`: https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/MyProject/src/Backend/MyProject.Infrastructure/DependencyInjection.cs. Lab-E2E.WebBlazor, repositorio público, revisión `59399ba`: https://github.com/hdcm-dev/Lab-E2E.WebBlazor/tree/59399ba/src/MovilidadUrbana.Web. `Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.7-AddApplication/SALIDA.md` del repositorio de guías (revisiones `aa7a889` y `264647b`).
+ 
+ <a id="t-n1-10-6"></a>
+ ### T-N1.10.6 Configuración y opciones
+@@ -874,7 +874,7 @@
+ - [ ] Se sabe qué entorno usa cada forma de correr la aplicación (terminal, Docker, servidor).
+ - [ ] Las clases del dominio y de la aplicación no reciben `IConfiguration`.
+ 
+-**Fuentes.** Microsoft Learn, *Configuration in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-10.0 (consultada el 2026-12-09; actualizada el 2026-12-08). Microsoft Learn, *.NET Generic Host in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/generic-host?view=aspnetcore-10.0 (consultada el 2026-12-09). Microsoft Learn, *Dependency injection in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0 (consultada el 2026-12-09). `Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.22-Errores-De-Arranque/SALIDA.md` del repositorio de guías (revisión pendiente).
++**Fuentes.** Microsoft Learn, *Configuration in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/?view=aspnetcore-10.0 (consultada el 2026-12-09; actualizada el 2026-12-08). Microsoft Learn, *.NET Generic Host in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/generic-host?view=aspnetcore-10.0 (consultada el 2026-12-09). Microsoft Learn, *Dependency injection in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0 (consultada el 2026-12-09). `Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.22-Errores-De-Arranque/SALIDA.md` del repositorio de guías (revisión `aa7a889`).
+ 
+ <a id="t-n1-10-8"></a>
+ ### T-N1.10.8 Si ya viste la inyección en Spring
+@@ -970,7 +970,7 @@
+ - [ ] La vida del registro coincide con cuántas veces corría el `new`.
+ - [ ] Ninguna afirmación sobre Spring o React va sin su documentación.
+ 
+-**Fuentes.** Microsoft Learn, *Dependency injection in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0 (consultada el 2026-12-09). Spring Framework 7.1.0, *Dependency Injection*, https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html (consultada el 2026-12-08). React, *Passing Data Deeply with Context*, https://react.dev/learn/passing-data-deeply-with-context (consultada el 2026-12-08). Lab-Documentos, repositorio público, revisión `19fa5b9`: `…/Dot-NET-Arquitectura-Lab/Conceptos-DI/`. `Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.2-Conceptos-DI/SALIDA.md` del repositorio de guías (revisión pendiente).
++**Fuentes.** Microsoft Learn, *Dependency injection in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0 (consultada el 2026-12-09). Spring Framework 7.1.0, *Dependency Injection*, https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html (consultada el 2026-12-08). React, *Passing Data Deeply with Context*, https://react.dev/learn/passing-data-deeply-with-context (consultada el 2026-12-08). Lab-Documentos, repositorio público, revisión `19fa5b9`: `…/Dot-NET-Arquitectura-Lab/Conceptos-DI/`. `Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.2-Conceptos-DI/SALIDA.md` del repositorio de guías (revisiones `aa7a889` y `264647b`).
+ 
+ <a id="u-n1-10-cierre"></a>
+ ## U-N1.10 (cierre) El arranque de una aplicación .NET: el host, `Program.cs` y el contenedor de servicios
+@@ -1313,7 +1313,7 @@
+ - [ ] Cada interfaz que alguien pide tiene un registro por interfaz o por fábrica.
+ - [ ] Ningún proyecto de adentro llama al `Add…` de uno de afuera.
+ 
+-**Fuentes.** Microsoft Learn, *Dependency injection in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0 (consultada el 2026-12-09). nuget.org, *Microsoft.Extensions.DependencyInjection.Abstractions* 10.0.12, https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection.Abstractions/10.0.12 (publicada el 2026-09-08). Lab-Documentos, repositorio público, revisión `19fa5b9`: https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/MyProject/src/Backend/MyProject.Infrastructure/DependencyInjection.cs y https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/MyProject/src/Backend/MyProject.WebAPI/Program.cs. Lab-E2E.WebBlazor, repositorio público, revisión `59399ba`: https://github.com/hdcm-dev/Lab-E2E.WebBlazor/blob/59399ba/src/MovilidadUrbana.Web/Application/DependencyInjection.cs, https://github.com/hdcm-dev/Lab-E2E.WebBlazor/blob/59399ba/src/MovilidadUrbana.Web/Program.cs, https://github.com/hdcm-dev/Lab-E2E.WebBlazor/blob/59399ba/src/MovilidadUrbana.ApiWeb/Program.cs y https://github.com/hdcm-dev/Lab-E2E.WebBlazor/blob/59399ba/README.md. `Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.7-AddApplication/SALIDA.md` del repositorio de guías (revisión pendiente). `Directory.Packages.props` de la raíz del repositorio de guías, revisión `883da15`.
++**Fuentes.** Microsoft Learn, *Dependency injection in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0 (consultada el 2026-12-09). nuget.org, *Microsoft.Extensions.DependencyInjection.Abstractions* 10.0.12, https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection.Abstractions/10.0.12 (publicada el 2026-09-08). Lab-Documentos, repositorio público, revisión `19fa5b9`: https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/MyProject/src/Backend/MyProject.Infrastructure/DependencyInjection.cs y https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/MyProject/src/Backend/MyProject.WebAPI/Program.cs. Lab-E2E.WebBlazor, repositorio público, revisión `59399ba`: https://github.com/hdcm-dev/Lab-E2E.WebBlazor/blob/59399ba/src/MovilidadUrbana.Web/Application/DependencyInjection.cs, https://github.com/hdcm-dev/Lab-E2E.WebBlazor/blob/59399ba/src/MovilidadUrbana.Web/Program.cs, https://github.com/hdcm-dev/Lab-E2E.WebBlazor/blob/59399ba/src/MovilidadUrbana.ApiWeb/Program.cs y https://github.com/hdcm-dev/Lab-E2E.WebBlazor/blob/59399ba/README.md. `Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.7-AddApplication/SALIDA.md` del repositorio de guías (revisiones `aa7a889` y `264647b`). `Directory.Packages.props` de la raíz del repositorio de guías, revisión `73a6603`.
+ 
+ <a id="t-n1-10-7"></a>
+ ### T-N1.10.7 Diagnóstico (cierre)
+@@ -1373,7 +1373,7 @@
+ 
+ #### 4. Ejemplos concretos
+ 
+-**EJ-N1.22 (AC, con `SALIDA.md`).** Demuestra qué pasa, y cuándo se nota, si el arranque del alta tiene uno de tres errores. Es la versión 2 de EJ-N1.21 más quién hizo el alta: `UsuarioActual`, que es Scoped, toma el nombre del usuario del pedido. Precondiciones: las del ejemplo base, más `ASPNETCORE_ENVIRONMENT` para elegir el entorno. Dónde: `Ejemplos/01-Clean/EJ-N1.22-Errores-De-Arranque/` del repositorio de guías, con `README.md`, `pedidos.sh` y `SALIDA.md`; revisión pendiente del commit que versione la carpeta; corrida del 2026-12-09 con `mcr.microsoft.com/dotnet/sdk:10.0.403`. Datos: `ana` da de alta `RN99990040`, `beto` da de alta `RN99990050`, y un pedido sin usuario intenta `RN99990060` (historia HC-2; ILUSTRATIVOS).
++**EJ-N1.22 (AC, con `SALIDA.md`).** Demuestra qué pasa, y cuándo se nota, si el arranque del alta tiene uno de tres errores. Es la versión 2 de EJ-N1.21 más quién hizo el alta: `UsuarioActual`, que es Scoped, toma el nombre del usuario del pedido. Precondiciones: las del ejemplo base, más `ASPNETCORE_ENVIRONMENT` para elegir el entorno. Dónde: `Ejemplos/01-Clean/EJ-N1.22-Errores-De-Arranque/` del repositorio de guías, con `README.md`, `pedidos.sh` y `SALIDA.md`; revisión `aa7a889`; corrida del 2026-12-09 con `mcr.microsoft.com/dotnet/sdk:10.0.403`. Datos: `ana` da de alta `RN99990040`, `beto` da de alta `RN99990050`, y un pedido sin usuario intenta `RN99990060` (historia HC-2; ILUSTRATIVOS).
+ 
+ **La autenticación del ejemplo es de juguete** (ILUSTRATIVO, no es seguridad): el usuario es lo que diga el encabezado `X-Usuario`. Sirve para que cada pedido tenga un autor sin tokens. La identidad de verdad es de [U-N3.3](#u-n3-3)<!-- etapa 6 -->.
+ 
+@@ -1627,4 +1627,4 @@
+ - [ ] Ningún servicio Singleton pide en su constructor uno Scoped.
+ - [ ] Cada escritura guarda el autor del pedido que la hizo, comprobado con dos usuarios distintos.
+ 
+-**Fuentes.** Microsoft Learn, *Dependency injection - .NET*, https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview (consultada el 2026-12-09; actualizada el 2026-04-23). Microsoft Learn, *.NET Generic Host in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/generic-host?view=aspnetcore-10.0 (consultada el 2026-12-09). `Ejemplos/01-Clean/EJ-N1.22-Errores-De-Arranque/SALIDA.md`, `Ejemplos/01-Clean/EJ-N1.7-AddApplication/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.2-Conceptos-DI/SALIDA.md` del repositorio de guías (revisión pendiente). Plan de Trabajo de la PPS, Anexo B, «Definición de terminado», puntos 4 y 5.
++**Fuentes.** Microsoft Learn, *Dependency injection - .NET*, https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview (consultada el 2026-12-09; actualizada el 2026-04-23). Microsoft Learn, *.NET Generic Host in ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/fundamentals/host/generic-host?view=aspnetcore-10.0 (consultada el 2026-12-09). `Ejemplos/01-Clean/EJ-N1.22-Errores-De-Arranque/SALIDA.md`, `Ejemplos/01-Clean/EJ-N1.7-AddApplication/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.2-Conceptos-DI/SALIDA.md` del repositorio de guías (revisión `aa7a889` la primera y `264647b` las otras dos). Plan de Trabajo de la PPS, Anexo B, «Definición de terminado», puntos 4 y 5.
+--- a/U-N1.1.md
++++ b/U-N1.1.md
+@@ -513,7 +513,7 @@
+ 
+ `async` en la firma es lo que permite escribir `await` adentro. En la línea 28, `await` espera la respuesta de `ExisteAsync`, que llega como `Task<bool>`, y el `if` usa el `bool` que trae la tarea. La firma promete `Task<Guid>`, y el `return` entrega `tramo.Id`, un `Guid`: quien llama a `Handle` recibe la tarea y obtiene el `Guid` con su propio `await`. Que este método compila lo registra la salida de EJ-N1.13 (paso 1, `dotnet build`, 0 errores).
+ 
+-Dónde: `Ejemplos/01-Clean/EJ-N1.12-Entidad-Tramo/` en el repositorio de guías, `src/EJ-N1.12.Tramos.Domain/ITramoRepository.cs`, `CodigoDeTramo.cs` y `Tramo.cs`, y `tests/EJ-N1.12.Tramos.Domain.Tests/CodigoDeTramoTests.cs` (revisión `883da15`); salida, `SALIDA.md` de esa carpeta, pasos 2 y 4 (2026-12-09). `Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/src/EJ-N1.13.Tramos.Application/AltaDeTramo/AltaDeTramoHandler.cs`, líneas 22 a 40, y su `SALIDA.md`, paso 1 (revisión `883da15`).
++Dónde: `Ejemplos/01-Clean/EJ-N1.12-Entidad-Tramo/` en el repositorio de guías, `src/EJ-N1.12.Tramos.Domain/ITramoRepository.cs`, `CodigoDeTramo.cs` y `Tramo.cs`, y `tests/EJ-N1.12.Tramos.Domain.Tests/CodigoDeTramoTests.cs` (revisión `aa7a889`); salida, `SALIDA.md` de esa carpeta, pasos 2 y 4 (2026-12-09). `Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/src/EJ-N1.13.Tramos.Application/AltaDeTramo/AltaDeTramoHandler.cs`, líneas 22 a 40, y su `SALIDA.md`, paso 1 (revisión `aa7a889`).
+ 
+ #### 5. Preguntas guía
+ 
+@@ -581,4 +581,4 @@
+ - [ ] Toda clase con reglas de creación tiene constructor privado y un `Crear`.
+ - [ ] Un `new` desde otro proyecto sobre una clase con constructor privado no compila.
+ 
+-**Fuentes.** [Microsoft Learn, *interface keyword*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/interface) (2026-12-09); [Microsoft Learn, *Records*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record) (2026-12-09); [Microsoft Learn, *Private Constructors*](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/private-constructors) (2026-12-09); [Microsoft Learn, *Asynchronous programming*](https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/) (2026-12-09); `ARQ` §3.1 y Anexo D, en [hdcm-dev/Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos), `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` (versión 2.5.0, revisión `19fa5b9`); `Ejemplos/01-Clean/EJ-N1.12-Entidad-Tramo/` y `Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/`, con sus `SALIDA.md`, del repositorio de guías (revisión `883da15`).
++**Fuentes.** [Microsoft Learn, *interface keyword*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/interface) (2026-12-09); [Microsoft Learn, *Records*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record) (2026-12-09); [Microsoft Learn, *Private Constructors*](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/private-constructors) (2026-12-09); [Microsoft Learn, *Asynchronous programming*](https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/) (2026-12-09); `ARQ` §3.1 y Anexo D, en [hdcm-dev/Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos), `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` (versión 2.5.0, revisión `19fa5b9`); `Ejemplos/01-Clean/EJ-N1.12-Entidad-Tramo/` y `Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/`, con sus `SALIDA.md`, del repositorio de guías (revisión `aa7a889`).
+--- a/U-N1.2.md
++++ b/U-N1.2.md
+@@ -83,7 +83,7 @@
+ 
+ #### 4. Ejemplos concretos
+ 
+-**EJ-N1.11 (AC, con `SALIDA.md`).** Demuestra la regla de dependencia hecha cumplir en el esqueleto del caso: seis proyectos, uno por capa, con las referencias del diagrama de la parte 2, y cuatro proyectos de pruebas. Muestra también que el dominio no puede usar un tipo de `Infrastructure`, y que «arreglarlo» con la referencia prohibida deja la solución sin compilar. Es el primer paso de la cadena de código de la guía: los ejemplos siguientes (EJ-N1.12, EJ-N1.13 y otros) son copias de esta solución que crecen. Precondiciones: el SDK 10.0.403 o Docker con su imagen, y red para el primer `restore` (la descarga de paquetes). No pide base. Resultado esperado: el que muestra la tabla de abajo, sacado de la corrida. Dónde: `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/` del repositorio de guías, con `README.md` y `SALIDA.md`, revisión `883da15`; corrida del 2026-12-09 con `mcr.microsoft.com/dotnet/sdk:10.0.403`.
++**EJ-N1.11 (AC, con `SALIDA.md`).** Demuestra la regla de dependencia hecha cumplir en el esqueleto del caso: seis proyectos, uno por capa, con las referencias del diagrama de la parte 2, y cuatro proyectos de pruebas. Muestra también que el dominio no puede usar un tipo de `Infrastructure`, y que «arreglarlo» con la referencia prohibida deja la solución sin compilar. Es el primer paso de la cadena de código de la guía: los ejemplos siguientes (EJ-N1.12, EJ-N1.13 y otros) son copias de esta solución que crecen. Precondiciones: el SDK 10.0.403 o Docker con su imagen, y red para el primer `restore` (la descarga de paquetes). No pide base. Resultado esperado: el que muestra la tabla de abajo, sacado de la corrida. Dónde: `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/` del repositorio de guías, con `README.md` y `SALIDA.md`, revisión `aa7a889`; corrida del 2026-12-09 con `mcr.microsoft.com/dotnet/sdk:10.0.403`.
+ 
+ El ejemplo ya está armado: cómo se crea una solución y se agregan referencias es [T-N1.1.2](#t-n1-1-2), y el árbol completo de carpetas, [T-N1.6.1](#t-n1-6-1). Para correrlo sin instalar el SDK, desde la raíz del repositorio de guías:
+ 
+@@ -241,7 +241,7 @@
+ - [ ] El cliente (`Panel`) sólo referencia `Contracts`, y `Contracts` no referencia nada.
+ - [ ] `dotnet build` da 0 errores y las pruebas de arquitectura pasan; sé qué proyectos no tienen la suya (en EJ-N1.11, `WebAPI` y `Panel`).
+ 
+-**Fuentes.** Robert C. Martin, *The Clean Architecture*, https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html (consultada el 2026-12-09). Microsoft Learn, *Common web application architectures*, https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures (consultada el 2026-12-09; la página se actualizó el 2026-12-04). `ARQ`: `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` del repositorio público Lab-Documentos, revisión `19fa5b9` (§2.1, L255, L256 y L260; L531). Plan de Trabajo de la PPS: `PC:L230`, `PA:L239`. `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md`, revisión `883da15`. `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.WebAPI/Program.cs`, línea 7, revisión `883da15`.
++**Fuentes.** Robert C. Martin, *The Clean Architecture*, https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html (consultada el 2026-12-09). Microsoft Learn, *Common web application architectures*, https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures (consultada el 2026-12-09; la página se actualizó el 2026-12-04). `ARQ`: `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` del repositorio público Lab-Documentos, revisión `19fa5b9` (§2.1, L255, L256 y L260; L531). Plan de Trabajo de la PPS: `PC:L230`, `PA:L239`. `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md`, revisión `aa7a889`. `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.WebAPI/Program.cs`, línea 7, revisión `aa7a889`.
+ 
+ <a id="t-n1-2-2"></a>
+ ### T-N1.2.2 El «estándar de Microsoft»
+@@ -646,4 +646,4 @@
+ - [ ] Se sabe qué prueba frena también los paquetes y cuál sólo las otras capas.
+ - [ ] El ADR dice cuándo dejaría de convenir la regla.
+ 
+-**Fuentes.** `ARQ`, repositorio público Lab-Documentos, revisión `19fa5b9` (§2.6, L469-L479; §8.2, L2407). Microsoft Learn, *Common web application architectures*, https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures (consultada el 2026-12-09). `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md`, revisión `883da15`. `Directory.Packages.props` de la raíz del repositorio de guías, revisión `883da15`.
++**Fuentes.** `ARQ`, repositorio público Lab-Documentos, revisión `19fa5b9` (§2.6, L469-L479; §8.2, L2407). Microsoft Learn, *Common web application architectures*, https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures (consultada el 2026-12-09). `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md`, revisión `aa7a889`. `Directory.Packages.props` de la raíz del repositorio de guías, revisión `73a6603`.
+--- a/U-N1.4.md
++++ b/U-N1.4.md
+@@ -16,7 +16,7 @@
+ - Qué es una excepción de C# y un bloque `try`/`catch`: lo enseña [T-N1.0.2](#t-n1-0-2) (guía 1, «El C# que el proyecto exige»); lo usa [T-N1.4.4](#t-n1-4-4).
+ - Correr `dotnet test` y leer su resumen: se da por sabido. Escribir una prueba unitaria no se pide aquí: las pruebas vienen en la carpeta del ejemplo, y se enseñan en [T-N1.5.3](#t-n1-5-3) y en la guía 2, [U-N5.2](#u-n5-2)<!-- etapa 6 -->.
+ 
+-**Ejemplo base.** **EJ-N1.12 (AC, con `SALIDA.md`).** Demuestra una entidad con sus reglas adentro: `Tramo` sólo se crea con `Tramo.Crear`, que rechaza lo que no puede existir, nadie de afuera puede cambiar sus datos, y el código de tramo es un objeto de valor que valida su formato. Precondiciones: la carpeta de EJ-N1.11, el esqueleto de [U-N1.2](#u-n1-2), y el SDK de `global.json` (10.0.403) o la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`. Resultado esperado: 25 pruebas en verde (21 de `Domain`) y la falla provocada que no compila, con `CS0200` y `CS1729`. Dónde: `Ejemplos/01-Clean/EJ-N1.12-Entidad-Tramo/` del repositorio de guías, con `README.md` y `SALIDA.md` (corrido el 2026-12-09 con el SDK 10.0.403; revisión `883da15`). Las cuatro secciones lo usan: el código completo está en la parte 4 de [T-N1.4.1](#t-n1-4-1).
++**Ejemplo base.** **EJ-N1.12 (AC, con `SALIDA.md`).** Demuestra una entidad con sus reglas adentro: `Tramo` sólo se crea con `Tramo.Crear`, que rechaza lo que no puede existir, nadie de afuera puede cambiar sus datos, y el código de tramo es un objeto de valor que valida su formato. Precondiciones: la carpeta de EJ-N1.11, el esqueleto de [U-N1.2](#u-n1-2), y el SDK de `global.json` (10.0.403) o la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`. Resultado esperado: 25 pruebas en verde (21 de `Domain`) y la falla provocada que no compila, con `CS0200` y `CS1729`. Dónde: `Ejemplos/01-Clean/EJ-N1.12-Entidad-Tramo/` del repositorio de guías, con `README.md` y `SALIDA.md` (corrido el 2026-12-09 con el SDK 10.0.403; revisión `aa7a889`). Las cuatro secciones lo usan: el código completo está en la parte 4 de [T-N1.4.1](#t-n1-4-1).
+ 
+ **Temas.** [T-N1.4.1 Entity, Value Object, regla, invariante](#t-n1-4-1) · [T-N1.4.2 Una regla del dominio vial](#t-n1-4-2) · [T-N1.4.3 Qué regla vive en la base](#t-n1-4-3) · [T-N1.4.4 Excepción o resultado](#t-n1-4-4)
+ 
+@@ -475,7 +475,7 @@
+ Total tests: 13
+ ```
+ 
+-Cómo leerla: cada línea es un valor del diccionario puesto a prueba. `RX12` es el inválido que da el diccionario; `RP99990020` y `RN999A0020` rompen la parte de la ruta; `1000000` pasa del tope 999999.999; `12.3456` y `0.0005` tienen cuatro decimales. Las dos aceptadas muestran el borde: `999999.999` con origen `12.345`, y `12.5000`, que como `decimal` vale lo mismo que `12.5` y pasa, porque `RevisarPrecision` compara el valor con su redondeo a tres decimales. Dónde: `Ejemplos/01-Clean/EJ-N1.12-Entidad-Tramo/SALIDA.md`, paso 3, en el repositorio de guías (revisión `883da15`).
++Cómo leerla: cada línea es un valor del diccionario puesto a prueba. `RX12` es el inválido que da el diccionario; `RP99990020` y `RN999A0020` rompen la parte de la ruta; `1000000` pasa del tope 999999.999; `12.3456` y `0.0005` tienen cuatro decimales. Las dos aceptadas muestran el borde: `999999.999` con origen `12.345`, y `12.5000`, que como `decimal` vale lo mismo que `12.5` y pasa, porque `RevisarPrecision` compara el valor con su redondeo a tres decimales. Dónde: `Ejemplos/01-Clean/EJ-N1.12-Entidad-Tramo/SALIDA.md`, paso 3, en el repositorio de guías (revisión `aa7a889`).
+ 
+ #### 5. Preguntas guía
+ 
+@@ -604,7 +604,7 @@
+ Superficie 9: SqlState 23514, restricción CK_Tramos_Superficie: new row for relation "Tramos" violates check constraint "CK_Tramos_Superficie"
+ ```
+ 
+-Dónde: `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, segunda parte, pasos 12 y 17, en el repositorio de guías (corrido el 2026-12-09 con `postgis/postgis:18-3.7` y el SDK 10.0.403; revisión `883da15`). Una fila escrita por SQL con el destino antes del origen no se corrió: por el script, la base no tiene con qué rechazarla, y `Caso-De-Estudio.md` §8 lo declara como límite de la v1 (SIN VERIFICAR como corrida).
++Dónde: `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, segunda parte, pasos 12 y 17, en el repositorio de guías (corrido el 2026-12-09 con `postgis/postgis:18-3.7` y el SDK 10.0.403; revisión `aa7a889`). Una fila escrita por SQL con el destino antes del origen no se corrió: por el script, la base no tiene con qué rechazarla, y `Caso-De-Estudio.md` §8 lo declara como límite de la v1 (SIN VERIFICAR como corrida).
+ 
+ #### 5. Preguntas guía
+ 
+@@ -696,7 +696,7 @@
+ 
+ **EJ-N1.12 (ver [T-N1.4.1](#t-n1-4-1)).** Usa la forma que lanza: cada regla de `Tramo.Crear` y de `CodigoDeTramo.Crear` termina en `throw new DomainException(…)`, y las pruebas lo comprueban con `Assert.Throws<DomainException>` (por ejemplo, `Crear_con_el_destino_antes_del_origen_se_rechaza`, en verde, `SALIDA.md`, paso 2). La forma que devuelve un resultado no está construida en la cadena de ejemplos del caso.
+ 
+-**EJ-N3.3 (AC, guía 1: ver [T-N3.1.3](#t-n3-1-3)<!-- etapa 6 -->).** Muestra adónde llega la excepción: el controlador la captura y responde 422 con un `ProblemDetails` (el formato estándar de una respuesta de error HTTP en ASP.NET Core; se ve en [T-N3.1.3](#t-n3-1-3)<!-- etapa 6 -->), el `Message` en `detail`. Su `SALIDA.md`, paso 6, captura el 422 para el formato (`RX12`), las progresivas al revés, `1000000` y `12.3456`, que salen de `Tramo.Crear` y `CodigoDeTramo.Crear` sin cambios. Dónde: `Ejemplos/01-Clean/EJ-N3.3-Endpoints-Tramo/SALIDA.md`, en el repositorio de guías (revisión `883da15`).
++**EJ-N3.3 (AC, guía 1: ver [T-N3.1.3](#t-n3-1-3)<!-- etapa 6 -->).** Muestra adónde llega la excepción: el controlador la captura y responde 422 con un `ProblemDetails` (el formato estándar de una respuesta de error HTTP en ASP.NET Core; se ve en [T-N3.1.3](#t-n3-1-3)<!-- etapa 6 -->), el `Message` en `detail`. Su `SALIDA.md`, paso 6, captura el 422 para el formato (`RX12`), las progresivas al revés, `1000000` y `12.3456`, que salen de `Tramo.Crear` y `CodigoDeTramo.Crear` sin cambios. Dónde: `Ejemplos/01-Clean/EJ-N3.3-Endpoints-Tramo/SALIDA.md`, en el repositorio de guías (revisión pendiente).
+ 
+ **La variante que devuelve un resultado (opcional).** El laboratorio de la guía de arquitectura compila el mismo `Producto` de las dos maneras y mide el par (`Variantes/FabricaYResultado/`). Precondiciones: Lab-Documentos y la imagen `mcr.microsoft.com/dotnet/sdk:10.0` (SDK 10.0.400, digest `sha256:e1ffd2a9…a64c`). La captura `V06-rechazos.txt` muestra, para el mismo pedido:
+ 
+--- a/U-N1.6.md
++++ b/U-N1.6.md
+@@ -91,7 +91,7 @@
+ 
+ **EJ-N1.6 (E).** Demuestra el árbol de una solución con proyectos por unidad de despliegue: lo que lista `dotnet sln list`, las carpetas reales y el archivo `.slnx` con sus *solution folders* (carpetas de la solución, que agrupan proyectos en la vista del editor). Precondiciones: ninguna para leerlo; es una captura del laboratorio de referencia, no se vuelve a correr. Resultado registrado: ocho proyectos (`src/Backend/` con Domain, Application, Infrastructure y WebAPI; `src/Clients/` con ConsoleClient; `src/Contracts/`; `tests/Backend/` con dos de pruebas), el mismo orden en las carpetas del disco y en los `<Folder>` del `.slnx`, código de salida 0. Dónde: en el repositorio público Lab-Documentos, la captura `L23-estructura.txt` del laboratorio de la guía de arquitectura, [`Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/capturas/L23-estructura.txt`](https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/capturas/L23-estructura.txt) (revisión `19fa5b9`; el archivo cambió por última vez en `203ebd7`; SDK 10.0.400, 2026-09-18; consultada el 2026-12-09).
+ 
+-**EJ-N1.11 (ver [T-N1.2.1](#t-n1-2-1)).** De este ejemplo, esta sección usa dos pasos: las referencias de cada proyecto y la transitividad. Dónde: `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md` del repositorio de guías, revisión `883da15`, pasos 2 y 4 (SDK 10.0.403, 2026-12-09). El árbol es más simple que el de EJ-N1.6: todo en `src/` y `tests/`, porque el esqueleto todavía no despliega nada por separado; la regla no cambia, porque no la dicen las carpetas.
++**EJ-N1.11 (ver [T-N1.2.1](#t-n1-2-1)).** De este ejemplo, esta sección usa dos pasos: las referencias de cada proyecto y la transitividad. Dónde: `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md` del repositorio de guías, revisión `aa7a889`, pasos 2 y 4 (SDK 10.0.403, 2026-12-09). El árbol es más simple que el de EJ-N1.6: todo en `src/` y `tests/`, porque el esqueleto todavía no despliega nada por separado; la regla no cambia, porque no la dicen las carpetas.
+ 
+ Las referencias, tal como las lista el paso 2 de la salida (se muestra la línea de cada proyecto; la salida completa está en `SALIDA.md`):
+ 
+@@ -185,7 +185,7 @@
+ - `ARQ`, guía de arquitectura .NET de Lab-Documentos (público), revisión `19fa5b9`: §8.1 a §8.3 (L2369-L2425) y §8.6 (L2452). https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md, consultada el 2026-12-09.
+ - Lab-Documentos, revisión `19fa5b9`: la captura `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/capturas/L23-estructura.txt` (último cambio en `203ebd7`).
+ - Microsoft Learn, *MSBuild reference for .NET SDK projects*, `DisableTransitiveProjectReferences`: https://learn.microsoft.com/en-us/dotnet/core/project-sdk/msbuild-props#disabletransitiveprojectreferences (actualizada el 2026-11-19, consultada el 2026-12-09).
+-- Repositorio de guías, revisión `883da15`: `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md` (2026-12-09).
++- Repositorio de guías, revisión `aa7a889`: `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md` (2026-12-09).
+ 
+ <a id="t-n1-6-2"></a>
+ ### T-N1.6.2 Carpetas frente a proyectos
+@@ -242,7 +242,7 @@
+ 
+ #### 4. Ejemplos concretos
+ 
+-**EJ-N1.11 (ver [T-N1.2.1](#t-n1-2-1)).** De este ejemplo, esta sección usa las tres fallas provocadas y la prueba de `Domain`. Precondiciones: la carpeta del ejemplo y el SDK 10.0.403, o la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`; las órdenes y cómo abrir el contenedor están en `SALIDA.md`. Dónde: `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md` del repositorio de guías, revisión `883da15`, pasos 5 a 8 (SDK 10.0.403, 2026-12-09).
++**EJ-N1.11 (ver [T-N1.2.1](#t-n1-2-1)).** De este ejemplo, esta sección usa las tres fallas provocadas y la prueba de `Domain`. Precondiciones: la carpeta del ejemplo y el SDK 10.0.403, o la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`; las órdenes y cómo abrir el contenedor están en `SALIDA.md`. Dónde: `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md` del repositorio de guías, revisión `aa7a889`, pasos 5 a 8 (SDK 10.0.403, 2026-12-09).
+ 
+ La prueba de `Domain`, que se escribe a mano en `tests/EJ-N1.11.Tramos.Domain.Tests/` (el proyecto de pruebas usa NUnit 4.3.2, con las versiones de `Directory.Packages.props` de la raíz del repositorio):
+ 
+@@ -360,7 +360,7 @@
+ - [ ] `dotnet list … reference` se revisa además de la prueba: una referencia sin uso no está en el metadato, y la prueba no la ve (EJ-N1.11, `SALIDA.md`, paso 9).
+ - [ ] Si se eligen carpetas en lugar de proyectos, está el ADR que lo justifica y la prueba es obligatoria.
+ 
+-**Fuentes.** `ARQ`, guía de arquitectura .NET de Lab-Documentos (público), revisión `19fa5b9`: §8.2 (L2403-L2408), https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md, consultada el 2026-12-09; repositorio de guías, revisión `883da15`: `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md` (2026-12-09) y sus pruebas en `tests/`; Lab-E2E.WebBlazor, `docs/adr/0003-capas.md` y `tests/MovilidadUrbana.UnitTests/Arquitectura/ArquitecturaTests.cs` en `1f02f40` (https://github.com/hdcm-dev/Lab-E2E.WebBlazor, consultado el 2026-12-09); Plan de Trabajo de la PPS, `FPT:L623-L625`.
++**Fuentes.** `ARQ`, guía de arquitectura .NET de Lab-Documentos (público), revisión `19fa5b9`: §8.2 (L2403-L2408), https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md, consultada el 2026-12-09; repositorio de guías, revisión `aa7a889`: `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md` (2026-12-09) y sus pruebas en `tests/`; Lab-E2E.WebBlazor, `docs/adr/0003-capas.md` y `tests/MovilidadUrbana.UnitTests/Arquitectura/ArquitecturaTests.cs` en `1f02f40` (https://github.com/hdcm-dev/Lab-E2E.WebBlazor, consultado el 2026-12-09); Plan de Trabajo de la PPS, `FPT:L623-L625`.
+ 
+ <a id="t-n1-6-3"></a>
+ ### T-N1.6.3 `Contracts` y cliente remoto
+@@ -407,7 +407,7 @@
+ 
+ #### 4. Ejemplos concretos
+ 
+-**EJ-N1.11 (ver [T-N1.2.1](#t-n1-2-1)).** De este ejemplo, esta sección usa el panel y `Contracts`. Precondiciones: las de [T-N1.6.2](#t-n1-6-2). Dónde: `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md` del repositorio de guías, revisión `883da15`, pasos 2 y 4 (SDK 10.0.403, 2026-12-09).
++**EJ-N1.11 (ver [T-N1.2.1](#t-n1-2-1)).** De este ejemplo, esta sección usa el panel y `Contracts`. Precondiciones: las de [T-N1.6.2](#t-n1-6-2). Dónde: `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md` del repositorio de guías, revisión `aa7a889`, pasos 2 y 4 (SDK 10.0.403, 2026-12-09).
+ 
+ - **El panel referencia sólo `Contracts`** (paso 2): `dotnet list src/EJ-N1.11.Tramos.Panel/… reference` responde `../EJ-N1.11.Tramos.Contracts/EJ-N1.11.Tramos.Contracts.csproj`, y nada más.
+ - **`Contracts` no referencia nada** (paso 2), y la prueba `Contracts_no_depende_de_ninguna_capa` lo vigila (paso 3, en verde): si nombrara una capa, cada cliente la arrastraría.
+@@ -465,4 +465,4 @@
+ - [ ] Ningún tipo de `Contracts` es una entidad de `Domain`.
+ - [ ] El ADR del proyecto nombra la variante elegida.
+ 
+-**Fuentes.** `ARQ`, guía de arquitectura .NET de Lab-Documentos (público), revisión `19fa5b9`: §8.3, nota 2 (L2424), y §8.5 (L2446-L2450), https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md, consultada el 2026-12-09; OpenAPI Specification 3.2.1, https://spec.openapis.org/oas/latest.html, consultada el 2026-12-09; repositorio de guías, revisión `883da15`: `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md` (2026-12-09) y los `.csproj` del panel en `Ejemplos/01-Clean/`; Plan de Trabajo de la PPS, `PC:L232`.
++**Fuentes.** `ARQ`, guía de arquitectura .NET de Lab-Documentos (público), revisión `19fa5b9`: §8.3, nota 2 (L2424), y §8.5 (L2446-L2450), https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md, consultada el 2026-12-09; OpenAPI Specification 3.2.1, https://spec.openapis.org/oas/latest.html, consultada el 2026-12-09; repositorio de guías, revisión `aa7a889`: `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md` (2026-12-09) y los `.csproj` del panel en `Ejemplos/01-Clean/`; Plan de Trabajo de la PPS, `PC:L232`.
+--- a/U-N2.1.md
++++ b/U-N2.1.md
+@@ -22,7 +22,7 @@
+ - **Precondiciones:** el SDK de `global.json` (10.0.403) o la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`; los paquetes de `Directory.Packages.props` de la raíz del repo (EF Core 10.0.12). Para la segunda parte, una base `postgis/postgis:18-3.7` y la herramienta `dotnet-ef` 10.0.12; cómo se instala el proveedor es de [T-N2.2.1](#t-n2-2-1) y cómo se genera y aplica la migración, de [T-N2.3.1](#t-n2-3-1).
+ - **Resultado esperado:** primera parte, sin base, 54 pruebas en verde (33 en Domain, 8 en Application, 11 en Infrastructure y 2 en WebAPI) y una falla provocada que no compila; segunda parte, con la base levantada, 67 en verde (36, 8, 21 y 2), de las cuales 7 van contra PostgreSQL.
+ - **Es una copia que crece:** la carpeta es la de EJ-N1.13 (el alta del tramo, [U-N1.5](#u-n1-5)<!-- etapa 6 -->) más el modelo y los adaptadores; la siguen EJ-N2.14 ([U-N2.7](#u-n2-7)) y EJ-N3.3 (guía 1, N3).
+-- **Dónde:** `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/` del repo de guías; salida en su `SALIDA.md`, primera parte (pasos 1 a 7, sin base) y segunda parte (pasos 8 a 19, con PostgreSQL), revisión `883da15`, capturada el 2026-12-09 con el SDK 10.0.403.
++- **Dónde:** `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/` del repo de guías; salida en su `SALIDA.md`, primera parte (pasos 1 a 7, sin base) y segunda parte (pasos 8 a 19, con PostgreSQL), revisión `aa7a889`, capturada el 2026-12-09 con el SDK 10.0.403.
+ 
+ ```mermaid
+ flowchart LR
+@@ -264,7 +264,7 @@
+ 
+ **Lo que la base no rechaza.** Ninguna corrida de EJ-N2.7 escribió por SQL un código mal formado ni una ruta que no coincide con el código. Según el diccionario, la base no los comprueba: una fila con código `RN99990050` y ruta `RH0001` entra (`Caso-De-Estudio.md` §8, deducido de leer el esquema; no hay corrida que lo muestre).
+ 
+-Dónde: `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/`, `SALIDA.md`, pasos 5, 12 y 17, revisión `883da15`.
++Dónde: `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/`, `SALIDA.md`, pasos 5, 12 y 17, revisión `aa7a889`.
+ 
+ #### 5. Preguntas guía
+ 
+@@ -312,7 +312,7 @@
+ - [ ] Lo que puede faltar en alguna vía admite nulo.
+ - [ ] El SQL generado se leyó antes de aplicarlo.
+ 
+-**Fuentes.** `Caso-De-Estudio.md` §3.1, §4, §7 y §8 (repo de guías, `01-Marco-De-Referencia/`); `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, pasos 5, 12 y 17, revisión `883da15`; [Microsoft Learn, *Indexes*](https://learn.microsoft.com/en-us/ef/core/modeling/indexes), consultado el 2026-12-09; `Directory.Packages.props` de la raíz del repo de guías (EF Core 10.0.12, nuget.org, 2026-12-08).
++**Fuentes.** `Caso-De-Estudio.md` §3.1, §4, §7 y §8 (repo de guías, `01-Marco-De-Referencia/`); `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, pasos 5, 12 y 17, revisión `aa7a889`; [Microsoft Learn, *Indexes*](https://learn.microsoft.com/en-us/ef/core/modeling/indexes), consultado el 2026-12-09; `Directory.Packages.props` de la raíz del repo de guías (EF Core 10.0.12, nuget.org, 2026-12-08).
+ 
+ <a id="t-n2-1-1"></a>
+ ### T-N2.1.1 Mapeo desde afuera
+@@ -547,7 +547,7 @@
+ 
+ Una sola fila mal cargada basta para que falle la consulta entera, no sólo ese tramo. Llevar la regla del formato a la base lo decide el capítulo que integra QGIS (`Caso-De-Estudio.md` §8).
+ 
+-Dónde: `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/`, `SALIDA.md`, pasos 5 y 6, revisión `883da15`.
++Dónde: `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/`, `SALIDA.md`, pasos 5 y 6, revisión `aa7a889`.
+ 
+ #### 5. Preguntas guía
+ 
+@@ -604,7 +604,7 @@
+ - [ ] Las constantes de largo salen del dominio.
+ - [ ] El build de Domain con un atributo de EF Core falla con `CS0234`.
+ 
+-**Fuentes.** `ARQ:L1731` y `ARQ:L2238`–`L2240`, en [hdcm-dev/Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos), `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` (versión 2.5.0, revisión `19fa5b9`, consultado el 2026-12-09); `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, pasos 5 y 6, revisión `883da15`; [Microsoft Learn, *Value Conversions*](https://learn.microsoft.com/en-us/ef/core/modeling/value-conversions) y [*Indexes*](https://learn.microsoft.com/en-us/ef/core/modeling/indexes), consultados el 2026-12-09; `Caso-De-Estudio.md` §8.
++**Fuentes.** `ARQ:L1731` y `ARQ:L2238`–`L2240`, en [hdcm-dev/Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos), `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` (versión 2.5.0, revisión `19fa5b9`, consultado el 2026-12-09); `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, pasos 5 y 6, revisión `aa7a889`; [Microsoft Learn, *Value Conversions*](https://learn.microsoft.com/en-us/ef/core/modeling/value-conversions) y [*Indexes*](https://learn.microsoft.com/en-us/ef/core/modeling/indexes), consultados el 2026-12-09; `Caso-De-Estudio.md` §8.
+ 
+ <a id="t-n2-1-2"></a>
+ ### T-N2.1.2 Repositorio como adaptador
+@@ -704,7 +704,7 @@
+ 
+ El `grep` busca tres cosas, porque «Skipping» solo no dice qué proyecto se saltó: cada `CoreCompile:` abre el paso de compilar de un proyecto, y la línea `Done Building Project` que sigue lo nombra. En la salida, el único `Skipping` está entre el primer `CoreCompile:` y el `Done Building Project` de `EJ-N2.7.Tramos.Domain.csproj`; los otros nueve proyectos sí compilan. `SALIDA.md` imprime la huella del paso 1; guardarla en un archivo es lo que permite el `sha256sum -c` del paso 2. La huella de tu corrida va a ser otra; lo que tiene que pasar es que las dos de tu copia coincidan.
+ 
+-Dónde: `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/`, `SALIDA.md`, pasos 1 a 3, revisión `883da15`.
++Dónde: `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/`, `SALIDA.md`, pasos 1 a 3, revisión `aa7a889`.
+ 
+ #### 5. Preguntas guía
+ 
+@@ -749,7 +749,7 @@
+ - [ ] La huella de Domain es la misma antes y después de sumar el adaptador.
+ - [ ] Las pruebas del alta siguen en verde con el repositorio falso.
+ 
+-**Fuentes.** `ARQ:L1178`, `L1715`, `L1717`, `L1727`, `L1799` y §5.3, en [hdcm-dev/Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos), `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` (versión 2.5.0, revisión `19fa5b9`, consultado el 2026-12-09), con las capturas `L16-compilar-con-efcore.txt` y `L17-mismo-contrato.txt` de `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/capturas/` (revisión `203ebd7`); `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, pasos 1 a 3, revisión `883da15`; [Spring Data JPA, *Core concepts*](https://docs.spring.io/spring-data/jpa/reference/repositories/core-concepts.html), consultado el 2026-12-09.
++**Fuentes.** `ARQ:L1178`, `L1715`, `L1717`, `L1727`, `L1799` y §5.3, en [hdcm-dev/Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos), `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` (versión 2.5.0, revisión `19fa5b9`, consultado el 2026-12-09), con las capturas `L16-compilar-con-efcore.txt` y `L17-mismo-contrato.txt` de `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/capturas/` (revisión `203ebd7`); `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, pasos 1 a 3, revisión `aa7a889`; [Spring Data JPA, *Core concepts*](https://docs.spring.io/spring-data/jpa/reference/repositories/core-concepts.html), consultado el 2026-12-09.
+ 
+ <a id="u-n2-1-continuacion"></a>
+ ## U-N2.1 (continuación) Modelo relacional, mapeo, confirmación, repositorio y consulta
+@@ -886,7 +886,7 @@
+ 
+ **Transacción explícita (opcional).** Cuando dos confirmaciones tienen que quedar juntas, la documentación oficial muestra `await using var transaction = await context.Database.BeginTransactionAsync();` con `await transaction.CommitAsync();` al final, y advierte: «For most applications, this default behavior is sufficient. You should only manually control transactions if your application requirements deem it necessary» ([Microsoft Learn, *Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions), 2026-12-09). Ningún ejemplo de esta guía la corre: el alta del tramo confirma una vez y no la necesita.
+ 
+-Dónde: EJ-N2.7, `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/`, `SALIDA.md`, pasos 4 y 17, revisión `883da15`.
++Dónde: EJ-N2.7, `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/`, `SALIDA.md`, pasos 4 y 17, revisión `aa7a889`.
+ 
+ #### 5. Preguntas guía
+ 
+@@ -931,7 +931,7 @@
+ - [ ] Cada rechazo de las pruebas termina sin confirmar.
+ - [ ] El repositorio y la unidad de trabajo comparten el contexto.
+ 
+-**Fuentes.** `ARQ:L1530`, `L1799`, §4.10, §4.11 y §5.5, en [hdcm-dev/Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos), `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` (versión 2.5.0, revisión `19fa5b9`, consultado el 2026-12-09), con las capturas `capturas/L18-sin-savechanges.txt`, `capturas/L18-corregido-con-savechanges.txt` y `Variantes/capturas/V02-registrar-pedido.txt` de `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/` (revisión `203ebd7`); `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, pasos 4 y 17, revisión `883da15`; [Microsoft Learn, *Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions), consultado el 2026-12-09; `Caso-De-Estudio.md`, HC-2.
++**Fuentes.** `ARQ:L1530`, `L1799`, §4.10, §4.11 y §5.5, en [hdcm-dev/Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos), `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` (versión 2.5.0, revisión `19fa5b9`, consultado el 2026-12-09), con las capturas `capturas/L18-sin-savechanges.txt`, `capturas/L18-corregido-con-savechanges.txt` y `Variantes/capturas/V02-registrar-pedido.txt` de `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/` (revisión `203ebd7`); `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, pasos 4 y 17, revisión `aa7a889`; [Microsoft Learn, *Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions), consultado el 2026-12-09; `Caso-De-Estudio.md`, HC-2.
+ 
+ <a id="t-n2-1-5"></a>
+ ### T-N2.1.5 Consulta de sólo lectura
+@@ -1043,7 +1043,7 @@
+ 
+ Las pruebas con base corren contra PostgreSQL, con el proveedor de [T-N2.2.1](#t-n2-2-1) y la migración de [T-N2.3.1](#t-n2-3-1); cómo se levanta la base está en `SALIDA.md`, «Segunda parte · Qué se corrió».
+ 
+-Dónde: `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/`, `SALIDA.md`, paso 17, revisión `883da15`. El filtro de los tramos dados de baja se apoya en esta consulta y se enseña en [T-N2.5.2](#t-n2-5-2).
++Dónde: `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/`, `SALIDA.md`, paso 17, revisión `aa7a889`. El filtro de los tramos dados de baja se apoya en esta consulta y se enseña en [T-N2.5.2](#t-n2-5-2).
+ 
+ #### 5. Preguntas guía
+ 
+@@ -1088,4 +1088,4 @@
+ - [ ] La prueba de la consulta usa el conjunto de ejemplo y comprueba lo que no tiene que aparecer.
+ - [ ] Una prueba muestra que un cambio sobre lo leído sin seguimiento no se escribe.
+ 
+-**Fuentes.** [Microsoft Learn, *Tracking vs. No-Tracking Queries*](https://learn.microsoft.com/en-us/ef/core/querying/tracking), consultado el 2026-12-09; `ARQ` §5.5, en [hdcm-dev/Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos), `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` (versión 2.5.0, revisión `19fa5b9`, consultado el 2026-12-09), con la captura `Variantes/capturas/V02-registrar-pedido.txt` de `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/` (revisión `203ebd7`); `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, paso 17 y «Segunda parte · Lo que sirve a quien escribe», revisión `883da15`; `Caso-De-Estudio.md`, HC-1 y §3.1.
++**Fuentes.** [Microsoft Learn, *Tracking vs. No-Tracking Queries*](https://learn.microsoft.com/en-us/ef/core/querying/tracking), consultado el 2026-12-09; `ARQ` §5.5, en [hdcm-dev/Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos), `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` (versión 2.5.0, revisión `19fa5b9`, consultado el 2026-12-09), con la captura `Variantes/capturas/V02-registrar-pedido.txt` de `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/` (revisión `203ebd7`); `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, paso 17 y «Segunda parte · Lo que sirve a quien escribe», revisión `aa7a889`; `Caso-De-Estudio.md`, HC-1 y §3.1.
+--- a/U-N2.2.md
++++ b/U-N2.2.md
+@@ -21,7 +21,7 @@
+ - **Precondiciones:** la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403` (el SDK de `global.json`) y una base `postgis/postgis:18-3.7` en un contenedor; los paquetes de `Directory.Packages.props` de la raíz del repo; la herramienta local `dotnet-ef` 10.0.12.
+ - **Resultado esperado:** 62 pruebas en verde sin base (36 en Domain, 8 en Application, 16 en Infrastructure y 2 en WebAPI) y 75 con la base levantada (36, 8, 29 y 2); dos fallas provocadas sin base (el proveedor sin la llamada de la geometría y la prueba de referencias del Domain sin su excepción) y tres contra la base (un punto, una línea de otro sistema y la cuenta de la aplicación sin permiso).
+ - **Es una copia que crece:** la carpeta es la de EJ-N2.7 completo, el ejemplo base de [U-N2.1](#u-n2-1) (modelo, proveedor y migración `Inicial`), más la geometría. Las pruebas de EJ-N2.7 que contaban una migración ahora cuentan dos.
+-- **Dónde:** `Ejemplos/01-Clean/EJ-N2.10-Geometria-Tramo/` del repositorio de guías, con `README.md` y `SALIDA.md` (pasos 1 a 10), corrida del 2026-12-09 con el SDK 10.0.403 (digest `sha256:212fe4cb…e61e`) y `postgis/postgis:18-3.7` (digest `sha256:d15ce495…3f21269`: PostgreSQL 18.7, PostGIS 3.7.0, PROJ 9.9.0); revisión pendiente del commit que versione la carpeta. <!-- presidencia: revisión del commit de cierre de EJ-N2.10 -->
++- **Dónde:** `Ejemplos/01-Clean/EJ-N2.10-Geometria-Tramo/` del repositorio de guías, con `README.md` y `SALIDA.md` (pasos 1 a 10), corrida del 2026-12-09 con el SDK 10.0.403 (digest `sha256:212fe4cb…e61e`) y `postgis/postgis:18-3.7` (digest `sha256:d15ce495…3f21269`: PostgreSQL 18.7, PostGIS 3.7.0, PROJ 9.9.0); revisión `aa7a889`.
+ 
+ ```mermaid
+ flowchart LR
+@@ -79,7 +79,7 @@
+ 
+ #### 4. Ejemplos concretos
+ 
+-**EJ-N2.7, segunda parte (AC, con `SALIDA.md`; ver [U-N2.1](#u-n2-1)).** Es el ejemplo base de U-N2.1; aquí se usa el paso 9, que muestra qué cambió con el proveedor. Dónde: `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, pasos 8 a 19, revisión `883da15`, capturado el 2026-12-09 con el SDK 10.0.403.
++**EJ-N2.7, segunda parte (AC, con `SALIDA.md`; ver [U-N2.1](#u-n2-1)).** Es el ejemplo base de U-N2.1; aquí se usa el paso 9, que muestra qué cambió con el proveedor. Dónde: `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, pasos 8 a 19, revisión `aa7a889`, capturado el 2026-12-09 con el SDK 10.0.403.
+ 
+ Cambia un paquete, en un solo proyecto. Así lo muestra `dotnet list … package` (paso 9):
+ 
+@@ -219,8 +219,8 @@
+ - [ ] La cadena no está en ningún archivo del repositorio.
+ 
+ **Fuentes.**
+-- Repositorio de guías, revisión `883da15`: `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md` (segunda parte, 2026-12-09) y `Directory.Packages.props`.
+-- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.10-Geometria-Tramo/` (`DependencyInjection.cs`, `Program.cs`), revisión pendiente.
++- Repositorio de guías, revisión `aa7a889`: `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md` (segunda parte, 2026-12-09); revisión `73a6603`: `Directory.Packages.props`.
++- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.10-Geometria-Tramo/` (`DependencyInjection.cs`, `Program.cs`), revisión `aa7a889`.
+ - Lab-Documentos (repositorio público), revisión `19fa5b9`: `Guides/Arquitectura/Organizacion-Estilo-Rest-API/80-Implementacion-en-NET/Pruebas-de-API.md` y, del laboratorio de la guía de arquitectura, `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/MyProject/src/Backend/MyProject.Infrastructure/DependencyInjection.cs`.
+ - Microsoft Learn, [*NuGet Package Dependency Resolution*](https://learn.microsoft.com/en-us/nuget/concepts/dependency-resolution), «Lowest applicable version», consultada el 2026-12-09.
+ 
+@@ -468,7 +468,7 @@
+ 
+ **Fuentes.**
+ - PostgreSQL, [*GRANT*](https://www.postgresql.org/docs/current/sql-grant.html), [*INSERT*](https://www.postgresql.org/docs/current/sql-insert.html) y [apéndice A, *PostgreSQL Error Codes*](https://www.postgresql.org/docs/current/errcodes-appendix.html), documentación de la versión 19, consultadas el 2026-12-09.
+-- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.10-Geometria-Tramo/` (`SALIDA.md`, paso 9; `tests/…Infrastructure.Tests/ConBase/GeometriaTests.cs`), revisión pendiente.
++- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.10-Geometria-Tramo/` (`SALIDA.md`, paso 9; `tests/…Infrastructure.Tests/ConBase/GeometriaTests.cs`), revisión `aa7a889`.
+ - `Caso-De-Estudio.md`, §6, la matriz nivel × operación.
+ 
+ <a id="t-n2-2-3"></a>
+@@ -735,4 +735,4 @@
+ - PostGIS, [*ST_Length*](https://postgis.net/docs/ST_Length.html), consultada el 2026-12-09.
+ - EPSG:5348, área de uso: [epsg.io](https://epsg.io/5348) y [spatialreference.org](https://spatialreference.org/ref/epsg/5348/), consultados el 2026-12-09.
+ - NuGet, [`NetTopologySuite` 2.6.0](https://www.nuget.org/packages/NetTopologySuite/2.6.0), consultada el 2026-12-09 (según `Directory.Packages.props`).
+-- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.10-Geometria-Tramo/` (`README.md`, `SALIDA.md`, pasos 1 a 10, 2026-12-09) y `Directory.Packages.props`, revisión pendiente.
++- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.10-Geometria-Tramo/` (`README.md`, `SALIDA.md`, pasos 1 a 10, 2026-12-09) y `Directory.Packages.props`; revisiones `aa7a889` y `73a6603`.
+--- a/U-N2.3.md
++++ b/U-N2.3.md
+@@ -93,7 +93,7 @@
+ - **Precondiciones.** El SDK de `global.json` (10.0.403) o la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`; los paquetes de `Directory.Packages.props` de la raíz (EF Core y `Relational` 10.0.12, `Npgsql.EntityFrameworkCore.PostgreSQL` 10.0.3; `Microsoft.EntityFrameworkCore.Design` 10.0.12 en la WebAPI); `dotnet-ef` 10.0.12 del manifiesto; una base `postgis/postgis:18-3.7` y su `psql`. Dos variables, nunca en el repositorio: `ConnectionStrings__Tramos` (la aplicación y `dotnet ef`) y `ConnectionStrings__TramosPruebas` (las pruebas de la categoría `Base`, que **borran y vuelven a crear** la base que nombra).
+ - **De dónde viene.** Es una copia de EJ-N2.7 completo que vuelve un paso atrás: su `Inicial` se generó sin la superficie, para que la superficie llegue como segunda migración. El modelo final y la instantánea son los de EJ-N2.7 (la instantánea es idéntica, comparada en la misma copia del repositorio); la tabla no del todo: aquí `Superficie` queda última y con `Default 0`.
+ - **Resultado esperado.** La compuerta en rojo (rc 1) y después en verde; la migración generada falla con 23514 y la base queda como estaba; corregida, los dos tramos quedan con superficie 1 y 2 y el historial con dos filas. Con base, 68 pruebas en verde (36 en Domain, 8 en Application, 22 en Infrastructure y 2 en WebAPI).
+-- **Dónde.** `Ejemplos/01-Clean/EJ-N2.8-Migracion-Aditiva/` del repositorio de guías (`README.md` y `SALIDA.md`); revisión pendiente: se fija con el commit que versione la carpeta. Corrida del 2026-12-09 con el SDK 10.0.403 y `postgis/postgis:18-3.7`, digest `sha256:d15ce495…3f21269` (PostgreSQL 18.7 con PostGIS 3.7).
++- **Dónde.** `Ejemplos/01-Clean/EJ-N2.8-Migracion-Aditiva/` del repositorio de guías (`README.md` y `SALIDA.md`); revisión `264647b`. Corrida del 2026-12-09 con el SDK 10.0.403 y `postgis/postgis:18-3.7`, digest `sha256:d15ce495…3f21269` (PostgreSQL 18.7 con PostGIS 3.7).
+ 
+ El cambio del modelo, escrito a mano. El catálogo, en Domain (`src/EJ-N2.8.Tramos.Domain/Superficie.cs`):
+ 
+@@ -225,7 +225,7 @@
+ - **Demuestra** la primera migración, `Inicial`, sobre una base que no existe: el SQL leído antes (paso 12: el historial, las tres tablas, la restricción de catálogo y los cuatro índices, dentro de `START TRANSACTION; … COMMIT;`), la migración pendiente (paso 13), `dotnet ef database update` que crea la base y la aplica (paso 14) y una segunda actualización que no aplica nada (paso 15). Sin migrar, el primer `INSERT` falla y la base responde **42P01**, `relation "Zonas" does not exist` (paso 17, falla provocada).
+ - **Precondiciones.** Las de EJ-N2.8, con la carpeta de EJ-N2.7.
+ - **Resultado esperado.** Con base, 67 pruebas en verde (36, 8, 21 y 2).
+-- **Dónde.** `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/` del repositorio de guías (`SALIDA.md`, «Segunda parte», pasos 8 a 19), revisión `883da15`; corrida del 2026-12-09 con el SDK 10.0.403 y `postgis/postgis:18-3.7`, el mismo digest.
++- **Dónde.** `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/` del repositorio de guías (`SALIDA.md`, «Segunda parte», pasos 8 a 19), revisión `aa7a889`; corrida del 2026-12-09 con el SDK 10.0.403 y `postgis/postgis:18-3.7`, el mismo digest.
+ 
+ **EJ-N2.5 (E, texto).** La guía de patrones de código de Lab-Documentos (repositorio público) dice lo mismo que EJ-N2.8 muestra: «Que la herramienta las genere no significa que no haya que leerlas: una migración puede proponer eliminar y recrear una columna donde bastaba renombrarla, con pérdida de datos que solo se ve leyendo el archivo. Las migraciones se revisan en el *pull request* como cualquier otro código.» Dónde: `Guides/Arquitectura/Organizacion-Estilo-Patrones-Codigo/60-Patrones-de-Codigo/Patrones-de-Acceso-a-Datos.md:L162`, revisión `19fa5b9`. Sus párrafos sobre cuándo se aplican (L164 y L166) los usan [T-N2.3.2](#t-n2-3-2) y [T-N2.3.3](#t-n2-3-3).
+ 
+@@ -283,7 +283,7 @@
+ **Fuentes.**
+ - Microsoft Learn, [*Migrations Overview - EF Core*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/) y [*Applying Migrations - EF Core*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying) (las dos con `updated_at` 2026-08-11), consultadas el 2026-12-09.
+ - Lab-Documentos (repositorio público), revisión `19fa5b9`: `Guides/Arquitectura/Organizacion-Estilo-Patrones-Codigo/60-Patrones-de-Codigo/Patrones-de-Acceso-a-Datos.md`.
+-- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.8-Migracion-Aditiva/` (`SALIDA.md`, 2026-12-09; revisión pendiente) y `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/` (`SALIDA.md`, segunda parte; revisión `883da15`).
++- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.8-Migracion-Aditiva/` (`SALIDA.md`, 2026-12-09; revisión `264647b`) y `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/` (`SALIDA.md`, segunda parte; revisión `aa7a889`).
+ 
+ <a id="t-n2-3-2"></a>
+ ### T-N2.3.2 Historial, script idempotente y *bundle*
+@@ -413,7 +413,7 @@
+ **Fuentes.**
+ - Microsoft Learn, [*Applying Migrations - EF Core*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying) y [*Migrations Overview - EF Core*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/), consultadas el 2026-12-09.
+ - Lab-Documentos (repositorio público), revisión `19fa5b9`: `…/60-Patrones-de-Codigo/Patrones-de-Acceso-a-Datos.md` y `Guides/Documentacion-Tecnica/Creacion-Guias-Tecnicas/50-Operativa/Deployment-Guide.md`.
+-- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.8-Migracion-Aditiva/SALIDA.md`, pasos 16 a 19 (2026-12-09; revisión pendiente).
++- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.8-Migracion-Aditiva/SALIDA.md`, pasos 16 a 19 (2026-12-09; revisión `264647b`).
+ 
+ <a id="t-n2-3-3"></a>
+ ### T-N2.3.3 Lo que no se hace
+@@ -466,7 +466,7 @@
+ - **Precondiciones.** Las de EJ-N2.7, segunda parte ([T-N2.3.1](#t-n2-3-1)); la variable `ConnectionStrings__TramosPruebas`, porque las dos pruebas son de la categoría `Base` y **borran la base que nombra**.
+ - **De dónde viene.** Es una copia de EJ-N2.7 completo, con la misma migración `Inicial`, más una clase de pruebas: `tests/EJ-N2.13.Tramos.Infrastructure.Tests/ConBase/EnsureCreatedYMigrarTests.cs`.
+ - **Resultado esperado.** Las dos pruebas en verde (la falla es lo que comprueban); `dotnet ef database update` sobre la base que deja la primera sale con 1; con base, 69 pruebas en verde (36, 8, 23 y 2).
+-- **Dónde.** `Ejemplos/01-Clean/EJ-N2.13-EnsureCreated-Y-Migrar/` del repositorio de guías (`README.md` y `SALIDA.md`); revisión pendiente: se fija con el commit que versione la carpeta. Corrida del 2026-12-09 con el SDK 10.0.403 y `postgis/postgis:18-3.7`, el mismo digest.
++- **Dónde.** `Ejemplos/01-Clean/EJ-N2.13-EnsureCreated-Y-Migrar/` del repositorio de guías (`README.md` y `SALIDA.md`); revisión `264647b`. Corrida del 2026-12-09 con el SDK 10.0.403 y `postgis/postgis:18-3.7`, el mismo digest.
+ 
+ El error, en las dos líneas que lo producen (de la prueba; cada `db` es un contexto nuevo):
+ 
+@@ -545,7 +545,7 @@
+ - Spring Boot 4.2.0, [*Database Initialization*](https://docs.spring.io/spring-boot/how-to/data-initialization.html), consultada el 2026-12-09.
+ - Lab-E2E.WebBlazor (repositorio público), revisión `59399ba`: `src/MovilidadUrbana.Web/Infrastructure/Persistence/DatabaseInitializer.cs`.
+ - Lab-Documentos (repositorio público), revisión `19fa5b9`: `…/60-Patrones-de-Codigo/Patrones-de-Acceso-a-Datos.md` y `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/MyProject/src/Backend/MyProject.Infrastructure/DependencyInjection.cs`.
+-- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.13-EnsureCreated-Y-Migrar/` y `Ejemplos/01-Clean/EJ-N2.8-Migracion-Aditiva/` (`SALIDA.md`, 2026-12-09; revisión pendiente).
++- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.13-EnsureCreated-Y-Migrar/` y `Ejemplos/01-Clean/EJ-N2.8-Migracion-Aditiva/` (`SALIDA.md`, 2026-12-09; revisión `264647b`).
+ 
+ <a id="t-n2-3-4"></a>
+ ### T-N2.3.4 La base que dice su versión
+@@ -666,4 +666,4 @@
+ 
+ **Fuentes.**
+ - Microsoft Learn, [*Applying Migrations - EF Core*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying), consultada el 2026-12-09.
+-- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.8-Migracion-Aditiva/SALIDA.md`, paso 7 (2026-12-09; revisión pendiente), y `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, paso 17 (revisión `883da15`).
++- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.8-Migracion-Aditiva/SALIDA.md`, paso 7 (2026-12-09; revisión `264647b`), y `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, paso 17 (revisión `aa7a889`).
+--- a/U-N2.4.md
++++ b/U-N2.4.md
+@@ -22,7 +22,7 @@
+ - **De dónde viene.** No es un paso de la cadena de código de la guía: es una copia de EJ-N2.7 completo (las dos partes) a la que se suman el bacheo de EJ-N2.14 (`Bacheo`, `EstadoDeBacheo`, `BacheoConfiguration`), las tablas del catálogo, la red de ejemplo y dos migraciones generadas sin editar, `Bacheos` y `CatalogoYSemilla`. La migración `Inicial` es la de EJ-N2.7. Es una rama lateral: su migración `Bacheos` (`20261209095205_Bacheos`) se generó aparte, y no es la de la cadena (EJ-N3.3 trae `20261209054648_Bacheos`). Por eso el ejemplo usa una base propia: una base migrada aquí no sirve para el paso siguiente de la cadena, que sigue creciendo sin el catálogo. Los demás ejemplos de la guía no llevan el catálogo.
+ - **Precondiciones.** El SDK de `global.json` (10.0.403) o la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`; los paquetes de `Directory.Packages.props` de la raíz (`Microsoft.EntityFrameworkCore` y `Microsoft.EntityFrameworkCore.Relational` 10.0.12, `Npgsql.EntityFrameworkCore.PostgreSQL` 10.0.3; `Microsoft.EntityFrameworkCore.Design` 10.0.12 en la WebAPI); `dotnet-ef` 10.0.12 del manifiesto `.config/dotnet-tools.json`; una base `postgis/postgis:18-3.7` y su `psql`. Dos variables de entorno, nunca en el repositorio: `ConnectionStrings__Tramos` (la aplicación y `dotnet ef`) y `ConnectionStrings__TramosPruebas` (las pruebas de la categoría `Base`, que **borran y vuelven a crear** la base que nombra).
+ - **Resultado esperado.** Sin base, 70 pruebas en verde (45 en Domain, 8 en Application, 15 en Infrastructure y 2 en WebAPI); con base, 81, porque se suman las 11 de la categoría `Base`. La segunda actualización responde «No migrations were applied. The database is already up to date.».
+-- **Dónde.** `Ejemplos/01-Clean/EJ-N2.9-Catalogo-Y-Semilla/` del repositorio de guías (`README.md` y `SALIDA.md`, pasos 1 a 15); revisión pendiente: se fija con el commit que versione la carpeta. Corrida del 2026-12-09 con el SDK 10.0.403 y `postgis/postgis:18-3.7` (PostgreSQL 18 con PostGIS 3.7), digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269` (`SALIDA.md`, «Qué se corrió»).
++- **Dónde.** `Ejemplos/01-Clean/EJ-N2.9-Catalogo-Y-Semilla/` del repositorio de guías (`README.md` y `SALIDA.md`, pasos 1 a 15); revisión `aa7a889`. Corrida del 2026-12-09 con el SDK 10.0.403 y `postgis/postgis:18-3.7` (PostgreSQL 18 con PostGIS 3.7), digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269` (`SALIDA.md`, «Qué se corrió»).
+ - **Cómo se abre.** Los contenedores de la base, del SDK y de `psql`, con sus órdenes completas, están al principio de `SALIDA.md` («Cómo se abren los contenedores»). La base corre sin puertos publicados y con los datos en memoria (`--tmpfs`): al pararla, se borra.
+ 
+ **Temas.** [T-N2.4.1 Semilla dentro de la migración](#t-n2-4-1) · [T-N2.4.2 Catálogo cerrado con código estable](#t-n2-4-2) · [T-N2.4.3 Datos iniciales de la red](#t-n2-4-3)
+@@ -242,7 +242,7 @@
+ 
+ **Fuentes.**
+ - Microsoft Learn, [*Data Seeding - EF Core*](https://learn.microsoft.com/en-us/ef/core/modeling/data-seeding) (`updated_at` 2026-08-11), consultada el 2026-12-09.
+-- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.9-Catalogo-Y-Semilla/` (`SALIDA.md`, 2026-12-09; revisión pendiente) y `01-Marco-De-Referencia/Caso-De-Estudio.md` (versión 0.2.0).
++- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.9-Catalogo-Y-Semilla/` (`SALIDA.md`, 2026-12-09; revisión `aa7a889`) y `01-Marco-De-Referencia/Caso-De-Estudio.md` (versión 0.2.0).
+ 
+ <a id="t-n2-4-2"></a>
+ ### T-N2.4.2 Catálogo cerrado con código estable
+@@ -633,7 +633,7 @@
+ **Fuentes.**
+ - Microsoft Learn, [*Data Seeding - EF Core*](https://learn.microsoft.com/en-us/ef/core/modeling/data-seeding) (`updated_at` 2026-08-11), «Limitations of model managed data», consultada el 2026-12-09.
+ - PostgreSQL 18, [*Constraints*](https://www.postgresql.org/docs/18/ddl-constraints.html) («Foreign Keys») y [*PostgreSQL Error Codes*](https://www.postgresql.org/docs/18/errcodes-appendix.html) (clase 23), consultadas el 2026-12-09.
+-- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.9-Catalogo-Y-Semilla/` (`SALIDA.md`, 2026-12-09; revisión pendiente); `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/` (revisión `8c59f17`); `01-Marco-De-Referencia/Caso-De-Estudio.md` (versión 0.2.0, §4.4, §5).
++- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.9-Catalogo-Y-Semilla/` (`SALIDA.md`, 2026-12-09; revisión `aa7a889`); `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/` (revisión `8c59f17`); `01-Marco-De-Referencia/Caso-De-Estudio.md` (versión 0.2.0, §4.4, §5).
+ 
+ <a id="t-n2-4-3"></a>
+ ### T-N2.4.3 Datos iniciales de la red
+@@ -821,4 +821,4 @@
+ 
+ **Fuentes.**
+ - Microsoft Learn, [*Data Seeding - EF Core*](https://learn.microsoft.com/en-us/ef/core/modeling/data-seeding) (`updated_at` 2026-08-11), consultada el 2026-12-09.
+-- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.9-Catalogo-Y-Semilla/` (`SALIDA.md`, 2026-12-09; revisión pendiente) y `01-Marco-De-Referencia/Caso-De-Estudio.md` (versión 0.2.0, §3.1, §8).
++- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.9-Catalogo-Y-Semilla/` (`SALIDA.md`, 2026-12-09; revisión `aa7a889`) y `01-Marco-De-Referencia/Caso-De-Estudio.md` (versión 0.2.0, §3.1, §8).
+--- a/U-N2.5.md
++++ b/U-N2.5.md
+@@ -23,7 +23,7 @@
+ - **Precondiciones:** las de EJ-N2.7: la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403` (el SDK de `global.json`), la herramienta local `dotnet-ef` 10.0.12 y una base `postgis/postgis:18-3.7` en un contenedor; dos variables de entorno, nunca en el repositorio: `ConnectionStrings__Tramos` (la aplicación y `dotnet ef`) y `ConnectionStrings__TramosPruebas` (las pruebas, con una cuenta que pueda crear bases y roles).
+ - **Resultado esperado:** sin base, 65 pruebas en verde (40 en Domain, 8 en Application, 15 en Infrastructure y 2 en WebAPI); con base, 85, porque se suman las 20 de la categoría `Base` (7 heredadas de EJ-N2.7 y 13 de la trazabilidad); sin la variable de las pruebas, esas 20 quedan ignoradas, no fallan.
+ - **Es una copia que crece:** la carpeta es la de EJ-N2.7 completo, el ejemplo base de [U-N2.1](#u-n2-1) (modelo, proveedor y migración `Inicial`), más la migración `Trazabilidad`. No trae la línea del tramo de EJ-N2.10.
+-- **Dónde:** `Ejemplos/01-Clean/EJ-N2.11-Fecha-Autor-Baja/` del repositorio de guías, con `README.md` y `SALIDA.md` (pasos 0 a 14), corrida del 2026-12-09 con el SDK 10.0.403 y `postgis/postgis:18-3.7` (PostgreSQL 18 con PostGIS 3.7; digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`, en `SALIDA.md`, «Qué se corrió»); revisión pendiente del commit que versione la carpeta. <!-- presidencia: revisión del commit de cierre de EJ-N2.11 -->
++- **Dónde:** `Ejemplos/01-Clean/EJ-N2.11-Fecha-Autor-Baja/` del repositorio de guías, con `README.md` y `SALIDA.md` (pasos 0 a 14), corrida del 2026-12-09 con el SDK 10.0.403 y `postgis/postgis:18-3.7` (PostgreSQL 18 con PostGIS 3.7; digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`, en `SALIDA.md`, «Qué se corrió»); revisión `aa7a889`.
+ 
+ ```mermaid
+ flowchart LR
+@@ -562,7 +562,7 @@
+ - [ ] El autor no se muestra sin sesión ni va en una capa publicada.
+ 
+ **Fuentes.**
+-- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.11-Fecha-Autor-Baja/` (`README.md` y `SALIDA.md`, 2026-12-09; revisión pendiente).
++- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.11-Fecha-Autor-Baja/` (`README.md` y `SALIDA.md`, 2026-12-09; revisión `aa7a889`).
+ - Documentación de PostgreSQL 19, [*Trigger Functions*](https://www.postgresql.org/docs/current/plpgsql-trigger.html), [*System Information Functions*](https://www.postgresql.org/docs/current/functions-info.html) y [*Date/Time Functions and Operators*](https://www.postgresql.org/docs/current/functions-datetime.html), consultadas el 2026-12-09.
+ - Microsoft Learn, [*Interceptors - EF Core*](https://learn.microsoft.com/en-us/ef/core/logging-events-diagnostics/interceptors) (`updated_at` 2026-10-16), [*ExecuteUpdate and ExecuteDelete - EF Core*](https://learn.microsoft.com/en-us/ef/core/saving/execute-insert-update-delete) (`updated_at` 2026-06-24) y [*Transactions - EF Core*](https://learn.microsoft.com/en-us/ef/core/saving/transactions) (`updated_at` 2026-08-31), consultadas el 2026-12-09.
+ - Plan de Trabajo de la PPS: §2.4, Anexo A.3, Anexo B («Definición de terminado», punto 5) y Anexo C («Trazabilidad» y «Qué puede hacer cada cuenta»).
+@@ -750,6 +750,6 @@
+ - [ ] La baja deja fecha y autor de la modificación ([T-N2.5.1](#t-n2-5-1)).
+ 
+ **Fuentes.**
+-- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.11-Fecha-Autor-Baja/` (`SALIDA.md`, pasos 7 y 8, 2026-12-09; revisión pendiente).
++- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.11-Fecha-Autor-Baja/` (`SALIDA.md`, pasos 7 y 8, 2026-12-09; revisión `aa7a889`).
+ - Microsoft Learn, [*Global Query Filters - EF Core*](https://learn.microsoft.com/en-us/ef/core/querying/filters) (`updated_at` 2026-06-24), consultada el 2026-12-09.
+ - Plan de Trabajo de la PPS: tarea 6 (porciones A y B), Anexo B (criterio de cierre de la etapa base), Anexo C («Qué puede hacer cada cuenta») y Anexo I (Glosario).
+--- a/U-N2.6.md
++++ b/U-N2.6.md
+@@ -21,7 +21,7 @@
+ - **Qué demuestra:** que el volcado trae tablas, datos, historial de migraciones, dueños y permisos, y no trae las cuentas; que sin las cuentas, y sin `ON_ERROR_STOP`, la restauración con `psql` termina con código 0 y deja la base sin un solo permiso (con `ON_ERROR_STOP` termina con 3); y que con las cuentas creadas antes los dueños y los permisos quedan iguales a los de la base de ayer, con los dos formatos.
+ - **Precondiciones:** las imágenes `mcr.microsoft.com/dotnet/sdk:10.0.403` (el SDK de `global.json`, con la herramienta local `dotnet-ef` 10.0.12) y `postgis/postgis:18-3.7`; la carpeta de EJ-N2.7, de la que sale el esquema sin copiarla. Las cuentas, sus claves y los datos son ILUSTRATIVOS.
+ - **Resultado esperado:** en el guion 2, 18 errores `role … does not exist` y código 0; en el guion 3, «dueños y permisos: iguales» dos veces, una con `psql` y otra con `pg_restore`.
+-- **Dónde:** `Ejemplos/01-Clean/EJ-N2.12-Volcado-Y-Restauracion/` del repositorio de guías, con `README.md` (las órdenes) y `SALIDA.md` (pasos 0 a 3.5), corrida del 2026-12-09 con PostgreSQL 18.7 (la versión sale de la cabecera del volcado), imagen `postgis/postgis:18-3.7` con digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269` (`SALIDA.md`, «Qué se corrió»); revisión pendiente del commit que versione la carpeta. <!-- presidencia: revisión del commit de cierre de EJ-N2.12 -->
++- **Dónde:** `Ejemplos/01-Clean/EJ-N2.12-Volcado-Y-Restauracion/` del repositorio de guías, con `README.md` (las órdenes) y `SALIDA.md` (pasos 0 a 3.5), corrida del 2026-12-09 con PostgreSQL 18.7 (la versión sale de la cabecera del volcado), imagen `postgis/postgis:18-3.7` con digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269` (`SALIDA.md`, «Qué se corrió»); revisión `aa7a889`.
+ 
+ ```mermaid
+ flowchart LR
+@@ -276,7 +276,7 @@
+ - PostgreSQL 18, *SQL Dump*: https://www.postgresql.org/docs/18/backup-dump.html, consultada el 2026-12-09 (documentación 18.7).
+ - PostgreSQL 18, *pg_dump*: https://www.postgresql.org/docs/18/app-pgdump.html, consultada el 2026-12-09.
+ - PostgreSQL 18, *pg_dumpall*: https://www.postgresql.org/docs/18/app-pg-dumpall.html, consultada el 2026-12-09 (documentación 18.7).
+-- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.12-Volcado-Y-Restauracion/` (`README.md`, `sql/`, `comun.sh`, `1-origen.sh`, `SALIDA.md`, pasos 0 a 1.9, 2026-12-09), revisión pendiente.
++- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.12-Volcado-Y-Restauracion/` (`README.md`, `sql/`, `comun.sh`, `1-origen.sh`, `SALIDA.md`, pasos 0 a 1.9, 2026-12-09), revisión `aa7a889`.
+ 
+ <a id="t-n2-6-2"></a>
+ ### T-N2.6.2 Restauración
+@@ -444,7 +444,7 @@
+   - el código: una copia de EJ-N3.16, el último paso de la cadena de código ([T-N3.1.5](#t-n3-1-5)<!-- etapa 6 -->), sin sus pruebas, más el catálogo y la semilla de EJ-N2.9 ([U-N2.4](#u-n2-4)) y la migración `CatalogoYSemilla`, generada con `dotnet ef` sin editarla;
+   - la cadena de conexión, en la variable `ConnectionStrings__Tramos`. Las claves y la cuenta `postgres` son ILUSTRATIVAS.
+ - **Resultado esperado:** en la computadora nueva, sin migrar, `/capas` da 200 y la consulta de tramos da 500, con `3D000: database "tramos" does not exist` en el registro. Después de `dotnet ef database update`, la ruta `RN9999` da los dos tramos de la semilla, y no `RN99990040`, cargado ayer. Sobre la base restaurada, da los tres, y `dotnet ef database update` responde «No migrations were applied».
+-- **Dónde:** `Ejemplos/01-Clean/EJ-N2.I-Migrar-Sembrar-Levantar/` del repositorio de guías: `README.md` (las órdenes), los guiones `1-la-de-ayer.sh`, `2-maquina-nueva.sh`, `3-datos-de-ayer.sh` y `comun.sh`, y `SALIDA.md` (pasos 1.1 a 3.2), corrida del 2026-12-09. <!-- presidencia: revisión del commit que versione la carpeta -->
++- **Dónde:** `Ejemplos/01-Clean/EJ-N2.I-Migrar-Sembrar-Levantar/` del repositorio de guías: `README.md` (las órdenes), los guiones `1-la-de-ayer.sh`, `2-maquina-nueva.sh`, `3-datos-de-ayer.sh` y `comun.sh`, y `SALIDA.md` (pasos 1.1 a 3.2), corrida del 2026-12-09; revisión `aa7a889`.
+ 
+ La «otra computadora» es otro contenedor con otro volumen, en el mismo equipo. Lo que tiene de nueva: la base vacía, ningún paquete ni herramienta descargados, y el repositorio sin `bin/` ni `obj/`, como llegaría con un clon. Los guiones corren dentro del contenedor del SDK, en la red del contenedor de su base, con el repositorio montado en sólo lectura. Las órdenes, desde la raíz del repositorio de guías:
+ 
+@@ -643,4 +643,4 @@
+ - PostgreSQL 18, *pg_dump*: https://www.postgresql.org/docs/18/app-pgdump.html, consultada el 2026-12-09.
+ - PostgreSQL 18, *pg_restore*: https://www.postgresql.org/docs/18/app-pgrestore.html, consultada el 2026-12-09.
+ - PostgreSQL 18, *Privileges* (tabla «ACL Privilege Abbreviations»): https://www.postgresql.org/docs/18/ddl-priv.html, consultada el 2026-12-09 (documentación 18.7).
+-- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.12-Volcado-Y-Restauracion/` (`README.md`, `2-restaurar-sin-cuentas.sh`, `3-restaurar-con-cuentas.sh`, `probar-permisos.sh`, `SALIDA.md`, pasos 2.1 a 3.5, 2026-12-09), revisión pendiente.
++- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.12-Volcado-Y-Restauracion/` (`README.md`, `2-restaurar-sin-cuentas.sh`, `3-restaurar-con-cuentas.sh`, `probar-permisos.sh`, `SALIDA.md`, pasos 2.1 a 3.5, 2026-12-09), revisión `aa7a889`.
+--- a/U-N2.7.md
++++ b/U-N2.7.md
+@@ -213,7 +213,7 @@
+ **Fuentes.**
+ - Microsoft Learn, [*Change Tracking - EF Core*](https://learn.microsoft.com/en-us/ef/core/change-tracking/), consultada el 2026-12-09.
+ - Lab-Documentos (repositorio público), revisión `19fa5b9`: `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/MyProject/src/Backend/MyProject.Infrastructure/DependencyInjection.cs`.
+-- Repositorio de guías, revisión `883da15`: `Ejemplos/01-Clean/EJ-N2.14-Seguimiento-Y-Relaciones/` (`SALIDA.md`, 2026-12-09) y `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/`.
++- Repositorio de guías, revisión `883da15`: `Ejemplos/01-Clean/EJ-N2.14-Seguimiento-Y-Relaciones/` (`SALIDA.md`, 2026-12-09); revisión `aa7a889`: `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/`.
+ 
+ <a id="t-n2-7-2"></a>
+ ### T-N2.7.2 Seguimiento de cambios
+--- a/U-N2.8.md
++++ b/U-N2.8.md
+@@ -73,7 +73,7 @@
+ 
+ #### 4. Ejemplos concretos
+ 
+-**EJ-N2.16 (AC).** Demuestra la herramienta local con su versión en el repositorio, dos fallas por nombrar mal el proyecto, una migración vacía generada y quitada, y la base creada con la CLI. Precondiciones: el SDK de `global.json` (10.0.403) o la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`; red para el primer restore; una base `postgis/postgis:18-3.7`; dos variables de entorno, nunca en el repositorio: `ConnectionStrings__Tramos` (la de la aplicación, de `dotnet ef` y del *scaffold*) y `ConnectionStrings__TramosPruebas` (la de las pruebas). Resultado esperado: `dotnet ef --version` da 10.0.12; sin base, 62 pruebas en verde (36 en Domain, 8 en Application, 16 en Infrastructure y 2 en WebAPI); con base, 72. **Es una copia que crece:** la carpeta es EJ-N2.7 en el paso de [U-N2.3](#u-n2-3) (zona, ruta y tramo, el proveedor de PostgreSQL y la migración `Inicial`) con el prefijo `EJ-N2.16.` en los proyectos; suma sólo las pruebas del registro de [T-N2.8.3](#t-n2-8-3). Dónde: `Ejemplos/01-Clean/EJ-N2.16-CLI-Scaffold-Y-Registro/` del repo de guías, revisión: se completa con el commit de la fase; la corrida, en su `SALIDA.md`, pasos 1 a 14, capturada el 2026-12-09 con el SDK 10.0.403, EF Core 10.0.12, Npgsql 10.0.3 y PostgreSQL 18.7 de la imagen `postgis/postgis:18-3.7` (su digest, en `SALIDA.md`, «Qué se corrió»).
++**EJ-N2.16 (AC).** Demuestra la herramienta local con su versión en el repositorio, dos fallas por nombrar mal el proyecto, una migración vacía generada y quitada, y la base creada con la CLI. Precondiciones: el SDK de `global.json` (10.0.403) o la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`; red para el primer restore; una base `postgis/postgis:18-3.7`; dos variables de entorno, nunca en el repositorio: `ConnectionStrings__Tramos` (la de la aplicación, de `dotnet ef` y del *scaffold*) y `ConnectionStrings__TramosPruebas` (la de las pruebas). Resultado esperado: `dotnet ef --version` da 10.0.12; sin base, 62 pruebas en verde (36 en Domain, 8 en Application, 16 en Infrastructure y 2 en WebAPI); con base, 72. **Es una copia que crece:** la carpeta es EJ-N2.7 en el paso de [U-N2.3](#u-n2-3) (zona, ruta y tramo, el proveedor de PostgreSQL y la migración `Inicial`) con el prefijo `EJ-N2.16.` en los proyectos; suma sólo las pruebas del registro de [T-N2.8.3](#t-n2-8-3). Dónde: `Ejemplos/01-Clean/EJ-N2.16-CLI-Scaffold-Y-Registro/` del repo de guías, revisión `aa7a889`; la corrida, en su `SALIDA.md`, pasos 1 a 14, capturada el 2026-12-09 con el SDK 10.0.403, EF Core 10.0.12, Npgsql 10.0.3 y PostgreSQL 18.7 de la imagen `postgis/postgis:18-3.7` (su digest, en `SALIDA.md`, «Qué se corrió»).
+ 
+ Los dos contenedores, desde la raíz del repo (la orden de la base deja los datos en memoria: se borran al pararla). El usuario y la clave son los del contenedor de prueba, ILUSTRATIVOS:
+ 
+@@ -271,7 +271,7 @@
+ - Microsoft Learn, [*EF Core tools reference (.NET CLI)*](https://learn.microsoft.com/en-us/ef/core/cli/dotnet), consultada el 2026-12-09.
+ - Microsoft Learn, [*Migrations Overview*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/), consultada el 2026-12-09.
+ - Microsoft Learn, [*NuGet PackageReference in project files*](https://learn.microsoft.com/en-us/nuget/consume-packages/package-references-in-project-files), «Controlling dependency assets» (`PrivateAssets`: «These assets will be consumed but won't flow to the parent project»), consultada el 2026-12-09.
+-- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.16-CLI-Scaffold-Y-Registro/` (`SALIDA.md`, 2026-12-09; revisión: se completa con el commit de la fase) y `.config/dotnet-tools.json` de la raíz.
++- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.16-CLI-Scaffold-Y-Registro/` (`SALIDA.md`, 2026-12-09; revisión `aa7a889`) y `.config/dotnet-tools.json` de la raíz.
+ 
+ <a id="t-n2-8-2"></a>
+ ### T-N2.8.2 El *scaffold*
+@@ -318,7 +318,7 @@
+ 
+ #### 4. Ejemplos concretos
+ 
+-**EJ-N2.16 (ver [T-N2.8.1](#t-n2-8-1)), pasos 8 a 10.** Lo que usa este tema: la base `tramos` del paso 7, leída con el *scaffold* en `/tmp/leida`, fuera del repositorio. Dónde: `Ejemplos/01-Clean/EJ-N2.16-CLI-Scaffold-Y-Registro/SALIDA.md`, pasos 8, 9 y 10 (2026-12-09, EF Core 10.0.12, Npgsql 10.0.3; revisión: se completa con el commit de la fase).
++**EJ-N2.16 (ver [T-N2.8.1](#t-n2-8-1)), pasos 8 a 10.** Lo que usa este tema: la base `tramos` del paso 7, leída con el *scaffold* en `/tmp/leida`, fuera del repositorio. Dónde: `Ejemplos/01-Clean/EJ-N2.16-CLI-Scaffold-Y-Registro/SALIDA.md`, pasos 8, 9 y 10 (2026-12-09, EF Core 10.0.12, Npgsql 10.0.3; revisión `aa7a889`).
+ 
+ La orden. La cadena no se escribe: `Name=ConnectionStrings:Tramos` le pide a la herramienta que la lea de la configuración del proyecto de inicio, que la toma de la variable `ConnectionStrings__Tramos`. Sin esa forma, el *scaffold* copia la cadena (con la clave) en el código generado, con un aviso (*Reverse Engineering*, «Connection strings in the scaffolded code»); `--no-onconfiguring` además evita generar el método que la contendría:
+ 
+@@ -452,7 +452,7 @@
+ **Fuentes.**
+ - Microsoft Learn, [*Reverse Engineering - EF Core*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/scaffolding/), consultada el 2026-12-09.
+ - Microsoft Learn, [*EF Core tools reference (.NET CLI)*](https://learn.microsoft.com/en-us/ef/core/cli/dotnet), sección `dotnet ef dbcontext scaffold`, consultada el 2026-12-09.
+-- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.16-CLI-Scaffold-Y-Registro/` (`SALIDA.md`, pasos 8 a 10, 2026-12-09; revisión: se completa con el commit de la fase).
++- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.16-CLI-Scaffold-Y-Registro/` (`SALIDA.md`, pasos 8 a 10, 2026-12-09; revisión `aa7a889`).
+ 
+ <a id="t-n2-8-3"></a>
+ ### T-N2.8.3 El registro del SQL
+@@ -500,7 +500,7 @@
+ 
+ #### 4. Ejemplos concretos
+ 
+-**EJ-N2.16 (ver [T-N2.8.1](#t-n2-8-1)), paso 12.** Lo que usa este tema: la misma alta, `RN99990030`, no pavimentada, de 12,5 a 20 km sobre la ruta `RN9999` (ILUSTRATIVO, del conjunto de ejemplo del caso), registrada de tres maneras, y un error de EF Core sin y con datos sensibles. Precondiciones: las de [T-N2.8.1](#t-n2-8-1), con la variable `ConnectionStrings__TramosPruebas`; sin ella, las tres pruebas con base quedan ignoradas, no fallan. Dónde: `Ejemplos/01-Clean/EJ-N2.16-CLI-Scaffold-Y-Registro/SALIDA.md`, paso 12 (2026-12-09; revisión: se completa con el commit de la fase); las pruebas, en `tests/EJ-N2.16.Tramos.Infrastructure.Tests/Registro/`.
++**EJ-N2.16 (ver [T-N2.8.1](#t-n2-8-1)), paso 12.** Lo que usa este tema: la misma alta, `RN99990030`, no pavimentada, de 12,5 a 20 km sobre la ruta `RN9999` (ILUSTRATIVO, del conjunto de ejemplo del caso), registrada de tres maneras, y un error de EF Core sin y con datos sensibles. Precondiciones: las de [T-N2.8.1](#t-n2-8-1), con la variable `ConnectionStrings__TramosPruebas`; sin ella, las tres pruebas con base quedan ignoradas, no fallan. Dónde: `Ejemplos/01-Clean/EJ-N2.16-CLI-Scaffold-Y-Registro/SALIDA.md`, paso 12 (2026-12-09; revisión `aa7a889`); las pruebas, en `tests/EJ-N2.16.Tramos.Infrastructure.Tests/Registro/`.
+ 
+ La orden que muestra la salida de cada prueba (las cinco de `Registro/` aparecen al final):
+ 
+@@ -689,4 +689,4 @@
+ **Fuentes.**
+ - Microsoft Learn, [*Simple logging - EF Core*](https://learn.microsoft.com/en-us/ef/core/logging-events-diagnostics/simple-logging), consultada el 2026-12-09.
+ - Microsoft Learn, [*Collection expressions*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/collection-expressions), consultada el 2026-12-09.
+-- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.16-CLI-Scaffold-Y-Registro/` (`SALIDA.md`, paso 12, 2026-12-09; revisión: se completa con el commit de la fase); `Ejemplos/01-Clean/EJ-N2.14-Seguimiento-Y-Relaciones/SALIDA.md`, paso 4, revisión `883da15`.
++- Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.16-CLI-Scaffold-Y-Registro/` (`SALIDA.md`, paso 12, 2026-12-09; revisión `aa7a889`); `Ejemplos/01-Clean/EJ-N2.14-Seguimiento-Y-Relaciones/SALIDA.md`, paso 4, revisión `883da15`.
+--- a/U-N3.1.md
++++ b/U-N3.1.md
+@@ -96,7 +96,7 @@
+ < Location: http://localhost/api/tramos/339a4822-24d6-4f86-b615-bbc4c239e758
+ ```
+ 
+-Cómo se lee: `POST` es el verbo; `/api/tramos`, el recurso (la colección); la segunda línea, el cuerpo en JSON; `201 Created`, el código; `Location`, un encabezado de la respuesta con la dirección del tramo nuevo, como pide la norma: «The primary resource created by the request is identified by either a Location header field in the response or, if no Location header field is received, by the target URI» ([RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.2), §15.3.2). El identificador cambia en cada corrida. Dónde: `Ejemplos/01-Clean/EJ-N3.3-Endpoints-Tramo/SALIDA.md`, paso 6 (revisión `883da15`).
++Cómo se lee: `POST` es el verbo; `/api/tramos`, el recurso (la colección); la segunda línea, el cuerpo en JSON; `201 Created`, el código; `Location`, un encabezado de la respuesta con la dirección del tramo nuevo, como pide la norma: «The primary resource created by the request is identified by either a Location header field in the response or, if no Location header field is received, by the target URI» ([RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.2), §15.3.2). El identificador cambia en cada corrida. Dónde: `Ejemplos/01-Clean/EJ-N3.3-Endpoints-Tramo/SALIDA.md`, paso 6 (revisión pendiente).
+ 
+ Ejercicio, sin código: en la misma salida, el `DELETE /api/tramos/{id}` responde `405 Method Not Allowed` con el encabezado `Allow: GET`. Buscá en [T-N3.1.3](#t-n3-1-3) por qué la norma obliga a mandar ese encabezado.
+ 
+@@ -142,7 +142,7 @@
+ - [ ] Cada operación tiene al menos una respuesta de éxito y una de falla, con su código.
+ - [ ] Cada fila nombra la historia que la pide.
+ 
+-**Fuentes.** IETF, *RFC 9110, HTTP Semantics* (2022), §3.1, §9.2.1, §9.2.2, §9.3.1, §9.3.3 y §15.3.2, https://www.rfc-editor.org/rfc/rfc9110.html, consultada el 2026-12-09. Fielding, R. T. (2000), *Architectural Styles and the Design of Network-based Software Architectures*, cap. 5, https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm, consultada el 2026-12-09. EJ-N3.3, `Ejemplos/01-Clean/EJ-N3.3-Endpoints-Tramo/SALIDA.md`, revisión `883da15`.
++**Fuentes.** IETF, *RFC 9110, HTTP Semantics* (2022), §3.1, §9.2.1, §9.2.2, §9.3.1, §9.3.3 y §15.3.2, https://www.rfc-editor.org/rfc/rfc9110.html, consultada el 2026-12-09. Fielding, R. T. (2000), *Architectural Styles and the Design of Network-based Software Architectures*, cap. 5, https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm, consultada el 2026-12-09. EJ-N3.3, `Ejemplos/01-Clean/EJ-N3.3-Endpoints-Tramo/SALIDA.md`, revisión pendiente.
+ 
+ <a id="t-n3-1-2"></a>
+ ### T-N3.1.2 Endpoint con controladores
+@@ -215,7 +215,7 @@
+   --startup-project src/EJ-N3.3.Tramos.WebAPI --output-dir Persistence/Migrations
+ ```
+ 
+-Los datos (zonas 1 y 2, rutas `RN9999`, `RN9998` y `RH0001`, el tramo `RN99990040`) son los del conjunto de ejemplo del caso: ILUSTRATIVO. Resultado esperado: compila con 0 avisos y 0 errores; las 15 pruebas de la API, en verde, con 201, 200, 400, 404, 405 y 422 según el pedido. Dónde: `Ejemplos/01-Clean/EJ-N3.3-Endpoints-Tramo/` y su `SALIDA.md` (revisión `883da15`; SDK 10.0.403, 2026-12-09).
++Los datos (zonas 1 y 2, rutas `RN9999`, `RN9998` y `RH0001`, el tramo `RN99990040`) son los del conjunto de ejemplo del caso: ILUSTRATIVO. Resultado esperado: compila con 0 avisos y 0 errores; las 15 pruebas de la API, en verde, con 201, 200, 400, 404, 405 y 422 según el pedido. Dónde: `Ejemplos/01-Clean/EJ-N3.3-Endpoints-Tramo/` y su `SALIDA.md` (revisión pendiente; SDK 10.0.403, 2026-12-09).
+ 
+ Los tres archivos que se escriben a mano en este paso. El contrato de entrada, en el proyecto `Contracts` (lo que decide cada atributo se explica en [T-N3.1.3](#t-n3-1-3)):
+ 
+@@ -684,7 +684,7 @@
+ - [ ] El alta responde 201 con `Location`, y una prueba lo afirma.
+ - [ ] Hay una prueba por código de respuesta, con el pedido y la respuesta impresos.
+ 
+-**Fuentes.** Microsoft Learn, *Create web APIs with ASP.NET Core* (ASP.NET Core 10.0, actualizada el 2026-12-02), https://learn.microsoft.com/en-us/aspnet/core/web-api/?view=aspnetcore-10.0, consultada el 2026-12-09. Spring, *Annotated Controllers*, Spring Framework 7.1.0, https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller.html, consultada el 2026-12-09. `TMIN`, *Minimal APIs y controllers*, Lab-Documentos (público), revisión `19fa5b9`, L38-L40, https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Arquitectura/Organizacion-Estilo-Rest-API/80-Implementacion-en-NET/Minimal-APIs-y-Controllers.md, consultada el 2026-12-09. Lab-E2E.WebBlazor (público), revisión `1f02f40`, `src/MovilidadUrbana.ApiWeb/`, https://github.com/hdcm-dev/Lab-E2E.WebBlazor/tree/1f02f40/src/MovilidadUrbana.ApiWeb, consultada el 2026-12-09. Microsoft Learn, *Dependency injection into controllers in ASP.NET Core* (ASP.NET Core 10.0, actualizada el 2026-12-02), «Controllers as services», https://learn.microsoft.com/en-us/aspnet/core/mvc/controllers/dependency-injection?view=aspnetcore-10.0, consultada el 2026-12-09. Microsoft Learn, *Routing in ASP.NET Core* (ASP.NET Core 10.0, actualizada el 2026-12-03), https://learn.microsoft.com/en-us/aspnet/core/fundamentals/routing?view=aspnetcore-10.0, consultada el 2026-12-09. EJ-N3.3, `Ejemplos/01-Clean/EJ-N3.3-Endpoints-Tramo/`, revisión `883da15`; EJ-N3.2, `Ejemplos/01-Clean/EJ-N3.2-Localidades-Sin-Identidad/SALIDA.md`, revisión `264647b`; EJ-N1.20, `Ejemplos/01-Clean/EJ-N1.20-Program-Comentado/SALIDA.md`.
++**Fuentes.** Microsoft Learn, *Create web APIs with ASP.NET Core* (ASP.NET Core 10.0, actualizada el 2026-12-02), https://learn.microsoft.com/en-us/aspnet/core/web-api/?view=aspnetcore-10.0, consultada el 2026-12-09. Spring, *Annotated Controllers*, Spring Framework 7.1.0, https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller.html, consultada el 2026-12-09. `TMIN`, *Minimal APIs y controllers*, Lab-Documentos (público), revisión `19fa5b9`, L38-L40, https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Arquitectura/Organizacion-Estilo-Rest-API/80-Implementacion-en-NET/Minimal-APIs-y-Controllers.md, consultada el 2026-12-09. Lab-E2E.WebBlazor (público), revisión `1f02f40`, `src/MovilidadUrbana.ApiWeb/`, https://github.com/hdcm-dev/Lab-E2E.WebBlazor/tree/1f02f40/src/MovilidadUrbana.ApiWeb, consultada el 2026-12-09. Microsoft Learn, *Dependency injection into controllers in ASP.NET Core* (ASP.NET Core 10.0, actualizada el 2026-12-02), «Controllers as services», https://learn.microsoft.com/en-us/aspnet/core/mvc/controllers/dependency-injection?view=aspnetcore-10.0, consultada el 2026-12-09. Microsoft Learn, *Routing in ASP.NET Core* (ASP.NET Core 10.0, actualizada el 2026-12-03), https://learn.microsoft.com/en-us/aspnet/core/fundamentals/routing?view=aspnetcore-10.0, consultada el 2026-12-09. EJ-N3.3, `Ejemplos/01-Clean/EJ-N3.3-Endpoints-Tramo/`, revisión pendiente; EJ-N3.2, `Ejemplos/01-Clean/EJ-N3.2-Localidades-Sin-Identidad/SALIDA.md`, revisión `264647b`; EJ-N1.20, `Ejemplos/01-Clean/EJ-N1.20-Program-Comentado/SALIDA.md`.
+ 
+ <a id="t-n3-1-3"></a>
+ ### T-N3.1.3 Validación, códigos y ProblemDetails
+@@ -872,7 +872,7 @@
+ - [ ] En `Production`, el 500 no muestra datos internos.
+ - [ ] Hay una prueba por fila, que imprime el pedido y la respuesta.
+ 
+-**Fuentes.** IETF, *RFC 9457, Problem Details for HTTP APIs* (2023), https://www.rfc-editor.org/rfc/rfc9457.html, consultada el 2026-12-09. IETF, *RFC 9110* (2022), §15.5.1, §15.5.5, §15.5.6, §15.5.21 y §15.6.1, https://www.rfc-editor.org/rfc/rfc9110.html, consultada el 2026-12-09. Microsoft Learn, *Handle errors in ASP.NET Core APIs* (ASP.NET Core 10.0, actualizada el 2026-12-03), https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling-api?view=aspnetcore-10.0, consultada el 2026-12-09. Microsoft Learn, *Create web APIs with ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/web-api/?view=aspnetcore-10.0, consultada el 2026-12-09. `ARQ`, *Guía de arquitectura .NET*, Lab-Documentos (público), revisión `19fa5b9`, §7.2 d (L2165-L2176), https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md, consultada el 2026-12-09. EJ-N3.3, `SALIDA.md`, pasos 6 y 8, revisión `883da15`; EJ-N3.2, `SALIDA.md`, pasos 5 a 7.
++**Fuentes.** IETF, *RFC 9457, Problem Details for HTTP APIs* (2023), https://www.rfc-editor.org/rfc/rfc9457.html, consultada el 2026-12-09. IETF, *RFC 9110* (2022), §15.5.1, §15.5.5, §15.5.6, §15.5.21 y §15.6.1, https://www.rfc-editor.org/rfc/rfc9110.html, consultada el 2026-12-09. Microsoft Learn, *Handle errors in ASP.NET Core APIs* (ASP.NET Core 10.0, actualizada el 2026-12-03), https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling-api?view=aspnetcore-10.0, consultada el 2026-12-09. Microsoft Learn, *Create web APIs with ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/web-api/?view=aspnetcore-10.0, consultada el 2026-12-09. `ARQ`, *Guía de arquitectura .NET*, Lab-Documentos (público), revisión `19fa5b9`, §7.2 d (L2165-L2176), https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md, consultada el 2026-12-09. EJ-N3.3, `SALIDA.md`, pasos 6 y 8, revisión pendiente; EJ-N3.2, `SALIDA.md`, pasos 5 a 7.
+ 
+ <a id="t-n3-1-4"></a>
+ ### T-N3.1.4 Minimal APIs: lo que Microsoft recomienda para proyectos nuevos
+@@ -931,7 +931,7 @@
+ });
+ ```
+ 
+-`MapGet` dice el verbo y la dirección; la función dice qué devolver, y ASP.NET Core la convierte en JSON con 200. No hay clase ni atributos. Resultado medido: la prueba `Capas_responde_las_cuatro_capas_que_alcanza_la_WebAPI` pide `/capas` y espera `Domain`, `Application`, `Infrastructure` y `Contracts`; está en verde en el paso 3 de `SALIDA.md` (2 de 2 pruebas de la WebAPI sin base). Dónde: `Ejemplos/01-Clean/EJ-N3.3-Endpoints-Tramo/src/EJ-N3.3.Tramos.WebAPI/Program.cs` y `tests/EJ-N3.3.Tramos.WebAPI.Tests/SuperficieTests.cs` (revisión `883da15`).
++`MapGet` dice el verbo y la dirección; la función dice qué devolver, y ASP.NET Core la convierte en JSON con 200. No hay clase ni atributos. Resultado medido: la prueba `Capas_responde_las_cuatro_capas_que_alcanza_la_WebAPI` pide `/capas` y espera `Domain`, `Application`, `Infrastructure` y `Contracts`; está en verde en el paso 3 de `SALIDA.md` (2 de 2 pruebas de la WebAPI sin base). Dónde: `Ejemplos/01-Clean/EJ-N3.3-Endpoints-Tramo/src/EJ-N3.3.Tramos.WebAPI/Program.cs` y `tests/EJ-N3.3.Tramos.WebAPI.Tests/SuperficieTests.cs` (revisión pendiente).
+ 
+ Para ver el mismo alta en las dos formas, con los tres desenlaces (creado, inválido y conflicto), leé `TMIN`, «El mismo endpoint en los dos modelos» (`TMIN:L216-L276`): es un ejemplo sintético, del dominio de reserva de salas, que no se corrió en esta guía.
+ 
+@@ -976,7 +976,7 @@
+ - [ ] La forma elegida es la misma en todos los endpoints del negocio.
+ - [ ] Ningún endpoint, en ninguna de las dos formas, tiene una regla del negocio.
+ 
+-**Fuentes.** Microsoft Learn, *APIs overview* (ASP.NET Core 10.0, actualizada el 2026-12-03), https://learn.microsoft.com/en-us/aspnet/core/fundamentals/apis?view=aspnetcore-10.0, consultada el 2026-12-09. `TMIN`, *Minimal APIs y controllers*, Lab-Documentos (público), revisión `19fa5b9`, L38-L40 y L216-L276, https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Arquitectura/Organizacion-Estilo-Rest-API/80-Implementacion-en-NET/Minimal-APIs-y-Controllers.md, consultada el 2026-12-09. EJ-N3.3, `Program.cs` y `SALIDA.md`, paso 3, revisión `883da15`.
++**Fuentes.** Microsoft Learn, *APIs overview* (ASP.NET Core 10.0, actualizada el 2026-12-03), https://learn.microsoft.com/en-us/aspnet/core/fundamentals/apis?view=aspnetcore-10.0, consultada el 2026-12-09. `TMIN`, *Minimal APIs y controllers*, Lab-Documentos (público), revisión `19fa5b9`, L38-L40 y L216-L276, https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Arquitectura/Organizacion-Estilo-Rest-API/80-Implementacion-en-NET/Minimal-APIs-y-Controllers.md, consultada el 2026-12-09. EJ-N3.3, `Program.cs` y `SALIDA.md`, paso 3, revisión pendiente.
+ 
+ <a id="t-n3-1-5"></a>
+ ### T-N3.1.5 DTO y su mapeo
+@@ -1046,7 +1046,7 @@
+ 
+ #### 4. Ejemplos concretos
+ 
+-**EJ-N3.16 (AC, construido).** Demuestra que la API publica un contrato propio y no la entidad: entra un `AltaDeTramoRequest`, sale un `TramoResponse`, y en el medio nadie de afuera ve `Tramo`; con las dos formas recomendadas de mapear (a mano y proyectando) y una prueba que es la compuerta del contrato. Precondiciones: las de EJ-N3.3 ([T-N3.1.2](#t-n3-1-2)); es su continuación, una copia que suma el contrato de salida. Datos: los del conjunto de ejemplo del caso, ILUSTRATIVO. Resultado esperado: la compuerta en verde con el contrato; en rojo con el modelo de lectura sin traducir, con la entidad, y con un campo nuevo en la entidad; en verde otra vez cuando vuelve el contrato. Dónde: `Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/` y su `SALIDA.md` (revisión `883da15`; SDK 10.0.403, 2026-12-09).
++**EJ-N3.16 (AC, construido).** Demuestra que la API publica un contrato propio y no la entidad: entra un `AltaDeTramoRequest`, sale un `TramoResponse`, y en el medio nadie de afuera ve `Tramo`; con las dos formas recomendadas de mapear (a mano y proyectando) y una prueba que es la compuerta del contrato. Precondiciones: las de EJ-N3.3 ([T-N3.1.2](#t-n3-1-2)); es su continuación, una copia que suma el contrato de salida. Datos: los del conjunto de ejemplo del caso, ILUSTRATIVO. Resultado esperado: la compuerta en verde con el contrato; en rojo con el modelo de lectura sin traducir, con la entidad, y con un campo nuevo en la entidad; en verde otra vez cuando vuelve el contrato. Dónde: `Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/` y su `SALIDA.md` (revisión pendiente; SDK 10.0.403, 2026-12-09).
+ 
+ Los archivos que se escriben a mano en este paso. El contrato de salida:
+ 
+@@ -1395,4 +1395,4 @@
+ - [ ] El mapeo no tiene ningún `if` del negocio.
+ - [ ] La prueba del contrato compara nombre y tipo, y se pone en rojo con un campo nuevo en la entidad.
+ 
+-**Fuentes.** `ARQ`, *Guía de arquitectura .NET*, Lab-Documentos (público), revisión `19fa5b9`, L1036, L1155, L2157, L2163 y §7.2 d (L2165-L2176), https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md, consultada el 2026-12-09. `SER`, *Serialización y modelos*, Lab-Documentos (público), revisión `19fa5b9`, L113 y L194-L202, https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Arquitectura/Organizacion-Estilo-Rest-API/80-Implementacion-en-NET/Serializacion-y-Modelos.md, consultada el 2026-12-09. EJ-N3.16, `Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/` y su `SALIDA.md`, pasos 4 a 11, revisión `883da15`. `Caso-De-Estudio.md`, §3.2 (HC-3) y §4.3, en `01-Marco-De-Referencia/`.
++**Fuentes.** `ARQ`, *Guía de arquitectura .NET*, Lab-Documentos (público), revisión `19fa5b9`, L1036, L1155, L2157, L2163 y §7.2 d (L2165-L2176), https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md, consultada el 2026-12-09. `SER`, *Serialización y modelos*, Lab-Documentos (público), revisión `19fa5b9`, L113 y L194-L202, https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Arquitectura/Organizacion-Estilo-Rest-API/80-Implementacion-en-NET/Serializacion-y-Modelos.md, consultada el 2026-12-09. EJ-N3.16, `Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/` y su `SALIDA.md`, pasos 4 a 11, revisión pendiente. `Caso-De-Estudio.md`, §3.2 (HC-3) y §4.3, en `01-Marco-De-Referencia/`.
+--- a/U-N4.10.md
++++ b/U-N4.10.md
+@@ -18,7 +18,7 @@
+ - **Qué demuestra.** Un proyecto TypeScript (`mapa-tramo/`) que emite dos archivos, el mapa con Leaflet adentro (`dist/mapa.js`) y la capa de interop (`dist/main.js`); una biblioteca Razor (`Tramos.Mapa`) que los construye en su `dotnet build`, los sirve en `_content/Tramos.Mapa/` y los usa desde el componente `MapaTramo`; un panel mínimo con la página `/mapa`; y los instrumentos que ubican una falla: una batería sin navegador, un anfitrión HTML sin .NET y pruebas .NET que despachan la llamada que hizo `main.js`. Con cuatro fallas provocadas, F1 a F4, cada una con su salida.
+ - **Precondiciones.** Node.js 22 (la versión la pide `package.json`) y el SDK 10.0.403, con el `global.json` y el `Directory.Packages.props` de la raíz del repositorio de guías; o Docker con dos imágenes, `node:22-alpine` fijada por digest y `mcr.microsoft.com/dotnet/sdk:10.0.403`, porque ninguna trae las dos herramientas juntas. Red para `npm ci` y el restore de NuGet. Ni base ni API: el ejemplo no consulta datos.
+ - **Resultado esperado.** El de la corrida del 2026-12-09: el bundle construido y comprobado; la batería, 7 de 7; el anfitrión HTML servido; sin Node, el build se corta con un mensaje que dice qué falta; el build desde limpio registra el bundle como estático en la primera pasada; las pruebas .NET, 6 de 6; la página `/mapa` prerenderizada con 200; y las fallas F1 a F4 con su salida. **Prerenderizar** es la primera pasada de la página: el servidor la arma como HTML y la manda antes de que exista ninguna conexión con el navegador, así que en esa pasada no hay JavaScript ([T-N4.1.1](#t-n4-1-1)).
+-- **Dónde.** `Ejemplos/01-Clean/EJ-N4.21-Costura-Mapa/` del repositorio de guías, con `README.md` y `SALIDA.md`; la revisión es la del commit que versione la carpeta, todavía pendiente.
++- **Dónde.** `Ejemplos/01-Clean/EJ-N4.21-Costura-Mapa/` del repositorio de guías, con `README.md` y `SALIDA.md`; revisión `aa7a889`.
+ - **Datos.** El tramo `RN99990040` es el de la historia HC-2 de [`Caso-De-Estudio.md`](../../01-Marco-De-Referencia/Caso-De-Estudio.md); su id y sus tres puntos son ILUSTRATIVOS: el caso no da geometría en esta versión (la geometría es del Bloque 1, I6).
+ - **Lo que no se corrió.** El comando único con Node y el SDK en la misma máquina, y las fallas provocadas en un navegador: SIN VERIFICAR (`SALIDA.md` §10). El clic en un navegador sí corrió (Leaflet dibujando las líneas, el acuse llegando por el circuito a la página; §11). El **circuito** es la conexión que queda abierta entre el navegador y el servidor en el modo Interactive Server: por ella viajan el clic hacia el C# y el cambio de vuelta a la página. La sostiene **SignalR**, la biblioteca de ASP.NET Core para conexiones abiertas en las dos direcciones ([T-N4.1.1](#t-n4-1-1)).
+ 
+--- a/U-N4.1.md
++++ b/U-N4.1.md
+@@ -117,7 +117,7 @@
+ - **Qué demuestra.** Una página con ruta, `/tramos`, cuyo C# corre en el servidor: muestra tres tramos y los cambia con dos botones, sin recargar. La página declara `@rendermode InteractiveServer`; la de inicio, `/`, no lo declara y se pinta una sola vez.
+ - **Precondiciones.** Docker y la imagen del SDK 10.0.403; red sólo para el restore de NuGet. Sin base ni API.
+ - **Resultado esperado.** `dotnet build` con 0 avisos y 0 errores; 4 pruebas en verde; `/tramos` con HTTP 200, los tres tramos ya pintados y **una** marca `<!--Blazor:{"type":"server"…`; `/` sin marcas.
+-- **Dónde.** `Ejemplos/01-Clean/EJ-N4.1-Pagina-Interactive-Server/` del repositorio de guías, con `README.md` y `SALIDA.md`; la revisión es la del commit que versione la carpeta, todavía pendiente.
++- **Dónde.** `Ejemplos/01-Clean/EJ-N4.1-Pagina-Interactive-Server/` del repositorio de guías, con `README.md` y `SALIDA.md`; revisión `264647b`.
+ - **De dónde sale la forma.** Del ejemplo `src/WebBlazor.HolaMundo/` del repositorio público Lab-E2E.WebBlazor, revisión `1f02f40`: `AddInteractiveServerComponents` (`Program.cs:L9`), `AddInteractiveServerRenderMode` (`L32`) y `@rendermode InteractiveServer` en la página (`Components/Pages/HolaMundo.razor:L2`). EJ-N4.1 cambia la frase por los tramos del caso.
+ - **Datos.** Los tramos `RN99990010`, `RN99990020` y `RN99990030`, con sus progresivas, son ILUSTRATIVOS: tienen el formato del diccionario (`Caso-De-Estudio.md` §4.3), pero no son el conjunto de ejemplo del caso (§3.1), que no tiene `RN99990010` y da otras progresivas.
+ 
+@@ -285,7 +285,7 @@
+ - **Qué demuestra.** El modo declarado una vez, para toda la aplicación: ninguna página lleva `@rendermode` y todas son interactivas. Tres fallas provocadas responden qué pasa si `Routes` no lo lleva, si una página lo repite y si `Program.cs` no registra los servicios.
+ - **Precondiciones.** Las de EJ-N4.1; puerto 5082.
+ - **Resultado esperado.** 0 avisos y 0 errores; las 4 pruebas de EJ-N4.1 en verde; `/` y `/tramos` con **2** marcas cada una, la de `HeadOutlet` y la de `Routes`.
+-- **Dónde.** `Ejemplos/01-Clean/EJ-N4.2-Modo-Para-Toda-La-App/` del repositorio de guías, con `README.md` y `SALIDA.md`; revisión pendiente del commit.
++- **Dónde.** `Ejemplos/01-Clean/EJ-N4.2-Modo-Para-Toda-La-App/` del repositorio de guías, con `README.md` y `SALIDA.md`; revisión `264647b`.
+ - **De dónde sale la forma.** De `src/MovilidadUrbana.Web/Components/App.razor` de Lab-E2E.WebBlazor, revisión `1f02f40`: `<HeadOutlet @rendermode="InteractiveServer" />` (L15) y `<Routes @rendermode="InteractiveServer" … />` (L23), la forma que `MS-RM` da para toda la aplicación.
+ 
+ Es EJ-N4.1 con dos cambios: `ListaDeTramos.razor` pierde su línea `@rendermode`, y `App.razor` (de la plantilla) cambia en dos líneas:
+@@ -318,7 +318,7 @@
+ - **Qué demuestra.** Un aviso propio en lugar del modal de la plantilla: una banda abajo, que no tapa la pantalla, marcada como región activa (`role="status"`, `aria-live="polite"`); en el navegador, el árbol de accesibilidad la expone como `status` con su texto, y si un lector de pantalla la anuncia no se midió (SIN VERIFICAR). Blazor lo encuentra por su id y le avisa cada estado; un módulo JS al lado del componente traduce el estado a un atributo, y el CSS muestra el texto que corresponde. Ningún C# llama a ese JS.
+ - **Precondiciones.** Las de EJ-N4.1; puerto 5084. Para ver el aviso, un navegador con la página abierta y el servidor detenido (Ctrl+C) y vuelto a arrancar.
+ - **Resultado esperado.** En `/tramos`, **un** elemento `id="components-reconnect-modal"`, con `role="status"`, `aria-live="polite"` y `data-estado="oculto"`, y el `<script type="module">` del aviso; el módulo responde HTTP 200 y ningún `IJSRuntime` ni `IJSObjectReference` aparece en el panel.
+-- **Dónde.** `Ejemplos/01-Clean/EJ-N4.4-Aviso-De-Reconexion/` del repositorio de guías, con `README.md` y `SALIDA.md`; revisión pendiente del commit.
++- **Dónde.** `Ejemplos/01-Clean/EJ-N4.4-Aviso-De-Reconexion/` del repositorio de guías, con `README.md` y `SALIDA.md`; revisión `aa7a889`.
+ - **De dónde sale la forma.** De `src/MovilidadUrbana.Web/Components/Shared/ReconnectionNotice.razor` (con su `.razor.js` y su `.razor.css`) de Lab-E2E.WebBlazor, revisión `1f02f40`: el `<script … type="module">` (L5) y el elemento con el id del framework (L7). EJ-N4.4 lo traslada con nombres en castellano, los textos del caso y los colores en su propio CSS, sin el sistema de diseño de ese panel; el sistema de diseño V2 del panel del caso es de [U-N4.9](#u-n4-9).
+ 
+ Es EJ-N4.2 sin `ReconnectModal` (sus tres archivos de `Components/Layout/` se borran) y con `<AvisoDeReconexion />` en `App.razor`, donde estaba `<ReconnectModal />`. Los tres archivos del aviso se escriben a mano:
+--- a/U-N4.2.md
++++ b/U-N4.2.md
+@@ -21,7 +21,7 @@
+ - **Qué demuestra.** El alta de un tramo desde el panel con todas sus ramas: el flujo y la tabla de estados en `FLU-ALTA-TRAMO.md`, la pantalla `/tramos/nuevo` que pasa a un estado según lo que responde la API (201, 400, 422, 401 o 403, 5xx, o nada), y un mensaje por rama que dice qué pasó y qué hacer.
+ - **Precondiciones.** El SDK que fija `global.json` (10.0.403), o la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`; para las pruebas con base y con la API, `postgis/postgis:18-3.7` (digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`, leído con `docker image inspect` el 2026-12-09). Es la solución completa: una copia de EJ-N4.19 (que es EJ-N3.16, el último paso de la cadena de la guía 1, con el panel), con el prefijo cambiado y el alta sumada. Las pruebas usan NUnit 4.3.2 y bUnit 2.15.2, las versiones que fija `Directory.Packages.props` en la raíz del repositorio de guías (puestas el 2026-12-08, con las pruebas de la guía 2).
+ - **Resultado esperado.** 180 pruebas en verde con base y con la API (58 del panel); 15 de ellas recorren el flujo sin API, una por rama, y 7 lo recorren contra la API por loopback. Dos fallas provocadas fallan como corresponde (partes 4 de [T-N4.2.2](#t-n4-2-2) y [T-N4.2.3](#t-n4-2-3)).
+-- **Dónde.** `Ejemplos/01-Clean/EJ-N4.10-Flujo-Alta-Tramo/` del repositorio de guías, con `README.md`, `FLU-ALTA-TRAMO.md` y `SALIDA.md` (corrida del 2026-12-09); revisión pendiente del commit que versione la carpeta.
++- **Dónde.** `Ejemplos/01-Clean/EJ-N4.10-Flujo-Alta-Tramo/` del repositorio de guías, con `README.md`, `FLU-ALTA-TRAMO.md` y `SALIDA.md` (corrida del 2026-12-09); revisión `aa7a889`.
+ - **Lo que no se comprobó** (SIN VERIFICAR): la pantalla en un navegador (el foco, el anuncio del aviso por un lector de pantalla, el tema oscuro); las pruebas miran el HTML que manda el servidor y el que dibuja bUnit. Tampoco se dibujó el mermaid con un intérprete.
+ - **Los datos** (el tramo `RN99990040`, la ruta `RN9999`) son los del conjunto de ejemplo del caso: ILUSTRATIVO.
+ 
+--- a/U-N4.3.md
++++ b/U-N4.3.md
+@@ -27,7 +27,7 @@
+ - **Qué demuestra.** La lista, el alta, la modificación y la baja de tramos en el panel, sobre la API por loopback (la dirección `127.0.0.1`, que apunta al mismo equipo): el orden, el filtro, la página y su tamaño viven en la dirección y la base corta la página; los dos vacíos («todavía no hay tramos» y «ningún tramo coincide con el filtro») son estados distintos; el alta va en dos pasos con el `Wizard`; el rechazo del servidor queda en el modal, debajo de su campo, con lo escrito intacto; el acuse sale del resultado y la lista se vuelve a leer; la baja pasa por la guarda del `Dialog`, que nombra el tramo. Tres fallas provocadas: el acuse puesto antes de llamar a la API, cambiar el orden sin volver a la página 1 y el filtro escrito en LINQ sobre el código.
+ - **Precondiciones.** El SDK que fija `global.json` (10.0.403), o la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`, y PostgreSQL con PostGIS en la imagen `postgis/postgis:18-3.7`, con el `global.json` y el `Directory.Packages.props` de la raíz del repositorio de guías. Es la solución completa en este paso: una copia del último eslabón de la cadena de código de la guía 1 (EJ-N3.16, [T-N3.1.5](#t-n3-1-5)<!-- etapa 6 -->) con el panel de EJ-N4.19 ([U-N4.9](#u-n4-9)) y la biblioteca de EJ-N4.13 ([T-N4.4.5](#t-n4-4-5)), con el prefijo `EJ-N4.20.` en cada proyecto. El panel referencia sólo `Contracts` y la biblioteca: no ve Application ni Domain. Las pruebas usan NUnit 4.3.2 y bUnit 2.15.2, las versiones de `Directory.Packages.props`.
+ - **Resultado esperado.** El de la corrida del 2026-12-09: build con 0 avisos y 0 errores; 191 pruebas en verde sin la API en marcha (50 del dominio, 15 de Application, 39 de Infrastructure, 33 de la API y 54 del panel), y 5 más del panel contra la API de verdad; cada falla provocada deja en rojo las pruebas que la miran (partes 4 de [T-N4.3.2](#t-n4-3-2), [T-N4.3.4](#t-n4-3-4) y [T-N4.3.5](#t-n4-3-5)).
+-- **Dónde.** `Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/` del repositorio de guías, con `README.md`, `sembrar.sql` y `SALIDA.md` (corrida del 2026-12-09, PostgreSQL 18.7 y PostGIS 3.7.0); revisión pendiente del commit que versione la carpeta.
++- **Dónde.** `Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/` del repositorio de guías, con `README.md`, `sembrar.sql` y `SALIDA.md` (corrida del 2026-12-09, PostgreSQL 18.7 y PostGIS 3.7.0); revisión `aa7a889`.
+ - **Lo que no se comprobó** (SIN VERIFICAR): la pantalla en un navegador (el foco al abrir el modal, el anuncio del acuse por un lector de pantalla, F5 apretado por una persona); las pruebas miran el HTML que manda el servidor (`curl`) y el que dibuja bUnit.
+ - **La imagen de PostGIS, por su digest:** `postgis/postgis:18-3.7` es `postgis/postgis@sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269` (creada el 2026-12-07), leído con `docker image inspect` el 2026-12-09 sobre la imagen local con esa etiqueta, la que usó la segunda corrida de EJ-N4.11 y EJ-N4.20 (sus `SALIDA.md`, pasos 14 y 15).
+ - **Los datos.** Los del conjunto de ejemplo del caso (las rutas `RN9999` y `RN9998`, los tramos `RN99990020` y `RN99990030`, el bacheo del km 3,25), más 21 tramos de `RN9998` (`RN99980010` a `RN99980210`, de 5 en 5 km) para tener tres páginas: ILUSTRATIVO.
+@@ -92,7 +92,7 @@
+ 
+ **EJ-N4.5 (E\*): el ABM de localidades de Lab-E2E.WebBlazor.** Demuestra un formulario de alta y edición con `EditForm` en otro dominio (localidades) y con otro estilo. Precondiciones: el clon del repositorio público `hdcm-dev/Lab-E2E.WebBlazor`. Resultado esperado: el de la corrida del 2026-12-09, sin copiar el código: compila con 0 avisos y 0 errores, las 48 pruebas de localidades del laboratorio en verde, y `/localidades` responde 200 con el formulario ya dibujado (sus cuatro campos, «Guardar» y «Cancelar»). Lo que pasa al enviar no se ve sin navegador: SIN VERIFICAR. Dónde: `src/MovilidadUrbana.Web/Components/Pages/Localidades.razor`, en `1f02f40` (2026-11-22): `EditForm Model="_model" OnSubmit="SaveAsync"` en L49, y `Localidades.razor.cs`, `SaveAsync` en L199; el `README.md` y la `SALIDA.md` están en `Ejemplos/01-Clean/EJ-N4.5-ABM-Localidades/` del repositorio de guías. Usa `OnSubmit`, no `OnValidSubmit`: con `OnSubmit` el método toma el control de la validación (`MS-FV`, «Control form submission»), y `SaveAsync` le pide al servicio de la aplicación que guarde y muestra su respuesta. La actividad que propone el núcleo es leerlo y rehacerlo para el tramo; EJ-N4.11 y EJ-N4.20 son ese rehacer, en el sistema de diseño del panel.
+ 
+-**EJ-N4.11 (AC): el alta de un bacheo.** Demuestra que las reglas del bacheo viven en el centro y valen igual para el panel y para la API: el formulario sólo marca que no falte nada, manda lo escrito y muestra el rechazo de la API debajo del campo que lo causó, con lo escrito intacto. Precondiciones: las de EJ-N4.20 (ver la [apertura](#u-n4-3)); es la misma copia del último eslabón de la cadena con el panel, con el prefijo `EJ-N4.11.` y, en vez del ABM, el alta del bacheo (`POST /api/bacheos`, `GET /api/bacheos` y `GET /api/bacheos/{id}`). Resultado esperado: el de la corrida del 2026-12-09: build con 0 avisos y 0 errores; 179 pruebas en verde sin la API en marcha (52, 17, 34, 30 y 46; la segunda corrida, con la región viva y el aviso) y 3 del panel contra la API de verdad (primera corrida); dos fallas provocadas, la primera en [T-N4.3.3](#t-n4-3-3) y la segunda aquí. Dónde: `Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/`, con `README.md`, `sembrar.sql` y `SALIDA.md`; revisión pendiente del commit que versione la carpeta. Los datos (el tramo `RN99990020`, de 0 a 12,5 km) son los del conjunto de ejemplo: ILUSTRATIVO.
++**EJ-N4.11 (AC): el alta de un bacheo.** Demuestra que las reglas del bacheo viven en el centro y valen igual para el panel y para la API: el formulario sólo marca que no falte nada, manda lo escrito y muestra el rechazo de la API debajo del campo que lo causó, con lo escrito intacto. Precondiciones: las de EJ-N4.20 (ver la [apertura](#u-n4-3)); es la misma copia del último eslabón de la cadena con el panel, con el prefijo `EJ-N4.11.` y, en vez del ABM, el alta del bacheo (`POST /api/bacheos`, `GET /api/bacheos` y `GET /api/bacheos/{id}`). Resultado esperado: el de la corrida del 2026-12-09: build con 0 avisos y 0 errores; 179 pruebas en verde sin la API en marcha (52, 17, 34, 30 y 46; la segunda corrida, con la región viva y el aviso) y 3 del panel contra la API de verdad (primera corrida); dos fallas provocadas, la primera en [T-N4.3.3](#t-n4-3-3) y la segunda aquí. Dónde: `Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/`, con `README.md`, `sembrar.sql` y `SALIDA.md`; revisión `aa7a889`. Los datos (el tramo `RN99990020`, de 0 a 12,5 km) son los del conjunto de ejemplo: ILUSTRATIVO.
+ 
+ El contrato del pedido, en `Contracts`, que comparten la API y el panel, completo (se escribe a mano):
+ 
+--- a/U-N4.6.md
++++ b/U-N4.6.md
+@@ -89,7 +89,7 @@
+ - **Qué demuestra.** Una página Interactive Server que importa un módulo propio en el primer render, lo usa para leer, guardar y borrar un dato en `localStorage` y lo libera en `DisposeAsync`, aun con el circuito cerrado. Y la falla provocada: el import en `OnInitializedAsync` rompe el prerenderizado.
+ - **Precondiciones.** El SDK 10.0.403 (o la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`), con el `global.json` y el `Directory.Packages.props` de la raíz del repositorio de guías; red para el primer restore. Ni base ni navegador. Se construye sobre el esqueleto del panel de la cadena de código (EJ-N1.11, [U-N1.2](#u-n1-2)<!-- etapa 6 -->): `Tramos.Panel`, que referencia sólo `Tramos.Contracts`.
+ - **Resultado esperado.** El de la corrida del 2026-12-09: build con 0 avisos y 0 errores; 4 pruebas en verde; la página `/ultimo-tramo` responde 200 con «Cargando…»; el módulo se sirve con sus tres `export`; con la falla provocada, 500.
+-- **Dónde.** `Ejemplos/01-Clean/EJ-N4.18-Modulo-JS-Aislado/` del repositorio de guías, con `README.md` y `SALIDA.md`; la revisión es la del commit que versione la carpeta, todavía pendiente.
++- **Dónde.** `Ejemplos/01-Clean/EJ-N4.18-Modulo-JS-Aislado/` del repositorio de guías, con `README.md` y `SALIDA.md`; revisión `aa7a889`.
+ - **De dónde sale la forma.** De una página existente del repositorio público Lab-Documentos, revisión `19fa5b9`: `Guides/Media-File/Tus-Service/Demos/src/TusDemo.Web/Components/Pages/Home.razor`, la demo de subida reanudable de archivos. Tiene `@rendermode InteractiveServer` (L2), el campo `IJSObjectReference? modulo` (L59), el import de `./js/tus-cliente.js` en el primer render (L76) y la liberación en `DisposeAsync`, que atrapa `JSDisconnectedException` (L199-L208). No se volvió a correr: se cita por su revisión, y EJ-N4.18 la traslada al panel del caso.
+ - **Datos.** Los códigos `RN99990040` (el tramo de la historia HC-2 de [`Caso-De-Estudio.md`](../../01-Marco-De-Referencia/Caso-De-Estudio.md)) y `RN99990020` (sólo en las pruebas; el tramo de ejemplo del bacheo, §4.4) son ILUSTRATIVOS.
+ 
+--- a/U-N4.7.md
++++ b/U-N4.7.md
+@@ -21,7 +21,7 @@
+ - **Qué demuestra.** Cómo se evalúa la pantalla `/tramos/nuevo` después de construirla: el guion y la planilla de la prueba con un usuario de carga (`USABILIDAD/Guion.md` y `USABILIDAD/Registro.md`), la revisión heurística con su evidencia (`USABILIDAD/Revision-Heuristica.md`) y dos requisitos de accesibilidad de nivel A (`ACCESIBILIDAD.md`), cada uno con sus pruebas y una falla provocada que la prueba detecta.
+ - **Precondiciones.** Es una copia de EJ-N4.10, el ejemplo de [U-N4.2](#u-n4-2), con el prefijo cambiado: la misma solución, un proyecto por capa, el panel que nombra sólo `Contracts`. Lo que crece: cada campo del formulario dice, con `aria-describedby`, dónde están su ayuda y su mensaje de error, y se suman las pruebas de `tests/EJ-N4.14.Tramos.Panel.Tests/Accesibilidad/`. Pide el SDK que fija `global.json` (10.0.403) o la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`; para las pruebas con base y con la API, `postgis/postgis:18-3.7` (digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`, leído con `docker image inspect` el 2026-12-09). Las pruebas usan NUnit 4.3.2 y bUnit 2.15.2, las versiones de `Directory.Packages.props` en la raíz del repositorio de guías. Para la prueba con un usuario: el panel y la API corriendo, un navegador, una persona de carga que no vio la pantalla y dos practicantes.
+ - **Resultado esperado.** 194 pruebas en verde con base y con la API (72 del panel); 14 de ellas comprueban los dos requisitos de accesibilidad, 10 sin API y 4 contra la API por loopback. Dos fallas provocadas fallan como corresponde, y en las dos la pantalla se ve igual y las pruebas del flujo siguen en verde ([T-N4.7.4](#t-n4-7-4), parte 4).
+-- **Dónde.** `Ejemplos/01-Clean/EJ-N4.14-Usabilidad-Alta/` del repositorio de guías, con `README.md`, `FLU-ALTA-TRAMO.md`, `ACCESIBILIDAD.md`, `USABILIDAD/` y `SALIDA.md` (corrida del 2026-12-09); revisión pendiente del commit que versione la carpeta.
++- **Dónde.** `Ejemplos/01-Clean/EJ-N4.14-Usabilidad-Alta/` del repositorio de guías, con `README.md`, `FLU-ALTA-TRAMO.md`, `ACCESIBILIDAD.md`, `USABILIDAD/` y `SALIDA.md` (corrida del 2026-12-09); revisión `aa7a889`.
+ - **Lo que no se comprobó** (SIN VERIFICAR): **la prueba con un usuario no se condujo**, y `Registro.md` es la planilla vacía: ninguna tasa de éxito ni tiempo en tarea de este capítulo sale de una sesión. Tampoco se miró la pantalla en un navegador (el recorrido con Tab, el foco visible, lo que anuncia un lector de pantalla): las pruebas leen el HTML que dibuja bUnit y el que manda el servidor. El alta del bacheo, la otra tarea de T8, no está en esta copia: su pantalla es la de EJ-N4.11 ([U-N4.3](#u-n4-3)), y su consigna está en la parte 4 de [T-N4.7.2](#t-n4-7-2).
+ - **Los datos** (el tramo `RN99990040`, la ruta `RN9999`) son los del conjunto de ejemplo del caso: ILUSTRATIVO.
+ 
+--- a/U-N4.9.md
++++ b/U-N4.9.md
+@@ -18,7 +18,7 @@
+ - **Qué demuestra.** Lo que queda a la vista en todas las pantallas del panel y cómo se llega a cada sección, sin que ninguna pantalla escriba CSS: la barra superior con la marca, el menú horizontal y el menú de usuario, con el tema; el menú lateral de dos niveles, con el ítem activo calculado por la ruta y el cajón; la página en cuatro zonas; y una hoja mínima propia en tres archivos.
+ - **Precondiciones.** El SDK 10.0.403 (o la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`), con el `global.json` y el `Directory.Packages.props` de la raíz del repositorio de guías; red para el primer restore. No pide base ni navegador. Es una copia del último paso de la cadena de código de la guía 1, EJ-N3.16 (cierre de [U-N3.1](#u-n3-1)<!-- etapa 6 -->), con el prefijo cambiado: las seis capas y sus pruebas vienen iguales, y sólo crecen el panel (`src/EJ-N4.19.Tramos.Panel`) y su proyecto de pruebas (`tests/EJ-N4.19.Tramos.Panel.Tests`). El panel sigue referenciando sólo `Contracts`, como en el esqueleto de punta a punta de I1.
+ - **Resultado esperado.** El de la corrida del 2026-12-09: la solución compila con 0 avisos y 0 errores; pasan 109 pruebas sin base (45 del dominio, 10 de aplicación, 17 de infraestructura, 2 de la API y 35 del panel); el panel responde 200 en sus siete rutas y 404 en `/no-existe`; las seis fallas provocadas dan código de salida 1, cada una con la prueba que la ataja.
+-- **Dónde.** `Ejemplos/01-Clean/EJ-N4.19-Cascaron-Panel/` del repositorio de guías, con `README.md` y `SALIDA.md`; la revisión es la del commit que versione la carpeta, todavía pendiente.
++- **Dónde.** `Ejemplos/01-Clean/EJ-N4.19-Cascaron-Panel/` del repositorio de guías, con `README.md` y `SALIDA.md`; revisión `aa7a889`.
+ - **Datos.** Los del conjunto de ejemplo de [`Caso-De-Estudio.md`](../../01-Marco-De-Referencia/Caso-De-Estudio.md) §3.1, escritos a mano en `Datos/DatosDeEjemplo.cs`: dos zonas, tres rutas, los tramos `RN99990020` y `RN99990030` y un bacheo. Son ILUSTRATIVOS. El cascarón todavía no llama a la API, pero los tramos ya tienen la forma de `TramoResponse`, el contrato que publica ([T-N3.1.5](#t-n3-1-5)<!-- etapa 6 -->).
+ - **En un navegador.** La imagen del SDK no trae navegador; el recorrido se hizo aparte, con Chromium (imagen `mcr.microsoft.com/playwright:v1.62.1-noble`), sobre el panel publicado (`SALIDA.md`, «En un navegador», con capturas en `capturas/`). Se comprobó el menú anclado a 992 px y el cajón a 991 px, el menú horizontal oculto desde 1024 px, el tema elegido después de una recarga y de la navegación mejorada, el foco visible al recorrer con Tab y el menú horizontal con el teclado. También se comprobó lo que pasa al seguir un enlace con la navegación mejorada: la barra cierra sus menús y el menú lateral mueve el ítem activo. La fuente oficial no lo garantiza: los manejadores de `LocationChanged` «are typically invoked», y pide que la lógica de la aplicación «not rely on invoking a location changing handler, as there's no guarantee of the handler executing» ([Microsoft Learn, *ASP.NET Core Blazor navigation*](https://learn.microsoft.com/en-us/aspnet/core/blazor/fundamentals/navigation?view=aspnetcore-10.0), «Enhanced navigation and form handling»); en la corrida, corrieron. La misma corrida mostró un defecto: el botón del cajón se ve también con el menú anclado, a 1280 y a 992 px, porque en `panel.css` la regla `.icon-btn` anula a `.topbar__menu { display: none; }` ([T-N4.9.2](#t-n4-9-2)). Quedan SIN VERIFICAR el parpadeo del tema, que no se filmó, y lo que anuncia un lector de pantalla.
+ 

@@ -1,0 +1,172 @@
+--- a/U-N1.5.md
++++ b/U-N1.5.md
+@@ -7,7 +7,7 @@
+ 
+ **Para quién.** El practicante que construye la porción A del compromiso, el tramo con superficie (escenario E1, etapa I2), y después la porción del bacheo con catálogo (E2, etapa I3). Lo hace como persona de carga, con el método tradicional (B) o con SDD (C): el resultado es el mismo (contexto C1). También quien llega con la pregunta «¿Cómo diseño la capa de aplicación?» (CON-1), que entra por aquí.
+ 
+-**Qué deja.** Escribir el caso de uso `AltaDeTramo`, con su command, su handler y sus puertos, y siete pruebas que lo ejercitan sin base; ver una de ellas en rojo al quitar una regla y en verde al reponerla. Se comprueba de dos maneras. Una es reproducir los pasos 2 a 4 de la salida de EJ-N1.13. La otra es el punto 2 de la definición de terminado del Plan de Trabajo de la PPS: «regla en la capa de aplicación con pruebas unitarias» (`PA:L239`). Ver la prueba en rojo antes que en verde no lo pide esa definición: es criterio de esta guía.
++**Qué deja.** Escribir el caso de uso `AltaDeTramo`, con su command, su handler y sus puertos, y siete pruebas que lo ejercitan sin base; ver una de ellas en rojo al quitar una regla y en verde al reponerla. Se comprueba de dos maneras. Una es reproducir los pasos 2 a 4 de la salida de EJ-N1.13. La otra es el punto 2 de la definición de terminado del Plan de Trabajo de la PPS: «regla en la capa de aplicación con pruebas unitarias»<!-- etapa 6: PA:L239 -->. Ver la prueba en rojo antes que en verde no lo pide esa definición: es criterio de esta guía.
+ 
+ **Qué hay que saber antes.**
+ - [U-N1.3](#u-n1-3) (esta guía, «Inversión e inyección de dependencias»): la interfaz se declara adentro, la implementación vive afuera y la clase recibe lo que necesita por su constructor.
+@@ -39,7 +39,7 @@
+ 
+ **Respuesta: un caso de uso, una intención concreta del usuario escrita como una unidad de código que orquesta los pasos y les deja las reglas del tramo a las entidades.**
+ 
+-Resuelve dónde vive el «dar de alta un tramo»: en un solo lugar, el mismo para la API y para el panel. Eso pide el Plan de Trabajo de la PPS: «reglas de negocio escritas una vez en el centro, probadas sin base ni pantalla, compartidas por panel y API» (`PC:L230`). El laboratorio de la guía de arquitectura lo define como «Una intención concreta del usuario o del sistema […] implementada como una unidad de código. Orquesta: obtiene *Entities*, les pide que apliquen sus reglas y guarda el resultado» (`ARQ` §4.1, L1033). Martin le da su lugar en el círculo de los casos de uso: «The software in this layer contains application specific business rules» ([Martin, 2012](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html), consultado el 2026-12-09). **Qué no es:** el endpoint ni la página. Ellos reciben el pedido y llaman al caso de uso, pero no deciden nada: el controlador «traduce entre contrato y mensajes, y delega en los handlers» (`ARQ` §5.1, L1610; [U-N3.1](#u-n3-1)<!-- etapa 6 -->). Tampoco es la entidad. `Tramo.Crear` dice qué es verdad de **todo** tramo, venga de donde venga; el caso de uso dice qué hace falta para **este** pedido.
++Resuelve dónde vive el «dar de alta un tramo»: en un solo lugar, el mismo para la API y para el panel. Eso pide el Plan de Trabajo de la PPS: «reglas de negocio escritas una vez en el centro, probadas sin base ni pantalla, compartidas por panel y API»<!-- etapa 6: PC:L230 -->. El laboratorio de la guía de arquitectura lo define como «Una intención concreta del usuario o del sistema […] implementada como una unidad de código. Orquesta: obtiene *Entities*, les pide que apliquen sus reglas y guarda el resultado» (`ARQ` §4.1, L1033). Martin le da su lugar en el círculo de los casos de uso: «The software in this layer contains application specific business rules» ([Martin, 2012](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)). **Qué no es:** el endpoint ni la página. Ellos reciben el pedido y llaman al caso de uso, pero no deciden nada: el controlador «traduce entre contrato y mensajes, y delega en los handlers» (`ARQ` §5.1, L1610; [U-N3.1](#u-n3-1)<!-- etapa 6 -->). Tampoco es la entidad. `Tramo.Crear` dice qué es verdad de **todo** tramo, venga de donde venga; el caso de uso dice qué hace falta para **este** pedido.
+ 
+ **¿El pedido cambia algo, o sólo pide datos?**
+ 
+@@ -69,6 +69,8 @@
+ 
+ #### 3. Aplicación por escenario
+ 
++Los escenarios E1 a E7 y los contextos C1 a C5 de estas tablas son los del marco de referencia ([escenarios](#mr-escenarios) y [contextos](#mr-contextos)): E1, el alta del tramo; E2, el alta del bacheo; E3, la edición desde QGIS; E4, la demostración en otra computadora; E5, el relevamiento sin señal; E6, la revisión en oficina; E7, del problema a las tareas. C1 es el método, tradicional (B) o SDD (C) ([las tres líneas](#mr-lineas)); C2, el cliente; C3, el alcance; C4, la superficie del tramo; C5, el estado de carga del dato.
++
+ | Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
+ | --- | --- | --- |
+ | E1 | `AltaDeTramo` es el alta del tramo con superficie: HC-2 entera, salvo la consulta | C4: la superficie entra en el command y la valida `Tramo.Crear`. C5: desde la aplicación el código es obligatorio; el tramo incompleto sólo llega desde QGIS |
+@@ -78,7 +80,7 @@
+ | E5, E6 | No aplica: son de la extensión opcional y no tienen caso de uso en el compromiso | — |
+ | E7 | Cada historia «dado, cuando, entonces» se vuelve un caso de uso, y cada criterio, una regla del alta o de la entidad | C1, abajo |
+ 
+-En C1, la arquitectura y el resultado son los mismos. Con B, el practicante parte la historia en tareas por capa y escribe el command y el handler. Con C, la historia se vuelve una especificación con criterios, y el código lo propone un asistente. El caso de uso tiene que quedar igual de delgado en los dos (`ART` §3.2). La comparación es EJ-N1.16 ([T-N1.5.4](#t-n1-5-4)).
++En C1, la arquitectura y el resultado son los mismos. Con B, el practicante parte la historia en tareas por capa y escribe el command y el handler. Con C, la historia se vuelve una especificación con criterios, y el código lo propone un asistente. El caso de uso tiene que quedar igual de delgado en los dos (el temario de las guías, `ART` §3.2). La comparación es EJ-N1.16 ([T-N1.5.4](#t-n1-5-4)).
+ 
+ #### 4. Ejemplos concretos
+ 
+@@ -163,9 +165,13 @@
+ #### 5. Preguntas guía
+ 
+ - En HC-2, ¿qué parte es la regla y qué parte es la pantalla? Marcá cada criterio: ¿lo decide `Tramo.Crear`, el alta o el formulario?
++  - *Pista:* [T-N1.5.1, parte 2](#t-n1-5-1), el párrafo «Qué regla va en el handler», y la tabla «Del diccionario al código» de [T-N1.4.2](#t-n1-4-2). Los criterios de HC-2 están en `Caso-De-Estudio.md` §3.2.
+ - ¿Qué datos lleva `AltaDeTramoCommand` y cuáles no? ¿Por qué no lleva el `Id`?
++  - *Pista:* [T-N1.5.1, parte 2](#t-n1-5-1), el bloque «¿El pedido cambia algo, o sólo pide datos?», y el command de la parte 4.
+ - Te pasan un handler con un `if (command.ProgresivaDestinoKm <= command.ProgresivaOrigenKm)`: ¿dónde debería estar esa regla, y qué se rompe si queda ahí?
++  - *Pista:* la segunda fila de [T-N1.5.1, parte 6](#t-n1-5-1), y el bloque de la invariante en [T-N1.4.1, parte 2](#t-n1-4-1).
+ - ¿Cuándo no aplica? Cuando la operación es una lectura o escritura directa, sin reglas ni orquestación: «el handler solo reenvía la llamada al Repository, y una capa que solo reenvía es costo sin beneficio» (`ARQ` §4.12, L1584).
++  - *Pista:* [T-N1.5.1, parte 2](#t-n1-5-1), el bloque del handler, y la señal «Una capa sólo reenvía» de [T-N1.7.1, parte 4](#t-n1-7-1).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -243,7 +249,7 @@
+ 
+ **Respuesta: por un puerto, una interfaz que dice con palabras del caso qué hace falta guardar o preguntar, declarada del lado de adentro; su implementación, el adaptador, vive afuera, en `Infrastructure`.**
+ 
+-Resuelve que el caso de uso use la base sin depender de ella: la flecha del código apunta hacia adentro aunque la llamada vaya hacia afuera ([T-N1.3.1](#t-n1-3-1)). Los nombres *puerto* y *adaptador* vienen de la arquitectura hexagonal, «puertos y adaptadores», uno de los nombres de la regla de dependencia ([T-N1.2.3](#t-n1-2-3)). El repositorio es el puerto de guardar y buscar entidades. Fowler lo define así: «Mediates between the domain and data mapping layers using a collection-like interface for accessing domain objects» ([Fowler, *Repository*](https://martinfowler.com/eaaCatalog/repository.html), consultado el 2026-12-09). Se le agregan y se le piden tramos, como a una lista. Puede responder la pregunta que una regla necesita, pero no decide: «Puede responder una pregunta que una regla necesita (¿existe otro producto con este nombre?), pero la decisión la toma el *Use Case* o la *Entity*» (`ARQ` §4.4, L1187). **Qué no es:**
++Resuelve que el caso de uso use la base sin depender de ella: la flecha del código apunta hacia adentro aunque la llamada vaya hacia afuera ([T-N1.3.1](#t-n1-3-1)). Los nombres *puerto* y *adaptador* vienen de la arquitectura hexagonal, «puertos y adaptadores», uno de los nombres de la regla de dependencia ([T-N1.2.3](#t-n1-2-3)). El repositorio es el puerto de guardar y buscar entidades. Fowler lo define así: «Mediates between the domain and data mapping layers using a collection-like interface for accessing domain objects» ([Fowler, *Repository*](https://martinfowler.com/eaaCatalog/repository.html)). Se le agregan y se le piden tramos, como a una lista. Puede responder la pregunta que una regla necesita, pero no decide: «Puede responder una pregunta que una regla necesita (¿existe otro producto con este nombre?), pero la decisión la toma el *Use Case* o la *Entity*» (`ARQ` §4.4, L1187). **Qué no es:**
+ - **Una tabla ni un DAO.** El objeto de acceso a datos habla de filas y de SQL; el repositorio, de objetos del caso: recibe y devuelve `Tramo` (`ARQ` §4.4, L1184).
+ - **Un servicio.** «El servicio **hace** cosas […]; el *Repository* **guarda y encuentra**» (`ARQ` §4.4, L1194).
+ - **Uno por tabla.** Hay uno por raíz de agregado, no uno por tabla. Un **agregado** es un grupo de entidades que se modifica como una unidad, con una entidad raíz que es la única que se referencia desde afuera (`ARQ` §4.1); el ejemplo, con el bacheo, está en [T-N1.5.4](#t-n1-5-4).
+@@ -254,7 +260,7 @@
+ 
+ **Respuesta: en el caso de uso, una sola vez y al final, por la unidad de trabajo; el repositorio prepara el alta y no la confirma.**
+ 
+-Resuelve que un alta rechazada no deje nada a medias. La unidad de trabajo «Maintains a list of objects affected by a business transaction and coordinates the writing out of changes» ([Fowler, *Unit of Work*](https://martinfowler.com/eaaCatalog/unitOfWork.html), consultado el 2026-12-09). En EJ-N1.13 es `IUnidadDeTrabajo`, con un método, `ConfirmarAsync`. El handler lo llama después de que pasaron todas las reglas. Si una regla lanza antes, no se confirmó nada, y las pruebas lo comprueban ([T-N1.5.3](#t-n1-5-3)). **Qué no es:** el `AddAsync` del repositorio. En el proyecto principal del laboratorio, el repositorio confirma en cada `AddAsync`, y eso alcanza «con una sola escritura» (`ARQ` §4.11, L1530). El caso eligió que confirme siempre el caso de uso: cuando el alta crezca, con el autor ([U-N3.6](#u-n3-6)<!-- etapa 6 -->) o con el bacheo, la regla ya está en su lugar. Tampoco es el controlador: él no conoce la base y no confirma ([U-N3.1](#u-n3-1)<!-- etapa 6 -->). Y no es la transacción de la base: la unidad de trabajo decide cuándo se escribe todo junto, y la base garantiza que esa escritura quede entera o no quede. El contraste con un DAO que propaga la transacción es de [U-N2.9](#u-n2-9)<!-- etapa 6 -->.
++Resuelve que un alta rechazada no deje nada a medias. La unidad de trabajo «Maintains a list of objects affected by a business transaction and coordinates the writing out of changes» ([Fowler, *Unit of Work*](https://martinfowler.com/eaaCatalog/unitOfWork.html)). En EJ-N1.13 es `IUnidadDeTrabajo`, con un método, `ConfirmarAsync`. El handler lo llama después de que pasaron todas las reglas. Si una regla lanza antes, no se confirmó nada, y las pruebas lo comprueban ([T-N1.5.3](#t-n1-5-3)). **Qué no es:** el `AddAsync` del repositorio. En el proyecto principal del laboratorio, el repositorio confirma en cada `AddAsync`, y eso alcanza «con una sola escritura» (`ARQ` §4.11, L1530). El caso eligió que confirme siempre el caso de uso: cuando el alta crezca, con el autor ([U-N3.6](#u-n3-6)<!-- etapa 6 -->) o con el bacheo, la regla ya está en su lugar. Tampoco es el controlador: él no conoce la base y no confirma ([U-N3.1](#u-n3-1)<!-- etapa 6 -->). Y no es la transacción de la base: la unidad de trabajo decide cuándo se escribe todo junto, y la base garantiza que esa escritura quede entera o no quede. El contraste con un DAO que propaga la transacción es de [U-N2.9](#u-n2-9)<!-- etapa 6 -->.
+ 
+ **La salvedad (opcional): ¿en qué proyecto se declara cada puerto?** La guía de arquitectura declara la interfaz del repositorio en `Domain`, «a sabiendas». La razón es que la interfaz la declara quien la necesita, y aquí quien necesita no saber cómo se guarda es el dominio (`ARQ` §2.1, L269). Según esa misma guía, Martin las ubica en el círculo de los casos de uso; la cita es de *Clean Architecture* (2017), sin texto literal: SIN VERIFICAR. Lo que no cambia con la elección es el grafo de referencias: `Domain` sin ninguna y `Application → Domain`. «la regla de dependencia no desempata acá» (`ARQ` L269). EJ-N1.13 usa las dos ubicaciones, con este criterio de esta guía:
+ - `ITramoRepository` va en `Domain`, como en el laboratorio, porque guarda y busca la entidad del dominio.
+@@ -262,7 +268,7 @@
+ 
+ Es una decisión, no una regla: si el equipo elige otra, la deja en un ADR, el registro de una decisión de arquitectura ([T-N1.7.2](#t-n1-7-2)).
+ 
+-**Si ya viste Spring.** Spring Data también parte de una interfaz de repositorio por entidad. Su objetivo declarado es «to significantly reduce the amount of boilerplate code required to implement data access layers for various persistence stores» ([Spring Data Commons 4.2.0, *Working with Spring Data Repositories*](https://docs.spring.io/spring-data/commons/reference/repositories.html), consultado el 2026-12-09). La idea del puerto es la misma. En los ejemplos de esta guía, la implementación se escribe a mano, en `Infrastructure`, con EF Core (EJ-N2.7).
++**Si ya viste Spring.** Spring Data también parte de una interfaz de repositorio por entidad. Su objetivo declarado es «to significantly reduce the amount of boilerplate code required to implement data access layers for various persistence stores» ([Spring Data Commons 4.2.0, *Working with Spring Data Repositories*](https://docs.spring.io/spring-data/commons/reference/repositories.html)). La idea del puerto es la misma. En los ejemplos de esta guía, la implementación se escribe a mano, en `Infrastructure`, con EF Core (EJ-N2.7).
+ 
+ El artefacto que deja esta sección son tres interfaces que no nombran ninguna base. Eso hace posible la pregunta siguiente: ¿cómo sé que la regla vale sin levantar base ni pantalla? ([T-N1.5.3](#t-n1-5-3)).
+ 
+@@ -337,9 +343,13 @@
+ #### 5. Preguntas guía
+ 
+ - Leé HC-2: ¿qué criterio necesita preguntarle algo a la base? Para cada uno, ¿qué método de qué puerto lo responde?
++  - *Pista:* los dos puertos de [T-N1.5.2, parte 4](#t-n1-5-2) y el handler de [T-N1.5.1, parte 4](#t-n1-5-1).
+ - ¿Por qué `IConsultaDeRutas` tiene `ExisteAsync` y no `GetByCodigoAsync`? ¿Qué cambiaría si el alta necesitara el nombre de la ruta?
++  - *Pista:* [T-N1.5.2, parte 2](#t-n1-5-2), el párrafo «No todo puerto es un repositorio».
+ - Te pasan un `ITramoRepository` con un método `EjecutarSql(string sql)`: ¿qué pregunta de la tabla de [T-N1.5.2](#t-n1-5-2) deja de cumplir?
++  - *Pista:* la plantilla de un puerto, en [T-N1.5.2, parte 7](#t-n1-5-2), y la primera fila de la parte 6.
+ - ¿Cuándo no aplica? Cuando no hay regla que proteger de la base, una lectura directa por ejemplo: un puerto que sólo reenvía es costo sin beneficio (`ARQ` §4.12). Y la salvedad no aplica si el equipo no viene del libro de 2017: basta con la ubicación elegida y su ADR.
++  - *Pista:* [T-N1.5.2, parte 2](#t-n1-5-2), «La salvedad (opcional)» y su cierre sobre el ADR.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -385,7 +395,7 @@
+ - [ ] El repositorio no confirma; el caso de uso confirma una vez.
+ - [ ] La ubicación de cada puerto está explicada (ADR o criterio declarado).
+ 
+-**Fuentes.** Fowler, M., [*Repository*](https://martinfowler.com/eaaCatalog/repository.html) y [*Unit of Work*](https://martinfowler.com/eaaCatalog/unitOfWork.html), catálogo de *Patterns of Enterprise Application Architecture*, consultados el 2026-12-09. Spring Data Commons 4.2.0, [*Working with Spring Data Repositories*](https://docs.spring.io/spring-data/commons/reference/repositories.html), consultado el 2026-12-09. [Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos) (repositorio público, consultado el 2026-12-09), revisión `19fa5b9`: `ARQ` §2.1 (L269), §4.1, §4.4, §4.11 y §4.12. Repositorio de guías: `Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/`, 2026-12-09.
++**Fuentes.** Fowler, M., [*Repository*](https://martinfowler.com/eaaCatalog/repository.html) y [*Unit of Work*](https://martinfowler.com/eaaCatalog/unitOfWork.html), catálogo de *Patterns of Enterprise Application Architecture*, consultados el 2026-12-09. Spring Data Commons 4.2.0, [*Working with Spring Data Repositories*](https://docs.spring.io/spring-data/commons/reference/repositories.html), consultado el 2026-12-09. [Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos), revisión `19fa5b9`: `ARQ` §2.1 (L269), §4.1, §4.4, §4.11 y §4.12. Repositorio de guías: `Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/`, 2026-12-09.
+ 
+ <a id="t-n1-5-3"></a>
+ ### T-N1.5.3 Probar la regla sin base
+@@ -408,7 +418,7 @@
+ 
+ **Respuesta: con una prueba unitaria que le pasa al handler, por su constructor, dobles en memoria de sus puertos, escritos en el proyecto de pruebas.**
+ 
+-Así lo resume el laboratorio: «con un Repository falso escrito en el proyecto de pruebas, que el handler recibe igual que recibiría el real» (`ARQ` §4.6, L1262). Un **doble de prueba** es una clase que implementa el mismo puerto y que la prueba controla: `FakeTramoRepository` guarda en una lista; `FakeConsultaDeRutas` responde con las rutas que se le dan; `FakeUnidadDeTrabajo` cuenta cuántas veces se confirmó. Microsoft usa *fake* como el nombre general de estos objetos. Si la prueba no los mira, son *stubs*; si la prueba afirma sobre ellos, como cuando cuenta confirmaciones, son *mocks*. Advierte también que la literatura usa los tres términos de manera despareja ([Microsoft Learn, *Best practices for writing unit tests*](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices), «Unit testing terminology», consultado el 2026-12-09). Elegir entre ellos es de [U-N5.2](#u-n5-2)<!-- etapa 6 -->. Resuelve dos cosas. La regla se comprueba en cada cambio. Y la prueba cumple el punto 2 de la definición de terminado: «regla en la capa de aplicación con pruebas unitarias» (Plan de Trabajo de la PPS, `PA:L239`). **Qué no es:** una prueba de integración. La de integración corre contra PostgreSQL con PostGIS real y existe porque parte de las reglas vive en la base (`PC:L237`; guía 2, [U-N5.4](#u-n5-4)<!-- etapa 6 -->). Microsoft separa las dos: las dependencias de infraestructura «make the tests slow and brittle and should be reserved for integration tests» (misma página, «Avoid infrastructure dependencies»). Tampoco es una prueba con una base en memoria. El doble no simula una base: responde sólo lo que la regla pregunta.
++Así lo resume el laboratorio: «con un Repository falso escrito en el proyecto de pruebas, que el handler recibe igual que recibiría el real» (`ARQ` §4.6, L1262). Un **doble de prueba** es una clase que implementa el mismo puerto y que la prueba controla: `FakeTramoRepository` guarda en una lista; `FakeConsultaDeRutas` responde con las rutas que se le dan; `FakeUnidadDeTrabajo` cuenta cuántas veces se confirmó. Microsoft usa *fake* como el nombre general de estos objetos. Si la prueba no los mira, son *stubs*; si la prueba afirma sobre ellos, como cuando cuenta confirmaciones, son *mocks*. Advierte también que la literatura usa los tres términos de manera despareja ([Microsoft Learn, *Best practices for writing unit tests*](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices), «Unit testing terminology»). Elegir entre ellos es de [U-N5.2](#u-n5-2)<!-- etapa 6 -->. Resuelve dos cosas. La regla se comprueba en cada cambio. Y la prueba cumple el punto 2 de la definición de terminado: «regla en la capa de aplicación con pruebas unitarias» (Plan de Trabajo de la PPS<!-- etapa 6: PA:L239 -->). **Qué no es:** una prueba de integración. La de integración corre contra PostgreSQL con PostGIS real y existe porque parte de las reglas vive en la base (Plan de Trabajo de la PPS<!-- etapa 6: PC:L237 -->; guía 2, [U-N5.4](#u-n5-4)<!-- etapa 6 -->). Microsoft separa las dos: las dependencias de infraestructura «make the tests slow and brittle and should be reserved for integration tests» (misma página, «Avoid infrastructure dependencies»). Tampoco es una prueba con una base en memoria. El doble no simula una base: responde sólo lo que la regla pregunta.
+ 
+ **Una prueba en verde vale si se la vio fallar.** El laboratorio lo dice así: «Una prueba en verde vale solo si se la vio fallar» (`ARQ` §4.6, L1317). EJ-N1.13 lo hace: se quita la regla del handler, se ve la prueba en rojo y se repone. Es criterio de esta guía, no de la definición de terminado.
+ 
+@@ -668,9 +678,13 @@
+ #### 5. Preguntas guía
+ 
+ - Antes de correr el paso 3, anotá: si se quita la regla de la ruta en lugar de la del código, ¿qué prueba falla, con qué mensaje, y cuántas siguen en verde? (la forma de la pregunta es la de `ARQ` §4.6).
++  - *Pista:* la guía corrió sólo la falla del código repetido: la de la ruta se responde con la corrida de EJ-N1.13, con las órdenes del paso 3 de [T-N1.5.3, parte 4](#t-n1-5-3) aplicadas a la regla de la ruta. Para anticiparla, las siete pruebas de esa parte.
+ - ¿Por qué la prueba del código repetido afirma que `Confirmaciones` sigue en 1 y no en 0?
++  - *Pista:* la prueba del código repetido, en [T-N1.5.3, parte 4](#t-n1-5-3): qué hace antes del alta que se rechaza.
+ - Te pasan una prueba de un caso de uso que necesita una cadena de conexión para correr: ¿qué es, y qué le falta para ser la de esta sección?
++  - *Pista:* [T-N1.5.3, parte 2](#t-n1-5-3), el bloque «¿Cómo sé que la regla vale sin levantar base ni pantalla?» y su «Qué no es».
+ - ¿Cuándo no aplica? Cuando la regla vive en la base, como la clave foránea o el índice único, o cuando la escritura viene de QGIS sin pasar por el handler. Eso se prueba contra PostgreSQL real, en la guía 2 ([U-N5.4](#u-n5-4)<!-- etapa 6 -->).
++  - *Pista:* [T-N1.4.3, parte 2](#t-n1-4-3), el bloque «¿Quién frena una fila que entra a la tabla sin pasar por la aplicación?».
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -723,7 +737,7 @@
+ - [ ] Vi fallar al menos una, quitando su regla, y la vi volver al verde.
+ - [ ] Los dobles están en el proyecto de pruebas.
+ 
+-**Fuentes.** Microsoft Learn, [*Best practices for writing unit tests*](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices), consultado el 2026-12-09. [Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos) (repositorio público, consultado el 2026-12-09): `ARQ` §4.6 (revisión `19fa5b9`) y capturas `L11-tests.txt` y `L12-regresion.txt` (revisión `203ebd7`, SDK 10.0.400). Repositorio de guías: `Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/SALIDA.md`, 2026-12-09, SDK 10.0.403.
++**Fuentes.** Microsoft Learn, [*Best practices for writing unit tests*](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices), consultado el 2026-12-09. [Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos): `ARQ` §4.6 (revisión `19fa5b9`) y capturas `L11-tests.txt` y `L12-regresion.txt` (revisión `203ebd7`, SDK 10.0.400). Repositorio de guías: `Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/SALIDA.md`, 2026-12-09, SDK 10.0.403.
+ 
+ <a id="t-n1-5-4"></a>
+ ### T-N1.5.4 Caso de uso con dos entidades
+@@ -744,7 +758,7 @@
+ 
+ **Respuesta: un caso de uso que busca por su puerto la entidad que ya existe, le pide a la nueva que se cree con sus reglas, guarda y confirma una sola vez.**
+ 
+-Resuelve que la intención siga siendo una sola, aunque toque dos entidades. Martin lo dice de los casos de uso: «These use cases orchestrate the flow of data to and from the entities» ([Martin, 2012](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html), consultado el 2026-12-09). El reparto de reglas es el de [T-N1.5.1](#t-n1-5-1):
++Resuelve que la intención siga siendo una sola, aunque toque dos entidades. Martin lo dice de los casos de uso: «These use cases orchestrate the flow of data to and from the entities» ([Martin, 2012](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)). El reparto de reglas es el de [T-N1.5.1](#t-n1-5-1):
+ - **Que el tramo exista** es del caso de uso. Sólo él recibe un identificador que puede no existir, como en la extensión 2a de `RegistrarPedido` (`ARQ` §4.10, L1505).
+ - **Que el bacheo esté entre las progresivas del tramo** es del bacheo. Necesita los datos del tramo, y por eso `Bacheo.Crear` recibe el tramo, no su `Id` (EJ-N2.14).
+ - **Que el área sea mayor que cero** es del bacheo, con sus propios datos.
+@@ -794,7 +808,7 @@
+ }
+ ```
+ 
+-Salida registrada (`Variantes/capturas/V02-registrar-pedido.txt`, revisión `203ebd7`, SDK 10.0.400), sus dos primeras escenas:
++Salida registrada (`Variantes/capturas/V02-registrar-pedido.txt`, revisión `203ebd7`), sus dos primeras escenas:
+ 
+ ```text
+ Escenario principal: registrado, total 21000
+@@ -825,9 +839,13 @@
+ #### 5. Preguntas guía
+ 
+ - En HC-5, ¿qué criterio decide el caso de uso, cuál `Bacheo.Crear` y cuál ninguno de los dos, porque es de la pantalla?
++  - *Pista:* [T-N1.5.4, parte 2](#t-n1-5-4), el reparto de reglas en tres puntos. Los criterios de HC-5 están en `Caso-De-Estudio.md` §3.2.
+ - ¿Por qué `Bacheo.Crear` recibe el `Tramo` y no su `Id`? ¿Qué regla no podría hacer cumplir con el `Id` solo?
++  - *Pista:* [T-N1.5.4, parte 2](#t-n1-5-4), el segundo punto del reparto, y la plantilla de la parte 7.
+ - Si el alta registrara tres bacheos de una vez y el tercero estuviera fuera del tramo, ¿cuántos quedan guardados? ¿Qué línea lo decide?
++  - *Pista:* [T-N1.5.4, parte 4](#t-n1-5-4): `RegistrarPedido` y el «Cómo leerla» de su salida.
+ - ¿Cuándo no aplica? Cuando la segunda entidad no se busca ni se cambia, sólo se nombra por su `Id` y la base hace cumplir que exista. Entonces es un caso de uso de una entidad, y la existencia la prueba la base, contra PostgreSQL ([U-N5.4](#u-n5-4)<!-- etapa 6 -->).
++  - *Pista:* el primer punto del reparto de [T-N1.5.4, parte 2](#t-n1-5-4), y lo que frena la base en [T-N1.4.3, parte 2](#t-n1-4-3).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -861,4 +879,4 @@
+ - [ ] Hay una sola confirmación.
+ - [ ] Lo que no se compiló está marcado ILUSTRATIVO.
+ 
+-**Fuentes.** [Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos) (repositorio público, consultado el 2026-12-09): `ARQ` §4.1, §4.4 y §4.10 (revisión `19fa5b9`); captura `Variantes/capturas/V02-registrar-pedido.txt` (revisión `203ebd7`, SDK 10.0.400). Martin, R. C., [*The Clean Architecture*](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html) (2012), consultado el 2026-12-09. Repositorio de guías: `01-Marco-De-Referencia/Caso-De-Estudio.md`, HC-5 y HC-6; `Ejemplos/01-Clean/EJ-N2.14-Seguimiento-Y-Relaciones/` (`Bacheo.Crear`).
++**Fuentes.** [Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos): `ARQ` §4.1, §4.4 y §4.10 (revisión `19fa5b9`); captura `Variantes/capturas/V02-registrar-pedido.txt` (revisión `203ebd7`, SDK 10.0.400). Martin, [*The Clean Architecture*](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html) (2012). Repositorio de guías: `01-Marco-De-Referencia/Caso-De-Estudio.md`, HC-5 y HC-6; `Ejemplos/01-Clean/EJ-N2.14-Seguimiento-Y-Relaciones/` (`Bacheo.Crear`).

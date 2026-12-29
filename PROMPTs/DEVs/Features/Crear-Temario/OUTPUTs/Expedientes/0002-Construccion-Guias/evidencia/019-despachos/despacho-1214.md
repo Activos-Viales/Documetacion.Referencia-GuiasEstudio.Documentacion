@@ -1,0 +1,45 @@
+# Despacho de la fase 1214 (anexo de la carta 019)
+
+- Pieza: 01-Arquitectura-NET-Clean. TR = BR/Guias/01-Arquitectura-NET-Clean/Trazado.md (TR-G1). La guía 1 se publica en cuatro documentos, uno por núcleo (PL §2); el capítulo es la unidad. La guía 1 se escribe por olas (TR §8): esta fase es la ola 2 de N3, la identidad, más U-N4.5, que la presidencia trae de la 1147 porque es de la misma porción (ART L847: U-N4.5 pide U-N3.3 y U-N3.4; ART L1476, I4).
+- Plantilla: PL 0.4 (fase 1216), con el capítulo partido, la ficha de hueco y las reglas de la carta 019 §5. Si una forma no está en PL 0.4, seguís TR §10 y lo anotás.
+- Archivos: BR/Guias/01-Arquitectura-NET-Clean/U-N<n>.k.md, uno por unidad. Notas en BR/Guias/01-Arquitectura-NET-Clean/Notas/.
+- El caso dado: BR/01-Marco-De-Referencia/Caso-De-Estudio.md (CDE 0.2.0: historias HC-1 a HC-9, diccionario v1, catálogo v1 y la matriz nivel × operación). La guía 1 lo usa como dato y remite a él por id; no lo redefine (ART §4.3.1). Los niveles 1 y 2 y sus operaciones salen de la matriz del caso.
+- La cadena de código que crece (fases 1202, 1213 y 1233): EJ-N1.11 → EJ-N1.12 → EJ-N1.13 → EJ-N2.7 → EJ-N2.14 → EJ-N3.3 → EJ-N3.16, cada carpeta la solución completa en su paso, un proyecto por capa, con el proyecto Panel (Panel → Contracts, K-I.1). Leé BR/Guias/01-Arquitectura-NET-Clean/Notas/Cadena.panel-y-validaciones.md y Cadena.revision-3.md. No se tocan sus carpetas.
+- Lo que ya escribieron las fases anteriores y esta fase usa (leé el capítulo y su ejemplo antes de construir):
+  - el panel sin datos, de la 1146: U-N4.1, U-N4.9 y EJ-N4.19 (el cascarón del panel), en RG/Ejemplos/01-Clean/EJ-N4.19-Cascaron-Panel/;
+  - U-N2.5 con EJ-N2.11 (fecha, autor y baja), de la 1145;
+  - U-N1.10 con EJ-N1.22 (errores de arranque, dos casos), de la 1144;
+  - U-N3.1 y U-N3.2 con EJ-N3.6 (el contrato OpenAPI), de la 1146.
+- **La subcadena de identidad.** Los ejemplos de identidad crecen como la cadena: cada carpeta es la solución completa en su paso, copia del paso anterior más lo que el tema agrega, con los mismos nombres de proyecto (prefijo del ejemplo, RootNamespace sin prefijo) y su .slnx. La base es una copia de EJ-N3.16 con el panel de EJ-N4.19.
+  - EJ-N3.9 (U-N3.3): el ingreso del panel, con la cookie de la plataforma. Por K-I.1 (ART L504), el panel consume la API por loopback, con su cookie. 401 frente a 403.
+  - EJ-N3.11 (U-N3.4): copia de EJ-N3.9, más los niveles 1 y 2 como políticas, la política de respaldo y el 403.
+  - EJ-N3.14 (U-N3.5): copia de EJ-N3.9, más los secretos fuera del repo.
+  - EJ-N3.15 (U-N3.6): copia de EJ-N3.11, más el autor sin suplantación, sobre las columnas de fecha y autor de EJ-N2.11.
+  - EJ-N4.12 (U-N4.5): copia de EJ-N3.11, más el estado «sin permiso» en el panel y la vista por nivel.
+  - EJ-N3.12 (U-N3.4, opcional, ILUSTRATIVO): copia de EJ-N3.11.
+
+  El orden lo hace cumplir el workflow: el ejecutor de U-N3.4 y el de U-N3.5 empiezan cuando terminó el de U-N3.3; el de U-N3.6 y el de U-N4.5, cuando terminó el de U-N3.4. Si el ejemplo del que partís no está o no compila, escribís BLOQUEO y no lo rehacés.
+- **Cookie en el contrato (decisión de la presidencia, 9/12 07:2x, sobre el hallazgo 1 de U-N3.2).** Por K-I.1 (ART L504: «el panel consume la API por loopback, con su cookie»), la API de la subcadena autentica con la cookie del panel, y el documento OpenAPI declara ese esquema. La forma la elige el ejecutor de U-N3.3 y la justifica en sus notas con Microsoft Learn: por ejemplo, el mismo esquema de cookie en las dos aplicaciones, con el anillo de claves de Data Protection compartido en un volumen y un DelegatingHandler del panel que reenvía la cookie a la API. Lo que se elija lo heredan EJ-N3.11, EJ-N3.14, EJ-N3.15 y EJ-N4.12. U-N3.2 ya dice que el requisito no depende del esquema y remite a U-N3.3.
+- **El esquema Bearer de la API queda «sin fuente hasta K-N1.a»** (N3 §4 U-N3.3, T-N3.3.2; ART L817). Es la variante provisional de T-N3.2.4, con el token de prueba de EJ-N3.5 y EJ-N3.6: se enseña como la otra forma de la credencial, y el panel no la usa. EJ-N3.7 se cita de su fuente; no se construye un JWT propio para el panel. Que el sistema de identidad sea ASP.NET Core Identity queda SIN VERIFICAR (P-12, T-N3.3.3): si el ejemplo lo usa, el texto lo dice como criterio del material, con su fuente de Microsoft Learn.
+- **EJ-N1.22, el tercer caso** (autorización antes de autenticación; TR §3, cap. 7 y cap. 30): lo construye el ejecutor de U-N3.4 en la carpeta de EJ-N1.22, sin tocar los dos primeros casos. Recaptura su SALIDA.md completa. U-N1.10 ya lo cita hacia adelante.
+- Carpeta de ejemplos: RG/Ejemplos/01-Clean/<carpeta de TR §3>.
+  - Imágenes permitidas: mcr.microsoft.com/dotnet/sdk:10.0.403 y postgis/postgis:18-3.7, con el volumen en /var/lib/postgresql y nunca en …/data.
+  - Paquetes: los de RG/Directory.Packages.props. Si un ejemplo pide uno que no está (por ejemplo, Microsoft.AspNetCore.Authentication.*), el ejecutor toma la versión estable vigente de nuget.org con su fecha, la suma a la raíz y lo anota.
+  - Las pruebas con base llevan [Category("Base")] y su propia variable.
+  - Cada ejemplo entra en Ejemplos/Ejemplos.sln y en Ejemplos/README.md.
+- En RG/ no va nada de la bitácora (fases, turnos, sesiones, ids K-/P-). En SALIDA.md, la orden se escribe como la correría el lector, y el turno va en las notas.
+- Ningún secreto en RG/. Las claves de ejemplo se generan en la corrida y se guardan fuera del repo, que es lo que enseña U-N3.5. En SALIDA.md, lo que sea un secreto se tapa.
+- La ola 3 se escribe en la 1215: la prueba de autor de EJ-N2.11 tras EJ-N3.15, EJ-N1.20, EJ-N2.I, U-N4.8 y H-1. Las secciones que la citan la dejan A CONSTRUIR con la marca «se construye en la ola 3», sin predecir su salida.
+- P-ENM-D.2 está resuelta: las equivalencias son con Spring y React (carta 019 §1, regla 4).
+- Decisiones de la presidencia: las de la carta 019 §4 y §5 y la carta 021 §2.2. La ruta inexistente y los datos fuera del diccionario dan 422, no 403: la autorización no es validación de negocio (T-N3.4.1).
+- Esta fase (G1-c2). Capítulos (TR §2 y §3), en este orden: U-N3.3 (cap. 29); U-N3.5 (31); U-N3.4 (30); U-N3.6 (32); U-N4.5 (37); U-N3.7 (33).
+- DET = CT/ARTIFACTs/Temas/03-Web-API-Identidad-Y-Autorizacion.md (N3) y 04-Interfaz-Blazor-UI-Y-Flujo-De-Usuario.md (N4); N = los núcleos de la misma carpeta de Bitacoras/Nucleos/.
+- Los E* que salen de un conocimiento de IA.Knowledge.Base se trasladan sin nombrarlo (PLAN §5.7). Los que salen de un repo público se citan con su revisión.
+- La revisión aplica G4 como lectura crítica, con el umbral PROPUESTA (PP-2): no aprueba ni rechaza (Integracion-2/Propuestas-Prerrequisitos.md §2).
+- Cotejo con TR §3 y §8 (presidencia, 9/12 07:2x). Ejemplos por capítulo:
+  - cap. 29: EJ-N3.7 (E, nivel sin fuente: se cita), EJ-N3.8 (E\*, «malo», de LE) y EJ-N3.9 (AC, la base de la subcadena);
+  - cap. 30: EJ-N3.10 (E), EJ-N3.11 (AC), EJ-N3.12 (AC, opcional, ILUSTRATIVO) y EJ-N1.22, el tercer caso (AC; completa el ejemplo de la 1144);
+  - cap. 31: EJ-N3.14 (AC), EJ-N3.13 (E) y EJ-N3.8 como «malo»;
+  - cap. 32: EJ-N3.15 (AC); la prueba de autor de EJ-N2.11 es de la ola 3 (1215);
+  - cap. 33: U-N3.7 es opcional y sin ejemplo propio (EJ-N3.7, la topología, se cita);
+  - cap. 37: EJ-N4.8 (E\*, de LE) y EJ-N4.12 (AC). TR §3 pone EJ-N4.12 en la fila del cap. 35, pero ART L847 lo da a U-N4.5: lo construye esta fase, y U-N4.3 (1147) lo cita.

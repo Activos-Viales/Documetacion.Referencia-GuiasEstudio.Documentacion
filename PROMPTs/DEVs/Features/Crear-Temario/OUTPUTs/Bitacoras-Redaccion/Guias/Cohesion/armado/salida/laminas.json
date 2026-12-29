@@ -1,0 +1,267 @@
+{
+ "LC-00": {
+  "destino": "02-Mapa-Conceptual",
+  "podadas": [
+   "fuentes",
+   "estado"
+  ],
+  "dibujadas_con_bitacora": [],
+  "fuentes_podadas": 0,
+  "fuentes_que_quedan": [],
+  "v1_def": [],
+  "v2_def": {},
+  "v1_generador": [],
+  "generador_reproduce_svg": true,
+  "error": ""
+ },
+ "LG-01E": {
+  "destino": "Guias/01-Arquitectura-NET-Clean",
+  "podadas": [],
+  "dibujadas_con_bitacora": [],
+  "fuentes_podadas": 29,
+  "fuentes_que_quedan": [],
+  "v1_def": [],
+  "v2_def": {},
+  "v1_generador": [],
+  "generador_reproduce_svg": true,
+  "error": ""
+ },
+ "HC-01E": {
+  "destino": "Guias/01-Arquitectura-NET-Clean",
+  "podadas": [],
+  "dibujadas_con_bitacora": [],
+  "fuentes_podadas": 3,
+  "fuentes_que_quedan": [],
+  "v1_def": [],
+  "v2_def": {},
+  "v1_generador": [],
+  "generador_reproduce_svg": true,
+  "error": ""
+ },
+ "LG-01": {
+  "destino": "Guias/01-Arquitectura-NET-Clean",
+  "podadas": [
+   "fuentes/trazado",
+   "fuentes/art"
+  ],
+  "dibujadas_con_bitacora": [],
+  "fuentes_podadas": 1,
+  "fuentes_que_quedan": [],
+  "v1_def": [],
+  "v2_def": {},
+  "v1_generador": [],
+  "generador_reproduce_svg": true,
+  "error": ""
+ },
+ "LG-02": {
+  "destino": "Guias/02-Pruebas",
+  "podadas": [
+   "fuentes",
+   "estado"
+  ],
+  "dibujadas_con_bitacora": [],
+  "fuentes_podadas": 0,
+  "fuentes_que_quedan": [],
+  "v1_def": [],
+  "v2_def": {},
+  "v1_generador": [],
+  "generador_reproduce_svg": true,
+  "error": ""
+ },
+ "LG-03": {
+  "destino": "Guias/03-Desarrollo-Tradicional",
+  "podadas": [
+   "molde"
+  ],
+  "dibujadas_con_bitacora": [],
+  "fuentes_podadas": 1,
+  "fuentes_que_quedan": [],
+  "v1_def": [],
+  "v2_def": {},
+  "v1_generador": [],
+  "generador_reproduce_svg": true,
+  "error": ""
+ },
+ "LG-04": {
+  "destino": "Guias/04-Agentes",
+  "podadas": [
+   "nota"
+  ],
+  "dibujadas_con_bitacora": [
+   "bandas/1/temas/1/es"
+  ],
+  "fuentes_podadas": 0,
+  "fuentes_que_quedan": [],
+  "v1_def": [],
+  "v2_def": {},
+  "v1_generador": [],
+  "generador_reproduce_svg": true,
+  "error": ""
+ },
+ "LG-05E": {
+  "destino": "Guias/05-Desarrollo-Con-SDD",
+  "podadas": [
+   "contraste/ancla",
+   "cabecera/3/ancla",
+   "cabecera/2/ancla",
+   "cabecera/1/ancla",
+   "pasos/9/filas/1/izq/0/ancla",
+   "pasos/8/filas/0/der/1/ancla",
+   "pasos/0/filas/0/der/2/ancla",
+   "pasos/0/filas/0/der/0/ancla",
+   "arbol/inventario/ancla",
+   "arbol/ancla",
+   "meta/temario",
+   "meta/investigacion",
+   "meta/carta_1_3",
+   "meta/carta_1_2",
+   "meta/carta_1_1",
+   "meta/molde",
+   "meta/carta",
+   "meta/par",
+   "mapa/ancla",
+   "mapa/b/2/ancla",
+   "mapa/b/1/ancla",
+   "mapa/a/1/ancla"
+  ],
+  "dibujadas_con_bitacora": [],
+  "fuentes_podadas": 85,
+  "fuentes_que_quedan": [],
+  "v1_def": [],
+  "v2_def": {},
+  "v1_generador": [],
+  "generador_reproduce_svg": true,
+  "error": ""
+ },
+ "LG-05": {
+  "destino": "Guias/05-Desarrollo-Con-SDD",
+  "podadas": [
+   "cabecera/1/ancla",
+   "bajada/ancla",
+   "pasos/4/filas/4/izq/1/ancla",
+   "pasos/4/filas/4/der/0/ancla",
+   "pasos/4/filas/3/der/0/ancla",
+   "pasos/4/filas/0/der/0/ancla",
+   "pasos/3/filas/3/cen/0/ancla",
+   "pasos/3/filas/2/der/1/ancla",
+   "pasos/3/filas/0/der/0/ancla",
+   "pasos/2/filas/1/der/0/ancla",
+   "pasos/2/filas/0/der/0/ancla",
+   "pasos/1/filas/1/izq/1/ancla",
+   "pasos/1/filas/1/der/0/ancla",
+   "pasos/1/filas/0/der/0/ancla",
+   "pasos/0/filas/0/der/0/ancla",
+   "meta/trazado",
+   "meta/molde",
+   "meta/carta"
+  ],
+  "dibujadas_con_bitacora": [],
+  "fuentes_podadas": 0,
+  "fuentes_que_quedan": [],
+  "v1_def": [],
+  "v2_def": {},
+  "v1_generador": [],
+  "generador_reproduce_svg": true,
+  "error": ""
+ },
+ "LG-06E": {
+  "destino": "Guias/06-Capa-IA",
+  "podadas": [],
+  "dibujadas_con_bitacora": [],
+  "fuentes_podadas": 1,
+  "fuentes_que_quedan": [],
+  "v1_def": [],
+  "v2_def": {},
+  "v1_generador": [],
+  "generador_reproduce_svg": true,
+  "error": ""
+ },
+ "LG-06": {
+  "destino": "Guias/06-Capa-IA",
+  "podadas": [
+   "meta/trazado",
+   "meta/carta"
+  ],
+  "dibujadas_con_bitacora": [],
+  "fuentes_podadas": 7,
+  "fuentes_que_quedan": [],
+  "v1_def": [],
+  "v2_def": {},
+  "v1_generador": [],
+  "generador_reproduce_svg": true,
+  "error": ""
+ },
+ "LG-07": {
+  "destino": "Guias/07-Aplicaciones-Moviles-UICascaron",
+  "podadas": [
+   "fuentes/trazado",
+   "fuentes/molde",
+   "fuentes/art"
+  ],
+  "dibujadas_con_bitacora": [
+   "pasos/5/temas/2/titulo",
+   "pasos/5/temas/2/linea",
+   "pasos/5/notas/0/titulo"
+  ],
+  "fuentes_podadas": 1,
+  "fuentes_que_quedan": [],
+  "v1_def": [],
+  "v2_def": {},
+  "v1_generador": [],
+  "generador_reproduce_svg": true,
+  "error": ""
+ },
+ "LG-08": {
+  "destino": "Guias/08-SDD-En-Equipo",
+  "podadas": [
+   "cierre/ancla",
+   "cierre/a/0/ancla",
+   "cabecera/4/ancla",
+   "cabecera/0/ancla",
+   "bajada/ancla",
+   "meta/investigacion",
+   "meta/hermanas",
+   "meta/concepto",
+   "meta/pieza",
+   "meta/molde",
+   "meta/carta",
+   "meta/caso"
+  ],
+  "dibujadas_con_bitacora": [],
+  "fuentes_podadas": 0,
+  "fuentes_que_quedan": [],
+  "v1_def": [],
+  "v2_def": {},
+  "v1_generador": [],
+  "generador_reproduce_svg": true,
+  "error": ""
+ },
+ "LG-ENT": {
+  "destino": "Guias/Complemento-Entorno-Contenedores-Git-CI",
+  "podadas": [],
+  "dibujadas_con_bitacora": [],
+  "fuentes_podadas": 0,
+  "fuentes_que_quedan": [],
+  "v1_def": [],
+  "v2_def": {},
+  "v1_generador": [],
+  "generador_reproduce_svg": true,
+  "error": ""
+ },
+ "LG-MAP": {
+  "destino": "Guias/Complemento-Mapas-Y-GIS",
+  "podadas": [
+   "fuentes/trazado",
+   "fuentes/molde",
+   "fuentes/art"
+  ],
+  "dibujadas_con_bitacora": [],
+  "fuentes_podadas": 1,
+  "fuentes_que_quedan": [],
+  "v1_def": [],
+  "v2_def": {},
+  "v1_generador": [],
+  "generador_reproduce_svg": true,
+  "error": ""
+ }
+}

@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="4961" height="3508" viewBox="0 0 4961 3508">
+<!-- LG-03 · generado por Generadores/lg03.py desde LG-03.def.json; no editar a mano -->
+<defs><pattern id="rayaB" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="24" height="24" fill="#F3E6D0"/><rect width="12" height="24" fill="#8A5A12"/></pattern><pattern id="puntosC" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#DCEBF6"/><circle cx="12" cy="12" r="7" fill="#0072B2"/></pattern><pattern id="obra" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="56" height="56" fill="#F2C230"/><rect width="28" height="56" fill="#1F2328"/></pattern><pattern id="barrera" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="40" height="40" fill="#FFFFFF"/><rect width="20" height="40" fill="#B03A2E"/></pattern><marker id="flecha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2328"/></marker></defs>
+<rect x="0" y="0" width="4961" height="3508" rx="0" fill="#FAF7F0"/>
+<rect x="50" y="50" width="4861" height="3408" rx="0" fill="none" stroke="#1F2328" stroke-width="4"/>
+<rect x="100" y="350" width="3780" height="2760" rx="24" fill="none" stroke="#BDB8AE" stroke-width="3"/>
+<circle cx="169" cy="460" r="39" fill="#1F2328"/>
+<rect x="222" y="403.8" width="1466" height="112.4" rx="14" fill="#2D6A4F"/>
+<rect x="230" y="411.8" width="1450" height="96.4" rx="8" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+<rect x="1826" y="405" width="1304" height="110" rx="26" fill="#1F2328"/>
+<circle cx="169" cy="640" r="39" fill="#1F2328"/>
+<rect x="1826" y="585" width="1304" height="110" rx="26" fill="#1F2328"/>
+<circle cx="169" cy="820" r="39" fill="#1F2328"/>
+<rect x="1826" y="765" width="1304" height="110" rx="26" fill="#1F2328"/>
+<circle cx="169" cy="1000" r="39" fill="#1F2328"/>
+<rect x="1826" y="945" width="1304" height="110" rx="26" fill="#1F2328"/>
+<circle cx="169" cy="1180" r="39" fill="#1F2328"/>
+<rect x="1826" y="1125" width="1304" height="110" rx="26" fill="#1F2328"/>
+<circle cx="169" cy="1360" r="39" fill="#1F2328"/>
+<rect x="1826" y="1305" width="1304" height="110" rx="26" fill="#1F2328"/>
+<circle cx="169" cy="1540" r="39" fill="#1F2328"/>
+<rect x="1826" y="1485" width="1304" height="110" rx="26" fill="#1F2328"/>
+<circle cx="169" cy="1720" r="39" fill="#1F2328"/>
+<rect x="1826" y="1665" width="1304" height="110" rx="26" fill="#1F2328"/>
+<circle cx="169" cy="1900" r="39" fill="#1F2328"/>
+<rect x="1826" y="1845" width="1304" height="110" rx="26" fill="#1F2328"/>
+<circle cx="169" cy="2080" r="39" fill="#1F2328"/>
+<rect x="1826" y="2025" width="1304" height="110" rx="26" fill="#1F2328"/>
+<circle cx="169" cy="2260" r="39" fill="#1F2328"/>
+<rect x="1826" y="2205" width="1304" height="110" rx="26" fill="#FFFFFF" stroke="#1F2328" stroke-width="5" stroke-dasharray="22 12"/>
+<circle cx="169" cy="2440" r="39" fill="#1F2328"/>
+<rect x="1826" y="2385" width="1304" height="110" rx="26" fill="#1F2328"/>
+<circle cx="169" cy="2620" r="39" fill="#1F2328"/>
+<rect x="1826" y="2565" width="1304" height="110" rx="26" fill="#1F2328"/>
+<circle cx="169" cy="2800" r="39" fill="#1F2328"/>
+<rect x="1826" y="2745" width="1304" height="110" rx="26" fill="#1F2328"/>
+<circle cx="169" cy="2980" r="39" fill="#1F2328"/>
+<rect x="1826" y="2925" width="1304" height="110" rx="26" fill="#1F2328"/>
+<rect x="3210" y="2110" width="490" height="300" rx="18" fill="#FFFFFF"/>
+<rect x="3218.5" y="2120.8" width="24" height="278.4" rx="0" fill="url(#puntosC)"/>
+<rect x="3210" y="2110" width="490" height="300" rx="18" fill="none" stroke="#0072B2" stroke-width="5" stroke-dasharray="22 12"/>
+<rect x="3210" y="2555" width="570" height="300" rx="12" fill="#FFFFFF" stroke="#3B4150" stroke-width="4" stroke-dasharray="18 10"/>
+<rect x="3960" y="100" width="901" height="560" rx="24" fill="none" stroke="#BDB8AE" stroke-width="3"/>
+<rect x="3978" y="212.4" width="281.7" height="130" rx="6" fill="#EDEBE6" stroke="#3B4150" stroke-width="3"/>
+<rect x="4269.7" y="212.4" width="281.6" height="130" rx="6" fill="#EDEBE6" stroke="#3B4150" stroke-width="3"/>
+<rect x="4561.3" y="212.4" width="281.7" height="130" rx="6" fill="#EDEBE6" stroke="#3B4150" stroke-width="3"/>
+<path d="M3986 356.4 V372.4 H4835 V356.4 M4410.5 372.4 V384.4" fill="none" stroke="#3B4150" stroke-width="4" stroke-linejoin="round"/>
+<rect x="3978" y="464.4" width="281.7" height="130" rx="6" fill="#EDEBE6" stroke="#3B4150" stroke-width="3"/>
+<rect x="4269.7" y="464.4" width="281.6" height="130" rx="6" fill="#EDEBE6" stroke="#3B4150" stroke-width="3"/>
+<rect x="4561.3" y="464.4" width="281.7" height="130" rx="6" fill="#EDEBE6" stroke="#3B4150" stroke-width="3"/>
+<rect x="3960" y="700" width="901" height="2410" rx="24" fill="none" stroke="#BDB8AE" stroke-width="3"/>
+<rect x="3982" y="853.9" width="88" height="44" rx="6" fill="#2D6A4F"/>
+<rect x="3987" y="858.9" width="78" height="34" rx="3" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+<rect x="3980" y="1064.7" width="92" height="44" rx="14" fill="#1F2328"/>
+<path d="M3982 1297.5 H4068" stroke="#1F2328" stroke-width="6" marker-end="url(#flecha)"/>
+<path d="M4026 1476.8 V1537.8" stroke="#1F2328" stroke-width="6" marker-end="url(#flecha)"/>
+<rect x="3982" y="1779.5" width="88" height="40" rx="14" fill="#FFFFFF" stroke="#1F2328" stroke-width="4" stroke-dasharray="12 7"/>
+<path d="M3982 2026.3 H4066 V1994.3 H4008" fill="none" stroke="#3B4150" stroke-width="6" stroke-dasharray="18 10" marker-end="url(#flecha)"/>
+<rect x="3978" y="2193.6" width="24" height="55" rx="0" fill="url(#puntosC)"/>
+<rect x="3980" y="2426.9" width="92" height="10" rx="0" fill="#3A3A3A"/>
+<path d="M4006 2431.9 L4026 2411.9 L4046 2431.9 L4026 2451.9 Z" fill="#F2C230" stroke="#1F2328" stroke-width="3"/>
+<rect x="100" y="3150" width="3780" height="270" rx="12" fill="#FFFFFF" stroke="#1F2328" stroke-width="3"/>
+<rect x="188" y="3287" width="3604" height="10" rx="0" fill="#3A3A3A"/>
+<rect x="185" y="3270" width="6" height="44" rx="0" fill="#1F2328"/>
+<path d="M1127.1 3292 L1149.1 3270 L1171.1 3292 L1149.1 3314 Z" fill="#F2C230" stroke="#1F2328" stroke-width="3"/>
+<path d="M2088.1 3292 L2110.1 3270 L2132.1 3292 L2110.1 3314 Z" fill="#F2C230" stroke="#1F2328" stroke-width="3"/>
+<path d="M3229.4 3292 L3251.4 3270 L3273.4 3292 L3251.4 3314 Z" fill="#F2C230" stroke="#1F2328" stroke-width="3"/>
+<path d="M3770 3292 L3792 3270 L3814 3292 L3792 3314 Z" fill="#F2C230" stroke="#1F2328" stroke-width="3"/>
+<rect x="3960" y="3150" width="901" height="270" rx="0" fill="#FFFFFF" stroke="#1F2328" stroke-width="3"/>
+<path d="M1702 460 L1826 460" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M1702 640 L1826 640" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M1702 820 L1826 820" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M1702 1000 L1826 1000" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M1702 1180 L1826 1180" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M1702 1360 L1826 1360" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M1702 1540 L1826 1540" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M1702 1720 L1826 1720" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M1702 1900 L1826 1900" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M1702 2080 L1826 2080" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M1702 2260 L1826 2260" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" stroke-dasharray="16 10" marker-end="url(#flecha)"/>
+<path d="M1702 2440 L1826 2440" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M1702 2620 L1826 2620" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M1702 2800 L1826 2800" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M1702 2980 L1826 2980" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M3130 2980 L3780 2980 L3780 1720 L3130 1720" fill="none" stroke="#3B4150" stroke-width="6" stroke-linejoin="round" stroke-dasharray="18 10" marker-end="url(#flecha)"/>
+<path d="M3130 2260 L3210 2260" fill="none" stroke="#0072B2" stroke-width="8" stroke-linejoin="round" stroke-dasharray="18 10" marker-end="url(#flecha)"/>
+<path d="M2478 515 L2478 585" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M2478 695 L2478 765" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M2478 875 L2478 945" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M2478 1055 L2478 1125" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M2478 1235 L2478 1305" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M2478 1415 L2478 1485" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M2478 1595 L2478 1665" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M2478 1775 L2478 1845" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M2478 1955 L2478 2025" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M2478 2135 L2478 2205" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M2478 2315 L2478 2385" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M2478 2495 L2478 2565" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M2478 2675 L2478 2745" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<path d="M2478 2855 L2478 2925" fill="none" stroke="#1F2328" stroke-width="6" stroke-linejoin="round" marker-end="url(#flecha)"/>
+<text x="110" y="178.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="94" fill="#1F2328" font-weight="bold">Guía 3 · Desarrollo tradicional: del problema a las tareas del equipo</tspan></text>
+<text x="110" y="276.2" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="67" fill="#1F2328">Lo dibujado a trazos es opcional para la PPS</tspan></text>
+<text x="169" y="475.9" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">1</tspan></text>
+<text x="238" y="483.2" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="67" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">¿Qué problema queremos resolver?</tspan></text>
+<text x="2478" y="477.3" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">Problema</tspan></text>
+<text x="169" y="655.9" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">2</tspan></text>
+<text x="222" y="660.1" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">¿Qué producto imaginamos para resolverlo?</tspan></text>
+<text x="2478" y="657.3" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">Visión</tspan></text>
+<text x="169" y="835.9" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">3</tspan></text>
+<text x="222" y="840.1" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">¿Cuál es el gran objetivo del producto en esta etapa?</tspan></text>
+<text x="2478" y="837.3" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">Product Goal</tspan></text>
+<text x="169" y="1015.9" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">4</tspan></text>
+<text x="222" y="1020.1" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">¿Qué grandes capacidades necesita el producto?</tspan></text>
+<text x="2478" y="1017.3" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">Épicas</tspan></text>
+<text x="169" y="1195.9" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">5</tspan></text>
+<text x="222" y="1200.1" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">¿Cómo sabemos qué necesita cada rol del sistema?</tspan></text>
+<text x="2478" y="1197.3" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">Funcionalidades descubiertas</tspan></text>
+<text x="169" y="1375.9" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">6</tspan></text>
+<text x="222" y="1380.1" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">¿Qué puede hacer un usuario concreto?</tspan></text>
+<text x="2478" y="1377.3" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">Historia con criterios</tspan></text>
+<text x="169" y="1555.9" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">7</tspan></text>
+<text x="222" y="1560.1" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">¿Qué trabajo de implementación hace falta?</tspan></text>
+<text x="2478" y="1557.3" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">Tareas por capa: una porción vertical</tspan></text>
+<text x="169" y="1735.9" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">8</tspan></text>
+<text x="222" y="1705.3" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">¿Qué trabajo conocido existe para hacer evolucionar</tspan></text>
+<text x="222" y="1774.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">el producto?</tspan></text>
+<text x="2478" y="1737.3" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">Product Backlog · refinamiento continuo</tspan></text>
+<text x="169" y="1915.9" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">9</tspan></text>
+<text x="222" y="1885.3" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">¿Qué subconjunto de ese trabajo vamos a completar</tspan></text>
+<text x="222" y="1954.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">ahora?</tspan></text>
+<text x="2478" y="1917.3" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">Período (Sprint): hasta el próximo Encuentro</tspan></text>
+<text x="169" y="2095.9" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">10</tspan></text>
+<text x="222" y="2065.3" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">¿Qué valor concreto queremos entregar al finalizar</tspan></text>
+<text x="222" y="2134.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">este período (Sprint)?</tspan></text>
+<text x="2478" y="2097.3" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">Sprint Goal: un resultado, no una lista de tareas</tspan></text>
+<text x="169" y="2275.9" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">11</tspan></text>
+<text x="222" y="2245.3" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">¿Qué plan reúne el porqué, el qué y el cómo de este</tspan></text>
+<text x="222" y="2314.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">período (Sprint)?</tspan></text>
+<text x="2478" y="2277.3" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#1F2328" font-weight="bold" font-stretch="condensed">Planning → Sprint Backlog (a trazos: opcionales)</tspan></text>
+<text x="169" y="2455.9" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">12</tspan></text>
+<text x="222" y="2425.3" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">¿Cómo vamos hacia el objetivo del período y qué hay</tspan></text>
+<text x="222" y="2494.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">que ajustar?</tspan></text>
+<text x="2478" y="2457.3" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">Incidencia al día</tspan></text>
+<text x="169" y="2635.9" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">13</tspan></text>
+<text x="222" y="2605.3" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">¿Cómo demuestro que la historia cumple sus</tspan></text>
+<text x="222" y="2674.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">criterios?</tspan></text>
+<text x="2478" y="2637.3" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">Casos y plan de pruebas (guía 2)</tspan></text>
+<text x="169" y="2815.9" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">14</tspan></text>
+<text x="222" y="2820.1" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">¿Qué versión demostrable sale de este período?</tspan></text>
+<text x="2478" y="2817.3" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">Incremento: sólo lo que cumple el terminado</tspan></text>
+<text x="169" y="2995.9" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">15</tspan></text>
+<text x="222" y="3000.1" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">¿Qué resultado dio el período y qué se adapta?</tspan></text>
+<text x="2478" y="2997.3" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#FFFFFF" font-weight="bold" font-stretch="condensed">Compromiso validado</tspan></text>
+<text x="3262" y="2187.3" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#1F2328" font-stretch="condensed">Con SDD: cada</tspan></text>
+<text x="3262" y="2247.3" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#1F2328" font-stretch="condensed">historia elegida</tspan></text>
+<text x="3262" y="2307.3" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#1F2328" font-stretch="condensed">baja a una spec</tspan></text>
+<text x="3262" y="2367.3" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#1F2328" font-stretch="condensed">(guía 5)</tspan></text>
+<text x="3224" y="2612.5" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-weight="bold" font-stretch="condensed">Retrospective</tspan></text>
+<text x="3224" y="2667.7" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-weight="bold" font-stretch="condensed">(opcional):</tspan></text>
+<text x="3224" y="2732.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed">¿Cómo trabajamos mejor</tspan></text>
+<text x="3224" y="2788.1" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed">el próximo período?</tspan></text>
+<text x="3978" y="181.4" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="67" fill="#1F2328" font-weight="bold">Disciplinas</tspan></text>
+<text x="4118.8" y="297.5" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">Negocio</tspan></text>
+<text x="4410.5" y="297.5" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">Producto</tspan></text>
+<text x="4702.2" y="297.5" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">Proyectos</tspan></text>
+<text x="4410.5" y="437.7" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#1F2328" font-stretch="condensed">(esenciales)</tspan></text>
+<text x="4118.8" y="549.5" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">Sistemas</tspan></text>
+<text x="4410.5" y="549.5" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">Software</tspan></text>
+<text x="4702.2" y="549.5" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">Procesos</tspan></text>
+<text x="3978" y="781.4" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="67" fill="#1F2328" font-weight="bold">Leyenda</tspan></text>
+<text x="4098" y="911.8" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="67" fill="#1F2328" font-stretch="condensed">cartel verde = la</tspan></text>
+<text x="4098" y="992.2" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="67" fill="#1F2328" font-stretch="condensed">pregunta que abre</tspan></text>
+<text x="4098" y="1122.6" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="67" fill="#1F2328" font-stretch="condensed">pastilla = el artefacto</tspan></text>
+<text x="4098" y="1203" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="67" fill="#1F2328" font-stretch="condensed">que deja la respuesta</tspan></text>
+<text x="4098" y="1333.4" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="67" fill="#1F2328" font-stretch="condensed">flecha = la pregunta</tspan></text>
+<text x="4098" y="1413.8" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="67" fill="#1F2328" font-stretch="condensed">deja su artefacto</tspan></text>
+<text x="4098" y="1544.2" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="67" fill="#1F2328" font-stretch="condensed">eje vertical = el</tspan></text>
+<text x="4098" y="1624.6" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="67" fill="#1F2328" font-stretch="condensed">artefacto lleva a la</tspan></text>
+<text x="4098" y="1705" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="67" fill="#1F2328" font-stretch="condensed">pregunta siguiente</tspan></text>
+<text x="4098" y="1835.4" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="67" fill="#1F2328" font-stretch="condensed">a trazos = opcional</tspan></text>
+<text x="4098" y="1915.8" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="67" fill="#1F2328" font-stretch="condensed">para la PPS</tspan></text>
+<text x="4098" y="2046.2" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="67" fill="#1F2328" font-stretch="condensed">lazo = vuelve al</tspan></text>
+<text x="4098" y="2126.6" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="67" fill="#1F2328" font-stretch="condensed">backlog</tspan></text>
+<text x="4026" y="2257" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="67" fill="#1F2328" font-stretch="condensed">puntos azules = SDD</tspan></text>
+<text x="4026" y="2337.4" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="67" fill="#1F2328" font-stretch="condensed">(guía 5)</tspan></text>
+<text x="4098" y="2467.8" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="67" fill="#1F2328" font-stretch="condensed">rombo = hito</tspan></text>
+<text x="3978" y="2589.7" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-weight="bold" font-stretch="condensed">Siglas: </tspan><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">PPS práctica</tspan></text>
+<text x="3978" y="2659.3" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">profesional supervisada · SDD</tspan></text>
+<text x="3978" y="2728.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">desarrollo guiado por</tspan></text>
+<text x="3978" y="2798.5" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="58" fill="#1F2328" font-stretch="condensed">especificaciones · h horas</tspan></text>
+<text x="118" y="3215.3" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#1F2328" font-weight="bold" font-stretch="condensed">Hitos por horas: </tspan><tspan font-family="DejaVu Sans Condensed" font-size="50" fill="#1F2328" font-stretch="condensed">Encuentros a 16, 32, 51 y 60 h · No es trabajo. No tiene duración. · Dependencias y riesgos: se declaran y se vigilan</tspan></text>
+<text x="188" y="3369.5" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed">0 h</tspan></text>
+<text x="1149.1" y="3369.5" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed">16 h</tspan></text>
+<text x="2110.1" y="3369.5" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed">32 h</tspan></text>
+<text x="3251.4" y="3369.5" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed">51 h</tspan></text>
+<text x="3792" y="3369.5" text-anchor="middle" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed">60 h</tspan></text>
+<text x="3976" y="3240.7" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed">LG-03 · borrador para la revisión de</tspan></text>
+<text x="3976" y="3295.9" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed">quien pidió · 2026-12-08</tspan></text>
+<text x="3976" y="3361.1" text-anchor="start" xml:space="preserve"><tspan font-family="DejaVu Sans Condensed" font-size="46" fill="#1F2328" font-stretch="condensed">A3 apaisado · </tspan><tspan font-family="DejaVu Sans Mono" font-size="46" fill="#1F2328">LG-03.def.json</tspan></text>
+</svg>

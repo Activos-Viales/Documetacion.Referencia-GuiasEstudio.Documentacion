@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><pattern id="rayas" patternUnits="userSpaceOnUse" width="20" height="20" patternTransform="rotate(45)"><rect width="20" height="20" fill="#FFFFFF"/><rect width="9" height="20" fill="#E3A33B"/></pattern></defs>
+<rect x="0" y="0" width="1920" height="1080" fill="#FAF8F3"/>
+<rect x="80" y="220" width="920" height="90" rx="8" fill="#EDEBE6" stroke="#3A3A3A" stroke-width="3"/>
+<rect x="80" y="330" width="920" height="90" rx="8" fill="#EDEBE6" stroke="#3A3A3A" stroke-width="3"/>
+<rect x="104" y="345" width="226.4" height="60" rx="8" fill="#E4E6EA"/>
+<rect x="80" y="440" width="920" height="150" rx="8" fill="#EDEBE6" stroke="#3A3A3A" stroke-width="3"/>
+<rect x="80" y="610" width="920" height="90" rx="8" fill="#EDEBE6" stroke="#3A3A3A" stroke-width="3"/>
+<rect x="1080" y="226" width="46" height="46" rx="4" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect x="1080" y="416" width="46" height="46" rx="4" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect x="1080" y="491" width="46" height="46" rx="4" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect x="1080" y="566" width="46" height="46" rx="4" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect x="1080" y="641" width="46" height="46" rx="4" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<polyline points="1089.2,249.9 1099.3,261 1117.7,236.1" fill="none" stroke="#2D6A4F" stroke-width="7" stroke-linejoin="round"/>
+<text x="80" y="152" font-family="DejaVu Sans" font-size="72" fill="#1F2328" font-weight="bold">Dónde viven, y cómo se elige</text>
+<text x="80" y="988" font-family="DejaVu Sans" font-size="40" fill="#5A6170">LG-06E · hoja 3 de 6 · 2026-12-15 · datos ILUSTRATIVOS</text>
+<text x="104" y="280.4" font-family="DejaVu Sans" font-size="44" fill="#1F2328">memoria, a mano</text>
+<text x="118" y="389" font-family="DejaVu Sans Mono" font-size="40" fill="#1F2328">InMemory</text>
+<text x="346" y="390.4" font-family="DejaVu Sans" font-size="44" fill="#1F2328">sólo para prototipos</text>
+<text x="104" y="501.8" font-family="DejaVu Sans" font-size="44" fill="#1F2328">la base que la aplicación ya tiene, con</text>
+<text x="104" y="559" font-family="DejaVu Sans" font-size="44" fill="#1F2328">su conector</text>
+<text x="104" y="670.4" font-family="DejaVu Sans" font-size="44" fill="#1F2328">un motor dedicado</text>
+<text x="1150" y="264" font-family="DejaVu Sans" font-size="44" fill="#1F2328" font-weight="bold">Origen</text>
+<text x="1150" y="322" font-family="DejaVu Sans Condensed" font-size="40" fill="#1F2328">Sale de la aplicación y cambia con el</text>
+<text x="1150" y="374" font-family="DejaVu Sans Condensed" font-size="40" fill="#1F2328">despliegue: memoria</text>
+<text x="1150" y="454" font-family="DejaVu Sans" font-size="44" fill="#1F2328">Tamaño</text>
+<text x="1150" y="529" font-family="DejaVu Sans" font-size="44" fill="#1F2328">Instancias</text>
+<text x="1150" y="604" font-family="DejaVu Sans" font-size="44" fill="#1F2328">Híbrida</text>
+<text x="1150" y="679" font-family="DejaVu Sans" font-size="44" fill="#1F2328">Permisos</text>
+<text x="80" y="814" font-family="DejaVu Sans" font-size="44" fill="#1F2328">La tabla es la forma de los datos, no una base: los vectores pueden vivir en</text>
+<text x="80" y="871.2" font-family="DejaVu Sans" font-size="44" fill="#1F2328">memoria</text>
+</svg>

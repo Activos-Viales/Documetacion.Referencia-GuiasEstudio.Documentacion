@@ -1,0 +1,35 @@
+--- /vm/claude-tmp/claude-1000/-vm-ext-workspaces-workspace-dev/84068e68-0478-4c86-8e08-d96bc3fd8af3/scratchpad/g12/orig/Anexo-Mapeos.md	2026-12-09 11:38:01.219086135 -0300
++++ /vm_ext/workspaces/workspace-dev/GROUPs/Activo-Viales/Documentacion-Referencia/Documetacion.Referencia-GuiasEstudio.Documentacion/PROMPTs/DEVs/Features/Crear-Temario/OUTPUTs/Bitacoras-Redaccion/Guias/01-Arquitectura-NET-Clean/Anexo-Mapeos.md	2026-12-09 11:39:19.086140926 -0300
+@@ -44,7 +44,7 @@
+ - **TPT:** las columnas de la progresiva quedan en `Elementos` y el alta guarda las 6 filas (L1099), pero la consulta no se traduce: `InvalidOperationException: Sequence contains more than one element` (L1102).
+ - **TPC:** ninguna tabla tiene las columnas de la progresiva. El alta guarda 3 filas y **pierde la progresiva sin avisar** (L1180); la consulta falla con `NullReferenceException` (L1183).
+ 
+-Por eso las filas 6 y 7 llevan la progresiva en columnas propias. Microsoft lo dice al presentar EF Core 11: «until now these features could not be used on entities with TPT (table-per-type) or TPC (table-per-concrete-type) inheritance» (*What's New in EF Core 11*, abierta el 2026-12-09). Ojo: EF Core 11 está en desarrollo y pide .NET 11, así que hoy no es una salida para esta guía. Cuándo conviene cada estrategia lo decide [T-N2.7.4](#t-n2-7-4)<!-- etapa 6 -->.
++Por eso las filas 6 y 7 llevan la progresiva en columnas propias. Microsoft lo dice al presentar EF Core 11: «until now these features could not be used on entities with TPT (table-per-type) or TPC (table-per-concrete-type) inheritance» (*What's New in EF Core 11*). Ojo: EF Core 11 está en desarrollo y pide .NET 11, así que hoy no es una salida para esta guía. Cuándo conviene cada estrategia lo decide [T-N2.7.4](#t-n2-7-4)<!-- etapa 6 -->.
+ 
+ **3. Vale con las dos combinaciones de versiones.** La guía fija EF Core 10.0.12 con Npgsql 10.0.3 (`Directory.Packages.props:L19-L22, L30`). La corrida repitió todo con la combinación vigente en nuget.org al 2026-12-09, EF Core 10.0.16 (publicada el 2026-12-08) con Npgsql 10.0.4 (publicada el 2026-11-20, pide EF Core 10.0.15 o más), y después repuso las versiones (paso 7). Las 13 filas migran, guardan y consultan igual, y la falla de la nota 2 es la misma. Lo único distinto son las 13 líneas del historial de migraciones, donde queda la versión: `'10.0.12'` pasa a `'10.0.16'` (paso 8, L1437-L1489). Las migraciones generadas con la 10.0.12 se aplican sin cambios con la 10.0.16.
+ 
+@@ -56,7 +56,22 @@
+ 
+ **EJ-N2.15 (AC: construido y corrido el 2026-12-09).** Demuestra que cada fila compila, migra y corre: un contexto de EF Core por fila, con su migración `…_Inicial` generada con `dotnet ef migrations add`, aplicada a una base PostgreSQL con PostGIS, y una comprobación por fila (datos de prueba, el SQL de una consulta o un rechazo de la base). Precondiciones: el SDK de `global.json`; los paquetes de `Directory.Packages.props`; para el programa, PostgreSQL con PostGIS en `localhost:5432`; las pruebas no piden base. Resultado esperado: 13 pruebas en verde y las 13 filas migradas (`SALIDA.md`, pasos 3 y 4). Dónde: `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/`, con `README.md` y `SALIDA.md`, revisión `8c59f17`.
+ 
+-Entorno de la corrida: SDK 10.0.403 (`mcr.microsoft.com/dotnet/sdk:10.0.403`); base `postgis/postgis:18-3.7` (PostgreSQL 18 con PostGIS 3.7.0, digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`); `dotnet-ef` 10.0.12, del manifiesto de la raíz del repositorio. Cómo se levantan los dos contenedores está en `SALIDA.md`, «Qué se corrió».
++Entorno de la corrida: SDK 10.0.403 (`mcr.microsoft.com/dotnet/sdk:10.0.403`); base `postgis/postgis:18-3.7` (PostgreSQL 18 con PostGIS 3.7.0, digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`); `dotnet-ef` 10.0.12, del manifiesto de la raíz del repositorio. Los dos contenedores se abren desde la raíz del repositorio (`SALIDA.md`, «Qué se corrió»):
++
++```bash
++# la base: sin puertos publicados y con los datos en memoria (se borran al pararla)
++docker run -d --rm --name ej-n2-15-pg -e POSTGRES_PASSWORD=guias \
++  --tmpfs /var/lib/postgresql postgis/postgis:18-3.7
++
++# el SDK, en la red de la base: la ve en localhost:5432, la conexión que el programa usa si no hay ANEXO_PG
++docker run --rm -it --network container:ej-n2-15-pg -v "$PWD":/repo \
++  -w /repo/Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos \
++  --user "$(id -u):$(id -g)" -e HOME=/tmp -e DOTNET_NOLOGO=1 -e DOTNET_CLI_TELEMETRY_OPTOUT=1 \
++  mcr.microsoft.com/dotnet/sdk:10.0.403 bash
++
++# al terminar
++docker stop ej-n2-15-pg
++```
+ 
+ Desde la carpeta del ejemplo, dentro del contenedor del SDK:
+ 

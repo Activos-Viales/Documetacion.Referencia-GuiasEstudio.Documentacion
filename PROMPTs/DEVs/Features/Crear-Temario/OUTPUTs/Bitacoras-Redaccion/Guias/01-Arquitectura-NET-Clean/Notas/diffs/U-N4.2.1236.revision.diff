@@ -1,0 +1,11 @@
+--- a/U-N4.2.md
++++ b/U-N4.2.md
+@@ -817,7 +817,7 @@
+ - [ ] El doble envío está impedido en el código y probado.
+ 
+ **Fuentes.**
+-- `DOC-UX` (completa en las «Fuentes» de [T-N4.2.1](#t-n4-2-1)): L93, L103, L381; y el contexto `CTX-1`, en Lab-Documentos, misma revisión, `Guides/Documentacion-Tecnica/Creacion-Guias-Tecnicas/00-Marco-de-Referencia/Contextos.md`, L26.
++- `DOC-UX` (completa en las «Fuentes» de [T-N4.2.1](#t-n4-2-1)): L93, L103, L381; y el contexto `CTX-1`, en Lab-Documentos, revisión `19fa5b9`, `Guides/Documentacion-Tecnica/Creacion-Guias-Tecnicas/00-Marco-de-Referencia/Contextos.md`, L26.
+ - Lab-E2E.WebBlazor (repositorio público), https://github.com/hdcm-dev/Lab-E2E.WebBlazor, revisión `1f02f40`: `src/MovilidadUrbana.Web/Components/Shared/SurfaceState.cs` (L8-L10, L12-L43), `Components/Pages/Localidades.razor` (L17, L194-L195, L202-L203) y `Components/Pages/Localidades.razor.cs` (L166-L167).
+ - React, *Reacting to Input with State*, https://react.dev/learn/reacting-to-input-with-state (consultada el 2026-12-09): «Step 1: Identify your component's different visual states», «Step 4: Remove any non-essential state variables».
+ - Microsoft Learn, *ASP.NET Core Blazor forms validation* (`MS-FV`), https://learn.microsoft.com/en-us/aspnet/core/blazor/forms/validation?view=aspnetcore-10.0 (actualizada el 2026-12-02; consultada el 2026-12-09): «Add validation through `EditContext`».

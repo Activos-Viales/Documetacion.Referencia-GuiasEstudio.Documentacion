@@ -1,0 +1,106 @@
+--- a/armado/verificar/V5_hashes.py
++++ b/armado/verificar/V5_hashes.py
+@@ -30,6 +30,42 @@
+                      re.I)
+ 
+ 
++# D10 (Decisiones-Presidencia.md, 1163; rige R11): una cita que conserva una revisión vieja porque el
++# archivo cambió después queda, y V5 la exceptúa por su contenido, nunca por número de renglón ni por
++# archivo entero: archivo de RG/, la revisión exceptuada y un trozo literal del renglón. Si el renglón
++# cambia, el trozo ya no está y la cita vuelve a rojo. La lista es la de las secciones «Excepciones de
++# V5» de BR/Guias/*/Notas/Cierre.aplicacion-*.md (y sólo esas); lo que va al lado es su origen en BR/.
++EXC_D10 = [
++    # 01-Arquitectura-NET-Clean/Notas/Cierre.aplicacion-1.md
++    ('Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md', '8c59f17',
++     '`Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/` (revisión `8c59f17`), con sus `SALIDA.md`', 'U-N2.7:L766'),
++    ('Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md', '8c59f17',
++     '`Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/` (revisión `8c59f17`); `01-Marco-De-Referencia/', 'U-N2.4:L696'),
++    # 06-Capa-IA/Notas/Cierre.aplicacion-1.md
++    ('Guias/06-Capa-IA/Capa-IA.md', 'e22d41d', 'está copiado de EJ-N4.20 en el commit `e22d41d`', 'U-N12.9:L33'),
++    ('Guias/06-Capa-IA/Capa-IA.md', 'e22d41d',
++     '`Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/`, en el commit `e22d41d`', 'U-N12.9:L2821'),
++    ('Guias/06-Capa-IA/Capa-IA.md', '95c5fdd', 'frente al de EJ-N6.10 en `95c5fdd`', 'U-N12.8:L269'),
++    # Complemento-Entorno/Notas/Cierre.aplicacion-1.md
++    ('Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md', '95c5fdd',
++     'se transcriben como están en la revisión `95c5fdd`', 'U-N6.4:L24'),
++    ('Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md', '95c5fdd',
++     '(corridas del 2026-12-09), en la revisión `95c5fdd`', 'U-N6.5:L27'),
++    ('Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md', '329bfb0',
++     'y está en la revisión `329bfb0` del repositorio de guías', 'U-N6.2:L311'),
++    ('Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md', '329bfb0',
++     '(corrido el 2026-12-09; revisión `329bfb0`)', 'U-N6.2:L484'),
++]
++
++
++def exceptuada_d10(rel, hashes, linea):
++    """La excepción de D10 que cubre la cita, o None."""
++    for e in EXC_D10:
++        if rel == e[0] and e[1] in hashes and e[2] in linea:
++            return e
++    return None
++
++
+ def git(raiz, *a):
+     r = subprocess.run(['git', '-C', raiz] + list(a), capture_output=True, text=True)
+     return r.returncode, r.stdout.strip()
+@@ -84,6 +120,7 @@
+     mds = [] if vacia else archivos(raiz, solo_md=True, excluir=('Ejemplos', 'Integracion'))
+     clones = clones_publicos()
+     citas, rojos, sin_carpeta, ext_ok, ext_sv, no_rev = 0, [], [], 0, [], []
++    exc, usadas = [], set()
+     ultimo = {}
+     for rel in mds:
+         t = leer(os.path.join(raiz, rel))
+@@ -122,16 +159,28 @@
+                 if c not in ultimo:
+                     ultimo[c] = git(raiz, 'log', '-1', '--format=%H', '--', c)[1]
+                 if not any(ultimo[c].startswith(h) for h in hs_c):
++                    e = exceptuada_d10(rel, hs_c, linea)
++                    if e:
++                        exc.append({'archivo': rel, 'L': ln, 'hash': e[1], 'carpeta': c, 'ultima': ultimo[c][:7],
++                                    'origen': e[3], 'razon': 'D10 (R11)'})
++                        usadas.add(e)
++                        continue
+                     rojos.append({'archivo': rel, 'L': ln, 'hash': ', '.join(sorted(hs_c)), 'carpeta': c,
+                                   'ultima': ultimo[c][:7], 'falla': 'no es la última de su carpeta'})
+     if citas == 0:
+         terminar('V5', ROJO, 'ninguna revisión citada que revisar: el control no mira nada', {}, salida)
+-    res = ('%d documentos, %d citas: rojo %d; sin carpeta en el renglón %d; externas verificadas en clon público %d; '
++    # una excepción cuyo trozo no está en RG/ no exceptúa nada: se lista (alarma, no rojo), porque la cita
++    # que conservaba la revisión vieja cambió o la reescribió el armado
++    sin_uso = [{'archivo': e[0], 'hash': e[1], 'trozo': e[2], 'origen': e[3]} for e in EXC_D10 if e not in usadas]
++    res = ('%d documentos, %d citas: rojo %d (más %d por excepción D10; %d excepciones sin cita en RG); '
++           'sin carpeta en el renglón %d; externas verificadas en clon público %d; '
+            'externas SIN VERIFICAR %d; no son revisiones (digest, sha1sum, color) %d' % (
+-               len(mds), citas, len(rojos), len(sin_carpeta), ext_ok, len(ext_sv), len(no_rev)))
++               len(mds), citas, len(rojos), len(exc), len(sin_uso), len(sin_carpeta), ext_ok, len(ext_sv),
++               len(no_rev)))
+     terminar('V5', ROJO if rojos else VERDE, res,
+              {'documentos': len(mds), 'citas': citas, 'clones': [r for r, _ in clones], 'rojos': rojos,
+-              'sin_carpeta': sin_carpeta, 'externas_sin_verificar': ext_sv, 'no_son_revisiones': no_rev}, salida)
++              'sin_carpeta': sin_carpeta, 'externas_sin_verificar': ext_sv, 'no_son_revisiones': no_rev,
++              'excepciones_d10': exc, 'excepciones_d10_sin_cita': sin_uso}, salida)
+ 
+ 
+ if __name__ == '__main__':
+--- a/armado/verificar/probar.py
++++ b/armado/verificar/probar.py
+@@ -244,6 +244,18 @@
+         fila['vacia'] = correr('V5', MINI, '--vacia')[0]
+     res['V5'] = fila
+     print('V5', json.dumps(fila, ensure_ascii=False))
++    # V5, excepción D10 (por contenido): con el trozo literal exceptúa; con el renglón cambiado, rojo
++    cap = 'Guias/06-Capa-IA/Capa-IA.md'
++    with Plantar(MINI, cap, agregar='`%s`: el panel está copiado de EJ-N4.20 en el commit `e22d41d`.' % ej):
++        e0, d0, _ = correr('V5', MINI)
++    with Plantar(MINI, cap, agregar='`%s`: el panel está copiado de EJ-N4.21 en el commit `e22d41d`.' % ej) as ln:
++        e1, d1, _ = correr('V5', MINI)
++    fila = {'control': 'V5', 'archivo': cap, 'renglon': ln, 'base': n_hall('V5', d0), 'salida': e1,
++            'hallazgos': n_hall('V5', d1), 'encontrada': encontrado(d1, 'Capa-IA.md', ln),
++            'exceptuada_con_el_trozo': e0 == 0 and len(d0.get('excepciones_d10', [])) == 1}
++    fila['encontrada'] = fila['encontrada'] and fila['exceptuada_con_el_trozo']
++    res['V5+D10-renglon-cambiado'] = fila
++    print('V5 D10-renglon-cambiado', json.dumps(fila, ensure_ascii=False))
+     ok = {}
+     for c, f in res.items():
+         if '+' in c:

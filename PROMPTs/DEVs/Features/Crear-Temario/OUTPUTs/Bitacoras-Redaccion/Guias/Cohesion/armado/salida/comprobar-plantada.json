@@ -1,0 +1,78 @@
+{
+ "v1": {
+  "Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md": {
+   "ancla": 20
+  },
+  "Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md": {
+   "quien pidió": 1
+  },
+  "Guias/04-Agentes/Agentes.md": {
+   "quien pidió": 2
+  },
+  "Guias/02-Pruebas/Pruebas.md": {
+   "quien pidió": 1
+  },
+  "00-Temario/README.md": {
+   "quien pidió": 3
+  },
+  "01-Marco-De-Referencia/Marco-De-Referencia.md": {
+   "ancla": 30,
+   "carta": 3,
+   "fase": 7,
+   "quien pidió": 1
+  }
+ },
+ "v2": {
+  "Guias/02-Pruebas/Pruebas.md": {
+   "host": 1
+  },
+  "Presentaciones/Presentacion-001/Guion.md": {
+   "repositorio u organización privada": 3
+  }
+ },
+ "rotos": [
+  {
+   "doc": "Guias/02-Pruebas/Pruebas.md",
+   "enlace": "NoExiste.md",
+   "falla": "no existe"
+  },
+  {
+   "doc": "Guias/02-Pruebas/Pruebas.md",
+   "enlace": "../03-Desarrollo-Tradicional/Desarrollo-Tradicional.md#no-existe-1163",
+   "falla": "sin ancla"
+  },
+  {
+   "doc": "02-Mapa-Conceptual/Rutas-De-Lectura.md",
+   "enlace": "#u-n13-8",
+   "falla": "sin ancla"
+  },
+  {
+   "doc": "02-Mapa-Conceptual/Estoy-Aca-Que-Aplico.md",
+   "enlace": "#u-n13-8",
+   "falla": "sin ancla"
+  },
+  {
+   "doc": "02-Mapa-Conceptual/Estoy-Aca-Que-Aplico.md",
+   "enlace": "#u-n13-8",
+   "falla": "sin ancla"
+  },
+  {
+   "doc": "02-Mapa-Conceptual/Estoy-Aca-Que-Aplico.md",
+   "enlace": "#u-n13-8",
+   "falla": "sin ancla"
+  },
+  {
+   "doc": "02-Mapa-Conceptual/Estoy-Aca-Que-Aplico.md",
+   "enlace": "#u-n13-8",
+   "falla": "sin ancla"
+  }
+ ],
+ "repetidas": [
+  {
+   "doc": "Guias/02-Pruebas/Pruebas.md",
+   "anclas": [
+    "t-n5-1-1"
+   ]
+  }
+ ]
+}

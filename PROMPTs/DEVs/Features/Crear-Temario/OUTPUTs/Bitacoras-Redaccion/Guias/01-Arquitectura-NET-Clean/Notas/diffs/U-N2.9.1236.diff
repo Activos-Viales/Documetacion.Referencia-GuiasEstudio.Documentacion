@@ -1,0 +1,208 @@
+--- a/U-N2.9.md
++++ b/U-N2.9.md
+@@ -3,13 +3,13 @@
+ <a id="u-n2-9"></a>
+ ## U-N2.9 Contraste: un DAO tradicional que propaga la transacción, frente a la unidad de trabajo de EF Core
+ 
+-Marca PPS: opcional (el Plan de Trabajo de la PPS no lo necesita, como las transacciones explícitas de [T-N2.1.3](#t-n2-1-3); `ART` §5.1.3, ficha de U-N2.9)
++Marca PPS: opcional (el Plan de Trabajo de la PPS no lo necesita, como las transacciones explícitas de [T-N2.1.3](#t-n2-1-3); el temario de las guías (`ART`), §5.1.3, ficha de U-N2.9)
+ 
+ **Qué es.** El alta de un bacheo puede escribir en dos tablas: el bacheo nuevo y un cambio en su tramo. Si la segunda escritura falla, la base puede quedar a medias: el bacheo registrado y el tramo sin cambiar. Con EF Core, una sola llamada a `SaveChangesAsync` evita eso sin que se vea cómo ([T-N2.1.3](#t-n2-1-3)). Este capítulo escribe la misma alta sin ORM, con el SQL a mano, para que se vea quién abre la transacción, quién la pasa y quién la confirma, y compara tres lugares donde puede vivir esa garantía: el contexto de EF, el servicio y la base.
+ 
+-**Para quién.** Quien ya escribió la porción del bacheo (E2) con EF Core y va a encontrarse con código de acceso a datos escrito a mano: un sistema anterior, un ejemplo de internet, o QGIS escribiendo en la misma base. Sirve con el método tradicional y con SDD (C1). Es opcional para la PPS: la guía enseña EF Core, y este capítulo es el contraste que explica qué hace EF por vos.
++**Para quién.** Quien ya escribió la porción del bacheo (E2) con EF Core y va a encontrarse con código de acceso a datos escrito a mano: un sistema anterior, un ejemplo de internet, o QGIS escribiendo en la misma base. Sirve con el método tradicional y con SDD (C1). Es opcional para la PPS: la guía enseña EF Core, y este capítulo es el contraste que explica qué hace EF por vos. E1 a E7 son los escenarios del caso y C1 a C5, los contextos que cambian la respuesta; los define el marco de referencia ([escenarios](#mr-escenarios)<!-- etapa 6 -->, [contextos](#mr-contextos)<!-- etapa 6 -->).
+ 
+-**Qué deja.** Escribir la misma alta de dos tablas con un DAO sobre Npgsql que recibe la transacción y con EF Core, provocar un fallo en la segunda escritura y explicar, con la captura de la base, qué quedó y quién lo decidió. Se comprueba con el punto 3 de la definición de terminado del Plan de Trabajo de la PPS, «expuesta en la API y, si escribe, integración contra PostGIS antes de construir la pantalla» (`PA:L239`), en la parte que toca a la base: la integración contra PostgreSQL con PostGIS que muestra qué queda tras cada variante. Y con una pregunta de identificación: dada una firma con la transacción como parámetro, decir quién la abre y quién la confirma (`ART` §5.1.3, ficha de U-N2.9).
++**Qué deja.** Escribir la misma alta de dos tablas con un DAO sobre Npgsql que recibe la transacción y con EF Core, provocar un fallo en la segunda escritura y explicar, con la captura de la base, qué quedó y quién lo decidió. Se comprueba con el punto 3 de la definición de terminado del Plan de Trabajo de la PPS, «expuesta en la API y, si escribe, integración contra PostGIS antes de construir la pantalla»<!-- etapa 6: PA:L239 -->, en la parte que toca a la base: la integración contra PostgreSQL con PostGIS que muestra qué queda tras cada variante. Y con una pregunta de identificación: dada una firma con la transacción como parámetro, decir quién la abre y quién la confirma (`ART` §5.1.3, ficha de U-N2.9).
+ 
+ **Qué hay que saber antes.**
+ - [U-N2.7](#u-n2-7) (guía 1, EF Core): el contexto y su vida ([T-N2.7.1](#t-n2-7-1)) y el seguimiento de cambios ([T-N2.7.2](#t-n2-7-2)).
+@@ -87,7 +87,7 @@
+ 
+ **Respuesta: apenas termina bien: la base envuelve cada orden suelta en su propia transacción y la confirma sola.**
+ 
+-Resuelve por qué el alta de la variante A queda a medias. «PostgreSQL actually treats every SQL statement as being executed within a transaction. If you do not issue a `BEGIN` command, then each individual statement has an implicit `BEGIN` and (if successful) `COMMIT` wrapped around it» ([PostgreSQL 18, *Transactions*](https://www.postgresql.org/docs/18/tutorial-transactions.html), consultado el 2026-12-09). Cuando cada DAO abre su conexión y manda su orden, cada orden es una transacción: el `INSERT` del bacheo ya está confirmado cuando el `UPDATE` del tramo falla, y nadie lo deshace. Este modo, en que cada orden se confirma sola, se llama *autocommit*; así lo nombra, por ejemplo, la consola de PostgreSQL, `psql`, en su variable `AUTOCOMMIT`: «When `on` (the default), each SQL command is automatically committed upon successful completion» ([PostgreSQL 18, *psql*](https://www.postgresql.org/docs/18/app-psql.html), consultado el 2026-12-09). **Qué no es:** «no hay transacción». Hay una por orden; lo que falta es una que agrupe las dos.
++Resuelve por qué el alta de la variante A queda a medias. «PostgreSQL actually treats every SQL statement as being executed within a transaction. If you do not issue a `BEGIN` command, then each individual statement has an implicit `BEGIN` and (if successful) `COMMIT` wrapped around it» ([PostgreSQL 18, *Transactions*](https://www.postgresql.org/docs/18/tutorial-transactions.html)). Cuando cada DAO abre su conexión y manda su orden, cada orden es una transacción: el `INSERT` del bacheo ya está confirmado cuando el `UPDATE` del tramo falla, y nadie lo deshace. Este modo, en que cada orden se confirma sola, se llama *autocommit*; así lo nombra, por ejemplo, la consola de PostgreSQL, `psql`, en su variable `AUTOCOMMIT`: «When `on` (the default), each SQL command is automatically committed upon successful completion» ([PostgreSQL 18, *psql*](https://www.postgresql.org/docs/18/app-psql.html)). **Qué no es:** «no hay transacción». Hay una por orden; lo que falta es una que agrupe las dos.
+ 
+ #### 3. Aplicación por escenario
+ 
+@@ -257,15 +257,45 @@
+ 
+ El bacheo quedó y el tramo sigue incompleto: la base está a medias. 23505 es el código de PostgreSQL para una clave única repetida, y `IX_Tramos_Codigo` es el índice único del código del tramo.
+ 
+-Dónde: EJ-N2.17, `Ejemplos/01-Clean/EJ-N2.17-DAO-Frente-A-Unidad-De-Trabajo/`, `SALIDA.md`, variante A; SDK 10.0.403, PostgreSQL 18.7, 2026-12-09; revisión `264647b`. Cómo se levantan la base y el SDK en contenedores está en la misma `SALIDA.md`, «Qué se corrió».
++Dónde: EJ-N2.17, `Ejemplos/01-Clean/EJ-N2.17-DAO-Frente-A-Unidad-De-Trabajo/`, `SALIDA.md`, variante A; SDK 10.0.403, PostgreSQL 18.7, 2026-12-09; revisión `264647b`.
++
++Para correrlo (`SALIDA.md`, «Qué se corrió»), desde la raíz del repo de guías se abren dos contenedores, la base y el SDK; las órdenes que siguen al primer bloque se escriben adentro del segundo. El programa corre las siete variantes, cada una con el código libre y con el repetido:
++
++```bash
++# la base: sin puertos publicados y con los datos en memoria (se borran al pararla)
++docker run -d --rm --name ej-n2-17-pg -e POSTGRES_PASSWORD=guias -e POSTGRES_DB=contraste \
++  --tmpfs /var/lib/postgresql postgis/postgis:18-3.7
++
++# el SDK, en la red de la base: la ve en localhost:5432
++docker run --rm -it --network container:ej-n2-17-pg -v "$PWD":/repo \
++  -w /repo/Ejemplos/01-Clean/EJ-N2.17-DAO-Frente-A-Unidad-De-Trabajo \
++  --user "$(id -u):$(id -g)" -e HOME=/tmp -e DOTNET_NOLOGO=1 -e DOTNET_CLI_TELEMETRY_OPTOUT=1 \
++  -e "ConnectionStrings__Contraste=Host=localhost;Port=5432;Database=contraste;Username=postgres;Password=guias" \
++  mcr.microsoft.com/dotnet/sdk:10.0.403 bash
++
++# al terminar
++docker stop ej-n2-17-pg
++```
++
++Adentro del SDK, desde la carpeta del ejemplo:
++
++```bash
++dotnet build EJ-N2.17-DAO-Frente-A-Unidad-De-Trabajo.slnx
++dotnet run --no-build --project src/EJ-N2.17.Contraste
++```
+ 
+ #### 5. Preguntas guía
+ 
+ - ¿Qué tres trabajos hace EF Core en el alta que el DAO te deja a vos? Señalalos en `TramoDao.cs`.
++  *Pista:* [T-N2.9.1, parte 4](#t-n2-9-1), el párrafo que sigue a los dos DAO; y, en la parte 2, qué hace un ORM y qué deja de hacer el DAO.
+ - ¿Por qué la variante A deja el bacheo en la base si la segunda orden falló? Respondé con lo que hace la base con una orden suelta.
++  *Pista:* la segunda pregunta de la [parte 2](#t-n2-9-1), con su cita de PostgreSQL, y el resultado de la variante A al final de la parte 4.
+ - Si cambiás el orden de las dos escrituras (primero el tramo, después el bacheo), ¿qué queda con el código repetido? No está corrido: razonalo y, si querés, correlo con el ejemplo.
++  *Pista:* no está corrido en la guía: se razona con la segunda pregunta de la [parte 2](#t-n2-9-1) y el servicio de la variante A de la parte 4, y se responde con la corrida de EJ-N2.17 con las dos llamadas de `AltasConDao.cs` invertidas.
+ - ¿Qué diferencia hay entre `TramoDao` e `ITramoRepository`? ¿Quién conoce a cada uno?
++  *Pista:* el «Qué no es» de la primera pregunta de la [parte 2](#t-n2-9-1) y la primera fila de la tabla de la parte 6.
+ - ¿Cuándo no aplica? Cuando el proyecto usa EF Core, como el caso de estudio: el DAO es el contraste, no la forma de la guía. Y una sola escritura no necesita agruparse: con un DAO, ya es su propia transacción.
++  *Pista:* la fila E1 de la [parte 3](#t-n2-9-1) y la segunda pregunta de la parte 2.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -322,7 +352,7 @@
+ 
+ **Respuesta: no queda nada si quien abrió la transacción, el servicio, les pasó la misma conexión y la misma transacción a los dos DAO y la deshizo al fallar; eso es propagar la transacción.**
+ 
+-Propagar es pasarle a cada método que escribe la misma conexión y la misma transacción (`ART` §5.1.3, T-N2.9.2). Resuelve el alta a medias de [T-N2.9.1](#t-n2-9-1): las dos órdenes van en una transacción, que el servicio confirma una vez al final (`CommitAsync`) o deshace entera si algo falla (`RollbackAsync`). Una **transacción** es un grupo de órdenes que la base aplica entero o no aplica: «it bundles multiple steps into a single, all-or-nothing operation» ([PostgreSQL 18, *Transactions*](https://www.postgresql.org/docs/18/tutorial-transactions.html), consultado el 2026-12-09). **Qué no es:** la unidad de trabajo de [T-N2.1.3](#t-n2-1-3). La unidad de trabajo junta los cambios en memoria y confirma una vez, sin que ningún método reciba la transacción; la transacción propagada viaja como parámetro por cada llamada, y cada DAO tiene que usarla.
++Propagar es pasarle a cada método que escribe la misma conexión y la misma transacción (`ART` §5.1.3, T-N2.9.2). Resuelve el alta a medias de [T-N2.9.1](#t-n2-9-1): las dos órdenes van en una transacción, que el servicio confirma una vez al final (`CommitAsync`) o deshace entera si algo falla (`RollbackAsync`). Una **transacción** es un grupo de órdenes que la base aplica entero o no aplica: «it bundles multiple steps into a single, all-or-nothing operation» ([PostgreSQL 18, *Transactions*](https://www.postgresql.org/docs/18/tutorial-transactions.html)). **Qué no es:** la unidad de trabajo de [T-N2.1.3](#t-n2-1-3). La unidad de trabajo junta los cambios en memoria y confirma una vez, sin que ningún método reciba la transacción; la transacción propagada viaja como parámetro por cada llamada, y cada DAO tiene que usarla.
+ 
+ **¿Qué precio paga el servicio por abrir la transacción?**
+ 
+@@ -334,7 +364,7 @@
+ 
+ **Respuesta: con Npgsql, la misma transacción del servicio, siempre que los DAO usen su misma conexión: en PostgreSQL la transacción es de la conexión, no de cada orden.**
+ 
+-Es lo que midió la variante B-1, y lo dice la documentación del proveedor: «it isn't necessary to pass the `NpgsqlTransaction` object returned from `BeginTransaction()` to commands you execute», aunque «for maximum portability it's recommended to set the transaction on your commands» ([Npgsql, *Basic Usage*](https://www.npgsql.org/doc/basic-usage.html), consultado el 2026-12-09). Con otro proveedor de datos el resultado puede ser otro: no se midió y queda SIN VERIFICAR. **Qué no es:** el olvido de la variante B-2, que sí deja la base a medias: un DAO que abre **otra** conexión escribe en otra transacción, que la base confirma sola, y el `RollbackAsync` del servicio no la alcanza. Tampoco es un permiso para no pasar la transacción: pasarla es lo que hace que el código no dependa de una particularidad del proveedor.
++Es lo que midió la variante B-1, y lo dice la documentación del proveedor: «it isn't necessary to pass the `NpgsqlTransaction` object returned from `BeginTransaction()` to commands you execute», aunque «for maximum portability it's recommended to set the transaction on your commands» ([Npgsql, *Basic Usage*](https://www.npgsql.org/doc/basic-usage.html)). Con otro proveedor de datos el resultado puede ser otro: no se midió y queda SIN VERIFICAR. **Qué no es:** el olvido de la variante B-2, que sí deja la base a medias: un DAO que abre **otra** conexión escribe en otra transacción, que la base confirma sola, y el `RollbackAsync` del servicio no la alcanza. Tampoco es un permiso para no pasar la transacción: pasarla es lo que hace que el código no dependa de una particularidad del proveedor.
+ 
+ #### 3. Aplicación por escenario
+ 
+@@ -342,7 +372,7 @@
+ | --- | --- | --- |
+ | E1 | El alta del tramo es una sola escritura: no necesita propagar nada | — |
+ | E2 | El alta del bacheo y el cambio de su tramo quedan juntos o no quedan, con la transacción en manos del servicio | C1: ver el párrafo de abajo |
+-| E3 | La transacción del servicio no agrupa lo que escribe QGIS, que usa su propia conexión. Si QGIS cambia otra fila, no espera al `COMMIT` del servicio; si cambia la misma fila del tramo, espera a que el servicio confirme o deshaga: «the would-be updater will wait for the first updating transaction to commit or roll back» ([PostgreSQL 18, *Transaction Isolation*](https://www.postgresql.org/docs/18/transaction-iso.html), §13.2.1, consultado el 2026-12-09). El ejemplo no lo corre | La edición desde QGIS es de [U-N2.5](#u-n2-5) |
++| E3 | La transacción del servicio no agrupa lo que escribe QGIS, que usa su propia conexión. Si QGIS cambia otra fila, no espera al `COMMIT` del servicio; si cambia la misma fila del tramo, espera a que el servicio confirme o deshaga: «the would-be updater will wait for the first updating transaction to commit or roll back» ([PostgreSQL 18, *Transaction Isolation*](https://www.postgresql.org/docs/18/transaction-iso.html), §13.2.1). El ejemplo no lo corre | La edición desde QGIS es de [U-N2.5](#u-n2-5) |
+ | E4 | Sin cambios: la transacción es la misma en cualquier base PostgreSQL | — |
+ | E5 a E7 · No aplica | E5 guarda en el teléfono con su propia transacción local ([T-N13.6.2](#t-n13-6-2)<!-- etapa 6 -->); E6 es de la extensión `X`; E7 decide qué escrituras van juntas en la historia, antes del código | — |
+ 
+@@ -465,11 +495,17 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Quién confirma si el servicio olvida pasar la transacción? Respondé para B-1 y para B-2, y decí qué cambia entre las dos.
++  *Pista:* el resultado con el código repetido y el párrafo que lo sigue, en la [parte 4](#t-n2-9-2); y la tercera pregunta de la parte 2.
+ - ¿Qué cambia en la firma de cada método cuando la transacción se propaga? Compará las dos firmas de `InsertarAsync`.
++  *Pista:* las dos firmas están en `BacheoDao`, en [T-N2.9.1, parte 4](#t-n2-9-1); qué significa recibir la transacción, en el párrafo que lee la firma, en la [parte 4](#t-n2-9-2).
+ - Dada la firma `Task CompletarAsync(Tramo tramo, NpgsqlConnection conexion, NpgsqlTransaction? transaccion)`, ¿quién abre la transacción y quién la confirma?
++  *Pista:* el párrafo que lee la firma de `InsertarAsync`, en la [parte 4](#t-n2-9-2): se aplica igual a esta.
+ - ¿Por qué el servicio, y no un DAO, es quien abre la transacción del alta? ¿Qué sabe él que el DAO no sabe?
++  *Pista:* la primera pregunta de la [parte 2](#t-n2-9-2), y lo que la parte 2 de [T-N2.9.1](#t-n2-9-1) dice que el DAO no sabe.
+ - ¿Qué tiene que conocer la capa de aplicación para abrir la transacción, y qué regla de dependencia toca eso?
++  *Pista:* la segunda pregunta de la [parte 2](#t-n2-9-2), con los `using` de `AltasConDao.cs`, y la regla de dependencia de [T-N1.1.2](#t-n1-1-2)<!-- etapa 6 -->.
+ - ¿Cuándo no aplica? Cuando el alta escribe una sola vez, y cuando el acceso a datos es EF Core: ahí la unidad de trabajo confirma una vez sin pasar nada ([T-N2.1.3](#t-n2-1-3)).
++  *Pista:* la fila E1 de la [parte 3](#t-n2-9-2) y la primera de las tres filas de [T-N2.9.3, parte 2](#t-n2-9-3).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -506,9 +542,9 @@
+ - [ ] El `catch` del servicio deshace y vuelve a lanzar.
+ - [ ] La captura de la base después del fallo muestra cero filas nuevas.
+ 
+-**Para seguir: compartir la transacción con EF Core.** En una base relacional, EF puede escribir dentro de una transacción abierta por otro código: los contextos tienen que «share both a `DbConnection` and a `DbTransaction`», y el contexto se suma a una transacción abierta con `UseTransaction` ([Microsoft Learn, *Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions), «Cross-context transaction» y «Using external DbTransactions», consultado el 2026-12-09). Ningún ejemplo de esta guía lo corre; la explícita de EF es de [T-N2.1.3](#t-n2-1-3).
++**Para seguir: compartir la transacción con EF Core.** En una base relacional, EF puede escribir dentro de una transacción abierta por otro código: los contextos tienen que «share both a `DbConnection` and a `DbTransaction`», y el contexto se suma a una transacción abierta con `UseTransaction` ([Microsoft Learn, *Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions), «Cross-context transaction» y «Using external DbTransactions»). Ningún ejemplo de esta guía lo corre; la explícita de EF es de [T-N2.1.3](#t-n2-1-3).
+ 
+-**Fuentes.** [PostgreSQL 18, *Transactions*](https://www.postgresql.org/docs/18/tutorial-transactions.html), consultado el 2026-12-09; [PostgreSQL 18, *Transaction Isolation*](https://www.postgresql.org/docs/18/transaction-iso.html), §13.2.1, consultado el 2026-12-09; [Npgsql, *Basic Usage*](https://www.npgsql.org/doc/basic-usage.html), consultado el 2026-12-09; [Microsoft Learn, *Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions), consultado el 2026-12-09; `Ejemplos/01-Clean/EJ-N2.17-DAO-Frente-A-Unidad-De-Trabajo/SALIDA.md`, variantes B, B-1 y B-2, revisión `264647b`.
++**Fuentes.** [PostgreSQL 18, *Transactions*](https://www.postgresql.org/docs/18/tutorial-transactions.html); [PostgreSQL 18, *Transaction Isolation*](https://www.postgresql.org/docs/18/transaction-iso.html), §13.2.1, consultado el 2026-12-09; [Npgsql, *Basic Usage*](https://www.npgsql.org/doc/basic-usage.html), consultado el 2026-12-09; [Microsoft Learn, *Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions), consultado el 2026-12-09; EJ-N2.17, `SALIDA.md`, variantes B, B-1 y B-2.
+ 
+ <a id="t-n2-9-3"></a>
+ ### T-N2.9.3 Tres lugares para la atomicidad
+@@ -529,12 +565,12 @@
+ 
+ **Respuesta: en uno de tres lugares, según quién agrupe las escrituras: el contexto de EF, con una sola confirmación; el servicio, con la transacción propagada; o la base, con un procedimiento que hace el alta en una sola orden.**
+ 
+-La propiedad de que un grupo de órdenes quede entero o no quede se llama **atomicidad**: «A transaction is said to be *atomic*: from the point of view of other transactions, it either happens completely or not at all» ([PostgreSQL 18, *Transactions*](https://www.postgresql.org/docs/18/tutorial-transactions.html), consultado el 2026-12-09). Las tres filas:
+-1. **El contexto, la unidad de trabajo de EF.** Los cambios se juntan en memoria y se escriben con un solo `SaveChangesAsync`: «By default, if the database provider supports transactions, all changes in a single call to `SaveChanges` are applied in a transaction» ([Microsoft Learn, *Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions), consultado el 2026-12-09). Es la forma del caso de estudio, con `IUnidadDeTrabajo` ([T-N2.1.3](#t-n2-1-3)).
++La propiedad de que un grupo de órdenes quede entero o no quede se llama **atomicidad**: «A transaction is said to be *atomic*: from the point of view of other transactions, it either happens completely or not at all» ([PostgreSQL 18, *Transactions*](https://www.postgresql.org/docs/18/tutorial-transactions.html)). Las tres filas:
++1. **El contexto, la unidad de trabajo de EF.** Los cambios se juntan en memoria y se escriben con un solo `SaveChangesAsync`: «By default, if the database provider supports transactions, all changes in a single call to `SaveChanges` are applied in a transaction» ([Microsoft Learn, *Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions)). Es la forma del caso de estudio, con `IUnidadDeTrabajo` ([T-N2.1.3](#t-n2-1-3)).
+ 2. **El servicio, la transacción propagada** ([T-N2.9.2](#t-n2-9-2)).
+-3. **La base: un procedimiento** que valida, bloquea la fila, escribe y confirma en la transacción de su propia orden, con cero transacciones en .NET. Un **procedimiento almacenado** es un programa guardado en la base que se ejecuta con una orden (`CALL`). Como el `CALL` es una sola orden, la base lo hace entero o lo deshace entero, siempre que el procedimiento no confirme ni deshaga por dentro, como éste: en un procedimiento llamado con `CALL` «it is possible to end transactions using the commands `COMMIT` and `ROLLBACK`» ([PostgreSQL 18, *Transaction Management*](https://www.postgresql.org/docs/18/plpgsql-transactions.html), consultado el 2026-12-09). La forma que corre el ejemplo, en PostgreSQL, es propia del ejemplo (parte 4).
++3. **La base: un procedimiento** que valida, bloquea la fila, escribe y confirma en la transacción de su propia orden, con cero transacciones en .NET. Un **procedimiento almacenado** es un programa guardado en la base que se ejecuta con una orden (`CALL`). Como el `CALL` es una sola orden, la base lo hace entero o lo deshace entero, siempre que el procedimiento no confirme ni deshaga por dentro, como éste: en un procedimiento llamado con `CALL` «it is possible to end transactions using the commands `COMMIT` and `ROLLBACK`» ([PostgreSQL 18, *Transaction Management*](https://www.postgresql.org/docs/18/plpgsql-transactions.html)). La forma que corre el ejemplo, en PostgreSQL, es propia del ejemplo (parte 4).
+ 
+-**Qué no es:** una decisión de arquitectura, un ADR ([U-N1.7](#u-n1-7)<!-- etapa 6 -->), ni un orden de preferencia: la del caso ya está tomada, EF Core y la primera fila (`PLAN`, decisión 4: «EF Core en los ejemplos»). Tampoco es «usar EF basta». Y la tercera fila no protege a todos los que escriben en la base: un procedimiento sólo cubre a quien lo llama. QGIS edita las tablas directo, sin `CALL`, y a él lo alcanzan las restricciones de la tabla: el índice único `IX_Tramos_Codigo` rechaza el código repetido con el mismo 23505 venga de donde venga. Llevar más reglas a restricciones o disparadores de la tabla es otra decisión, y la toma el capítulo que integra QGIS (`Caso-De-Estudio.md` §8).
++**Qué no es:** una decisión de arquitectura, un ADR ([U-N1.7](#u-n1-7)<!-- etapa 6 -->), ni un orden de preferencia: la del caso ya está tomada, EF Core y la primera fila (decisión 4 del plan de la construcción de las guías: «EF Core en los ejemplos»<!-- etapa 6: PLAN, decisión 4 -->). Tampoco es «usar EF basta». Y la tercera fila no protege a todos los que escriben en la base: un procedimiento sólo cubre a quien lo llama. QGIS edita las tablas directo, sin `CALL`, y a él lo alcanzan las restricciones de la tabla: el índice único `IX_Tramos_Codigo` rechaza el código repetido con el mismo 23505 venga de donde venga. Llevar más reglas a restricciones o disparadores de la tabla es otra decisión, y la toma el capítulo que integra QGIS (`Caso-De-Estudio.md` §8).
+ 
+ **Si el alta usa EF Core, ¿la garantía queda puesta sola?**
+ 
+@@ -615,7 +651,7 @@
+     [EF Core]  Committed transaction.
+ ```
+ 
+-El registro va en una línea por evento, y esa opción pega el SQL sin espacio en los saltos de línea (`")VALUES`, `@p6WHERE`): es el efecto del registro, no el SQL que se mandó (`SALIDA.md`, «Lo que se lee en la salida»). `isolation level 'ReadCommitted'` es el nivel de aislamiento con que EF abrió la transacción: cuánto ve de lo que otras transacciones cambian al mismo tiempo. «Read Committed is the default isolation level in PostgreSQL» ([PostgreSQL 18, *Transaction Isolation*](https://www.postgresql.org/docs/18/transaction-iso.html), §13.2.1, consultado el 2026-12-09). Este capítulo no lo cambia, y ninguna unidad del temario enseña los niveles (deuda anotada para el temario).
++El registro va en una línea por evento, y esa opción pega el SQL sin espacio en los saltos de línea (`")VALUES`, `@p6WHERE`): es el efecto del registro, no el SQL que se mandó (`SALIDA.md`, «Lo que se lee en la salida»). `isolation level 'ReadCommitted'` es el nivel de aislamiento con que EF abrió la transacción: cuánto ve de lo que otras transacciones cambian al mismo tiempo. «Read Committed is the default isolation level in PostgreSQL» ([PostgreSQL 18, *Transaction Isolation*](https://www.postgresql.org/docs/18/transaction-iso.html), §13.2.1). Este capítulo no lo cambia, y ninguna unidad del temario enseña los niveles (deuda anotada para el temario).
+ 
+ Resultado con el código repetido `RN99990020`, para C y para C-1:
+ 
+@@ -640,7 +676,7 @@
+       Tramo de 12,5 a 20 km: Codigo=NULL  RutaCodigo=NULL  (incompleto)
+ ```
+ 
+-Los `[…]` y `(…)` acortan los parámetros y las columnas, que son los mismos que en la corrida con el código libre; como arriba, también se omite la consulta inicial del tramo en C y en C-1. La salida entera está en `SALIDA.md`. En C no quedó nada. El registro no muestra un evento de reversión: lo que se ve es la captura de la base vacía. En C-1, el primer `SaveChangesAsync` escribió el bacheo sin abrir una transacción explícita y quedó confirmado; el segundo falló solo. La documentación lo explica para el comportamiento por defecto, *WhenNeeded*: «most single SQL statements execute in a transaction implicitly, so EF doesn't create an explicit transaction» ([Microsoft Learn, *Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions), «Controlling automatic transactions», consultado el 2026-12-09); una sola orden ya es su transacción ([T-N2.9.1](#t-n2-9-1)). El resultado es el de la variante A.
++Los `[…]` y `(…)` acortan los parámetros y las columnas, que son los mismos que en la corrida con el código libre; como arriba, también se omite la consulta inicial del tramo en C y en C-1. La salida entera está en `SALIDA.md`. En C no quedó nada. El registro no muestra un evento de reversión: lo que se ve es la captura de la base vacía. En C-1, el primer `SaveChangesAsync` escribió el bacheo sin abrir una transacción explícita y quedó confirmado; el segundo falló solo. La documentación lo explica para el comportamiento por defecto, *WhenNeeded*: «most single SQL statements execute in a transaction implicitly, so EF doesn't create an explicit transaction» ([Microsoft Learn, *Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions), «Controlling automatic transactions»); una sola orden ya es su transacción ([T-N2.9.1](#t-n2-9-1)). El resultado es el de la variante A.
+ 
+ **La variante D, el acto en la base (forma propia del ejemplo).** El procedimiento valida, bloquea la fila del tramo hasta el final (`FOR UPDATE`), escribe las dos tablas y termina; la base confirma la orden `CALL` entera. Desde .NET es una sola orden, sin ninguna transacción abierta por el programa:
+ 
+@@ -669,14 +705,14 @@
+ $$;
+ ```
+ 
+-Cómo se lee, si nunca viste PL/pgSQL, el lenguaje de procedimientos de PostgreSQL («a loadable procedural language for the PostgreSQL database system», [PostgreSQL 18, *Overview*](https://www.postgresql.org/docs/18/plpgsql-overview.html), consultado el 2026-12-09):
++Cómo se lee, si nunca viste PL/pgSQL, el lenguaje de procedimientos de PostgreSQL («a loadable procedural language for the PostgreSQL database system», [PostgreSQL 18, *Overview*](https://www.postgresql.org/docs/18/plpgsql-overview.html)):
+ - `LANGUAGE plpgsql AS $$ … $$`: el cuerpo va entre `$$`, que lo encierran como texto sin tener que duplicar las comillas simples de adentro ([*Structure of PL/pgSQL*](https://www.postgresql.org/docs/18/plpgsql-structure.html), §41.2).
+ - `DECLARE … BEGIN … END`: primero las variables, después las órdenes; «PL/pgSQL is a block-structured language» (misma página).
+ - `t "Tramos"%ROWTYPE`: una variable con la forma de una fila de `Tramos`: «A row variable can be declared to have the same type as the rows of an existing table or view» ([*Declarations*](https://www.postgresql.org/docs/18/plpgsql-declarations.html), §41.3.4).
+ - `SELECT … INTO t` e `IF NOT FOUND`: la fila leída va a `t`: «A `SELECT INTO` statement sets `FOUND` true if a row is assigned, false if no row is returned» ([*Basic Statements*](https://www.postgresql.org/docs/18/plpgsql-statements.html), §41.5.5).
+ - `RAISE EXCEPTION`: corta con un error, y «`EXCEPTION` raises an error (which normally aborts the current transaction)» ([*Errors and Messages*](https://www.postgresql.org/docs/18/plpgsql-errors-and-messages.html), §41.9.1).
+ 
+-Las cinco páginas son de PostgreSQL 18, consultadas el 2026-12-09. El procedimiento es código que se lee para entender la variante D; escribirlo desde cero no es parte de lo que deja el capítulo.
++Las cinco páginas son de PostgreSQL 18. El procedimiento es código que se lee para entender la variante D; escribirlo desde cero no es parte de lo que deja el capítulo.
+ 
+ ```csharp
+ // src/EJ-N2.17.Contraste/Application/AltasConDao.cs (fragmento: variante D)
+@@ -725,11 +761,17 @@
+ #### 5. Preguntas guía
+ 
+ - Para el alta del bacheo del caso de estudio, ¿en qué fila de la tabla vive la garantía, y qué línea del caso de uso la pone?
++  *Pista:* los «Puntos clave» de la [parte 6](#t-n2-9-3); la línea del caso de uso, en [T-N2.1.3](#t-n2-1-3).
+ - ¿Qué tienen en común A, B-2 y C-1, las tres que quedan a medias?
++  *Pista:* la tabla de las siete variantes, al final de la [parte 4](#t-n2-9-3), columna «Dónde vive la garantía».
+ - Si QGIS también completara tramos, ¿lo protegería alguna de las tres filas? ¿Qué lo alcanza, y qué costaría llevar ahí más reglas?
++  *Pista:* la fila E3 de la [parte 3](#t-n2-9-3) y el «Qué no es» de la parte 2; el costo, en el párrafo que sigue al resultado de D, en la parte 4.
+ - ¿Qué regla queda escrita dos veces en la variante D, y qué pasa si cambia una sola?
++  *Pista:* el párrafo que sigue al resultado de D, en la [parte 4](#t-n2-9-3), y `Bacheo.Crear` y `Tramo.Completar`, en [T-N2.9.1, parte 4](#t-n2-9-1).
+ - Mirando sólo el registro de C con el código repetido, ¿podés saber qué quedó en la base? ¿Qué te falta?
++  *Pista:* el párrafo que sigue al resultado de C y C-1 con el código repetido, en la [parte 4](#t-n2-9-3), y la última fila de la tabla de la parte 6.
+ - ¿Cuándo no aplica? Cuando el alta escribe una sola vez: cualquier lugar da lo mismo. Y cuando ya elegiste EF Core, como el caso de estudio: la tabla sirve para leer código ajeno, no para cambiar de forma.
++  *Pista:* la fila E1 de la [parte 3](#t-n2-9-3) y el «Qué no es» de la parte 2.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -766,4 +808,4 @@
+ - [ ] Si el lugar es el contexto, hay un solo `SaveChangesAsync` en el alta.
+ - [ ] Si el lugar es la base, están anotadas las reglas repetidas en el dominio.
+ 
+-**Fuentes.** [PostgreSQL 18, *Transactions*](https://www.postgresql.org/docs/18/tutorial-transactions.html); [PostgreSQL 18, *Transaction Isolation*](https://www.postgresql.org/docs/18/transaction-iso.html), §13.2.1; PostgreSQL 18, PL/pgSQL: [*Overview*](https://www.postgresql.org/docs/18/plpgsql-overview.html), [*Structure*](https://www.postgresql.org/docs/18/plpgsql-structure.html), [*Declarations*](https://www.postgresql.org/docs/18/plpgsql-declarations.html), [*Basic Statements*](https://www.postgresql.org/docs/18/plpgsql-statements.html), [*Errors and Messages*](https://www.postgresql.org/docs/18/plpgsql-errors-and-messages.html) y [*Transaction Management*](https://www.postgresql.org/docs/18/plpgsql-transactions.html); [Microsoft Learn, *Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions); todas consultadas el 2026-12-09; `Ejemplos/01-Clean/EJ-N2.17-DAO-Frente-A-Unidad-De-Trabajo/SALIDA.md` y `src/EJ-N2.17.Contraste/Base/esquema.sql`, revisión `264647b`; `Caso-De-Estudio.md` §8.
++**Fuentes.** [PostgreSQL 18, *Transactions*](https://www.postgresql.org/docs/18/tutorial-transactions.html); [PostgreSQL 18, *Transaction Isolation*](https://www.postgresql.org/docs/18/transaction-iso.html), §13.2.1; PostgreSQL 18, PL/pgSQL: [*Overview*](https://www.postgresql.org/docs/18/plpgsql-overview.html), [*Structure*](https://www.postgresql.org/docs/18/plpgsql-structure.html), [*Declarations*](https://www.postgresql.org/docs/18/plpgsql-declarations.html), [*Basic Statements*](https://www.postgresql.org/docs/18/plpgsql-statements.html), [*Errors and Messages*](https://www.postgresql.org/docs/18/plpgsql-errors-and-messages.html) y [*Transaction Management*](https://www.postgresql.org/docs/18/plpgsql-transactions.html); [Microsoft Learn, *Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions); todas consultadas el 2026-12-09; EJ-N2.17, `SALIDA.md` y `src/EJ-N2.17.Contraste/Base/esquema.sql`; `Caso-De-Estudio.md` §8.

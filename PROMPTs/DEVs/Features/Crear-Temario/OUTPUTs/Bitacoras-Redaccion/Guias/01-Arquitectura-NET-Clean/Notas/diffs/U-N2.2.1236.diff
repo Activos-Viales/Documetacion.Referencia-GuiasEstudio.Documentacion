@@ -1,0 +1,145 @@
+--- a/U-N2.2.md
++++ b/U-N2.2.md
+@@ -5,9 +5,9 @@
+ 
+ **Qué es.** En [U-N2.1](#u-n2-1) el tramo quedó mapeado a tablas, y la segunda parte de su ejemplo ya corre contra PostgreSQL. Este capítulo explica qué hubo que cambiar para eso y qué falta para el motor del organismo: PostgreSQL con PostGIS, la extensión que le agrega a PostgreSQL columnas y funciones geográficas. Son tres preguntas. Qué paquete y qué línea eligen el motor sin que Domain ni Application se enteren. Con qué cuenta de la base escribe cada vía (la aplicación, QGIS y quien sólo consulta), y qué no le dejás hacer a cada una. Y qué hace falta para que la base guarde la línea del tramo y la mida. Qué sistema de referencia de coordenadas (SRC) usa el proyecto, y por qué, no se decide aquí: se trata en [T-N9.2.3](#t-n9-2-3)<!-- etapa 6 -->, del complemento de Mapas.
+ 
+-**Para quién.** El practicante que lleva el alta del tramo (E1) a la base real del proyecto, y el que tiene que demostrar que el sistema levanta desde cero en otra computadora (E4), porque ahí la base ya no es la de su máquina. Las cuentas por vía son del perfil C del Plan de Trabajo (acceso y trazabilidad); la geometría, del perfil A (red, mapa y respaldo), y la usa el técnico que corrige la línea desde QGIS (E3). Cubre el alcance del compromiso y prepara el Bloque 1 (contexto C3).
++**Para quién.** El practicante que lleva el alta del tramo (E1) a la base real del proyecto, y el que tiene que demostrar que el sistema levanta desde cero en otra computadora (E4), porque ahí la base ya no es la de su máquina. Las cuentas por vía son del perfil C del Plan de Trabajo (acceso y trazabilidad); la geometría, del perfil A (red, mapa y respaldo), y la usa el técnico que corrige la línea desde QGIS (E3). Cubre el alcance del compromiso y prepara el Bloque 1 (contexto C3). Los ids de escenario (E1 a E7) y de contexto (C1 a C5) son los del marco de referencia ([escenarios](#mr-escenarios)<!-- etapa 6 --> y [contextos](#mr-contextos)<!-- etapa 6 -->).
+ 
+-**Qué deja.** Conectar la aplicación a PostgreSQL cambiando un paquete y una línea de Infrastructure; escribir la tabla vía × permiso de las tres cuentas de la base, con la cuenta de la aplicación probada contra la base; y declarar la columna de la línea del tramo con su tipo y su sistema de referencia, y medir su largo en metros. Se comprueba reproduciendo los pasos 3, 4, 6 y 9 de EJ-N2.10 contra su `SALIDA.md`, con la tabla vía × permiso como evidencia (`ART` §5.1.3, ficha de U-N2.2) y con el punto 3 de la definición de terminado del Plan de Trabajo de la PPS: «expuesta en la API y, si escribe, integración contra PostGIS antes de construir la pantalla» (anexos, L239).
++**Qué deja.** Conectar la aplicación a PostgreSQL cambiando un paquete y una línea de Infrastructure; escribir la tabla vía × permiso de las tres cuentas de la base, con la cuenta de la aplicación probada contra la base; y declarar la columna de la línea del tramo con su tipo y su sistema de referencia, y medir su largo en metros. Se comprueba reproduciendo los pasos 3, 4, 6 y 9 de EJ-N2.10 contra su `SALIDA.md`, con la tabla vía × permiso como evidencia (`ART` §5.1.3, ficha de U-N2.2; `ART` es el temario de las guías, en el [marco de referencia](#mr-fuentes)<!-- etapa 6 -->) y con el punto 3 de la definición de terminado del Plan de Trabajo de la PPS: «expuesta en la API y, si escribe, integración contra PostGIS antes de construir la pantalla» (anexos, L239).
+ 
+ **Qué hay que saber antes.**
+ - [U-N2.1](#u-n2-1) (esta guía): el modelo, el contexto `TramosDbContext`, las configuraciones y los adaptadores del tramo, y la apertura de [U-N2.7](#u-n2-7) que se lee dentro de ella.
+@@ -34,6 +34,18 @@
+ 
+ Las flechas llenas son referencias de proyecto o de paquete: Infrastructure llega a Domain a través de Application; las punteadas, otras vías que llegan a la misma base sin pasar por el código.
+ 
++Cómo se reproducen los pasos 3, 4, 6 y 9, desde la carpeta del ejemplo, adentro del contenedor del SDK (cómo se abren la base y el SDK está en `SALIDA.md`, «Qué se corrió»; allí las órdenes salen sin las comillas con que se escriben):
++
++```bash
++dotnet build EJ-N2.10-Geometria-Tramo.slnx                                   # paso 1
++dotnet tool restore                                                         # paso 3
++cat src/EJ-N2.10.Tramos.Infrastructure/Persistence/Migrations/*_Geometria.cs
++dotnet ef migrations script Inicial Geometria --project src/EJ-N2.10.Tramos.Infrastructure --startup-project src/EJ-N2.10.Tramos.WebAPI --no-build   # paso 4
++dotnet test tests/EJ-N2.10.Tramos.Infrastructure.Tests --no-build --filter "FullyQualifiedName~GeometriaSinBaseTests" --logger "console;verbosity=detailed"   # paso 6
++dotnet ef database update --project src/EJ-N2.10.Tramos.Infrastructure --startup-project src/EJ-N2.10.Tramos.WebAPI --no-build   # paso 8: la base, con Inicial y Geometria
++dotnet test tests/EJ-N2.10.Tramos.Infrastructure.Tests --no-build --filter "Category=Base&FullyQualifiedName~GeometriaTests" --logger "console;verbosity=detailed"   # paso 9, con la sonda
++```
++
+ **Temas.** [T-N2.2.1 Proveedor de PostgreSQL](#t-n2-2-1) · [T-N2.2.2 Cuentas de base por vía](#t-n2-2-2) · [T-N2.2.3 Geometría persistida](#t-n2-2-3)
+ 
+ <a id="t-n2-2-1"></a>
+@@ -157,18 +169,24 @@
+ 
+ **La versión que se fija, con su excepción.** Las versiones están en `Directory.Packages.props`, en la raíz del repositorio de guías: EF Core 10.0.12 con `Npgsql.EntityFrameworkCore.PostgreSQL` 10.0.3. El archivo lo explica así: «Npgsql 10.0.3 es la excepción declarada de §3.1 (la 10.0.4 pide EF Core 10.0.15 o más)». La regla del temario (`ART` §3.1, «Versiones») fija la versión de referencia, la que usan los laboratorios, y deja entrar la vigente sólo con una corrida que la pruebe. EF Core tiene referencia, 10.0.12; el proveedor no la tiene, y sin referencia se fijaría su vigente, 10.0.4. Aquí se fija la anterior porque la vigente pide EF Core 10.0.15 o más, y la referencia de EF Core no sube sin una corrida (`ART` §5.1.3, tabla «Versiones», fila del proveedor). EJ-N2.15 corre el anexo de mapeos con las dos combinaciones (su `SALIDA.md`, pasos 7 y 8; el ejemplo es de [T-N2.7.3](#t-n2-7-3)).
+ 
+-**Una trampa de versiones que se ve en el paso 9.** El proveedor pide `Microsoft.EntityFrameworkCore.Relational` «10.0.4 o más» (comentario de `Directory.Packages.props`, con la fuente en nuget.org), y NuGet, el gestor de paquetes de .NET, toma la mínima que cumple: «The lowest applicable version rule restores the lowest possible version of a package as defined by its dependencies» (Microsoft Learn, *NuGet Package Dependency Resolution*, consultada el 2026-12-09). La sonda lo confirma: sin la referencia directa, `Relational` queda en 10.0.4 en Infrastructure y en sus pruebas, con EF Core en 10.0.12, y en la WebAPI queda en 10.0.12, porque ahí lo trae `Microsoft.EntityFrameworkCore.Design`. La trampa es que no avisa: la solución compila con 0 avisos y las 67 pruebas pasan, con dos versiones de `Relational` en la misma solución (EJ-N2.7, `SALIDA.md`, paso 21). Por eso Infrastructure lo referencia directo, y el paso 9 lo muestra en 10.0.12, igual que EF Core.
++**Una trampa de versiones que se ve en el paso 9.** El proveedor pide `Microsoft.EntityFrameworkCore.Relational` «10.0.4 o más» (comentario de `Directory.Packages.props`, con la fuente en nuget.org), y NuGet, el gestor de paquetes de .NET, toma la mínima que cumple: «The lowest applicable version rule restores the lowest possible version of a package as defined by its dependencies» (Microsoft Learn, *NuGet Package Dependency Resolution*). La sonda lo confirma: sin la referencia directa, `Relational` queda en 10.0.4 en Infrastructure y en sus pruebas, con EF Core en 10.0.12, y en la WebAPI queda en 10.0.12, porque ahí lo trae `Microsoft.EntityFrameworkCore.Design`. La trampa es que no avisa: la solución compila con 0 avisos y las 67 pruebas pasan, con dos versiones de `Relational` en la misma solución (EJ-N2.7, `SALIDA.md`, paso 21). Por eso Infrastructure lo referencia directo, y el paso 9 lo muestra en 10.0.12, igual que EF Core.
+ 
+ **EJ-N2.6 (E, fragmento de lectura, no ejecutable; sin salida).** En la guía de API REST de Lab-Documentos, una prueba de integración levanta la aplicación entera y le cambia la base por una de prueba, también PostgreSQL, en una sola línea: `servicios.AddDbContext<ContextoDeSalas>(o => o.UseNpgsql(CadenaDeConexionDePrueba));` (`Guides/Arquitectura/Organizacion-Estilo-Rest-API/80-Implementacion-en-NET/Pruebas-de-API.md:L263`, repositorio público, revisión `19fa5b9`; el archivo cambió por última vez en `82b2fe1`). Es un fragmento de una fábrica de pruebas sintética, sobre reservas de salas, que no compila sola: no se corre y no tiene salida. Muestra lo mismo desde otro lado: el proveedor y la cadena se eligen donde se arman los servicios, y el modelo no cambia. Cómo se escribe esa prueba es de [U-N5.4](#u-n5-4)<!-- etapa 6 -->, en la guía 2.
+ 
+ #### 5. Preguntas guía
+ 
+ - ¿Qué pieza le enseña a EF Core a hablar con un motor concreto, a traducir sus tipos y a escribir su SQL? ¿Y qué pieza, debajo de ella, abre la conexión y manda ese SQL?
++  - *Pista:* el primer concepto de [T-N2.2.1, parte 2](#t-n2-2-1); qué hay debajo del proveedor, en la salida del paso 9, en la parte 4.
+ - Te piden pasar EJ-N2.7 de PostgreSQL a otro motor. ¿Qué archivos abrís y cuáles no? Comprobalo con `dotnet list … package` en cada proyecto y `grep -rn UseNpgsql src`.
++  - *Pista:* la salida del paso 9 de EJ-N2.7, en [T-N2.2.1, parte 4](#t-n2-2-1): paquetes por proyecto y la única línea que nombra el motor.
+ - ¿Qué capa no se entera del cambio de motor, y cómo lo comprobás sin leer el código? (La salida del paso 9 tiene la respuesta.)
++  - *Pista:* la salida del paso 9, proyecto por proyecto, en [T-N2.2.1, parte 4](#t-n2-2-1).
+ - En una revisión, alguien sube `Npgsql.EntityFrameworkCore.PostgreSQL` a 10.0.4 y deja EF Core en 10.0.12. ¿Qué te dice `Directory.Packages.props` que va a pasar, y qué corrida pedís antes de aceptarlo?
++  - *Pista:* «La versión que se fija, con su excepción» y «Una trampa de versiones que se ve en el paso 9», en [T-N2.2.1, parte 4](#t-n2-2-1).
+ - La cadena de conexión de un compañero tiene la clave escrita en `appsettings.json`, dentro del repositorio. ¿Dónde la mueve y cómo la lee el programa?
++  - *Pista:* el segundo concepto de [T-N2.2.1, parte 2](#t-n2-2-1).
+ - ¿Cuándo no aplica? Cuando quien escribe no es EF Core: QGIS habla con PostgreSQL directo, y el DAO de [U-N2.9](#u-n2-9) usa el controlador `Npgsql` sin proveedor. Tampoco cuando la prueba no necesita base: las de Domain y Application corren sin proveedor.
++  - *Pista:* las pruebas que no piden base, paso 10 de EJ-N2.7 (`SALIDA.md`), y el DAO de [U-N2.9](#u-n2-9).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -251,7 +269,7 @@
+ 
+ **Respuesta: con un permiso por columna: `GRANT INSERT (…)` o `GRANT UPDATE (…)` con la lista de columnas permitidas, sin la que se quiere proteger.**
+ 
+-Resuelve el «no toca geometría» sin partir la tabla del tramo: la aplicación escribe el código, la superficie y las progresivas, y la línea queda para QGIS. La documentación de PostgreSQL da la forma por columna, `GRANT { { SELECT | INSERT | UPDATE | REFERENCES } ( column_name [, ...] ) …} ON [ TABLE ] table_name …`, y avisa: «Granting the privilege at the table level and then revoking it for one column will not do what one might wish: the table-level grant is unaffected by a column-level operation» (documentación de PostgreSQL 19, *GRANT*, consultada el 2026-12-09; el ejemplo corre PostgreSQL 18.7). Es decir, se da la lista de columnas, no la tabla entera menos una. **Qué no es:** no es una restricción de la tabla (`CHECK`), que rechaza un valor para todas las vías, como la superficie de [T-N2.1.4](#t-n2-1-4); el permiso rechaza a una vía y deja pasar a otra.
++Resuelve el «no toca geometría» sin partir la tabla del tramo: la aplicación escribe el código, la superficie y las progresivas, y la línea queda para QGIS. La documentación de PostgreSQL da la forma por columna, `GRANT { { SELECT | INSERT | UPDATE | REFERENCES } ( column_name [, ...] ) …} ON [ TABLE ] table_name …`, y avisa: «Granting the privilege at the table level and then revoking it for one column will not do what one might wish: the table-level grant is unaffected by a column-level operation» (documentación de PostgreSQL 19, *GRANT*; el ejemplo corre PostgreSQL 18.7). Es decir, se da la lista de columnas, no la tabla entera menos una. **Qué no es:** no es una restricción de la tabla (`CHECK`), que rechaza un valor para todas las vías, como la superficie de [T-N2.1.4](#t-n2-1-4); el permiso rechaza a una vía y deja pasar a otra.
+ 
+ #### 3. Aplicación por escenario
+ 
+@@ -290,7 +308,7 @@
+    DbUpdateException; la base respondió SqlState 42501: permission denied for table Tramos
+ ```
+ 
+-**Por qué falla, aunque la línea va vacía.** El `INSERT` que arma EF Core nombra **todas** las columnas mapeadas, también `Geometria`, con `NULL`. La documentación de PostgreSQL lo dice así: «If a column list is specified, you only need `INSERT` privilege on the listed columns» (*INSERT*, versión 19, consultada el 2026-12-09); la lista que manda EF Core incluye `Geometria`, y la sonda muestra que el valor nulo no cambia nada. 42501 es `insufficient_privilege`, permiso insuficiente (PostgreSQL, apéndice A, *PostgreSQL Error Codes*, consultado el 2026-12-09); en Npgsql, la constante `PostgresErrorCodes.InsufficientPrivilege`, con la que la prueba lo comprueba.
++**Por qué falla, aunque la línea va vacía.** El `INSERT` que arma EF Core nombra **todas** las columnas mapeadas, también `Geometria`, con `NULL`. La documentación de PostgreSQL lo dice así: «If a column list is specified, you only need `INSERT` privilege on the listed columns» (*INSERT*, versión 19); la lista que manda EF Core incluye `Geometria`, y la sonda muestra que el valor nulo no cambia nada. 42501 es `insufficient_privilege`, permiso insuficiente (PostgreSQL, apéndice A, *PostgreSQL Error Codes*); en Npgsql, la constante `PostgresErrorCodes.InsufficientPrivilege`, con la que la prueba lo comprueba.
+ 
+ El segundo intento le da el alta sobre todas las columnas y deja el cambio sin la línea (`GRANT INSERT ON "Tramos" TO app_tramos;`). Ahora el alta entra, con la línea en `NULL`, y la misma cuenta, cuando intenta cargar la línea con un `UPDATE`, recibe el mismo rechazo:
+ 
+@@ -401,10 +419,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué no puede la cuenta de la aplicación, y por qué? Respondé con la tabla del Plan y con la salida de la sonda.
++  - *Pista:* la tabla de cuentas del Plan, en [T-N2.2.2, parte 2](#t-n2-2-2), y la fila «Aplicación» de la tabla vía × permiso, en la parte 4.
+ - ¿Qué tabla ve QGIS, y con qué cuenta? ¿Qué pasa si el técnico entra con la cuenta de la aplicación?
++  - *Pista:* la fila «Técnico (QGIS)» de la tabla vía × permiso, en [T-N2.2.2, parte 4](#t-n2-2-2), y el primer concepto de la parte 2.
+ - Le das a la cuenta de la aplicación `GRANT UPDATE ON "Tramos"` y después `REVOKE UPDATE ("Geometria")`. ¿Queda sin poder cambiar la línea? (La documentación de *GRANT* responde; probalo con la sonda.)
++  - *Pista:* la cita de *GRANT* del segundo concepto de [T-N2.2.2, parte 2](#t-n2-2-2) y el primer intento de la sonda, en la parte 4; la orden de la sonda (paso 9), en la apertura de [U-N2.2](#u-n2-2).
+ - Una persona de nivel 1 (consulta) usa el panel. ¿Con qué cuenta de la base llega su pedido, y quién le impide dar de alta un tramo?
++  - *Pista:* la tabla de cuentas del Plan, en [T-N2.2.2, parte 2](#t-n2-2-2) (la fila «App»); quién es la persona lo enseña [U-N3.3](#u-n3-3)<!-- etapa 6 -->.
+ - ¿Cuándo no aplica? Cuando hay una sola vía: una base que sólo usa la aplicación no necesita tres cuentas, aunque, con el criterio de esta guía, sigue necesitando una distinta de la dueña del esquema. Y no responde quién es la persona: eso es de la identidad ([U-N3.3](#u-n3-3)<!-- etapa 6 -->) y del autor ([U-N2.5](#u-n2-5)).
++  - *Pista:* «Una advertencia sobre los ejemplos» y la fila de la migración de la tabla vía × permiso, en [T-N2.2.2, parte 4](#t-n2-2-2); la identidad, en [U-N3.3](#u-n3-3)<!-- etapa 6 -->.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -490,13 +513,13 @@
+ 
+ **Respuesta: una columna de PostGIS con su tipo y su sistema de referencia declarados (`geometry(LineString, 4326)`), una propiedad `LineString` en la entidad, y el complemento de NetTopologySuite del proveedor, que traduce esa propiedad a la columna y a las funciones de PostGIS.**
+ 
+-Resuelve que QGIS abra la tabla del tramo como una capa y que la base calcule el largo. NetTopologySuite es la biblioteca de geometría de .NET: da los tipos (`Point`, `LineString`, `Polygon`) y sus operaciones. Npgsql lo dice así: «PostgreSQL supports spatial data and operations via the PostGIS extension»; se suma el paquete `Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite` y la llamada `o => o.UseNetTopologySuite()` (*Spatial Mapping with NetTopologySuite*, consultada el 2026-12-09). Sin tipo declarado, la columna es `geometry` a secas, y la misma página recomienda: «It's good practice to constrain the column to the exact type of data you will be storing», con `HasColumnType()` en la configuración. **Qué no es:** no es el sistema de referencia. Declarar 4326 dice en qué sistema están los números de esta columna; qué sistema usa el proyecto, y por qué, es de [T-N9.2.3](#t-n9-2-3)<!-- etapa 6 -->. Tampoco es la progresiva: la progresiva ubica el tramo sobre la ruta, en kilómetros desde su inicio; la línea es su dibujo en el mapa, y ninguna reemplaza a la otra (glosario del marco, «Geometría frente a progresiva»; se enseña en [T-N9.2.2](#t-n9-2-2)<!-- etapa 6 -->).
++Resuelve que QGIS abra la tabla del tramo como una capa y que la base calcule el largo. NetTopologySuite es la biblioteca de geometría de .NET: da los tipos (`Point`, `LineString`, `Polygon`) y sus operaciones. Npgsql lo dice así: «PostgreSQL supports spatial data and operations via the PostGIS extension»; se suma el paquete `Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite` y la llamada `o => o.UseNetTopologySuite()` (*Spatial Mapping with NetTopologySuite*). Sin tipo declarado, la columna es `geometry` a secas, y la misma página recomienda: «It's good practice to constrain the column to the exact type of data you will be storing», con `HasColumnType()` en la configuración. **Qué no es:** no es el sistema de referencia. Declarar 4326 dice en qué sistema están los números de esta columna; qué sistema usa el proyecto, y por qué, es de [T-N9.2.3](#t-n9-2-3)<!-- etapa 6 -->. Tampoco es la progresiva: la progresiva ubica el tramo sobre la ruta, en kilómetros desde su inicio; la línea es su dibujo en el mapa, y ninguna reemplaza a la otra (glosario del marco, «Geometría frente a progresiva»; se enseña en [T-N9.2.2](#t-n9-2-2)<!-- etapa 6 -->).
+ 
+ **¿En qué unidad devuelve la base el largo de una línea guardada en longitud y latitud?**
+ 
+ **Respuesta: en la unidad del sistema en que está guardada, que para EPSG:4326 son grados; para tener metros, se transforma a un sistema proyectado (en el ejemplo, EPSG:5348) o se mide como `geography`, sobre el elipsoide.**
+ 
+-Resuelve el «largo calculado» del Plan sin un número engañoso. La documentación de PostGIS lo dice para cada caso: para `geometry`, «The units of length is determined by the spatial reference system of the geometry»; para `geography`, «Units of length are in meters» (*ST_Length*, consultada el 2026-12-09). Un **sistema de referencia de coordenadas** (SRC) es lo que da sentido a los números de una geometría: EPSG:4326 (WGS 84) son longitud y latitud en grados; EPSG:5348 (POSGAR 2007 / Argentina faja 6) son metros sobre un plano. El código EPSG es el número con que se registra cada sistema. Un **sistema proyectado** pasa la superficie curva de la Tierra a un plano, donde las distancias salen en metros; como el plano deforma más cuanto más se aleja de su centro, Argentina se parte en **fajas**, franjas de longitud, cada una con su propio plano y su meridiano central (la faja 6 abarca 3°, de 58°30' a 55°30' oeste; ver el paso 6). El **elipsoide** es la figura matemática, una esfera achatada en los polos, con que se aproxima la forma de la Tierra: medir sobre él es medir sobre la superficie curva, sin pasar a un plano. **Qué no es:** no es el largo por progresivas (`LongitudKm` del tramo), que es destino menos origen y no sale del dibujo.
++Resuelve el «largo calculado» del Plan sin un número engañoso. La documentación de PostGIS lo dice para cada caso: para `geometry`, «The units of length is determined by the spatial reference system of the geometry»; para `geography`, «Units of length are in meters» (*ST_Length*). Un **sistema de referencia de coordenadas** (SRC) es lo que da sentido a los números de una geometría: EPSG:4326 (WGS 84) son longitud y latitud en grados; EPSG:5348 (POSGAR 2007 / Argentina faja 6) son metros sobre un plano. El código EPSG es el número con que se registra cada sistema. Un **sistema proyectado** pasa la superficie curva de la Tierra a un plano, donde las distancias salen en metros; como el plano deforma más cuanto más se aleja de su centro, Argentina se parte en **fajas**, franjas de longitud, cada una con su propio plano y su meridiano central (la faja 6 abarca 3°, de 58°30' a 55°30' oeste; ver el paso 6). El **elipsoide** es la figura matemática, una esfera achatada en los polos, con que se aproxima la forma de la Tierra: medir sobre él es medir sobre la superficie curva, sin pasar a un plano. **Qué no es:** no es el largo por progresivas (`LongitudKm` del tramo), que es destino menos origen y no sale del dibujo.
+ 
+ Términos de apoyo, para el glosario común: **PostGIS**, **NetTopologySuite**, **SRID** (el número del sistema de referencia guardado con cada geometría) **`geography`** (el tipo de PostGIS que mide sobre el elipsoide), **sistema proyectado**, **faja** y **elipsoide** (definidos arriba). SRC está en el glosario del marco.
+ 
+@@ -542,7 +565,7 @@
+ public LineString? Geometria { get; private set; }
+ ```
+ 
+-**El Domain ahora tiene un paquete.** `LineString` es de NetTopologySuite, y Domain pasa a referenciar `NetTopologySuite` 2.6.0, la estable vigente en nuget.org, publicada el 2025-03-12 y consultada el 2026-12-09 (comentario de `Directory.Packages.props`). El `.csproj` de Domain, completo:
++**El Domain ahora tiene un paquete.** `LineString` es de NetTopologySuite, y Domain pasa a referenciar `NetTopologySuite` 2.6.0, la estable vigente en nuget.org, publicada el 2025-03-12 (comentario de `Directory.Packages.props`). El `.csproj` de Domain, completo:
+ 
+ ```xml
+ <Project Sdk="Microsoft.NET.Sdk">
+@@ -651,7 +674,7 @@
+    Largo por progresivas (LongitudKm): 12.500 km
+ ```
+ 
+-La aplicación y la consulta LINQ dan lo mismo, 0,05385164807134093: grados, porque la línea está en 4326. En metros, la base da 5.095,457 m en el plano de la faja y 5.094,459 m sobre el elipsoide; la diferencia es de un metro, el 0,02 %. Los 5.094 m de `geography` coinciden con los que mostró EJ-N6.6 con la misma línea. EPSG:5348 está en la tabla de sistemas de la imagen, `spatial_ref_sys`, con su meridiano central en -57° (`+lon_0=-57`). Su área de uso es «Argentina - between 58°30'W and 55°30'W, onshore» (registro EPSG, en epsg.io y en spatialreference.org, consultados el 2026-12-09): la línea, entre -58,4° y -58,35°, cae dentro de la faja, cerca de su borde oeste. **Quién calcula el largo en metros: la base.** NetTopologySuite, en la aplicación, sólo da la cuenta en la unidad de la línea.
++La aplicación y la consulta LINQ dan lo mismo, 0,05385164807134093: grados, porque la línea está en 4326. En metros, la base da 5.095,457 m en el plano de la faja y 5.094,459 m sobre el elipsoide; la diferencia es de un metro, el 0,02 %. Los 5.094 m de `geography` coinciden con los que mostró EJ-N6.6 con la misma línea. EPSG:5348 está en la tabla de sistemas de la imagen, `spatial_ref_sys`, con su meridiano central en -57° (`+lon_0=-57`). Su área de uso es «Argentina - between 58°30'W and 55°30'W, onshore» (registro EPSG, en epsg.io y en spatialreference.org): la línea, entre -58,4° y -58,35°, cae dentro de la faja, cerca de su borde oeste. **Quién calcula el largo en metros: la base.** NetTopologySuite, en la aplicación, sólo da la cuenta en la unidad de la línea.
+ 
+ El largo por progresivas, 12,500 km, es otro dato: el ejemplo da de alta `RN99990020` entre los km 0 y 12,5, como el conjunto de datos del caso (`Caso-De-Estudio.md` §3.1), y la línea dibujada mide 5.095 m. Los dos datos no coinciden porque la línea es la del tramo sintético del complemento de Entorno, no la del tramo del caso. Qué hacer cuando el dibujo y la progresiva difieren es una regla del diccionario que se enseña en [T-N9.2.2](#t-n9-2-2)<!-- etapa 6 -->.
+ 
+@@ -674,11 +697,17 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué paquete y qué llamada suman la geometría al proveedor, y en qué proyecto van? ¿Qué pasa si falta la llamada?
++  - *Pista:* «Paso 1» y «Falla provocada: sin `UseNetTopologySuite`», en [T-N2.2.3, parte 4](#t-n2-2-3).
+ - ¿Quién calcula el largo en metros, la aplicación o la base? ¿Con qué orden?
++  - *Pista:* «Paso 6: el largo, medido de tres maneras», en [T-N2.2.3, parte 4](#t-n2-2-3).
+ - **¿Por qué el largo de mi tramo dio 0,05?** Con la salida del paso 9: ¿en qué unidad está ese número, y qué orden da los metros? Por qué el proyecto usa un solo sistema de referencia, y cuál, lo responde [T-N9.2.3](#t-n9-2-3)<!-- etapa 6 -->.
++  - *Pista:* el segundo concepto de [T-N2.2.3, parte 2](#t-n2-2-3) y el «Paso 6» de la parte 4.
+ - Revisás una migración que agrega `geometry` sin tipo ni SRID. ¿Qué va a aceptar esa columna que la de EJ-N2.10 rechaza?
++  - *Pista:* «Paso 3: la columna con tipo y sistema de referencia» y «Paso 7: lo que la columna rechaza», en [T-N2.2.3, parte 4](#t-n2-2-3).
+ - QGIS manda una línea sin SRID. ¿Qué queda guardado, y cómo lo detectás?
++  - *Pista:* «Paso 7: lo que la columna rechaza», en [T-N2.2.3, parte 4](#t-n2-2-3).
+ - ¿Cuándo no aplica? En el compromiso, que es «sin geometría»: la columna puede esperar al Bloque 1. Y cuando la ubicación por progresiva alcanza, como la del bacheo en esta versión.
++  - *Pista:* el compromiso «sin geometría», en [T-N2.2.3, parte 1](#t-n2-2-3).
+ 
+ #### 6. Criterios de calidad
+ 

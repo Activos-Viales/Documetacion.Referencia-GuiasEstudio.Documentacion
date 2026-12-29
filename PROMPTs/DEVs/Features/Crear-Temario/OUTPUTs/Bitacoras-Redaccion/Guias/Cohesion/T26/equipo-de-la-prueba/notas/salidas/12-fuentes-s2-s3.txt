@@ -1,0 +1,19 @@
+orden: cd /vm/wt/pdc9/repo; git show id1-i5:Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I5.md | sed -n '292,400p' | grep -nE '309|aceptad|HC-9' | cut -c1-200 | head -5; echo '== marco'; git show id1-i5:01-Marco-De-Referencia/Marco-De-Referencia.md | grep -nE '^#+ ' | grep -E ' (4|5)\.' ; git show id1-i5:01-Marco-De-Referencia/Marco-De-Referencia.md | grep -nE '^\| *I[67]\b' | cut -c1-120; git show id1-i5:01-Marco-De-Referencia/Marco-De-Referencia.md | grep -n 'La IA en el caso' | head -2; echo '== ADR'; for p in Ejemplos/01-Clean/EJ-N1.15-ADR-Capas/docs/adr/0001-capas-como-proyectos.md Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/adr/0003-escrituras-del-asistente-con-aprobacion.md Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/adr/0004-proveedor-por-configuracion.md Guias/08-SDD-En-Equipo/Plantillas/CODEOWNERS; do echo "$p: $(git show id1-i5:$p | grep -m2 -iE '^#|estado|aceptad' | tr '\n' ' ' | cut -c1-140)"; done
+hora: 2026-12-22 11:25:23
+14:| 3 | base 2 (volúmenes de 05:01:28): la aceptación | Las seis suites con rc 0: Domain 57, Application 31, Infrastructure 13, WebAPI 121, Panel 69 (y 5 ignoradas) y **PostGIS 13, todas en verde**
+40:| HC-1 | 2 | 2 | aceptada | — |
+41:| HC-2 | 6 | 6 | aceptada | — |
+42:| HC-3 | 3 | 3 | aceptada | — |
+43:| HC-4 | 2 | 2 | aceptada | — |
+== marco
+103:## 4. Actores
+136:## 5. Incrementos I0 a I7
+162:| I6 | Bloque 1: geometría, mapa, QGIS con autor (E3) | U-N2.2 (geometría), U-N2.5 (baja lógica), U-N2.6; U-N9.3,
+163:| I7 | Bloque 2: tramo incompleto, KMZ en QGIS | U-N9.2 (T-N9.2.4, T-N9.2.5); U-N5.4 |
+61:**La IA en el caso.** No forma parte del compromiso, pero sí de las guías: es el hilo de las guías 4 y 6, un asistente de inspección sobre la aplicación de la guía 1, fuera de I0 a I7 y con datos inventados. El modelo se elige por configuración: el servidor Ollama local, Gemini en su nivel gratuito o Claude por su API; ninguno es una suscripción de consumo, y todo ejemplo corre también sin modelo, con un cliente guionado, salvo EJ-N11.10 a 12.
+== ADR
+Ejemplos/01-Clean/EJ-N1.15-ADR-Capas/docs/adr/0001-capas-como-proyectos.md: estado: aceptada para los ejemplos de las guías (el proyecto real la confirma o la cambia en su propio ADR) # ADR 0001 · Cada capa del bac
+Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/adr/0003-escrituras-del-asistente-con-aprobacion.md: estado: aceptada para los ejemplos de las guías (el proyecto real la confirma o la cambia en su propio ADR) # ADR 0003 · Toda escritura de
+Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/adr/0004-proveedor-por-configuracion.md: estado: aceptada para los ejemplos de las guías (el proyecto real la confirma o la cambia en su propio ADR) # ADR 0004 · El proveedor del 
+Guias/08-SDD-En-Equipo/Plantillas/CODEOWNERS: # CODEOWNERS · a quién se le pide la revisión de cada parte del repositorio # 
+salida: 0

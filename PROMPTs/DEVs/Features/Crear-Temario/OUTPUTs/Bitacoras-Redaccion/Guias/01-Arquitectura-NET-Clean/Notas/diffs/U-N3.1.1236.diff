@@ -1,0 +1,161 @@
+--- a/U-N3.1.md
++++ b/U-N3.1.md
+@@ -5,9 +5,9 @@
+ 
+ **Qué es.** Hasta aquí, el alta de un tramo sólo la puede pedir un programa que tenga el caso de uso en su propio código: la prueba unitaria de [U-N1.5](#u-n1-5)<!-- etapa 6 -->. El panel, una prueba de integración o la app de la cuadrilla no comparten ese código: llegan por la red. Esta unidad pone una puerta HTTP delante del caso de uso, la API, que traduce lo que llega al Command, llama al caso de uso y traduce el resultado a una respuesta, sin decidir ninguna regla. También decide qué campos del tramo salen por esa puerta. El contrato publicado de la API (OpenAPI) se trata en [U-N3.2](#u-n3-2), y quién puede llamar, en [U-N3.3](#u-n3-3) y [U-N3.4](#u-n3-4).
+ 
+-**Para quién.** El practicante que construye la porción del tramo (E1) y después la del bacheo (E2), en el compromiso de la PPS (C3); con el desarrollo tradicional o con SDD (C1), porque la API es la misma. Lo necesita también quien escribe el panel ([U-N4.3](#u-n4-3)<!-- etapa 6 -->) y quien prueba la API ([U-N5.3](#u-n5-3)<!-- etapa 6 -->, guía 2).
++**Para quién.** El practicante que construye la porción del tramo (E1) y después la del bacheo (E2), en el compromiso de la PPS (C3); con el desarrollo tradicional o con SDD (C1), porque la API es la misma. Lo necesita también quien escribe el panel ([U-N4.3](#u-n4-3)<!-- etapa 6 -->) y quien prueba la API ([U-N5.3](#u-n5-3)<!-- etapa 6 -->, guía 2). E1 a E7 son los escenarios del caso; C1 a C5, los contextos que cambian la respuesta, e I0 a I7, los incrementos en que se construye; los define el marco de referencia ([escenarios](#mr-escenarios)<!-- etapa 6 -->, [contextos](#mr-contextos)<!-- etapa 6 --> e [incrementos](#mr-incrementos)<!-- etapa 6 -->). `ART`, que citan algunas filas, es el temario de las guías.
+ 
+-**Qué deja.** Exponer el alta y la consulta del tramo con un controlador que responde 201, 200, 400, 404 y 422 según el caso, sin la regla adentro, y publicar un contrato de salida propio, distinto de la entidad. Se comprueba con el punto 3 de la definición de terminado del Plan de Trabajo de la PPS, «expuesta en la API y, si escribe, integración contra PostGIS antes de construir la pantalla» (`PA:L239`), con las pruebas de la API de EJ-N3.3 y EJ-N3.16 en verde, y respondiendo la pregunta identificadora de [T-N3.1.2](#t-n3-1-2) y la de [T-N3.1.3](#t-n3-1-3).
++**Qué deja.** Exponer el alta y la consulta del tramo con un controlador que responde 201, 200, 400, 404 y 422 según el caso, sin la regla adentro, y publicar un contrato de salida propio, distinto de la entidad. Se comprueba con el punto 3 de la definición de terminado del Plan de Trabajo de la PPS, «expuesta en la API y, si escribe, integración contra PostGIS antes de construir la pantalla»<!-- etapa 6: PA:L239 -->, con las pruebas de la API de EJ-N3.3 y EJ-N3.16 en verde, y respondiendo la pregunta identificadora de [T-N3.1.2](#t-n3-1-2) y la de [T-N3.1.3](#t-n3-1-3).
+ 
+ **Qué hay que saber antes.**
+ - [U-N1.5](#u-n1-5)<!-- etapa 6 --> (guía 1, el caso de uso con su Command y su prueba sin base): el controlador lo llama tal cual.
+@@ -103,9 +103,13 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué verbo y qué dirección corresponden al alta, a la modificación y a la consulta del tramo?
++  *Pista:* la tercera pregunta de la [parte 2](#t-n3-1-1), en el párrafo que arma el ABM del tramo.
+ - En un pedido capturado, ¿qué parte nombra el recurso y cuál la acción? ¿Dónde está el dato que manda el usuario?
++  *Pista:* el pedido de EJ-N3.3 y su «Cómo se lee», en la [parte 4](#t-n3-1-1); el dato, en la cuarta pregunta de la parte 2.
+ - Te proponen `GET /api/tramos/borrar/7`: ¿qué propiedad de `GET` rompe, y qué puede pasar si un programa repite ese pedido?
++  *Pista:* las dos propiedades que cierran la tercera pregunta de la [parte 2](#t-n3-1-1).
+ - ¿Cuándo no aplica? Cuando los dos lados son el mismo programa: si el panel corriera en el mismo proceso que el caso de uso y lo llamara directo, no haría falta HTTP entre ellos (la variante de [T-N1.6.3](#t-n1-6-3)<!-- etapa 6 -->). Y una API que llama operaciones por nombre (`POST /ejecutar`) usa HTTP sin ser REST en el sentido de esta guía.
++  *Pista:* el «Qué no es» de la primera pregunta de la [parte 2](#t-n3-1-1) y la última pregunta, la del estilo REST.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -353,7 +357,26 @@
+ 
+ Cómo se lee el controlador, en orden: `[Route("api/tramos")]` fija el recurso; `[HttpPost]` y `[HttpGet("{id:guid}")]`, los verbos (`{id:guid}` sólo acepta un identificador con forma de GUID, el identificador único que el sistema le asigna a cada tramo, según el diccionario; qué responde con otro texto en esa posición no se midió). La acción `Alta` hace tres cosas y nada más: arma el Command, llama a `Handle` y elige la respuesta. `CreatedAtAction` arma el 201 con `Location` apuntando a `ObtenerPorId`. El controlador recibe `AltaDeTramoHandler` por su constructor, y el handler, a su vez, el repositorio, la consulta de rutas y la unidad de trabajo, que es la que confirma ([U-N1.3](#u-n1-3)<!-- etapa 6 -->). La consulta lee con el repositorio y devuelve la entidad: es un atajo a propósito, que [T-N3.1.5](#t-n3-1-5) corrige.
+ 
+-Las órdenes, desde la carpeta del ejemplo (cómo levantar la base y el SDK en contenedores está en su `SALIDA.md`, «Qué se corrió»):
++Las órdenes. Primero los dos contenedores, desde la raíz del repositorio (`SALIDA.md`, «Qué se corrió»); las que siguen al primer bloque se escriben adentro del segundo:
++
++```bash
++# la base: sin puertos publicados y con los datos en memoria (se borran al pararla)
++docker run -d --rm --name ej-n3-3-pg -e POSTGRES_PASSWORD=guias \
++  --tmpfs /var/lib/postgresql postgis/postgis:18-3.7
++
++# el SDK, en la red de la base: la ve en localhost:5432
++docker run --rm -it --network container:ej-n3-3-pg -v "$PWD":/repo \
++  -w /repo/Ejemplos/01-Clean/EJ-N3.3-Endpoints-Tramo \
++  --user "$(id -u):$(id -g)" -e HOME=/tmp -e DOTNET_NOLOGO=1 -e DOTNET_CLI_TELEMETRY_OPTOUT=1 \
++  -e "ConnectionStrings__Tramos=Host=localhost;Port=5432;Database=tramos;Username=postgres;Password=guias" \
++  -e "ConnectionStrings__TramosPruebas=Host=localhost;Port=5432;Database=tramos_pruebas;Username=postgres;Password=guias" \
++  mcr.microsoft.com/dotnet/sdk:10.0.403 bash
++
++# al terminar
++docker stop ej-n3-3-pg
++```
++
++Adentro del SDK, desde la carpeta del ejemplo:
+ 
+ ```bash
+ dotnet build EJ-N3.3-Endpoints-Tramo.slnx
+@@ -377,7 +400,7 @@
+ < {"id":"339a4822-24d6-4f86-b615-bbc4c239e758","codigo":{"valor":"RN99990040","ruta":"RN9999"},"superficie":1,"progresivaOrigenKm":20.000,"progresivaDestinoKm":31.500,"longitudKm":11.500,"estaIncompleto":false}
+ ```
+ 
+-**Fuera de las pruebas, con `curl`.** La API también se levanta sola y se llama desde la consola, como lo haría otro programa. Dentro del contenedor del SDK, con la solución compilada y la base de la aplicación migrada (`dotnet ef database update`, paso 5 de `SALIDA.md`):
++**Fuera de las pruebas, con `curl`.** La API también se levanta sola y se llama desde la consola, como lo haría otro programa. Dentro del contenedor del SDK, con la solución compilada y la base de la aplicación migrada (`dotnet ef database update --project src/EJ-N3.3.Tramos.Infrastructure --startup-project src/EJ-N3.3.Tramos.WebAPI --no-build`, paso 5 de `SALIDA.md`):
+ 
+ ```bash
+ ( cd src/EJ-N3.3.Tramos.WebAPI/bin/Debug/net10.0 && dotnet Tramos.WebAPI.dll --urls http://127.0.0.1:5080 > /tmp/api.log 2>&1 ) &
+@@ -631,10 +654,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué parte del código cambia si mañana el panel llama al mismo caso de uso? ¿Y si lo llama la app de la cuadrilla?
++  *Pista:* la primera pregunta de la [parte 2](#t-n3-1-2) y su «Qué no es»; y la fila E5 de la parte 3.
+ - En `LocalidadesController` (EJ-N3.2), ¿qué hace la acción de modificación además de recibir y responder, y qué de eso iría al caso de uso?
++  *Pista:* EJ-N3.2, en la [parte 4](#t-n3-1-2): lo que dice «Para leer, no para copiar».
+ - Te pasan un controlador con un `if` que compara la progresiva de origen con la de destino. ¿Dónde tendría que estar esa comparación, y qué prueba dejaría de verla si se queda en el controlador?
++  *Pista:* el «Qué no es» de la primera pregunta de la [parte 2](#t-n3-1-2) y la tercera pregunta, con la prueba sin base de [U-N1.5](#u-n1-5)<!-- etapa 6 -->.
+ - Sin correr nada: si se borra `builder.Services.AddScoped<AltaDeTramoHandler>()`, ¿quién se queja, cuándo y de qué? (la respuesta medida está en EJ-N1.20, en la parte 4, y por qué difiere de EJ-N1.22, en el párrafo que los compara).
++  *Pista:* «Lo que se provocó», en EJ-N1.20, [parte 4](#t-n3-1-2), y el párrafo «Por qué arranca, si en EJ-N1.22 no arrancaba».
+ - ¿Cuándo no aplica? Cuando no hay otro programa que llame: si el único cliente es una página en el mismo proceso, el caso de uso se llama directo ([T-N1.6.3](#t-n1-6-3)<!-- etapa 6 -->). Y la forma con controladores no aplica cuando el proyecto elige Minimal APIs ([T-N3.1.4](#t-n3-1-4)): el criterio de esta sección (traducir, llamar, responder) vale igual.
++  *Pista:* [T-N1.6.3](#t-n1-6-3)<!-- etapa 6 --> para el cliente en el mismo proceso, y la tabla de [T-N3.1.4, parte 2](#t-n3-1-4) para la otra forma.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -827,11 +855,17 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué devuelve el alta si el tramo ya existe? ¿Y si dos altas del mismo código llegan a la vez?
++  *Pista:* la tabla de rechazos de EJ-N3.3, en la [parte 4](#t-n3-1-3); la segunda mitad, en «Lo que este ejemplo no mide», que la deja SIN VERIFICAR.
+ - Para cada fila del diccionario del tramo, ¿quién la valida (contrato, dominio, caso de uso o base) y qué código responde?
++  *Pista:* la tabla de EJ-N3.3 contra el diccionario, al comienzo de la [parte 4](#t-n3-1-3), y la plantilla de la parte 7.
+ - Te llega un 500 en una prueba de alta. ¿Qué mirás primero: el cuerpo de la respuesta o el registro de la API? ¿Por qué?
++  *Pista:* la quinta pregunta de la [parte 2](#t-n3-1-3), la falla provocada de EJ-N3.3 en la parte 4 y la última «Trampa» de [T-N3.1.2, parte 4](#t-n3-1-2).
+ - ¿Por qué un cliente no tendría que decidir nada leyendo el texto de `detail`?
++  *Pista:* la primera pregunta de la [parte 2](#t-n3-1-3) y los «Antipatrones» de la parte 6.
+ - ¿Cuándo un rechazo es regla de negocio? Cuando el pedido se entiende y el servidor podría cumplirlo si el dato fuera otro: 422. Si no se puede ni leer, 400.
++  *Pista:* la segunda y la tercera pregunta de la [parte 2](#t-n3-1-3), y «Por qué el código vacío da 422 y no 400», en la parte 4.
+ - ¿Cuándo no aplica? Una operación que no puede fallar por el pedido (una consulta sin parámetros) no necesita tabla de rechazos; igual responde 500 si falla el servidor.
++  *Pista:* la quinta pregunta de la [parte 2](#t-n3-1-3).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -872,7 +906,7 @@
+ - [ ] En `Production`, el 500 no muestra datos internos.
+ - [ ] Hay una prueba por fila, que imprime el pedido y la respuesta.
+ 
+-**Fuentes.** IETF, *RFC 9457, Problem Details for HTTP APIs* (2023), https://www.rfc-editor.org/rfc/rfc9457.html, consultada el 2026-12-09. IETF, *RFC 9110* (2022), §15.5.1, §15.5.5, §15.5.6, §15.5.21 y §15.6.1, https://www.rfc-editor.org/rfc/rfc9110.html, consultada el 2026-12-09. Microsoft Learn, *Handle errors in ASP.NET Core APIs* (ASP.NET Core 10.0, actualizada el 2026-12-03), https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling-api?view=aspnetcore-10.0, consultada el 2026-12-09. Microsoft Learn, *Create web APIs with ASP.NET Core*, https://learn.microsoft.com/en-us/aspnet/core/web-api/?view=aspnetcore-10.0, consultada el 2026-12-09. `ARQ`, *Guía de arquitectura .NET*, Lab-Documentos (público), revisión `19fa5b9`, §7.2 d (L2165-L2176), https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md, consultada el 2026-12-09. EJ-N3.3, `SALIDA.md`, pasos 6 y 8, revisión `b2428a1`; EJ-N3.2, `SALIDA.md`, pasos 5 a 7.
++**Fuentes.** IETF, *RFC 9457, Problem Details for HTTP APIs* (2023), https://www.rfc-editor.org/rfc/rfc9457.html, consultada el 2026-12-09. IETF, *RFC 9110*, §15.5.1, §15.5.5, §15.5.6, §15.5.21 y §15.6.1. Microsoft Learn, *Handle errors in ASP.NET Core APIs* (ASP.NET Core 10.0, actualizada el 2026-12-03), https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling-api?view=aspnetcore-10.0, consultada el 2026-12-09. Microsoft Learn, *Create web APIs with ASP.NET Core*. `ARQ`, *Guía de arquitectura .NET*, Lab-Documentos (público), revisión `19fa5b9`, §7.2 d (L2165-L2176), https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md, consultada el 2026-12-09. EJ-N3.3, `SALIDA.md`, pasos 6 y 8, revisión `b2428a1`; EJ-N3.2, `SALIDA.md`, pasos 5 a 7.
+ 
+ <a id="t-n3-1-4"></a>
+ ### T-N3.1.4 Minimal APIs: lo que Microsoft recomienda para proyectos nuevos
+@@ -940,9 +974,13 @@
+ #### 5. Preguntas guía
+ 
+ - Leé `TMIN:L216-L276` y anotá, renglón por renglón, qué cambia entre las dos formas y qué queda igual.
++  *Pista:* el último párrafo de la [parte 4](#t-n3-1-4), que dice qué mirar en `TMIN`, y la tabla de la parte 2.
+ - Si el alta del tramo se escribiera con `app.MapPost`, ¿de dónde sacaría la función el `AltaDeTramoHandler`?
++  *Pista:* la fila «De dónde salen las dependencias» de la tabla de la [parte 2](#t-n3-1-4), y `GET /capas` en la parte 4.
+ - ¿Cuándo elegirías Minimal APIs aquí? Por ejemplo, en un servicio chico con dos o tres endpoints y sin un equipo acostumbrado a MVC.
++  *Pista:* la recomendación de Microsoft y la página que dice cuándo considerar controladores, en la [parte 2](#t-n3-1-4).
+ - ¿Cuándo no aplica? Cuando el proyecto ya fijó controladores en su ADR, como esta guía: reconocer la otra forma alcanza, y mezclar las dos para los endpoints del negocio sólo agrega una segunda manera de leer el mismo código. `/capas`, que no es del negocio, es la excepción que se ve en EJ-N3.3.
++  *Pista:* el párrafo de C1 de la [parte 3](#t-n3-1-4) y `GET /capas`, en la parte 4.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -976,12 +1014,12 @@
+ - [ ] La forma elegida es la misma en todos los endpoints del negocio.
+ - [ ] Ningún endpoint, en ninguna de las dos formas, tiene una regla del negocio.
+ 
+-**Fuentes.** Microsoft Learn, *APIs overview* (ASP.NET Core 10.0, actualizada el 2026-12-03), https://learn.microsoft.com/en-us/aspnet/core/fundamentals/apis?view=aspnetcore-10.0, consultada el 2026-12-09. `TMIN`, *Minimal APIs y controllers*, Lab-Documentos (público), revisión `19fa5b9`, L38-L40 y L216-L276, https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Arquitectura/Organizacion-Estilo-Rest-API/80-Implementacion-en-NET/Minimal-APIs-y-Controllers.md, consultada el 2026-12-09. EJ-N3.3, `Program.cs` y `SALIDA.md`, paso 3, revisión `b2428a1`.
++**Fuentes.** Microsoft Learn, *APIs overview* (ASP.NET Core 10.0, actualizada el 2026-12-03), https://learn.microsoft.com/en-us/aspnet/core/fundamentals/apis?view=aspnetcore-10.0, consultada el 2026-12-09. `TMIN`, L38-L40 y L216-L276. EJ-N3.3, `Program.cs` y `SALIDA.md`, paso 3, revisión `b2428a1`.
+ 
+ <a id="t-n3-1-5"></a>
+ ### T-N3.1.5 DTO y su mapeo
+ 
+-Marca PPS: esencial (la API expone el caso de uso, `PA:L239`, punto 3) · Escenarios: E1, E2 · Ejemplos: EJ-N3.16 (AC, construido); EJ-N3.3 (ver [T-N3.1.2](#t-n3-1-2))
++Marca PPS: esencial (la API expone el caso de uso, punto 3 de la definición de terminado del Plan de Trabajo<!-- etapa 6: PA:L239 -->) · Escenarios: E1, E2 · Ejemplos: EJ-N3.16 (AC, construido); EJ-N3.3 (ver [T-N3.1.2](#t-n3-1-2))
+ 
+ #### 1. Resumen ejecutivo
+ 
+@@ -1341,11 +1379,17 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué llega al cliente si agrego una columna a la tabla, o una propiedad a la entidad? ¿Cómo lo comprobás sin leer el código?
++  *Pista:* el paso 8 de las fallas provocadas, al final de la [parte 4](#t-n3-1-5), y la cuarta pregunta de la parte 2.
+ - ¿Qué campo del Request decide el usuario y cuál pone el sistema? (En el alta del tramo: el usuario, código, superficie y progresivas; el sistema, el Id.)
++  *Pista:* la segunda pregunta de la [parte 2](#t-n3-1-5) y `AltaDeTramoRequest`, en [T-N3.1.2, parte 4](#t-n3-1-2).
+ - Para cada campo de `TramoResponse`, ¿qué historia lo pide? Si un campo no tiene historia, ¿qué hacés?
++  *Pista:* la primera pregunta de la [parte 2](#t-n3-1-5), con la cita de HC-3, y el párrafo de C1 de la parte 3.
+ - ¿Por qué la compuerta compara el tipo además del nombre? Dá el caso que lo muestra.
++  *Pista:* el «Qué no es» de la cuarta pregunta de la [parte 2](#t-n3-1-5) y las fallas provocadas de la parte 4.
+ - ¿Cuándo proyectarías en la consulta y cuándo cargarías la entidad para copiarla?
++  *Pista:* la tercera pregunta de la [parte 2](#t-n3-1-5) y «Las dos lecturas, en SQL», en la parte 4.
+ - ¿Cuándo no aplica? Cuando no hay un cliente fuera del proceso que dependa del contrato: un guion interno que lee y escribe la misma tabla no necesita un Response propio. Y no hace falta un modelo de lectura en Application si la consulta proyecta directo en Infrastructure y nadie más la usa: es criterio de esta guía mantenerlo, para que el controlador nunca reciba la entidad.
++  *Pista:* la primera y la segunda pregunta de la [parte 2](#t-n3-1-5).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -1395,4 +1439,4 @@
+ - [ ] El mapeo no tiene ningún `if` del negocio.
+ - [ ] La prueba del contrato compara nombre y tipo, y se pone en rojo con un campo nuevo en la entidad.
+ 
+-**Fuentes.** `ARQ`, *Guía de arquitectura .NET*, Lab-Documentos (público), revisión `19fa5b9`, L1036, L1155, L2157, L2163 y §7.2 d (L2165-L2176), https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md, consultada el 2026-12-09. `SER`, *Serialización y modelos*, Lab-Documentos (público), revisión `19fa5b9`, L113 y L194-L202, https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Arquitectura/Organizacion-Estilo-Rest-API/80-Implementacion-en-NET/Serializacion-y-Modelos.md, consultada el 2026-12-09. EJ-N3.16, `Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/` y su `SALIDA.md`, pasos 4 a 11, revisión `b2428a1`. `Caso-De-Estudio.md`, §3.2 (HC-3) y §4.3, en `01-Marco-De-Referencia/`.
++**Fuentes.** `ARQ`, L1036, L1155, L2157, L2163 y §7.2 d (L2165-L2176). `SER`, *Serialización y modelos*, Lab-Documentos (público), revisión `19fa5b9`, L113 y L194-L202, https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Arquitectura/Organizacion-Estilo-Rest-API/80-Implementacion-en-NET/Serializacion-y-Modelos.md, consultada el 2026-12-09. EJ-N3.16, `Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo/` y su `SALIDA.md`, pasos 4 a 11, revisión `b2428a1`. `Caso-De-Estudio.md`, §3.2 (HC-3) y §4.3, en `01-Marco-De-Referencia/`.

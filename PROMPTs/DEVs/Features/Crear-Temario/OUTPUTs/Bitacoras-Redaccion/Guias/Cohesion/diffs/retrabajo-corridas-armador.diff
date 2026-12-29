@@ -1,0 +1,44 @@
+--- a/armado/prueba_identidad.py
++++ b/armado/prueba_identidad.py
+@@ -6,8 +6,8 @@
+ las remisiones reescritas («](ruta.md#id)» -> «](#id)»), los alias de imagen y las
+ revisiones («revisión `h`» -> «revisión `#`»), y se compara con los capítulos de BR/ sin
+ comentarios, en el orden del armado. Tiene que dar idéntico.
+-Además: cero «<!-- etapa 6», cero comentarios fuera del código, y las marcas
+-<!--Blazor: de U-N4.1 intactas.
++Además: cero «<!-- etapa 6», cero comentarios fuera del código (salvo en las cinco
++plantillas de PLANTILLAS_CON_COMENTARIOS, D34), y las marcas <!--Blazor: de U-N4.1 intactas.
+ Uso: python3 prueba_identidad.py
+ """
+ import os
+@@ -18,6 +18,20 @@
+ import armar  # noqa: E402
+ from comun import BR, GUIAS, RG, sin_comentarios, segmentos, COMENT  # noqa: E402
+ 
++# D34: las cinco plantillas conservan sus comentarios a propósito. Son las preguntas que
++# guían a quien completa la plantilla (y, en pull_request_template.md, lo que GitHub muestra
++# en el editor del PR sin publicarlo): son contenido de la plantilla, no restos del armado.
++# Por eso no cuentan como «comentarios fuera del código». La excepción es por ruta exacta:
++# cualquier otro archivo de RG/Guias con un comentario sigue dando rojo, y una de estas cinco
++# con un «<!-- etapa 6» también (la excepción no la cubre).
++PLANTILLAS_CON_COMENTARIOS = {
++    'Guias/02-Pruebas/Plantilla-Plan-De-Pruebas.md',
++    'Guias/02-Pruebas/Plantilla-Caso-De-Prueba.md',
++    'Guias/07-Aplicaciones-Moviles-UICascaron/Plantilla-Publicacion-De-Contenido.md',
++    'Guias/07-Aplicaciones-Moviles-UICascaron/Plantilla-Capacidad-Del-Puente.md',
++    'Guias/08-SDD-En-Equipo/Plantillas/pull_request_template.md',
++}
++
+ REV = re.compile(r'revisión `[0-9a-f]{7,12}`')
+ ENL = re.compile(r'\]\((?:\.\./)*[^)#\s]*\.md#([^)\s]+)\)')
+ 
+@@ -84,6 +98,9 @@
+                 t = open(os.path.join(raiz, f), encoding='utf-8').read()
+                 etapa6 += t.count('<!-- etapa 6')
+                 blazor += t.count('<!--Blazor:')
++                if (os.path.relpath(os.path.join(raiz, f), RG).replace(os.sep, '/') in PLANTILLAS_CON_COMENTARIOS
++                        and '<!-- etapa 6' not in t):
++                    continue  # D34: ver PLANTILLAS_CON_COMENTARIOS (un «<!-- etapa 6» en ellas sigue en rojo)
+                 coment += len(t) - len(sin_comentarios(t)[0]) and 1 or 0
+     b_br = open(os.path.join(GUIAS, '01-Arquitectura-NET-Clean', 'U-N4.1.md'), encoding='utf-8').read().count(
+         '<!--Blazor:')

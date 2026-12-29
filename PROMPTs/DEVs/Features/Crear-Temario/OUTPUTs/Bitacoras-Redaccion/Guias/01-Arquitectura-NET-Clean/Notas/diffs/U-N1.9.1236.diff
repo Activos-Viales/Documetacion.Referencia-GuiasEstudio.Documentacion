@@ -1,0 +1,175 @@
+--- a/U-N1.9.md
++++ b/U-N1.9.md
+@@ -5,10 +5,10 @@
+ 
+ **Qué es.** Antes de aprender Clean conviene mirar cómo se escribe hoy, casi siempre, el alta de un tramo: una página con un formulario, un servicio que guarda y una clase que es la tabla. Esta unidad toma esa alta ya escrita, EJ-N1.17, la lee sin cambiarla y marca dónde duele: qué hay que levantar para comprobar una regla y a quién le llega una columna nueva. No se trata de mostrar un error: con una aplicación y pocas reglas, ese esquema es una arquitectura legítima. Se lee en dos bloques. La apertura, acá, abre la guía con el esquema conocido y sus cuatro problemáticas. El cierre, después de [U-N1.5](#u-n1-5), vuelve al mismo código con lo aprendido y responde en qué capa de Clean va cada clase y qué pregunta la ubicó.
+ 
+-**Para quién.** El practicante (perfiles A, B y C del Plan) que va a construir el alta del tramo (E1) y la del bacheo (E2), con el método tradicional o con SDD (desarrollo guiado por especificaciones: el código se escribe con asistencia a partir de una especificación; C1), para el panel web (C2). También quien llega con la pregunta «¿Cómo traduzco el backlog funcional en clases C#? ¿En qué capa van?» (CON-2): entra por la guía 3, [U-N7.4](#u-n7-4)<!-- etapa 6 -->, y sigue en el cierre de esta unidad.
++**Para quién.** El practicante (perfiles A, B y C del Plan) que va a construir el alta del tramo (E1) y la del bacheo (E2), con el método tradicional o con SDD (desarrollo guiado por especificaciones: el código se escribe con asistencia a partir de una especificación; C1), para el panel web (C2; los escenarios E1 a E7 y los contextos C1 a C5 están en el [marco de referencia](#mr-escenarios)<!-- etapa 6 -->). También quien llega con la pregunta «¿Cómo traduzco el backlog funcional en clases C#? ¿En qué capa van?» (CON-2): entra por la guía 3, [U-N7.4](#u-n7-4)<!-- etapa 6 -->, y sigue en el cierre de esta unidad.
+ 
+ **Qué deja.**
+-- Apertura: en el código de EJ-N1.17, señalar la línea que obliga a levantar la base para comprobar una regla del alta y el cambio de la tabla que llega a la pantalla sin que nadie lo decida. Se comprueba reproduciendo los pasos 5 y 7 de su `SALIDA.md`, o leyéndolos allí, y explicando por qué las mismas siete reglas de EJ-N1.13 pasan con la base apagada (paso 6).
++- Apertura: en el código de EJ-N1.17, señalar la línea que obliga a levantar la base para comprobar una regla del alta y el cambio de la tabla que llega a la pantalla sin que nadie lo decida. Se comprueba reproduciendo los pasos 5 y 7 de su `SALIDA.md` (las órdenes, en [T-N1.9.2, parte 4](#t-n1-9-2)), o leyéndolos allí, y explicando por qué las mismas siete reglas de EJ-N1.13 pasan con la base apagada (paso 6).
+ - Cierre: escribir la traducción del alta de un esquema al otro: para cada clase o línea de EJ-N1.17, la pieza de Clean, su capa y la pregunta que la ubicó. Se comprueba con el punto 2 de la definición de terminado del Plan de Trabajo de la PPS (Anexo B), «Su regla de negocio está implementada en la capa de aplicación, con pruebas unitarias», leído con el criterio que fija [T-N1.9.4](#t-n1-9-4), y con la pregunta de identificación de la unidad: dada una clase del esquema clásico, como `TramoService.Guardar`, decir a qué pieza de Clean pasa y con qué pregunta la ubicaste<!-- etapa 6: ART §5.1.1, ficha de U-N1.9 -->.
+ 
+ **Qué hay que saber antes.**
+@@ -23,7 +23,7 @@
+ **EJ-N1.17 (AC, con `SALIDA.md`).**
+ - **Qué demuestra.** El alta de un tramo escrita en el esquema clásico: un solo proyecto web, repartido en las carpetas `Pages/`, `Services/`, `Data/` y `Models/`. La clase `Models/Tramo.cs` es a la vez la tabla, el formulario y la respuesta del listado. Sus pruebas (código que llama al alta y comprueba el resultado, escrito con NUnit 4.3.2) comprueban las mismas siete reglas del alta que EJ-N1.13, pero contra PostgreSQL, porque en este esquema no hay otra forma.
+ - **Precondiciones.** El SDK que fija `global.json` (10.0.403), o Docker con la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`; para las pruebas, una base PostgreSQL, la imagen `postgis/postgis:18-3.7` (el ejemplo usa PostgreSQL y no PostGIS); red para el primer *restore* (la descarga de los paquetes). Los paquetes salen del `Directory.Packages.props` de la raíz del repositorio de guías: `Microsoft.EntityFrameworkCore` y `Microsoft.EntityFrameworkCore.Relational` 10.0.12, y `Npgsql.EntityFrameworkCore.PostgreSQL` 10.0.3.
+-- **Resultado esperado.** El de la corrida del 2026-12-09, con el SDK 10.0.403 y la base `postgis/postgis:18-3.7` (su huella, el *digest*, es `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`): el build da 0 avisos y 0 errores; con la base, las 8 pruebas en verde; con la base apagada, las siete del alta en rojo; con la misma conexión apagada, las siete de EJ-N1.13 en verde; una propiedad nueva en `Models/Tramo.cs` aparece sola en el JSON del listado; sin la variable de la conexión, las 8 quedan ignoradas, no fallan.
++- **Resultado esperado.** El de la corrida del 2026-12-09, con el SDK y la base de las precondiciones (la huella de la base, el *digest*, es `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`): el build da 0 avisos y 0 errores; con la base, las 8 pruebas en verde; con la base apagada, las siete del alta en rojo; con la misma conexión apagada, las siete de EJ-N1.13 en verde; una propiedad nueva en `Models/Tramo.cs` aparece sola en el JSON del listado; sin la variable de la conexión, las 8 quedan ignoradas, no fallan.
+ - **Dónde.** `Ejemplos/01-Clean/EJ-N1.17-Alta-Esquema-Clasico/` del repositorio de guías, con `README.md` y `SALIDA.md`. La carpeta entró al repositorio en la revisión `264647b`.
+ - **Datos.** Los del conjunto de ejemplo del caso (`Caso-De-Estudio.md` §3.1): las rutas `RN9999`, `RN9998` y `RH0001`, y el tramo `RN99990020`, pavimentado, de 0 a 12,5 km. El alta prueba con `RN99990040`, del km 20 al 31,5, y la cuenta `carga.norte`. Son ILUSTRATIVOS, como los nombres de las clases (`TramoService`, `TramosContext`).
+ 
+@@ -81,7 +81,7 @@
+ 
+ #### 2. Definición
+ 
+-Una **capa** es una parte del código que agrupa una responsabilidad, como mostrar, decidir o guardar. Es una separación lógica, no física: «*Layers* represent logical separation within the application» (Microsoft, `MS`, «What are layers?»).
++Una **capa** es una parte del código que agrupa una responsabilidad, como mostrar, decidir o guardar. Es una separación lógica, no física: «*Layers* represent logical separation within the application» (Microsoft Learn, *Common web application architectures*, `MS`, «What are layers?»).
+ 
+ **¿Quién depende de quién cuando la página guarda un tramo?**
+ 
+@@ -113,7 +113,7 @@
+ 
+ Las flechas llenas son «recibe en su constructor»; las punteadas, «usa la clase». Las tres capas usan `Models.Tramo`: ése es el dato que la sección siguiente vuelve problema.
+ 
+-**Si viste Spring.** Es el mismo esquema con otros nombres: «`@Repository`, `@Service`, and `@Controller` are specializations of `@Component` for more specific use cases (in the persistence, service, and presentation layers, respectively)» ([Spring Framework 7.1.0, *Classpath Scanning and Managed Components*](https://docs.spring.io/spring-framework/reference/core/beans/classpath-scanning.html), consultado el 2026-12-09). La anotación nombra la capa; la flecha del controlador al servicio y del servicio al repositorio es la misma de este diagrama.
++**Si viste Spring.** Es el mismo esquema con otros nombres: «`@Repository`, `@Service`, and `@Controller` are specializations of `@Component` for more specific use cases (in the persistence, service, and presentation layers, respectively)» ([Spring Framework 7.1.0, *Classpath Scanning and Managed Components*](https://docs.spring.io/spring-framework/reference/core/beans/classpath-scanning.html)). La anotación nombra la capa; la flecha del controlador al servicio y del servicio al repositorio es la misma de este diagrama.
+ 
+ #### 3. Aplicación por escenario
+ 
+@@ -278,10 +278,14 @@
+ 
+ #### 5. Preguntas guía
+ 
+-- En un proyecto que no escribiste, ¿cómo sabés a qué capa pertenece una clase sin mirar en qué carpeta está? (Mirá qué recibe en su constructor y a quién llama.)
++- En un proyecto que no escribiste, ¿cómo sabés a qué capa pertenece una clase sin mirar en qué carpeta está?
++  - *Pista:* mirá qué recibe en su constructor y a quién llama; el primer bloque y el diagrama de [T-N1.9.1, parte 2](#t-n1-9-1).
+ - Si mañana la columna `Superficie` cambia de nombre, ¿qué archivos de EJ-N1.17 tenés que tocar, y en qué capa está cada uno?
+-- ¿Qué haría falta para que la página del alta no pudiera usar `TramosContext` directamente? (La respuesta empieza en [T-N1.1.2](#t-n1-1-2).)
++  - *Pista:* «Qué anotar», punto 3, en [T-N1.9.1, parte 4](#t-n1-9-1).
++- ¿Qué haría falta para que la página del alta no pudiera usar `TramosContext` directamente?
++  - *Pista:* la referencia de proyecto, en [T-N1.1.2, parte 2](#t-n1-1-2), y el segundo bloque de [T-N1.9.1, parte 2](#t-n1-9-1).
+ - ¿Cuándo no aplica? Cuando el código nace en Clean y no hay un esquema previo que leer: entonces el tema sirve sólo como contraste. Y cuando la aplicación es una sola, con pocas reglas, el esquema no es un problema que haya que resolver ([T-N1.7.1](#t-n1-7-1)).
++  - *Pista:* las filas «No aplica» de [T-N1.9.1, parte 3](#t-n1-9-1).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -493,6 +497,25 @@
+ 
+ `[BindProperty]` le pide a Razor Pages que llene la propiedad `Tramo` con los campos del formulario: la página recibe directamente la clase de la tabla. El formulario en un navegador no se corrió; lo que muestra la página con datos inválidos queda SIN VERIFICAR.
+ 
++Las órdenes de los pasos 3 a 7 son las de `SALIDA.md`. Se escriben dentro del contenedor del SDK, abierto como en la apertura pero con `bash` al final en lugar de `dotnet test …` (`SALIDA.md`, «Cómo se abren los contenedores»), con la base lista y el ejemplo compilado (paso 1, `dotnet build EJ-N1.17-Alta-Esquema-Clasico.slnx`):
++
++```bash
++# paso 3: las siete reglas, contra PostgreSQL
++dotnet test EJ-N1.17-Alta-Esquema-Clasico.slnx --no-build --filter "FullyQualifiedName~ReglasDelAltaConBaseTests" --logger "console;verbosity=detailed"
++# paso 4: el listado en JSON
++dotnet test EJ-N1.17-Alta-Esquema-Clasico.slnx --no-build --filter "FullyQualifiedName~PantallaConBaseTests" --logger "console;verbosity=detailed"
++# paso 5: la misma conexión, en el puerto 5433, donde no hay base
++ConnectionStrings__TramosPruebas="Host=localhost;Port=5433;Database=tramos_pruebas;Username=postgres;Password=guias" \
++  dotnet test EJ-N1.17-Alta-Esquema-Clasico.slnx --no-build --filter "FullyQualifiedName~ReglasDelAltaConBaseTests"
++# paso 6: las siete de EJ-N1.13, con la misma conexión apagada
++ConnectionStrings__TramosPruebas="Host=localhost;Port=5433;Database=tramos_pruebas;Username=postgres;Password=guias" \
++  dotnet test ../EJ-N1.13-Alta-De-Tramo/EJ-N1.13-Alta-De-Tramo.slnx --filter "FullyQualifiedName~AltaDeTramoHandlerTests"
++# paso 7: con public string? NotaInterna { get; set; } sumada al final de Models/Tramo.cs
++dotnet test EJ-N1.17-Alta-Esquema-Clasico.slnx --filter "FullyQualifiedName~PantallaConBaseTests" --logger "console;verbosity=detailed"
++```
++
++Después del paso 7, la propiedad se quita, como en la salida.
++
+ Paso 3, las siete reglas contra PostgreSQL (las líneas que escribe cada prueba):
+ 
+ ```text
+@@ -534,11 +557,16 @@
+ 
+ #### 5. Preguntas guía
+ 
+-- ¿Qué línea del alta clásica dejaría de compilar si la lógica y el acceso a datos fueran proyectos separados y sacaras la referencia a la capa de datos? (En EJ-N1.17: L10, L22, L26 y L34 de `TramoService.cs`.)
++- ¿Qué línea del alta clásica dejaría de compilar si la lógica y el acceso a datos fueran proyectos separados y sacaras la referencia a la capa de datos?
++  - *Pista:* la fila P1 de la tabla de [T-N1.9.2, parte 2](#t-n1-9-2), y lo que pasa en L07, en la parte 4.
+ - ¿Qué campo de la tabla aparece hoy en la pantalla sin que nadie lo haya decidido, y cuál de ellos no debería salir sin sesión?
++  - *Pista:* el bloque P3 de [T-N1.9.2, parte 2](#t-n1-9-2) y el listado de los pasos 4 y 7, en la parte 4.
+ - Te piden comprobar sólo la regla de las progresivas. ¿Qué tenés que levantar en EJ-N1.17, y qué en EJ-N1.13?
++  - *Pista:* el bloque P2 de [T-N1.9.2, parte 2](#t-n1-9-2) y los pasos 5 y 6, en la parte 4.
+ - Una regla está como atributo en `Models/Tramo.cs`. ¿Por qué caminos de entrada se cumple y por cuáles no?
++  - *Pista:* el bloque P4 de [T-N1.9.2, parte 2](#t-n1-9-2) y su lista.
+ - ¿Cuándo no aplica? Cuando la aplicación es una sola, sin API aparte ni otro camino de entrada, y las reglas no se repiten: las cuatro problemáticas existen, pero su costo todavía no aparece (`ARQ` §7.6; [T-N1.7.1](#t-n1-7-1)).
++  - *Pista:* «Qué no son: problemas de siempre», en [T-N1.9.2, parte 2](#t-n1-9-2).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -579,12 +607,12 @@
+ - [ ] Lo que no se corrió está marcado SIN VERIFICAR.
+ - [ ] La última columna dice cuándo el esquema sigue siendo legítimo.
+ 
+-**Fuentes.** Microsoft Learn, [*Common web application architectures*](https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures) (`MS`), apartados «All-in-one applications» y «Traditional "N-Layer" architecture applications», consultado el 2026-12-09. [Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos) (repositorio público, consultado el 2026-12-09): [`ARQ`](https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md) §2.3 (L415), §7.5 (L2346) y §7.6 (L2352), revisión `19fa5b9`; [`Guides/Testing/Lab-E2E.WebBlazor-Guides/Test-Guide/Panorama-De-Pruebas-Automatizadas.md`](https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Testing/Lab-E2E.WebBlazor-Guides/Test-Guide/Panorama-De-Pruebas-Automatizadas.md) (`PAN`), §4.3, L594, revisión `19fa5b9`; [`lab.sh`](https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/lab.sh), L136-L154, revisión `19fa5b9`; capturas [`L06-todo-junto.txt`](https://github.com/hdcm-dev/Lab-Documentos/blob/203ebd7/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/capturas/L06-todo-junto.txt) y [`L07-separado.txt`](https://github.com/hdcm-dev/Lab-Documentos/blob/203ebd7/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/capturas/L07-separado.txt), revisión `203ebd7`, SDK 10.0.400. Repositorio de guías: `Ejemplos/01-Clean/EJ-N1.17-Alta-Esquema-Clasico/SALIDA.md`, 2026-12-09, SDK 10.0.403 y `postgis/postgis:18-3.7`; `01-Marco-De-Referencia/Caso-De-Estudio.md`, §4.5 y §5.2.
++**Fuentes.** [`MS`](https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures), apartados «All-in-one applications» y «Traditional "N-Layer" architecture applications». [Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos): [`ARQ`](https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md) §2.3 (L415), §7.5 (L2346) y §7.6 (L2352), revisión `19fa5b9`; [`Guides/Testing/Lab-E2E.WebBlazor-Guides/Test-Guide/Panorama-De-Pruebas-Automatizadas.md`](https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Testing/Lab-E2E.WebBlazor-Guides/Test-Guide/Panorama-De-Pruebas-Automatizadas.md) (`PAN`), §4.3, L594, revisión `19fa5b9`; [`lab.sh`](https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/lab.sh), L136-L154, revisión `19fa5b9`; capturas [`L06-todo-junto.txt`](https://github.com/hdcm-dev/Lab-Documentos/blob/203ebd7/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/capturas/L06-todo-junto.txt) y [`L07-separado.txt`](https://github.com/hdcm-dev/Lab-Documentos/blob/203ebd7/Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/capturas/L07-separado.txt), revisión `203ebd7`, SDK 10.0.400. Repositorio de guías: `Ejemplos/01-Clean/EJ-N1.17-Alta-Esquema-Clasico/SALIDA.md`, 2026-12-09, SDK 10.0.403 y `postgis/postgis:18-3.7`; `01-Marco-De-Referencia/Caso-De-Estudio.md`, §4.5 y §5.2.
+ 
+ <a id="u-n1-9-cierre"></a>
+ ## U-N1.9 (cierre) Del esquema vista, servicio y DAL a Clean: problemas, preguntas y clases
+ 
+-Viene de [U-N1.9](#u-n1-9); se lee después de [U-N1.5](#u-n1-5).
++Viene de [U-N1.9](#u-n1-9); se lee después de [U-N1.5](#u-n1-5). Los escenarios E1 a E7 y los contextos C1 a C5 están en el [marco de referencia](#mr-escenarios)<!-- etapa 6 -->.
+ 
+ <a id="t-n1-9-3"></a>
+ ### T-N1.9.3 Las preguntas que ubican cada pieza
+@@ -620,7 +648,7 @@
+ | ¿Qué necesita mostrar o editar esta pantalla? | ViewModel o form model | Cliente (el panel) | N4, la parte del panel de esta guía |
+ | ¿Qué forma tiene la tabla? | Configuración de EF Core con la Fluent API; un modelo de persistencia aparte sólo si la base es ajena | Infrastructure | [U-N2.1](#u-n2-1)<!-- etapa 6 -->; `ARQ` §7.2, L2238-L2240 |
+ 
+-La primera, la cuarta, la quinta y la sexta están en la tabla «Los objetos y su pregunta» de `ARQ` §7.1, que da también cuándo cambia cada objeto y cuándo existe; la segunda también, con otra redacción («¿Qué es verdad en el negocio?»). La tercera resume lo que Microsoft dice de ese proyecto: «The Infrastructure project typically includes data access implementations» (`MS`, «Infrastructure»). La última pregunta tiene una respuesta corta: «casi nunca hace falta» un modelo de persistencia aparte, porque «EF Core mapea la Entity desde afuera con la configuración Fluent API»; se justifica cuando la base es heredada y tiene nombres «que no conviene arrastrar al dominio» (`ARQ` §7.2, L2238-L2240). Un **ViewModel** es la clase con lo que una pantalla muestra; un **form model**, la clase con lo que un formulario edita. Las dos se ubican aquí y se enseñan en N4. **Qué no es:** una lista de carpetas. La pregunta ubica la pieza aunque el proyecto no tenga todavía la carpeta, y una carpeta con el nombre correcto no garantiza nada si la clase responde dos preguntas.
++La primera, la cuarta, la quinta y la sexta están en la tabla «Los objetos y su pregunta» de `ARQ` §7.1, que da también cuándo cambia cada objeto y cuándo existe; la segunda también, con otra redacción («¿Qué es verdad en el negocio?»). La tercera resume lo que Microsoft dice de ese proyecto: «The Infrastructure project typically includes data access implementations» (Microsoft Learn, *Common web application architectures*, `MS`, «Infrastructure»). La última pregunta tiene una respuesta corta: «casi nunca hace falta» un modelo de persistencia aparte, porque «EF Core mapea la Entity desde afuera con la configuración Fluent API»; se justifica cuando la base es heredada y tiene nombres «que no conviene arrastrar al dominio» (`ARQ` §7.2, L2238-L2240). Un **ViewModel** es la clase con lo que una pantalla muestra; un **form model**, la clase con lo que un formulario edita. Las dos se ubican aquí y se enseñan en N4. **Qué no es:** una lista de carpetas. La pregunta ubica la pieza aunque el proyecto no tenga todavía la carpeta, y una carpeta con el nombre correcto no garantiza nada si la clase responde dos preguntas.
+ 
+ **Los puertos.** La tercera fila ubica la implementación, no la interfaz. La interfaz del puerto vive con quien pregunta: en `Domain` si la necesita el dominio, como `ITramoRepository`, o en `Application` si la necesita sólo el caso de uso, como `IConsultaDeRutas` e `IUnidadDeTrabajo` (el criterio de esta guía, en [T-N1.5.2](#t-n1-5-2); la regla que lo permite, en [T-N1.2.1](#t-n1-2-1)). Su implementación es la que responde «¿Con qué se guarda o se consulta?» y va en Infrastructure. Por eso un puerto no necesita una séptima pregunta: se ubica con la pregunta de quien lo usa.
+ 
+@@ -674,10 +702,15 @@
+ #### 5. Preguntas guía
+ 
+ - Tenés dos clases con los mismos campos, una en Application y otra en `Contracts`. ¿Qué pregunta harías para decidir si sobra una?
++  - *Pista:* el command y el request de [T-N1.9.3, parte 4](#t-n1-9-3), con la tabla de la parte 2.
+ - ¿Por qué motivos cambiaría hoy `Models/Tramo.cs` de EJ-N1.17? Nombrá uno por fila de la tabla.
++  - *Pista:* la tabla de EJ-N1.17 en [T-N1.9.3, parte 4](#t-n1-9-3).
+ - Un compañero agrega `CargadoPor` a `TramoResponse` «porque está en la tabla». ¿Qué pregunta le hacés, y qué dice el caso de estudio de ese dato?
+-- ¿Dónde va la regla «el código no se repite», si para saberlo hay que preguntarle a la base? (La respuesta está en [T-N1.5.2](#t-n1-5-2): la pregunta es del caso de uso; la consulta, de un puerto.)
++  - *Pista:* la fila «¿Qué se le promete al consumidor de la API?» de [T-N1.9.3, parte 2](#t-n1-9-3) y el bloque P3 de [T-N1.9.2, parte 2](#t-n1-9-2).
++- ¿Dónde va la regla «el código no se repite», si para saberlo hay que preguntarle a la base?
++  - *Pista:* [T-N1.5.2](#t-n1-5-2), y «Los puertos», en [T-N1.9.3, parte 2](#t-n1-9-3).
+ - ¿Cuándo no aplica? Cuando no hay reglas que proteger ni otro cliente: una sola clase responde bien las preguntas que existen, y separar sería ceremonia (`ARQ` §7.6).
++  - *Pista:* las filas «No aplica» de [T-N1.9.3, parte 3](#t-n1-9-3) y [T-N1.7.1](#t-n1-7-1).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -739,7 +772,7 @@
+ 
+ **Respuesta: *Transaction Script*: un procedimiento por pedido, con la lógica adentro.**
+ 
+-Fowler lo define así: «Organizes business logic by procedures where each procedure handles a single request from the presentation» ([Fowler, *Transaction Script*](https://martinfowler.com/eaaCatalog/transactionScript.html), consultado el 2026-12-09). `TramoService.Guardar` es uno. La alternativa es el *Domain Model*, «An object model of the domain that incorporates both behavior and data» ([Fowler, *Domain Model*](https://martinfowler.com/eaaCatalog/domainModel.html), consultado el 2026-12-09): `Tramo` con su método `Crear`, que guarda los datos y además decide qué tramo puede existir. **Qué no es:** un error de principiante. Con una sola aplicación y pocas reglas es la organización legítima, y el costo aparece «cuando se suma un segundo cliente» o «cuando las reglas empiezan a repetirse en varias páginas» (`ARQ` §7.6, L2352).
++Fowler lo define así: «Organizes business logic by procedures where each procedure handles a single request from the presentation» ([Fowler, *Transaction Script*](https://martinfowler.com/eaaCatalog/transactionScript.html)). `TramoService.Guardar` es uno. La alternativa es el *Domain Model*, «An object model of the domain that incorporates both behavior and data» ([Fowler, *Domain Model*](https://martinfowler.com/eaaCatalog/domainModel.html)): `Tramo` con su método `Crear`, que guarda los datos y además decide qué tramo puede existir. **Qué no es:** un error de principiante. Con una sola aplicación y pocas reglas es la organización legítima, y el costo aparece «cuando se suma un segundo cliente» o «cuando las reglas empiezan a repetirse en varias páginas» (`ARQ` §7.6, L2352).
+ 
+ **¿Qué pasa con cada pieza del servicio clásico cuando el alta se escribe en Clean?**
+ 
+@@ -835,10 +868,15 @@
+ #### 5. Preguntas guía
+ 
+ - Tomá el criterio de HC-2 «Dado un código que no respeta el formato, como `RX12`, […] el sistema lo rechaza». ¿Qué pregunta le hacés, y a qué clase va?
++  - *Pista:* la fila del código en la tabla «El ejercicio» de [T-N1.9.4, parte 4](#t-n1-9-4); las preguntas, en [T-N1.9.3, parte 2](#t-n1-9-3).
+ - En `TramoService.Guardar`, `tramo.RutaCodigo = tramo.Codigo[..6]` saca la ruta del código. ¿Dónde vive eso en EJ-N1.13, y por qué ahí?
++  - *Pista:* el handler de [T-N1.9.4, parte 4](#t-n1-9-4) y `CodigoDeTramo` en [T-N1.1.3, parte 4](#t-n1-1-3).
+ - Te dan una historia nueva: «Como persona de carga, quiero dar de baja un tramo». ¿Cuántos casos de uso salen, y qué regla preguntarías primero si vale siempre o sólo en la baja?
++  - *Pista:* el primer bloque de [T-N1.9.4, parte 2](#t-n1-9-4) y los cuatro pasos de EJ-N1.18, en la parte 7.
+ - Un compañero mueve `TramoService` a una carpeta `Application/` y dice que ya es Clean. ¿Qué le pedís que muestre?
++  - *Pista:* el «Qué no es» del primer bloque de [T-N1.9.4, parte 2](#t-n1-9-4) y el diagrama de la parte 4.
+ - ¿Cuándo no aplica? Cuando la aplicación es una sola, sin API aparte y con pocas reglas: el *Transaction Script* es la organización correcta, y traducirlo sería ceremonia (`ARQ` §7.6; [T-N1.7.1](#t-n1-7-1)).
++  - *Pista:* el segundo bloque de [T-N1.9.4, parte 2](#t-n1-9-4).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -878,4 +916,4 @@
+ - [ ] Ninguna clase de Application o de Domain nombra la base.
+ - [ ] Las reglas tienen prueba sin base, y la confirmación la hace el caso de uso.
+ 
+-**Fuentes.** Fowler, M., [*Transaction Script*](https://martinfowler.com/eaaCatalog/transactionScript.html) y [*Domain Model*](https://martinfowler.com/eaaCatalog/domainModel.html), catálogo de *Patterns of Enterprise Application Architecture*, consultados el 2026-12-09. [Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos) (repositorio público, consultado el 2026-12-09), revisión `19fa5b9`: [`ARQ`](https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md) §2.3 (L423), §7.4 (L2277-L2280) y §7.6 (L2352). Repositorio de guías: `03-Metodos-Y-Marcos/Historia-Clase-Capa-Pregunta.md` (EJ-N1.18), §3 a §5; `Ejemplos/01-Clean/EJ-N1.17-Alta-Esquema-Clasico/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/`, 2026-12-09, SDK 10.0.403; `01-Marco-De-Referencia/Caso-De-Estudio.md`, HC-2.
++**Fuentes.** Fowler, M., [*Transaction Script*](https://martinfowler.com/eaaCatalog/transactionScript.html) y [*Domain Model*](https://martinfowler.com/eaaCatalog/domainModel.html), catálogo de *Patterns of Enterprise Application Architecture*, consultados el 2026-12-09. [Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos), revisión `19fa5b9`: [`ARQ`](https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md) §2.3 (L423), §7.4 (L2277-L2280) y §7.6 (L2352). Repositorio de guías: `03-Metodos-Y-Marcos/Historia-Clase-Capa-Pregunta.md` (EJ-N1.18), §3 a §5; `Ejemplos/01-Clean/EJ-N1.17-Alta-Esquema-Clasico/SALIDA.md` y `Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/`, 2026-12-09, SDK 10.0.403; `01-Marco-De-Referencia/Caso-De-Estudio.md`, HC-2.

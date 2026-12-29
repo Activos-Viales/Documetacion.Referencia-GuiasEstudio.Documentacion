@@ -1,0 +1,45 @@
+$ ./rutaB.sh build
+inicio: 2026-12-22 12:59:00 -0300
+fin: 2026-12-22 12:59:19 -0300
+--- últimas 40 líneas ---
+#20 [panel] exporting to image
+#20 exporting layers 0.7s done
+#20 exporting manifest sha256:535c6368351c318f92e927f77abbdba3f20ddd1169e1fbf742806b6b9a6fddc6 done
+#20 exporting config sha256:538613fa4a46c1c681514dd2cdde203092ac1fd882262dbd7604e96699a98087 0.0s done
+#20 exporting attestation manifest sha256:d71685b7cefb6f2acca252648322189514940fb80e65cc1190e297a248bd277d 0.0s done
+#20 exporting manifest list sha256:8741e19b6b86aa4359a5725029968707072ef12e3ba7d6db5d6570604fddd6f6 0.0s done
+#20 naming to docker.io/library/tramos-panel:pdc9 done
+#20 unpacking to docker.io/library/tramos-panel:pdc9 0.1s done
+#20 DONE 0.9s
+
+#21 [panel] resolving provenance for metadata file
+#21 DONE 0.0s
+
+#17 [api build 5/5] RUN dotnet publish Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.WebAPI/ID-1.Tramos.WebAPI.csproj -c Release -o /app --no-restore
+#17 3.631   ID-1.Tramos.Infrastructure -> /src/Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.Infrastructure/bin/Release/net10.0/Tramos.Infrastructure.dll
+#17 5.113   ID-1.Tramos.WebAPI -> /src/Integracion/ID-1-Compromiso-Desde-Cero/src/ID-1.Tramos.WebAPI/bin/Release/net10.0/Tramos.WebAPI.dll
+#17 5.182   ID-1.Tramos.WebAPI -> /app/
+#17 DONE 5.7s
+
+#22 [api stage-1 3/4] COPY --from=build /app .
+#22 DONE 0.7s
+
+#23 [api stage-1 4/4] RUN mkdir /claves && chown 1654 /claves
+#23 DONE 0.3s
+
+#24 [api] exporting to image
+#24 exporting layers 0.5s done
+#24 exporting manifest sha256:0a3554535ca1c5dc2f6302df48ab9794e9ecd68f7433422207c7755937d6e7c3 0.0s done
+#24 exporting config sha256:fbc7b2432ad1f3c6019bcb4131bdb813f2d3b4be643afe8967be9ce42b6f89a3 0.0s done
+#24 exporting attestation manifest sha256:79ea569580da1f3199b7e23de5795e0e8964e0c93fd8cad86be7322d408be7f0 0.0s done
+#24 exporting manifest list sha256:03e063ba11423d7198c69abecbf3ca4145502743fe19b5b9ca2977b21de701a1 0.0s done
+#24 naming to docker.io/library/tramos-api:pdc9
+#24 naming to docker.io/library/tramos-api:pdc9 done
+#24 unpacking to docker.io/library/tramos-api:pdc9 0.1s done
+#24 DONE 0.7s
+
+#25 [api] resolving provenance for metadata file
+#25 DONE 0.0s
+ Image tramos-api:pdc9 Built 
+ Image tramos-panel:pdc9 Built 
+rc=0

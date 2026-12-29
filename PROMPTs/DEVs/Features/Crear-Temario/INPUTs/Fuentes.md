@@ -1,0 +1,2 @@
+
+- Metodología (GROUPs/Activo-Viales/Documentacion-Referencia/Documetacion.Referencia-GuiasEstudio.Documentacion/PROMPTs/DEVs/Features/Crear-Temario/INPUTs/Equivalencia-Tracicional-Medologia-Tradicional-Vs-SDD.bmp) - https://www.youtube.com/watch?v=5HaOxAAA5qI

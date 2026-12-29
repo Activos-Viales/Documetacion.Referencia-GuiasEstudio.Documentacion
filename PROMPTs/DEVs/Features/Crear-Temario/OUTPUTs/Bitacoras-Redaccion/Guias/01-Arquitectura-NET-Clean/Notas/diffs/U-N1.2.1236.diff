@@ -1,0 +1,181 @@
+--- a/U-N1.2.md
++++ b/U-N1.2.md
+@@ -1,13 +1,13 @@
+ <a id="u-n1-2"></a>
+ ## U-N1.2 Regla de dependencia y Clean
+ 
+-Marca PPS: esencial (`PC:L230`); [T-N1.2.3](#t-n1-2-3), opcional
++Marca PPS: esencial<!-- etapa 6: PC:L230 -->; [T-N1.2.3](#t-n1-2-3), opcional
+ 
+ **Qué es.** En [U-N1.1](#u-n1-1) la referencia entre dos proyectos resultó ser una flecha con dirección. El caso de estudio reparte el alta de un tramo en varios proyectos: uno con lo que es verdad del tramo, otro con lo que quiere hacer el usuario de carga, otro que lo guarda en la base y otros que lo publican y lo muestran. Esta unidad responde hacia dónde puede apuntar cada flecha para que la regla del tramo no dependa de la base, y le pone nombre a esa respuesta: la regla de dependencia de la arquitectura Clean. Cómo guarda el dominio un tramo sin nombrar la base es la unidad siguiente, [U-N1.3](#u-n1-3); la prueba que vigila las flechas en cada compilación es de [U-N1.6](#u-n1-6).
+ 
+-**Para quién.** El practicante (perfiles A, B y C) que va a armar el esqueleto del alta del tramo (E1) y del bacheo (E2). Sirve igual con el método tradicional o con SDD (C1), y con el panel o con otro cliente (C2).
++**Para quién.** El practicante (perfiles A, B y C) que va a armar el esqueleto del alta del tramo (E1) y del bacheo (E2). Sirve igual con el método tradicional o con SDD (C1), y con el panel o con otro cliente (C2). E1 a E7 son los escenarios del caso; C1 a C5, sus contextos, y N1 a N4, los núcleos de esta guía: los define el [marco de referencia](#mr-escenarios)<!-- etapa 6 --> ([contextos](#mr-contextos)<!-- etapa 6 -->, [núcleos](#mr-lectura)<!-- etapa 6 -->); en C1, B es el método tradicional y C, SDD.
+ 
+-**Qué deja.** Dibujar las referencias de la solución del tramo, señalar la que viola la regla y decir de qué fuente sale la regla. Se comprueba con la evaluación de la unidad: dado un diagrama con una flecha hacia afuera, el lector la encuentra y explica qué se pierde. Es la condición del punto 2 de la definición de terminado del Plan de Trabajo, «regla en la capa de aplicación con pruebas unitarias» (`PA:L239`): sin la regla de dependencia, esa prueba necesita la base.
++**Qué deja.** Dibujar las referencias de la solución del tramo, señalar la que viola la regla y decir de qué fuente sale la regla. Se comprueba con la evaluación de la unidad: dado un diagrama con una flecha hacia afuera, el lector la encuentra y explica qué se pierde. Es la condición del punto 2 de la definición de terminado del Plan de Trabajo, «regla en la capa de aplicación con pruebas unitarias»<!-- etapa 6: PA:L239 -->: sin la regla de dependencia, esa prueba necesita la base.
+ 
+ **Qué hay que saber antes.** [U-N1.1](#u-n1-1) (guía 1, «Solución, proyecto, referencia y paquete»): qué es una referencia de proyecto y qué pasa cuando dos proyectos se referencian entre sí ([T-N1.1.2](#t-n1-1-2)). Ayuda, sin ser condición, haber leído la apertura de [U-N1.9](#u-n1-9), que muestra qué duele cuando la lógica depende de la base.
+ 
+@@ -32,9 +32,9 @@
+ 
+ **Respuesta: sólo hacia adentro, hacia el código que guarda las reglas del caso; nada de adentro puede nombrar algo de afuera.**
+ 
+-Esa es la regla de dependencia. Resuelve que la regla del tramo no cambie ni se rompa cuando cambia la base, la API o la pantalla, y que se pueda probar sin ellas. El Plan de Trabajo la pide en su fila de estructura: «Arquitectura limpia: reglas de negocio escritas una vez en el centro, probadas sin base ni pantalla, compartidas por panel y API» (`PC:L230`). Robert C. Martin, que le dio el nombre, la formula así: «This rule says that source code dependencies can only point inwards», y «Nothing in an inner circle can know anything at all about something in an outer circle» (Martin, *The Clean Architecture*, 2012). La guía de Microsoft lo dice sobre su diagrama de círculos: «In this diagram, dependencies flow toward the innermost circle» (Microsoft Learn, *Common web application architectures*). En las dos fuentes, «dependencia» quiere decir lo que el código nombra: el tipo que usa y, en .NET, la referencia que lo deja usarlo (`ARQ` §2.1, L255).
++Esa es la regla de dependencia. Resuelve que la regla del tramo no cambie ni se rompa cuando cambia la base, la API o la pantalla, y que se pueda probar sin ellas. El Plan de Trabajo la pide en su fila de estructura: «Arquitectura limpia: reglas de negocio escritas una vez en el centro, probadas sin base ni pantalla, compartidas por panel y API»<!-- etapa 6: PC:L230 -->. Robert C. Martin, que le dio el nombre, la formula así: «This rule says that source code dependencies can only point inwards», y «Nothing in an inner circle can know anything at all about something in an outer circle» (Martin, *The Clean Architecture*, 2012). La guía de Microsoft lo dice sobre su diagrama de círculos: «In this diagram, dependencies flow toward the innermost circle» (Microsoft Learn, *Common web application architectures*). En las dos fuentes, «dependencia» quiere decir lo que el código nombra: el tipo que usa y, en .NET, la referencia que lo deja usarlo (`ARQ` §2.1, L255).
+ 
+-**Qué no es:** una ubicación en disco. Los círculos expresan «**dependencia, no ubicación**: los proyectos son hermanos en disco y en espacios de nombres; la cebolla existe solo en sus referencias» (`ARQ:L260`). Una carpeta `Core/` con subcarpetas no hace cumplir nada: lo hacen las referencias entre proyectos, y por qué las carpetas no alcanzan es de [T-N1.6.2](#t-n1-6-2). Tampoco es una pila de capas, una encima de otra: lo que cuenta es hacia dónde apunta cada flecha, porque «no es una regla de orden sino de dirección» (`ARQ:L255`). Y no es la inversión de dependencias, el vecino con el que más se confunde: la inversión es cómo se cumple la regla cuando el centro necesita algo de afuera, como guardar un tramo; el centro «declara una interfaz adentro y la implementación vive afuera» (`ARQ:L256`), y eso es de [T-N1.3.1](#t-n1-3-1).
++**Qué no es:** una ubicación en disco. Los círculos expresan «**dependencia, no ubicación**: los proyectos son hermanos en disco y en espacios de nombres; la cebolla existe solo en sus referencias» (guía de arquitectura de Lab-Documentos, `ARQ:L260`). Una carpeta `Core/` con subcarpetas no hace cumplir nada: lo hacen las referencias entre proyectos, y por qué las carpetas no alcanzan es de [T-N1.6.2](#t-n1-6-2). Tampoco es una pila de capas, una encima de otra: lo que cuenta es hacia dónde apunta cada flecha, porque «no es una regla de orden sino de dirección» (`ARQ:L255`). Y no es la inversión de dependencias, el vecino con el que más se confunde: la inversión es cómo se cumple la regla cuando el centro necesita algo de afuera, como guardar un tramo; el centro «declara una interfaz adentro y la implementación vive afuera» (`ARQ:L256`), y eso es de [T-N1.3.1](#t-n1-3-1).
+ 
+ Términos de apoyo. Una **capa** es un grupo de código con una sola clase de responsabilidad; en esta guía, cada capa es un proyecto. Las del caso son seis:
+ - `Domain`: lo que es verdad del tramo, por cualquier vía ([U-N1.4](#u-n1-4));
+@@ -79,7 +79,7 @@
+ | E6 | No aplica: la revisión en oficina no agrega proyectos ni flechas | — |
+ | E7 | Antes de escribir código, la lista de flechas permitidas entra en las tareas por capa | C1, abajo |
+ 
+-En C1, la regla es la misma con los dos métodos. Con el tradicional (B), el equipo la comprueba compilando y corriendo las pruebas de arquitectura. Con SDD (C), la tabla de referencias entra en la especificación como restricción, y se verifica igual (`ART` §5.1.2, «Metodología»).
++En C1, la regla es la misma con los dos métodos. Con el tradicional (B), el equipo la comprueba compilando y corriendo las pruebas de arquitectura. Con SDD (C), la tabla de referencias entra en la especificación como restricción, y se verifica igual<!-- etapa 6: ART §5.1.2, «Metodología» -->.
+ 
+ #### 4. Ejemplos concretos
+ 
+@@ -190,15 +190,27 @@
+ 
+ ⚠ **Trampa:** `dotnet add … reference` acepta la referencia prohibida y sale con 0; el error aparece recién en el build, y señalado en `Infrastructure`, no en `Domain`, que es donde está la flecha nueva. Leé el `.csproj` que tocaste, no sólo el proyecto que nombra el error.
+ 
+-Para volver al estado inicial, se quita la referencia con la ruta del `.csproj` y se borra `Atajo.cs` (`SALIDA.md`, paso 6, últimas órdenes). El esqueleto sólo frena la flecha prohibida cuando cierra un círculo: la que no lo cierra compila, y eso es parte de lo que se paga ([T-N1.2.4](#t-n1-2-4)).
++Para volver al estado inicial, se quita la referencia con la ruta del `.csproj` y se borra `Atajo.cs` (`SALIDA.md`, paso 6, últimas órdenes):
++
++```bash
++dotnet remove src/EJ-N1.11.Tramos.Domain/EJ-N1.11.Tramos.Domain.csproj reference src/EJ-N1.11.Tramos.Infrastructure/EJ-N1.11.Tramos.Infrastructure.csproj
++rm src/EJ-N1.11.Tramos.Domain/Atajo.cs
++```
++
++El esqueleto sólo frena la flecha prohibida cuando cierra un círculo: la que no lo cierra compila, y eso es parte de lo que se paga ([T-N1.2.4](#t-n1-2-4)).
+ 
+ #### 5. Preguntas guía
+ 
+ - ¿Qué flecha agregarías para que `Domain` guarde un tramo en la base, y por qué no se puede? (La respuesta que sí se puede es de [T-N1.3.1](#t-n1-3-1).)
++  - *Pista:* la flecha punteada del diagrama de [T-N1.2.1, parte 2](#t-n1-2-1) y la «Falla provocada 2» de la parte 4.
+ - Te pasan el diagrama de referencias de una solución con seis proyectos. ¿Cómo encontrás la flecha que apunta hacia afuera, y qué se pierde con ella?
++  - *Pista:* la regla y el diagrama de [T-N1.2.1, parte 2](#t-n1-2-1); lo que se pierde, en la tabla del balance de [T-N1.2.4, parte 2](#t-n1-2-4).
+ - El build falla con `MSB4006` y nombra `Infrastructure`. ¿Qué archivo abrís primero, y qué buscás en él?
++  - *Pista:* la «Trampa» que sigue a la «Falla provocada 2», en [T-N1.2.1, parte 4](#t-n1-2-1).
+ - ¿Por qué la `WebAPI` puede referenciar `Infrastructure` y `Application` no?
++  - *Pista:* las dos flechas «que piden una palabra», en [T-N1.2.1, parte 2](#t-n1-2-1), y el composition root de [T-N1.3.2, parte 2](#t-n1-3-2).
+ - ¿Cuándo no aplica? Cuando hay una sola aplicación con pocas reglas: ahí, «el esquema página → servicio → EF Core en un único proyecto es una arquitectura legítima», y la regla «empieza a pagar cuando aparecen reglas que proteger» o «una segunda forma de acceder a los mismos datos» (`ARQ:L531`). El caso de estudio tiene las dos: las reglas del diccionario, y el panel y la API sobre los mismos datos.
++  - *Pista:* lo que se paga, en la tabla del balance de [T-N1.2.4, parte 2](#t-n1-2-4).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -241,7 +253,7 @@
+ - [ ] El cliente (`Panel`) sólo referencia `Contracts`, y `Contracts` no referencia nada.
+ - [ ] `dotnet build` da 0 errores y las pruebas de arquitectura pasan; sé qué proyectos no tienen la suya (en EJ-N1.11, `WebAPI` y `Panel`).
+ 
+-**Fuentes.** Robert C. Martin, *The Clean Architecture*, https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html (consultada el 2026-12-09). Microsoft Learn, *Common web application architectures*, https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures (consultada el 2026-12-09; la página se actualizó el 2026-12-04). `ARQ`: `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` del repositorio público Lab-Documentos, revisión `19fa5b9` (§2.1, L255, L256 y L260; L531). Plan de Trabajo de la PPS: `PC:L230`, `PA:L239`. `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md`, revisión `aa7a889`. `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.WebAPI/Program.cs`, línea 7, revisión `aa7a889`.
++**Fuentes.** Robert C. Martin, *The Clean Architecture*, https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html (consultada el 2026-12-09). Microsoft Learn, *Common web application architectures*, https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures (consultada el 2026-12-09; la página se actualizó el 2026-12-04). `ARQ`: `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` del repositorio público Lab-Documentos, revisión `19fa5b9` (§2.1, L255, L256 y L260; L531). Plan de Trabajo de la PPS, fila de estructura y definición de terminado<!-- etapa 6: PC:L230, PA:L239 -->. `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md`, revisión `aa7a889`. `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/src/EJ-N2.7.Tramos.WebAPI/Program.cs`, línea 7, revisión `aa7a889`.
+ 
+ <a id="t-n1-2-2"></a>
+ ### T-N1.2.2 El «estándar de Microsoft»
+@@ -262,9 +274,9 @@
+ 
+ **Respuesta: la regla de la arquitectura Clean de la guía de Microsoft *Common web application architectures*, con la partición en capas de la guía de arquitectura de Lab-Documentos y de la tarea 3 del Plan.**
+ 
+-La fuente es la que cita el Plan de Trabajo como referencia [7], «Microsoft Learn, arquitecturas web comunes, "Arquitectura limpia"» (`PG:L198`), en su fila de estructura (`PC:L230`). La página pone en el centro las reglas del negocio y da vuelta la dependencia: «Clean architecture puts the business logic and application model at the center of the application. Instead of having business logic depend on data access or other infrastructure concerns, this dependency is inverted: infrastructure and implementation details depend on the Application Core». Ese centro es **uno solo**: «The Application Core holds the business model, which includes entities, services, and interfaces», y lista sus tipos, desde «Entities (business model classes that are persisted)» hasta «Domain Events and Handlers».
++La fuente es la que cita el Plan de Trabajo como referencia [7], «Microsoft Learn, arquitecturas web comunes, "Arquitectura limpia"»<!-- etapa 6: PG:L198 -->, en su fila de estructura<!-- etapa 6: PC:L230 -->. La página pone en el centro las reglas del negocio y da vuelta la dependencia: «Clean architecture puts the business logic and application model at the center of the application. Instead of having business logic depend on data access or other infrastructure concerns, this dependency is inverted: infrastructure and implementation details depend on the Application Core». Ese centro es **uno solo**: «The Application Core holds the business model, which includes entities, services, and interfaces», y lista sus tipos, desde «Entities (business model classes that are persisted)» hasta «Domain Events and Handlers».
+ 
+-La guía separa ese centro en dos proyectos: `Domain`, con lo que es verdad del tramo, y `Application`, con los casos de uso. La separación sale de la tabla de referencias de la guía de arquitectura de Lab-Documentos (`ARQ` §8.3, L2413-L2421) y de la tarea 3 del Plan, que pide «Capas según [7] (dominio, aplicación, infraestructura, API, panel)» (`PC:L339`). La tarea 3 nombra «dominio» y «aplicación» como capas distintas y las atribuye a [7], que tiene un solo núcleo: la adaptación ya está en el Plan, y la guía la declara.
++La guía separa ese centro en dos proyectos: `Domain`, con lo que es verdad del tramo, y `Application`, con los casos de uso. La separación sale de la tabla de referencias de la guía de arquitectura de Lab-Documentos (`ARQ` §8.3, L2413-L2421) y de la tarea 3 del Plan, que pide «Capas según [7] (dominio, aplicación, infraestructura, API, panel)»<!-- etapa 6: PC:L339 -->. La tarea 3 nombra «dominio» y «aplicación» como capas distintas y las atribuye a [7], que tiene un solo núcleo: la adaptación ya está en el Plan, y la guía la declara.
+ 
+ **Qué no es:** «la norma de Microsoft». La página es un capítulo de un libro electrónico que describe y recomienda: dice que el soporte de inyección de ASP.NET Core «makes this architecture the most appropriate way to structure non-trivial monolithic applications», sin fijar cuántos proyectos ni cómo se llaman. Tampoco es eShopOnWeb: la aplicación de referencia muestra una manera de aplicar la regla, no la única.
+ 
+@@ -296,7 +308,7 @@
+ 
+ #### 4. Ejemplos concretos
+ 
+-**EJ-N1.10 (Ext, sólo lectura).** Demuestra cómo aplica la regla la aplicación de referencia que nombra la página de Microsoft: «The eShopOnWeb reference application uses the Clean Architecture approach in organizing its code into projects». Precondiciones: un navegador. No se clona, no se compila y no se copia código de ahí: el repositorio está archivado («This repository was archived by the owner on Jan 13, 2025. It is now read-only.») y su README dice «The `main` branch is currently running ASP.NET Core 8.0», una versión anterior a la de la guía. Su README remite a su sucesor, `dotnet/eShop`, que la guía no usa. Resultado esperado: la lista de referencias de abajo. Dónde: https://github.com/dotnet-architecture/eShopOnWeb, revisión `4da8212`, consultado el 2026-12-09; es público.
++**EJ-N1.10 (Ext, sólo lectura).** Demuestra cómo aplica la regla la aplicación de referencia que nombra la página de Microsoft: «The eShopOnWeb reference application uses the Clean Architecture approach in organizing its code into projects». Precondiciones: un navegador. No se clona, no se compila y no se copia código de ahí: el repositorio está archivado («This repository was archived by the owner on Jan 13, 2025. It is now read-only.») y su README dice «The `main` branch is currently running ASP.NET Core 8.0», una versión anterior a la de la guía. Su README remite a su sucesor, `dotnet/eShop`, que la guía no usa. Resultado esperado: la lista de referencias de abajo. Dónde: https://github.com/dotnet-architecture/eShopOnWeb, revisión `4da8212`; es público.
+ 
+ En la carpeta `src/` hay seis proyectos: `ApplicationCore`, `Infrastructure`, `Web`, `PublicApi`, `BlazorAdmin` y `BlazorShared`. Sus `<ProjectReference>`, leídas en cada `.csproj` en esa revisión:
+ 
+@@ -319,9 +331,13 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué podés afirmar citando la página de Microsoft, y qué tenés que declarar como adaptación?
++  - *Pista:* la respuesta y el «Qué no es» de [T-N1.2.2, parte 2](#t-n1-2-2).
+ - Un compañero escribe en el ADR: «Usamos el estándar de Microsoft: Domain, Application, Infrastructure y WebAPI». ¿Qué corregís, y con qué ancla?
++  - *Pista:* el párrafo «Por eso, en un ADR…» de [T-N1.2.2, parte 2](#t-n1-2-2) y la frase comentada de la parte 7.
+ - ¿Qué fila de la tabla de correspondencia es la menos segura, y qué haría falta medir para afirmarla?
++  - *Pista:* el párrafo que sigue a la tabla de correspondencia, en [T-N1.2.2, parte 2](#t-n1-2-2), y el `.csproj` de eShopOnWeb en la parte 4.
+ - ¿Cuándo no aplica? Cuando las reglas son pocas y no hay casos de uso que separar: entonces un solo núcleo, como el *Application Core* de Microsoft, alcanza, y partirlo en `Domain` y `Application` es un escalón que se sube cuando aparecen «reglas ricas» (`ARQ` §9.2, diagrama 9.1).
++  - *Pista:* el centro único de Microsoft, en [T-N1.2.2, parte 2](#t-n1-2-2), y la escalera de [T-N1.7.1](#t-n1-7-1).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -360,7 +376,7 @@
+ - [ ] La partición en capas tiene su propia fuente.
+ - [ ] Ninguna frase dice «norma» ni «estándar» sin las comillas del pedido.
+ 
+-**Fuentes.** Microsoft Learn, *Common web application architectures*, https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures (consultada el 2026-12-09). eShopOnWeb, https://github.com/dotnet-architecture/eShopOnWeb, revisión `4da8212`, consultado el 2026-12-09. `ARQ`, repositorio público Lab-Documentos, revisión `19fa5b9` (§8.3, L2413-L2423; §9.2). Plan de Trabajo de la PPS: `PC:L230`, `PC:L339`, `PG:L198`.
++**Fuentes.** Microsoft Learn, *Common web application architectures* ([T-N1.2.1](#t-n1-2-1)). eShopOnWeb, https://github.com/dotnet-architecture/eShopOnWeb, revisión `4da8212`, consultado el 2026-12-09. `ARQ` (§8.3, L2413-L2423; §9.2). Plan de Trabajo de la PPS, fila de estructura, tarea 3 y referencia [7]<!-- etapa 6: PC:L230, PC:L339, PG:L198 -->.
+ 
+ <a id="t-n1-2-3"></a>
+ ### T-N1.2.3 Clean, Hexagonal, Onion
+@@ -373,7 +389,7 @@
+ 
+ **Qué se necesita.** [T-N1.2.1](#t-n1-2-1).
+ 
+-Quien busca sobre la regla de dependencia encuentra varios nombres: arquitectura hexagonal, puertos y adaptadores, cebolla, Clean. Esta sección dice qué tienen en común, qué no se pudo comprobar que los distinga y con qué se confunden. Es opcional: el compromiso de la PPS no la necesita (`PC:L178`), pero ahorra tiempo al leer.
++Quien busca sobre la regla de dependencia encuentra varios nombres: arquitectura hexagonal, puertos y adaptadores, cebolla, Clean. Esta sección dice qué tienen en común, qué no se pudo comprobar que los distinga y con qué se confunden. Es opcional: el compromiso de la PPS no la necesita<!-- etapa 6: PC:L178 -->, pero ahorra tiempo al leer.
+ 
+ #### 2. Definición
+ 
+@@ -395,8 +411,6 @@
+ | E2 a E6 · No aplica: los nombres no cambian ninguna decisión del bacheo, de QGIS, del arranque ni de los clientes | — | — |
+ | E7 | Al buscar fuentes para el ADR, saber que los cuatro nombres llevan a la misma regla | C1: igual con B y con C |
+ 
+-En C1 no hay diferencia: los dos métodos construyen la misma arquitectura.
+-
+ #### 4. Ejemplos concretos
+ 
+ Ejemplos: ninguno. Los cuatro nombres describen la misma regla, y EJ-N1.11 ([T-N1.2.1](#t-n1-2-1)) es un ejemplo de cualquiera de ellos: ningún ejemplo de la guía distingue uno de otro, porque la diferencia entre ellos quedó SIN VERIFICAR.
+@@ -404,8 +418,11 @@
+ #### 5. Preguntas guía
+ 
+ - Un artículo dice «puertos y adaptadores». ¿Qué parte del esqueleto del tramo sería un puerto, y cuál un adaptador?
++  - *Pista:* el final del primer párrafo de [T-N1.2.3, parte 2](#t-n1-2-3) y la primera respuesta de [T-N1.3.1, parte 2](#t-n1-3-1).
+ - ¿Qué tendrías que leer para afirmar en qué se diferencian la hexagonal y la cebolla?
++  - *Pista:* la guía no lo responde: [T-N1.2.3, parte 4](#t-n1-2-3) dice por qué la diferencia quedó SIN VERIFICAR; se empieza por las fuentes que cita la parte 2.
+ - ¿Cuándo no aplica? Cuando no hace falta leer bibliografía externa: para construir el caso alcanza con la regla de [T-N1.2.1](#t-n1-2-1).
++  - *Pista:* el párrafo de entrada de [T-N1.2.3](#t-n1-2-3), que dice por qué la sección es opcional.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -429,7 +446,7 @@
+ - [ ] Cada nombre que uso tiene su fuente.
+ - [ ] No afirmo una diferencia entre nombres que mis fuentes no dicen.
+ 
+-**Fuentes.** Microsoft Learn, *Common web application architectures*, https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures (consultada el 2026-12-09). Robert C. Martin, *The Clean Architecture*, https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html (consultada el 2026-12-09). Plan de Trabajo de la PPS: `PC:L178`.
++**Fuentes.** Microsoft Learn, *Common web application architectures* ([T-N1.2.1](#t-n1-2-1)). Robert C. Martin, *The Clean Architecture* ([T-N1.2.1](#t-n1-2-1)). Plan de Trabajo de la PPS, alcance del compromiso<!-- etapa 6: PC:L178 -->.
+ 
+ <a id="t-n1-2-4"></a>
+ ### T-N1.2.4 Qué se gana y qué se paga
+@@ -602,9 +619,13 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué flecha prohibida de tu solución compila igual, y qué la detecta?
++  - *Pista:* «Lo que el compilador no ve», en [T-N1.2.4, parte 2](#t-n1-2-4), y el paso 7 de la parte 4.
+ - En el balance de tu solución, ¿qué fila de «se paga» pesa más hoy, y qué señal haría que valga la pena?
++  - *Pista:* la tabla del balance de [T-N1.2.4, parte 2](#t-n1-2-4); la señal, en la escalera de [T-N1.7.1](#t-n1-7-1).
+ - Una referencia en el `.csproj` que ningún tipo usa, ¿la ve la prueba de arquitectura? ¿Qué harías para que la vea?
++  - *Pista:* el final de «Lo que el compilador no ve», en [T-N1.2.4, parte 2](#t-n1-2-4), y el paso 9 de [T-N1.6.2, parte 4](#t-n1-6-2).
+ - ¿Cuándo no aplica? Cuando el problema no tiene reglas que proteger ni partes que vayan a cambiar: «el costo supera al beneficio» (`ARQ:L479`). La señal para adoptarla la da la escalera de [T-N1.7.1](#t-n1-7-1).
++  - *Pista:* el «Qué no es» de [T-N1.2.4, parte 2](#t-n1-2-4).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -646,4 +667,4 @@
+ - [ ] Se sabe qué prueba frena también los paquetes y cuál sólo las otras capas.
+ - [ ] El ADR dice cuándo dejaría de convenir la regla.
+ 
+-**Fuentes.** `ARQ`, repositorio público Lab-Documentos, revisión `19fa5b9` (§2.6, L469-L479; §8.2, L2407). Microsoft Learn, *Common web application architectures*, https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures (consultada el 2026-12-09). `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md`, revisión `aa7a889`. `Directory.Packages.props` de la raíz del repositorio de guías, revisión `73a6603`.
++**Fuentes.** `ARQ` (§2.6, L469-L479; §8.2, L2407). Microsoft Learn, *Common web application architectures* ([T-N1.2.1](#t-n1-2-1)). `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md`, revisión `aa7a889`. `Directory.Packages.props` de la raíz del repositorio de guías, revisión `73a6603`.

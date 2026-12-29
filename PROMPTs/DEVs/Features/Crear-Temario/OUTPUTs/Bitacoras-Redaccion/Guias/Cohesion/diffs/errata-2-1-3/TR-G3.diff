@@ -1,0 +1,19 @@
+--- a/BR/Guias/03-Desarrollo-Tradicional/Trazado.md
++++ b/BR/Guias/03-Desarrollo-Tradicional/Trazado.md
+@@ -181,7 +181,7 @@
+ 17. Lazo de 15 a 8, a trazos: «Retrospective (opcional): ¿Cómo trabajamos mejor el próximo período?»
+ 18. Riel de hitos: «Hitos por horas: Encuentros a 16, 32, 51 y 60 h · No es trabajo. No tiene duración. · Dependencias y riesgos: se declaran y se vigilan» (las horas, condicionales a §9.2)
+ 19. Banda lateral: «Disciplinas: Negocio · Producto · Proyectos (esenciales) · Sistemas · Software · Procesos»
+-20. A trazos desde el paso 11, la historia elegida: «Con SDD: cada historia elegida baja a una spec (guía 5)» (`ART:L1018`; Coordinación L2)
++20. Nota sin flecha, como la LG-03 2.1: «Con C (guía 5): otra línea, como contraste», sin puente (errata 2.1.3; carta 028; antes, «Con SDD: cada historia elegida baja a una spec (guía 5)», a trazos desde el paso 11)
+ 
+ **Boceto:**
+ 
+@@ -317,6 +317,6 @@
+ | 1.0 | 2026-12-08 | Trazador de G3 | Trazado inicial (carta 012 §3.1) |
+ | 1.1 | 2026-12-08 | Aplicador de G3 | Aplica H1 a H11 de `Trazado.refutacion.md` (detalle en `Trazado.aplicacion.md`): U-N7.7 antes de U-N7.6; capítulo 0; lámina de 15 pasos; §1, §5, §8, §9.2 y §9.4 |
+ | 1.2 | 2026-12-08 | Aplicador de los cruces (carta `EXP2/evidencia/015`) | Aplica los cruces de `Coordinacion-Trazados.md` §2: R3, R4 y R6 (§4: guía 4, complemento de Entorno y complemento de Mapas entre quienes toman de la 3); L2 (§6: la bajada a SDD sale del paso 11, la historia elegida; elemento 20, hermanas y boceto). Detalle en `../Aplicacion-Cruces.md` |
+-| 1.3 · 2.1.1 | 2026-12-08 | Aplicador de la 2.1.1 (carta `EXP2/evidencia/016`, fase 1186) | §5: `Plantilla-Plan-De-Pruebas.md` pasa a la guía 2 (P2), con sus campos; queda la remisión. §8, punto 4. §9.4: puntos 2 (P2), 3 (E2), 4 (E1) y 5 (E3) resueltos. Detalle en `CT/OUTPUTs/Bitacoras/Integracion-21/Aplicacion-2-1-1.md` |
++| 1.3 · 2.1.1 | 2026-12-08 | Aplicador de la 2.1.1 (carta `EXP2/evidencia/016`, fase 1186) | §5: `Plantilla-Plan-De-Pruebas.md` pasa a la guía 2 (P2), con sus campos; queda la remisión. §8, punto 4. §9.4: puntos 2 (P2), 3 (E2), 4 (E1) y 5 (E3) resueltos. Detalle en `CT/OUTPUTs/Bitacoras/Integracion-21/Aplicacion-2-1-1.md` || 1.4 · 2.1.3 | 2026-12-10 | Aplicador de la errata (carta `EXP2/evidencia/037` §3.4; fase 1163) | §6, elemento 20: la bajada a SDD pasa a la nota sin flecha de la LG-03 2.1 (`CT/OUTPUTs/Bitacoras/Integracion-2/Errata-2-1-3.md` §2). Detalle en `../Cohesion/Aplicacion-Errata-2-1-3.md` |
+ 
+ Sigue: refutación · refutador G3

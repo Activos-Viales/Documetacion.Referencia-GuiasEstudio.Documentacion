@@ -1,0 +1,23 @@
+orden: cd /vm/wt/pdc9/repo; echo '== id1-i5'; git show id1-i5:Integracion/ID-1-Compromiso-Desde-Cero/INSTALACION.md | grep -n '^## '; echo '== main'; git show origin/main:Integracion/ID-1-Compromiso-Desde-Cero/INSTALACION.md | grep -n '^## '; git diff --stat id1-i5 origin/main -- Integracion/ID-1-Compromiso-Desde-Cero | tail -3
+hora: 2026-12-22 11:24:22
+== id1-i5
+9:## Índice
+20:## 1. Lo que tiene que haber antes
+32:## 2. Instalar
+75:## 3. Comprobar que funciona
+91:## 4. Apagar, encender y actualizar
+99:## 5. Lo que no hay que hacer
+105:## 6. Si algo falla
+114:## 7. Desde I4: las cuentas de prueba y el ingreso
+158:## 8. Desde I5: desde cero, en un equipo que nunca lo tuvo
+== main
+9:## Índice
+20:## 1. Lo que tiene que haber antes
+32:## 2. Instalar
+75:## 3. Comprobar que funciona
+91:## 4. Apagar, encender y actualizar
+99:## 5. Lo que no hay que hacer
+105:## 6. Si algo falla
+114:## 7. Desde I4: las cuentas de prueba y el ingreso
+158:## 8. Desde I5: desde cero, en un equipo que nunca lo tuvo
+salida: 0

@@ -1,0 +1,11 @@
+$ ./rutaB.sh etiquetas
+inicio: 2026-12-22 12:59:29 -0300
+fin: 2026-12-22 12:59:29 -0300
+--- últimas 40 líneas ---
+guias-pdc9-panel-1 turno-2660 Activos-Viales
+guias-pdc9-api-1 turno-2660 Activos-Viales
+guias-pdc9-db-1 turno-2660 Activos-Viales
+/guias-pdc9-panel-1 cpus=1000000000 mem=2147483648 gpu=<no value>
+/guias-pdc9-api-1 cpus=1000000000 mem=2147483648 gpu=<no value>
+/guias-pdc9-db-1 cpus=2000000000 mem=3221225472 gpu=<no value>
+rc=0

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><pattern id="rayas" patternUnits="userSpaceOnUse" width="20" height="20" patternTransform="rotate(45)"><rect width="20" height="20" fill="#FFFFFF"/><rect width="9" height="20" fill="#E3A33B"/></pattern><marker id="flecha0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#B5560A"/></marker></defs>
+<rect x="0" y="0" width="1920" height="1080" fill="#FAF8F3"/>
+<rect x="80" y="220" width="820" height="290" rx="18" fill="#FFFFFF" stroke="#B5560A" stroke-width="6"/>
+<rect x="104" y="306" width="772" height="131" rx="6" fill="#FFF4C7" stroke="#9A7400" stroke-width="3"/>
+<rect x="80" y="560" width="820" height="290" rx="18" fill="#FFFFFF" stroke="#B5560A" stroke-width="6"/>
+<rect x="104" y="646" width="772" height="188" rx="6" fill="#FFF4C7" stroke="#9A7400" stroke-width="3"/>
+<rect x="960" y="210" width="880" height="680" rx="8" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect x="990" y="580" width="820" height="260" rx="6" fill="#FFF4C7" stroke="#9A7400" stroke-width="3"/>
+<polyline points="900,365 960,365" fill="none" stroke="#B5560A" stroke-width="10" stroke-linejoin="round" stroke-dasharray="28 16" marker-end="url(#flecha0)"/>
+<polyline points="900,705 960,705" fill="none" stroke="#B5560A" stroke-width="10" stroke-linejoin="round" stroke-dasharray="28 16" marker-end="url(#flecha0)"/>
+<polyline points="990,503.6 1017.3,530.9" fill="none" stroke="#5A6170" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="990,530.9 1017.3,503.6" fill="none" stroke="#5A6170" stroke-width="6" stroke-linejoin="round"/>
+<text x="80" y="152" font-family="DejaVu Sans" font-size="72" fill="#1F2328" font-weight="bold">Se fusiona por puesto</text>
+<text x="80" y="988" font-family="DejaVu Sans" font-size="40" fill="#5A6170">LG-06E · hoja 5 de 6 · 2026-12-15 · datos ILUSTRATIVOS</text>
+<text x="104" y="280" font-family="DejaVu Sans" font-size="44" fill="#1F2328" font-weight="bold">lista por coseno</text>
+<text x="122" y="360" font-family="DejaVu Sans" font-size="44" fill="#1F2328" font-style="italic">grietas a lo largo de la calzada</text>
+<text x="122" y="413.2" font-family="DejaVu Sans" font-size="40" fill="#1F2328" font-weight="bold">ILUSTRATIVO</text>
+<text x="104" y="620" font-family="DejaVu Sans" font-size="44" fill="#1F2328" font-weight="bold">lista por términos</text>
+<text x="122" y="700" font-family="DejaVu Sans" font-size="44" fill="#1F2328" font-style="italic">¿Qué dice el manual sobre la</text>
+<text x="122" y="757.2" font-family="DejaVu Sans" font-size="44" fill="#1F2328" font-style="italic">fisura FL-3?</text>
+<text x="122" y="810.4" font-family="DejaVu Sans" font-size="40" fill="#1F2328" font-weight="bold">ILUSTRATIVO</text>
+<text x="990" y="274" font-family="DejaVu Sans" font-size="44" fill="#1F2328">puntaje de un fragmento = suma,</text>
+<text x="990" y="331.2" font-family="DejaVu Sans" font-size="44" fill="#1F2328">en cada lista, de 1/(60 + puesto),</text>
+<text x="990" y="388.4" font-family="DejaVu Sans" font-size="44" fill="#1F2328">con el puesto desde 1</text>
+<text x="990" y="459" font-family="DejaVu Sans" font-size="44" fill="#1F2328" font-weight="bold">60 = la constante de RRF</text>
+<text x="1035.3" y="534" font-family="DejaVu Sans" font-size="44" fill="#5A6170">No es promediar puntajes.</text>
+<text x="1008" y="634" font-family="DejaVu Sans" font-size="44" fill="#1F2328" font-style="italic">A = 1/61</text>
+<text x="1008" y="691.2" font-family="DejaVu Sans" font-size="44" fill="#1F2328" font-style="italic">B = 1/63 + 1/62</text>
+<text x="1008" y="748.4" font-family="DejaVu Sans" font-size="44" fill="#1F2328" font-style="italic">B queda delante de A</text>
+<text x="1008" y="801.6" font-family="DejaVu Sans" font-size="40" fill="#1F2328" font-weight="bold">ILUSTRATIVO</text>
+</svg>

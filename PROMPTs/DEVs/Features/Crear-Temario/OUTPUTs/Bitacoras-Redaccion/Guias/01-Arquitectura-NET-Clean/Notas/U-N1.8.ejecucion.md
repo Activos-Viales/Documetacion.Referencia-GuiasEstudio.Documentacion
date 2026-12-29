@@ -1,0 +1,1 @@
+U-N1.8 (cap. 13, fase 1144): nada que correr. TR §2 «sin temas: la unidad es una tabla de reconocimiento» y TR §3 fila 13, columna de ejemplos «—»; el despacho 1144 no le asigna ejemplos. Sin contenedores, sin turno, sin SALIDA.md.

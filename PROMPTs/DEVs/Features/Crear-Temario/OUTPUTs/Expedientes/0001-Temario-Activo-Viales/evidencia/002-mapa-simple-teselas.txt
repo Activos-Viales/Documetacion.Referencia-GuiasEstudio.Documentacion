@@ -1,0 +1,14 @@
+Medio: ImageMagick convert -crop 1366x1023 sobre GROUPs/Activo-Viales/Documentacion-Referencia/Documetacion.Referencia-GuiasEstudio.Documentacion/PROMPTs/DEVs/Features/Crear-Temario/INPUTs/mapa-simple.bmp (2732x3068, 24 bits); seis teselas en evidencia/local/
+Fecha-hora: 2026-12-06T12:06-03:00
+Quién: presidencia de la mesa
+
+Original: GROUPs/Activo-Viales/Documentacion-Referencia/Documetacion.Referencia-GuiasEstudio.Documentacion/PROMPTs/DEVs/Features/Crear-Temario/INPUTs/mapa-simple.bmp — SHA-256 2a7586a5e2b687a1c2d148cec220df3b3ca67c4c0bf3497e4961ee3181ceca61
+
+| Tesela | Recorte (x,y) | SHA-256 |
+| --- | --- | --- |
+| evidencia/local/mapa-simple-tile-00.png | fila 0, columna 0 | bc1b36a5b0f27b5a03d6ec7d28f3121bff7d17429689058ad9d0043803f70282 |
+| evidencia/local/mapa-simple-tile-01.png | fila 0, columna 1 | 37488ed7114c238bfc744713214f08879b855506429c4bdd40d87e19d87e1981 |
+| evidencia/local/mapa-simple-tile-10.png | fila 1, columna 0 | 237284caab64db9f9689c5f04513131ce1a6a6ec7c837746e032534e111180b2 |
+| evidencia/local/mapa-simple-tile-11.png | fila 1, columna 1 | 7164c938e9faab0bfaccc19f5fc21328c9991cd9364bca98e685cab30553ff45 |
+| evidencia/local/mapa-simple-tile-20.png | fila 2, columna 0 | 489f3d274b3d97376ed163a2c2510200c363da5daf69ea1c867951d3ce2f2fe5 |
+| evidencia/local/mapa-simple-tile-21.png | fila 2, columna 1 | f0b9ac1cc52bbc217c66290f001247bd5c63cd5dd57d2c31982097777f785281 |

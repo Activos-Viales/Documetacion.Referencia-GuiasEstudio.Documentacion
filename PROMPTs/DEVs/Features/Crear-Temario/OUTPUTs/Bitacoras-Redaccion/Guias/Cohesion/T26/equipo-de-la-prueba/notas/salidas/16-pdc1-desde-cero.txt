@@ -1,0 +1,45 @@
+$ bash pruebas/desde-cero.sh /vm/wt/pdc9/repo id1-i5 /vm/wt/pdc9/cero /vm/wt/pdc9/entrega/viales.env -f /vm/wt/pdc9/entrega/limites.yaml
+inicio: 2026-12-22 12:55:10 -0300
+fin: 2026-12-22 12:58:51 -0300
+--- últimas 40 líneas ---
+NUnit Adapter 5.0.0.0: Test execution complete
+  Passed HC9_el_conjunto_de_ejemplo_esta_en_la_base_sin_pasos_a_mano [106 ms]
+  Passed HC9_la_base_es_PostgreSQL_con_PostGIS_y_no_una_simulada [22 ms]
+  Passed HC9_la_base_nacio_con_todas_las_migraciones_aplicadas_y_ninguna_pendiente [370 ms]
+  Passed HC9_la_semilla_del_catalogo_v1_esta_en_la_base [2 ms]
+  Passed HC9_las_rutas_de_la_zona_1_el_alta_la_modificacion_y_la_consulta_de_un_tramo_funcionan [484 ms]
+Test Run Successful.
+Total tests: 5
+     Passed: 5
+ Total time: 1.3540 Seconds
+rc=0
+
+===== 7. la falla provocada: la misma prueba de HC-9 sobre el volumen ya cargado · 12:58:30
+$ docker compose ... down        (sin -v: el volumen queda, con lo que escribió el paso 6)
+4
+$ docker compose ... up -d --wait
+rc=0
+guias-id1-cero_datos creado 2026-12-22T12:56:02-03:00
+$ docker compose ... run --rm integracion dotnet test … --filter Category=DesdeCero
+< 4 Banquina
+< 422 {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"Ya existe un tramo con el código RN99989000.","traceId":"00-fc97203b66bf95f83dd9e083721b6d85-1c503fd0cef52b0a-00","dato":"codigo"}
+  Passed HC9_el_conjunto_de_ejemplo_esta_en_la_base_sin_pasos_a_mano [179 ms]
+  Passed HC9_la_base_es_PostgreSQL_con_PostGIS_y_no_una_simulada [9 ms]
+  Passed HC9_la_base_nacio_con_todas_las_migraciones_aplicadas_y_ninguna_pendiente [385 ms]
+  Passed HC9_la_semilla_del_catalogo_v1_esta_en_la_base [2 ms]
+  Failed HC9_las_rutas_de_la_zona_1_el_alta_la_modificacion_y_la_consulta_de_un_tramo_funcionan [423 ms]
+  Expected: Created
+  But was:  UnprocessableEntity
+ < 422 {"type":"https://tools.ietf.org/html/rfc4918#section-11.2","title":"El tramo no cumple una regla del alta.","status":422,"detail":"Ya existe un tramo con el código RN99989000.","traceId":"00-fc97203b66bf95f83dd9e083721b6d85-1c503fd0cef52b0a-00","dato":"codigo"}
+rc=1 (se espera distinto de 0)
+
+===== 8. al terminar · 12:58:49
+$ docker compose ... down -v
+ Volume guias-id1-cero_datos Removed 
+ Volume guias-id1-cero_claves Removed 
+$ docker image rm tramos-api:pdc9 tramos-panel:pdc9
+2
+$ docker ps -a --filter name=guias-id1-cero
+$ docker volume ls --filter name=guias-id1-cero
+12:58:51
+rc=0

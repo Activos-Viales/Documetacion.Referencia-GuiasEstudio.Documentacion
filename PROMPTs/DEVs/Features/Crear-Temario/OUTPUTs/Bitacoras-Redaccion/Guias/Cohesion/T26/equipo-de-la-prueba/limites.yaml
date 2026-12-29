@@ -1,0 +1,15 @@
+# Lo pide el equipo, no el sistema: límites de CPU y memoria y las etiquetas del turno para cada contenedor.
+# Se suma al final de los -f del sistema; no cambia ningún servicio.
+services:
+  db:
+    cpus: 2
+    mem_limit: 3g
+    labels: {infra.dueno: Activos-Viales, infra.tarea: turno-2660}
+  api:
+    cpus: 1
+    mem_limit: 2g
+    labels: {infra.dueno: Activos-Viales, infra.tarea: turno-2660}
+  panel:
+    cpus: 1
+    mem_limit: 2g
+    labels: {infra.dueno: Activos-Viales, infra.tarea: turno-2660}

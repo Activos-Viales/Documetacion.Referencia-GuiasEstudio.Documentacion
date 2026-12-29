@@ -1,0 +1,23 @@
+$ ./rutaB.sh downv
+inicio: 2026-12-22 12:59:40 -0300
+fin: 2026-12-22 12:59:42 -0300
+--- últimas 40 líneas ---
+ Container guias-pdc9-panel-1 Stopping 
+ Container guias-pdc9-panel-1 Stopped 
+ Container guias-pdc9-panel-1 Removing 
+ Container guias-pdc9-panel-1 Removed 
+ Container guias-pdc9-api-1 Stopping 
+ Container guias-pdc9-api-1 Stopped 
+ Container guias-pdc9-api-1 Removing 
+ Container guias-pdc9-api-1 Removed 
+ Container guias-pdc9-db-1 Stopping 
+ Container guias-pdc9-db-1 Stopped 
+ Container guias-pdc9-db-1 Removing 
+ Container guias-pdc9-db-1 Removed 
+ Volume guias-pdc9_claves Removing 
+ Volume guias-pdc9_datos Removing 
+ Network guias-pdc9_default Removing 
+ Volume guias-pdc9_claves Removed 
+ Volume guias-pdc9_datos Removed 
+ Network guias-pdc9_default Removed 
+rc=0

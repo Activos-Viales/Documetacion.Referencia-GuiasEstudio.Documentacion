@@ -1,0 +1,227 @@
+{
+  "lamina": "LG-07",
+  "titulo": "Guía 7 · Aplicaciones móviles con UICascaron",
+  "version": "1.1",
+  "fecha": "2026-12-08",
+  "estado": "borrador para la revisión de quien pidió",
+  "fuentes": [
+    "BR/Guias/07-Aplicaciones-Moviles-UICascaron/Trazado.md §6 (concepto de la lámina) y §1 (ficha)",
+    "ART 2.1 §5.7.1 (N13), §4.3 (RL-6) y la fila E5",
+    "LC/LEEME.md y LC/Generadores (método, paleta, tipografía y tipos de LC-00 1.1)"
+  ],
+  "lienzo": {"ancho": 4961, "alto": 3508, "fondo": "fondo", "ppp": 300, "formato": "A3 apaisado", "marco": 40,
+             "png_impresion": 4961, "png_pantalla": 2400},
+  "niveles": {"T0": 200, "TT": 116, "T1": 83, "T2": 67, "T3": 58, "T4": 50, "T5": 46, "TN": 167},
+  "minimo_px": 46,
+  "paleta": {
+    "tinta": "#1F2328", "secundario": "#3B4150", "fondo": "#FAF7F0", "blanco": "#FFFFFF", "ciudad": "#EDEBE6",
+    "ciudadBorde": "#3A3A3A", "barrioBorde": "#BDB8AE", "zonaBorde": "#BDB8AE", "preg": "#2D6A4F",
+    "poste": "#3B4150", "etiqueta": "#FFF4C7", "etiquetaBorde": "#C99700", "amarillo": "#F2C230",
+    "rl1": "#B03A2E", "rl2": "#E3A33B", "rl3": "#4A8FD6", "parador": "#1D3F6E", "ia": "#009E73",
+    "iaFondo": "#E6F5EF", "carrilB": "#8A5A12", "carrilC": "#0072B2", "asfalto": "#3A3A3A", "senalE": "#9C3D26",
+    "capa1": "#3A3A3A", "capa2": "#5F5F5F", "capa3": "#A8A39A", "capa4": "#D9D3C7", "banquina": "#E4DED2",
+    "barra": "#E7E4DD", "contenido": "#DCEBF6"
+  },
+  "tipos": {
+    "grupo": {"pad": 0, "gap": 12},
+    "zona": {"stroke": "zonaBorde", "sw": 3, "rx": 24, "pad": 18, "gap": 12},
+    "texto": {"pad": 0},
+    "cabecera": {"pad": 0, "sangria": 180, "min_alto": 160, "sep": 2, "valign": "middle", "txt": {"n": "T2", "peso": "b"}},
+    "cartel": {"fill": "preg", "rx": 14, "pad": 22, "pie": 0, "sep": 8, "txt": {"color": "blanco", "fam": "cond"}},
+    "placa": {"fill": "blanco", "stroke": "tinta", "sw": 3, "rx": 12, "pad": 14, "txt": {"fam": "cond"}},
+    "tema": {"pad": 0, "sangria": 24, "txt": {"fam": "cond"}},
+    "num": {"fill": "tinta", "valign": "middle", "txt": {"color": "blanco", "peso": "b", "align": "middle"}},
+    "pastilla": {"fill": "tinta", "rx": 26, "pad": 10, "min_alto": 110, "valign": "middle",
+                 "txt": {"color": "blanco", "peso": "b", "fam": "cond", "align": "middle"}},
+    "pregunta": {"pad": 0, "valign": "middle", "min_alto": 56, "sep": 4, "txt": {"n": "T4", "fam": "cond"}},
+    "marco": {"fill": "blanco", "stroke": "tinta", "sw": 4, "rx": 12, "pad": 14, "cabeza": 26, "gap": 10},
+    "pantalla": {"fill": "blanco", "stroke": "tinta", "sw": 4, "rx": 12, "pad": 14, "cabeza": 26, "gap": 10},
+    "icono": {},
+    "item": {"pad": 0, "sangria": 84, "min_alto": 55, "txt": {"fam": "cond"}},
+    "rotulo": {"fill": "blanco", "stroke": "tinta", "sw": 3, "pad": 20, "valign": "middle", "txt": {"fam": "cond"}},
+    "telefono": {"fill": "blanco", "stroke": "tinta", "sw": 10, "rx": 90, "pad": 40, "cabeza": 36, "pie": 44, "gap": 16},
+    "capaC": {"fill": "contenido", "stroke": "carrilC", "sw": 5, "rx": 20, "pad": 18, "sangria": 116, "gap": 16,
+              "txt": {"n": "T3", "peso": "b"}},
+    "capaP": {"fill": "etiqueta", "stroke": "etiquetaBorde", "sw": 5, "rx": 20, "pad": 18, "sangria": 116,
+              "sangria_der": 110, "sep": 6, "txt": {"fam": "cond"}},
+    "capaN": {"fill": "ciudad", "stroke": "tinta", "sw": 5, "rx": 20, "pad": 18, "sangria": 116, "gap": 20,
+              "txt": {"n": "T3", "peso": "b"}},
+    "servidor": {"fill": "capa2", "rx": 16, "pad": 18, "sangria": 116, "pie": 70, "valign": "middle",
+                 "txt": {"color": "blanco", "peso": "b", "n": "T3"}},
+    "compuerta": {"fill": "blanco", "stroke": "tinta", "sw": 3, "rx": 12, "pad": 14, "sangria": 116,
+                  "sangria_der": 120, "valign": "middle", "txt": {"n": "T3", "peso": "b", "fam": "cond"}},
+    "nota": {"fill": "blanco", "stroke": "secundario", "sw": 4, "dash": "16 10", "rx": 12, "pad": 16,
+             "valign": "middle", "txt": {"n": "T4", "fam": "cond", "peso": "b"}},
+    "llegada": {"fill": "blanco", "stroke": "carrilC", "sw": 4, "rx": 14, "pad": 18, "gap": 14,
+                "txt": {"n": "T4", "fam": "cond", "peso": "b"}}
+  },
+  "trazos": {
+    "tienda": {"color": "tinta", "ancho": 10, "flecha": true},
+    "canal": {"color": "carrilC", "ancho": 10, "flecha": true},
+    "envio": {"color": "tinta", "ancho": 10, "flecha": true},
+    "interno": {"color": "secundario", "ancho": 6, "flecha": true},
+    "aclara": {"color": "secundario", "ancho": 5, "dash": "12 8", "flecha": true},
+    "junto": {"color": "carrilC", "ancho": 5, "dash": "12 8"},
+    "eje": {"color": "tinta", "ancho": 6, "flecha": true}
+  },
+  "zonas": [
+    {"id": "Z0", "tipo": "grupo", "rect": [100, 100, 4861, 520], "hijos": [
+      {"id": "Z0-SUP", "tipo": "texto", "rect": [100, 100, 3250, 185],
+       "texto": [{"t": "Guías de estudio · Activos viales · Guía 7", "n": "T2", "peso": "b", "color": "secundario"}]},
+      {"id": "Z0-TIT", "tipo": "cabecera", "numero": 7, "rect": [100, 195, 3250, 365],
+       "texto": [{"t": "Aplicaciones móviles con UICascaron", "n": "TT", "peso": "b"}]},
+      {"id": "Z0-SUB", "tipo": "texto", "rect": [100, 380, 3250, 450],
+       "texto": [{"t": "8 unidades · N13 · derivada del foco A · escenario E5: relevamiento sin señal · marca PPS: opcional", "n": "T4"}]},
+      {"id": "Z0-RUTA", "tipo": "texto", "rect": [100, 450, 3250, 520],
+       "texto": [{"t": "Ruta RL-6, la extensión móvil de la PPS · antes: guías 1 y 2 y los complementos de Entorno y de Mapas", "n": "T4", "fam": "cond", "color": "secundario"}]},
+      {"id": "PREG", "tipo": "cartel", "rect": [3300, 110, 4861, 520], "valign": "middle",
+       "texto": [{"t": "La pregunta que abre", "n": "T5"},
+                 {"t": "¿Cómo anota la cuadrilla un problema sin señal?", "n": "T1", "peso": "b"},
+                 {"t": "… y cómo llega a la oficina sin perderse ni repetirse", "n": "T4"}]}
+    ]},
+    {"id": "Z1", "tipo": "zona", "rect": [100, 560, 3200, 2960], "hijos": [
+      {"id": "Z1-TIT", "tipo": "texto", "rect": [140, 590, 1160, 690],
+       "texto": [{"t": "El teléfono en dos capas", "n": "T2", "peso": "b"}]},
+      {"id": "TELEFONO", "tipo": "telefono", "rect": [500, 950, 1940, 2520], "hijos": [
+        {"id": "CONTENIDO", "tipo": "capaC", "estirar": true,
+         "texto": ["Contenido (Blazor WebAssembly) · llega por el canal"],
+         "hijos": [
+           {"id": "P3", "tipo": "num", "texto": ["P3"], "rel": {"esquina": "si", "dx": 18, "dy": 18, "w": 96, "h": 96}},
+           {"id": "WEBVIEW", "tipo": "pantalla", "estirar": true, "min_alto": 200,
+            "texto": [{"t": "`HybridWebView`", "n": "T4"}]}
+         ]},
+        {"id": "PUENTE", "tipo": "capaP",
+         "texto": [{"t": "Puente: un solo método", "n": "T3", "peso": "b", "fam": "sans"},
+                   {"t": "Catálogo: `requires` / `optional`", "n": "T4"}],
+         "hijos": [
+           {"id": "P4", "tipo": "num", "texto": ["P4"], "rel": {"esquina": "si", "dx": 18, "dy": 18, "w": 96, "h": 96}}
+         ]},
+        {"id": "NATIVO", "tipo": "capaN",
+         "texto": ["Contenedor nativo (MAUI) · se instala por tienda"],
+         "hijos": [
+           {"id": "P2", "tipo": "num", "texto": ["P2"], "rel": {"esquina": "si", "dx": 18, "dy": 18, "w": 96, "h": 96}},
+           {"id": "NAT-FILA", "tipo": "grupo", "disp": "fila", "gap": 140, "igualar": true, "hijos": [
+             {"id": "BASE", "tipo": "placa", "peso": 1.1, "sangria": 110, "valign": "middle", "min_alto": 130,
+              "txt": {"n": "T4", "peso": "b"}, "texto": ["Base local (SQLite)"],
+              "hijos": [{"id": "P6", "tipo": "num", "texto": ["P6"], "rel": {"esquina": "si", "dx": 12, "dy": 17, "w": 96, "h": 96}}]},
+             {"id": "OUTBOX", "tipo": "placa", "peso": 1, "valign": "middle", "min_alto": 130,
+              "txt": {"n": "T4", "peso": "b"}, "texto": ["Outbox: espera la señal"]}
+           ]}
+         ]}
+      ]},
+      {"id": "TIENDA", "tipo": "placa", "rect": [160, 740, 640, 860], "sangria": 116, "valign": "middle",
+       "txt": {"n": "T3", "peso": "b", "fam": "sans"}, "texto": ["Tienda"],
+       "hijos": [{"id": "P1-T", "tipo": "num", "texto": ["P1"], "rel": {"esquina": "si", "dx": 12, "dy": 12, "w": 96, "h": 96}}]},
+      {"id": "CANAL", "tipo": "placa", "rect": [1200, 740, 1960, 860], "sangria": 220, "valign": "middle",
+       "stroke": "carrilC", "sw": 5,
+       "txt": {"n": "T3", "peso": "b", "fam": "sans"}, "texto": ["Canal firmado"],
+       "hijos": [{"id": "P1-C", "tipo": "num", "texto": ["P1"], "rel": {"esquina": "si", "dx": 12, "dy": 12, "w": 96, "h": 96}},
+                 {"id": "P5", "tipo": "num", "texto": ["P5"], "rel": {"esquina": "si", "dx": 114, "dy": 12, "w": 96, "h": 96}}]},
+      {"id": "LLEGADA", "tipo": "llegada", "rect": [2080, 600, 3160, 892], "hijos": [
+        {"id": "OTA-7", "tipo": "tema", "texto": ["Índice firmado · se verifica antes de leer"]},
+        {"id": "OTA-8", "tipo": "tema", "texto": ["Bajar no es aplicar: se activa al abrir la app cerrada"]},
+        {"id": "OTA-9", "tipo": "tema", "texto": ["Sin “Listo”, vuelve a la anterior"]}
+      ]},
+      {"id": "NOTA-16", "tipo": "nota", "rect": [2120, "CONTENIDO.y0-14", 3160, "CONTENIDO.y0+116"],
+       "texto": ["Blazor Hybrid: no es esto"]},
+      {"id": "API", "tipo": "servidor", "rect": [2490, "OUTBOX.cy-250", 3160, "OUTBOX.cy+190"],
+       "texto": ["API de la\nguía 1",
+                 {"t": "WebAPI · Web API REST\ncon OpenAPI", "n": "T5", "fam": "cond", "peso": "r"}],
+       "hijos": [{"id": "P8-A", "tipo": "num", "texto": ["P8"], "rel": {"esquina": "si", "dx": 18, "dy": 18, "w": 96, "h": 96}}]},
+      {"id": "ENVIO-T", "tipo": "texto", "rect": [1970, "OUTBOX.cy-170", 2470, "OUTBOX.cy-24"], "valign": "middle",
+       "txt": {"n": "T4", "fam": "cond", "peso": "b", "align": "middle"}, "texto": ["Se envía una vez, con su autor"]},
+      {"id": "COMPUERTA", "tipo": "compuerta", "rect": [160, 2640, 1600, 2860], "texto": ["Compuerta: rojo visto antes del verde"],
+       "hijos": [{"id": "P7", "tipo": "num", "texto": ["P7"], "rel": {"esquina": "si", "dx": 14, "dy": 62, "w": 96, "h": 96}}]},
+      {"id": "TOQUE", "tipo": "placa", "rect": [1680, 2640, 3160, 2860], "sangria": 116, "valign": "middle",
+       "txt": {"n": "T3", "peso": "b"},
+       "texto": ["Un toque crea el hallazgo (E5 · PdC-8)"],
+       "hijos": [{"id": "P8-T", "tipo": "num", "texto": ["P8"], "rel": {"esquina": "si", "dx": 14, "dy": 62, "w": 96, "h": 96}}]}
+    ]},
+    {"id": "Z2", "tipo": "zona", "rect": [3260, 560, 4861, 2960], "gap": 14, "hijos": [
+      {"id": "Z2-TIT", "tipo": "texto", "texto": [{"t": "El recorrido, de P1 a P8", "n": "T2", "peso": "b"}]},
+      {"id": "Z2-SUB", "tipo": "texto",
+       "texto": [{"t": "Cada pregunta deja un artefacto; el número la ubica en el teléfono", "n": "T4", "fam": "cond", "color": "secundario"}]},
+      {"id": "PASOS", "tipo": "grupo", "gap": 74, "hijos": [
+        {"id": "R1", "tipo": "grupo", "disp": "fila", "gap": 18, "igualar": false, "centrar": true, "hijos": [
+          {"id": "R1-N", "tipo": "num", "ancho": 96, "alto": 96, "texto": ["P1"]},
+          {"id": "Q1", "tipo": "pregunta", "texto": ["¿Por qué el panel no sirve en el camino?", {"t": "U-N13.1", "n": "T5", "color": "secundario"}]},
+          {"id": "A1", "tipo": "pastilla", "ancho": 600, "texto": ["La tabla «por tienda / por el canal»"]}]},
+        {"id": "R2", "tipo": "grupo", "disp": "fila", "gap": 18, "igualar": false, "centrar": true, "hijos": [
+          {"id": "R2-N", "tipo": "num", "ancho": 96, "alto": 96, "texto": ["P2"]},
+          {"id": "Q2", "tipo": "pregunta", "texto": ["¿Qué se instala y qué arranca primero?", {"t": "U-N13.2", "n": "T5", "color": "secundario"}]},
+          {"id": "A2", "tipo": "pastilla", "ancho": 600, "texto": ["El `MauiProgram` leído y comentado"]}]},
+        {"id": "R3", "tipo": "grupo", "disp": "fila", "gap": 18, "igualar": false, "centrar": true, "hijos": [
+          {"id": "R3-N", "tipo": "num", "ancho": 96, "alto": 96, "texto": ["P3"]},
+          {"id": "Q3", "tipo": "pregunta", "texto": ["¿Dónde corren las pantallas?", {"t": "U-N13.3", "n": "T5", "color": "secundario"}]},
+          {"id": "A3", "tipo": "pastilla", "ancho": 600, "texto": ["La versión activa servida al `HybridWebView`"]}]},
+        {"id": "R4", "tipo": "grupo", "disp": "fila", "gap": 18, "igualar": false, "centrar": true, "hijos": [
+          {"id": "R4-N", "tipo": "num", "ancho": 96, "alto": 96, "texto": ["P4"]},
+          {"id": "Q4", "tipo": "pregunta", "texto": ["¿Cómo pide una pantalla el GPS o la cámara?", {"t": "U-N13.4", "n": "T5", "color": "secundario"}]},
+          {"id": "A4", "tipo": "pastilla", "ancho": 600, "texto": ["La declaración `requires` / `optional`"]}]},
+        {"id": "R5", "tipo": "grupo", "disp": "fila", "gap": 18, "igualar": false, "centrar": true, "hijos": [
+          {"id": "R5-N", "tipo": "num", "ancho": 96, "alto": 96, "texto": ["P5"]},
+          {"id": "Q5", "tipo": "pregunta", "texto": ["¿Cómo llega una pantalla nueva, y quién la firmó?", {"t": "U-N13.5", "n": "T5", "color": "secundario"}]},
+          {"id": "A5", "tipo": "pastilla", "ancho": 600, "texto": ["La publicación firmada, vista en rojo y en verde"]}]},
+        {"id": "R6", "tipo": "grupo", "disp": "fila", "gap": 18, "igualar": false, "centrar": true, "hijos": [
+          {"id": "R6-N", "tipo": "num", "ancho": 96, "alto": 96, "texto": ["P6"]},
+          {"id": "Q6", "tipo": "pregunta", "texto": ["¿Dónde espera el hallazgo sin señal, y en nombre de quién sale?", {"t": "U-N13.6", "n": "T5", "color": "secundario"}]},
+          {"id": "A6", "tipo": "pastilla", "ancho": 600, "texto": ["La fila en el outbox"]}]},
+        {"id": "R7", "tipo": "grupo", "disp": "fila", "gap": 18, "igualar": false, "centrar": true, "hijos": [
+          {"id": "R7-N", "tipo": "num", "ancho": 96, "alto": 96, "texto": ["P7"]},
+          {"id": "Q7", "tipo": "pregunta", "texto": ["¿Cómo sé que no rompí nada?", {"t": "U-N13.7", "n": "T5", "color": "secundario"}]},
+          {"id": "A7", "tipo": "pastilla", "ancho": 600, "texto": ["El rojo provocado y su salida"]}]},
+        {"id": "R8", "tipo": "grupo", "disp": "fila", "gap": 18, "igualar": false, "centrar": true, "hijos": [
+          {"id": "R8-N", "tipo": "num", "ancho": 96, "alto": 96, "texto": ["P8"]},
+          {"id": "Q8", "tipo": "pregunta", "texto": ["¿Cómo llega a la base de la guía 1?", {"t": "U-N13.8", "n": "T5", "color": "secundario"}]},
+          {"id": "A8", "tipo": "pastilla", "ancho": 600, "texto": ["El hallazgo con su autor, PdC-8"]}]}
+      ]}
+    ]},
+    {"id": "Z3", "tipo": "zona", "rect": [100, 3000, 4861, 3408], "disp": "fila", "gap": 30, "hijos": [
+      {"id": "LEY", "tipo": "grupo", "peso": 3.0, "gap": 6, "hijos": [
+        {"id": "LEY-T", "tipo": "texto", "texto": [{"t": "Leyenda", "n": "T3", "peso": "b"}]},
+        {"id": "LEY-G", "tipo": "grupo", "disp": "grilla", "cols": 5, "gap": 10, "hijos": [
+          {"id": "LEY-1", "tipo": "item", "texto": ["cartel verde = pregunta"],
+           "hijos": [{"id": "LEY-1-I", "tipo": "icono", "icono": "cartel", "rel": {"esquina": "si", "dx": 0, "dy": 0, "w": 72, "h": 55}}]},
+          {"id": "LEY-2", "tipo": "item", "texto": ["círculo P1 a P8 = paso del recorrido"],
+           "hijos": [{"id": "LEY-2-I", "tipo": "icono", "icono": "paso", "rel": {"esquina": "si", "dx": 0, "dy": 0, "w": 72, "h": 55}}]},
+          {"id": "LEY-3", "tipo": "item", "texto": ["flecha negra = por tienda y el envío"],
+           "hijos": [{"id": "LEY-3-I", "tipo": "icono", "icono": "trazo:tienda", "rel": {"esquina": "si", "dx": 0, "dy": 0, "w": 72, "h": 55}}]},
+          {"id": "LEY-4", "tipo": "item", "texto": ["flecha azul = por el canal firmado"],
+           "hijos": [{"id": "LEY-4-I", "tipo": "icono", "icono": "trazo:canal", "rel": {"esquina": "si", "dx": 0, "dy": 0, "w": 72, "h": 55}}]},
+          {"id": "LEY-5", "tipo": "item", "texto": ["azul = contenido"],
+           "hijos": [{"id": "LEY-5-I", "tipo": "icono", "icono": "capaC", "rel": {"esquina": "si", "dx": 0, "dy": 0, "w": 72, "h": 55}}]},
+          {"id": "LEY-6", "tipo": "item", "texto": ["amarillo = puente"],
+           "hijos": [{"id": "LEY-6-I", "tipo": "icono", "icono": "capaP", "rel": {"esquina": "si", "dx": 0, "dy": 0, "w": 72, "h": 55}}]},
+          {"id": "LEY-7", "tipo": "item", "texto": ["gris claro = contenedor nativo"],
+           "hijos": [{"id": "LEY-7-I", "tipo": "icono", "icono": "capaN", "rel": {"esquina": "si", "dx": 0, "dy": 0, "w": 72, "h": 55}}]},
+          {"id": "LEY-8", "tipo": "item", "texto": ["gris = la WebAPI de la guía 1"],
+           "hijos": [{"id": "LEY-8-I", "tipo": "icono", "icono": "api", "rel": {"esquina": "si", "dx": 0, "dy": 0, "w": 72, "h": 55}}]},
+          {"id": "LEY-9", "tipo": "item", "texto": ["punteado = nota al margen"],
+           "hijos": [{"id": "LEY-9-I", "tipo": "icono", "icono": "trazo:aclara", "rel": {"esquina": "si", "dx": 0, "dy": 0, "w": 72, "h": 55}}]}
+        ]}
+      ]},
+      {"id": "SIG", "tipo": "texto", "peso": 1.2, "txt": {"n": "T5", "fam": "cond"},
+       "texto": ["**Siglas:** API interfaz de programación · E escenario · GPS posicionamiento satelital · N núcleo · PdC prueba de concepto · PPS práctica profesional supervisada · RL ruta de lectura · U unidad"]},
+      {"id": "ROTULO", "tipo": "rotulo", "peso": 1.0,
+       "texto": [{"t": "LG-07 · borrador para la revisión de quien pidió · 2026-12-08", "peso": "b"},
+                 "Guía 7 · A3 apaisado · generada desde `LG-07.def.json`"]}
+    ]}
+  ],
+  "conexiones": [
+    {"id": "C-TIENDA", "de": "TIENDA", "a": "NATIVO", "estilo": "tienda",
+     "puntos": [["TIENDA.cx", "TIENDA.y1"], ["TIENDA.cx", "NATIVO.y0+60"], ["NATIVO.x0", "NATIVO.y0+60"]]},
+    {"id": "C-CANAL", "de": "CANAL", "a": "CONTENIDO", "estilo": "canal",
+     "puntos": [["CANAL.cx", "CANAL.y1"], ["CANAL.cx", "CONTENIDO.y0"]]},
+    {"id": "C-LLEGADA", "de": "CANAL", "a": "LLEGADA", "estilo": "junto",
+     "puntos": [["CANAL.x1", "CANAL.cy"], ["LLEGADA.x0", "CANAL.cy"]]},
+    {"id": "C-16", "de": "NOTA-16", "a": "CONTENIDO", "estilo": "aclara",
+     "puntos": [["NOTA-16.x0", "NOTA-16.cy"], ["CONTENIDO.x1", "NOTA-16.cy"]]},
+    {"id": "C-OUTBOX", "de": "BASE", "a": "OUTBOX", "estilo": "interno",
+     "puntos": [["BASE.x1", "BASE.cy"], ["OUTBOX.x0", "BASE.cy"]]},
+    {"id": "C-ENVIO", "de": "OUTBOX", "a": "API", "estilo": "envio",
+     "puntos": [["OUTBOX.x1", "OUTBOX.cy"], ["API.x0", "OUTBOX.cy"]]}
+  ],
+  "cadenas": [
+    {"estilo": "eje", "ids": ["A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8"]}
+  ]
+}

@@ -1,0 +1,45 @@
+$ bash rutaP.sh probar
+inicio: 2026-12-22 13:07:11 -0300
+fin: 2026-12-22 13:07:18 -0300
+--- últimas 40 líneas ---
+    <script type="module" src="Components/Layout/ReconnectModal.cyz5k529gx.razor.js" b-vz1o5mme2p></script>
+
+<dialog id="components-reconnect-modal" data-nosnippet b-vz1o5mme2p><div class="components-reconnect-container" b-vz1o5mme2p><div class="components-rejoining-animation" aria-hidden="true" b-vz1o5mme2p><div b-vz1o5mme2p></div>
+            <div b-vz1o5mme2p></div></div>
+        <p class="components-reconnect-first-attempt-visible" b-vz1o5mme2p>
+            Rejoining the server...
+        </p>
+        <p class="components-reconnect-repeated-attempt-visible" b-vz1o5mme2p>
+            Rejoin failed... trying again in <span id="components-seconds-to-next-attempt" b-vz1o5mme2p></span> seconds.
+        </p>
+        <p class="components-reconnect-failed-visible" b-vz1o5mme2p>
+            Failed to rejoin.<br b-vz1o5mme2p>Please retry or reload the page.
+        </p>
+        <button id="components-reconnect-button" class="components-reconnect-failed-visible" b-vz1o5mme2p>
+            Retry
+        </button>
+        <p class="components-pause-visible" b-vz1o5mme2p>
+            The session has been paused by the server.
+        </p>
+        <p class="components-resume-failed-visible" b-vz1o5mme2p>
+            Failed to resume the session.<br b-vz1o5mme2p>Please retry or reload the page.
+        </p>
+        <button id="components-resume-button" class="components-pause-visible components-resume-failed-visible" b-vz1o5mme2p>
+            Resume
+        </button></div></dialog>
+    <script src="_framework/blazor.web.xmryko9e6j.js"></script></body></html><!--Blazor-Server-Component-State:CfDJ8D6VX9ta6wJKhHbVVNHXkOLFQqGvb2BtxegnCPjBNtRb8VrpXMNaF7igTOa6Yn1/R8Q+R4e3zsmVKdaD3MXZvle90GKNVhXAU9eSTXNk3DDYEXkxkE/fEmY0m6MHj1NlGtk4TAjdCoj82rs/EqLUgDZB8qMzCWBHKc7oYxRjj7LeiziV0fQCQzaAwB9LxV0rUXLZPWPGgPMStlZOEwGjT1wgKO/ubqNhEw+Rz4FlsL4Sqo/un9dy2Ksk5WIv2hWLa65nn4p2T+ImddYEzmAWXTUl5suweN0ElbG1LgxUMaffmSdqe5L/NTg1dLIG+ywlAmVTzdO1Enht+GhCY35BwsUXOMNIJhF1Ly2KoBzcTOg3Ni089QBItgn23x6Tix36a3S3xgD63mxnGVqoMTOw0jJAQGz3dKdrWY23eB47YgIaQV3Hd2fV672p1E9jRrGELm8cnvl0OKx89reLCHYspCJqm7DJEaZCYiPdDTm+mRrYX+gzMpnnGB/QMOVPTRp+fPD67gPXP0PnvACPoW5nkLjmmnQpHX5dyUpFq7kx6eGPEVhrb3PW+mcgsg+Py767bm2BEzo4bG+/aB2JMlDF0wVV++Vnz5I5sQLvyoCrkCjdirdieHLcE9W4X2dKk0xnuLWcrLRWqIHpdOou82wEeaUdm1mAKoArPLbzHVsOmXNomf4jxBWxChPy1Kej4CYnIXmZlxg9iEOWE3X9F/GnQ6JtyEiG0U5PVNDkOdA18r9Elpr2WOQZg24FrWTIz8cfl9UG2fKO434mf+eUNmAiu9uEwHqXl089XHskTWLNN5ec2b08mM0vTtj7RfPklC5RTyWcMEkO4sS9eZdjsavmCfXMK1M3NvPM9Qb5nFOWY1QX+N5XFdfyZLI0KVLP/L6xi6nZvWG8ZWaZWkUhb2HBvRFyNUohrm3AVNC1ldTrBTU4TSVtuPMRmO6GUJBkoahd4FXLzk2kfMtvHBxjVPacPZKwe3hxWp7PNpK+L5JAqHsqD8E1nLzyTlI0QsIjZDPoHPmtk9IO5HqC1Ch5XS0ZJgGUp3oloHjRL+jXfKaftjkIKtrj1uB7PPE1dj2aW0DMy6Aq3J3898CblXn6WKkfNr/sP+s6kfWy+c0qz5UlzLDH3LcqTW+V/dLg47AIEYQapX+ZIwdUBE1bhduGYUViI215PYeFTxwWVwNXlDbcG8HP+7RkCqCRG3q4TFH6WvbxLg==-->
+HTTP 200
+  bien: con esa cookie, el panel abre la lista de tramos, que leyó de la API
+
+$ curl -b <sesion-panel.txt> http://127.0.0.1:18931/api/tramos/8f1c2a3e-0000-4000-8000-000000000020/trazabilidad
+{"fechaDeAlta":"2026-12-22T16:07:07.621606+00:00","autorDelAlta":"tramos_duenio","fechaDeModificacion":"2026-12-22T16:07:07.621606+00:00","autorDeLaModificacion":"tramos_duenio"}
+HTTP 200
+  bien: la misma cookie, emitida a través del panel, vale en la API (un solo anillo de claves)
+
+$ docker compose exec api ls /claves; docker compose exec panel ls /claves
+key-db5f953e-eb5a-4a02-8476-d554d1d790e2.xml
+key-db5f953e-eb5a-4a02-8476-d554d1d790e2.xml
+  bien: la API y el panel ven el mismo anillo de claves, en el volumen compartido
+
+comprobaciones: 96 bien, 0 mal
+rc=0

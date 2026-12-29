@@ -1,0 +1,125 @@
+--- U-N2.8.md (antes, fase 1236)
++++ U-N2.8.md (después, fase 1236)
+@@ -5,7 +5,7 @@
+ 
+ **Qué es.** En [U-N2.3](#u-n2-3) corriste `dotnet ef migrations add` y `dotnet ef database update` casi como una receta. Esta unidad abre esa herramienta: qué programa es, de dónde sale su versión, por qué pide dos proyectos y qué hace cuando le das el equivocado. Después muestra dos usos que no generan esquema: leer una base que no creaste vos (el *scaffold*) y ver el SQL que EF Core manda cuando guardás. Las migraciones siguen siendo de [U-N2.3](#u-n2-3): aquí sólo se usa la herramienta que las genera.
+ 
+-**Para quién.** El practicante que tiene que generar y aplicar la migración del tramo en su computadora y después en otra (escenarios E1 y E4), dentro del compromiso de la PPS (contexto C3). Con el desarrollo tradicional (B) o con SDD (C), contexto C1, el código es el mismo; cambia cómo se pide la evidencia (parte 3 de cada tema).
++**Para quién.** El practicante que tiene que generar y aplicar la migración del tramo en su computadora y después en otra (escenarios E1 y E4), dentro del compromiso de la PPS (contexto C3). Con el desarrollo tradicional (B) o con SDD (C), contexto C1, el código es el mismo; cambia cómo se pide la evidencia (parte 3 de cada tema). Los escenarios (E1 a E7) y los contextos (C1 a C5) son los del marco de referencia: [escenarios](#mr-escenarios)<!-- etapa 6 --> y [contextos](#mr-contextos)<!-- etapa 6 -->.
+ 
+ **Qué deja.** Instalar `dotnet ef` desde el manifiesto del repositorio con la versión fija, generar una migración nombrando el proyecto que la guarda y el que arranca, leer una base existente con el *scaffold* y decir qué se pierde, y mostrar el SQL de un alta con y sin sus valores. Se comprueba reproduciendo los pasos 1, 3, 4, 6, 7, 8, 10 y 12 de EJ-N2.16 contra su `SALIDA.md`, y con el punto 4 de la definición de terminado del Plan de Trabajo de la PPS: «revisada (por los dos cuando corresponde, D.3), integrada, y el sistema levanta desde cero» (anexos, L239). La parte que toca a esta unidad: la base se crea y se migra desde cero con una orden, sin pasos a mano.
+ 
+@@ -41,13 +41,13 @@
+ 
+ **Respuesta: `dotnet ef`, la herramienta de línea de órdenes de EF Core, instalada como herramienta local desde el manifiesto del repositorio.**
+ 
+-Resuelve las tareas de tiempo de diseño: las herramientas «perform design-time development tasks. For example, they create migrations, apply migrations, and generate code for a model based on an existing database» ([Microsoft Learn, *EF Core tools reference (.NET CLI)*](https://learn.microsoft.com/en-us/ef/core/cli/dotnet), consultada el 2026-12-09). Se puede instalar como herramienta global o local, y Microsoft dice que la mayoría elige la global: «Most developers prefer installing `dotnet ef` as a global tool» (misma página). La global queda en la computadora, con la versión que haya ese día. La local sale de un **manifiesto de herramientas**, el archivo `.config/dotnet-tools.json` del repositorio: para usarla, se restauran las dependencias de un proyecto que la declara «using a tool manifest file» (misma página). En EJ-N2.16, `dotnet tool restore` instaló la 10.0.12 del manifiesto aunque avisó que había una 11.0.1, y no la tomó (`SALIDA.md`, paso 1). Instalarla local, con la versión en el repositorio, es **criterio de esta guía**, no de Microsoft: así cada computadora genera las migraciones con la misma versión, y la que se clona en otra computadora (E4) tiene la misma que la tuya. **Qué no es:** lo que aplica las migraciones en producción. Para eso, Microsoft recomienda otra cosa: «For deployment automation, generate a migration bundle; use a reviewed SQL script when SQL approval or modification is required» ([*Migrations Overview*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/), consultada el 2026-12-09); es de [T-N2.3.2](#t-n2-3-2). Tampoco es el paquete `Microsoft.EntityFrameworkCore.Design`: el paquete va dentro de un proyecto; la herramienta es el programa que lo usa.
++Resuelve las tareas de tiempo de diseño: las herramientas «perform design-time development tasks. For example, they create migrations, apply migrations, and generate code for a model based on an existing database» ([Microsoft Learn, *EF Core tools reference (.NET CLI)*](https://learn.microsoft.com/en-us/ef/core/cli/dotnet)). Se puede instalar como herramienta global o local, y Microsoft dice que la mayoría elige la global: «Most developers prefer installing `dotnet ef` as a global tool» (misma página). La global queda en la computadora, con la versión que haya ese día. La local sale de un **manifiesto de herramientas**, el archivo `.config/dotnet-tools.json` del repositorio: para usarla, se restauran las dependencias de un proyecto que la declara «using a tool manifest file» (misma página). En EJ-N2.16, `dotnet tool restore` instaló la 10.0.12 del manifiesto aunque avisó que había una 11.0.1, y no la tomó (`SALIDA.md`, paso 1). Instalarla local, con la versión en el repositorio, es **criterio de esta guía**, no de Microsoft: así cada computadora genera las migraciones con la misma versión, y la que se clona en otra computadora (E4) tiene la misma que la tuya. **Qué no es:** lo que aplica las migraciones en producción. Para eso, Microsoft recomienda otra cosa: «For deployment automation, generate a migration bundle; use a reviewed SQL script when SQL approval or modification is required» ([*Migrations Overview*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/)); es de [T-N2.3.2](#t-n2-3-2). Tampoco es el paquete `Microsoft.EntityFrameworkCore.Design`: el paquete va dentro de un proyecto; la herramienta es el programa que lo usa.
+ 
+ **¿Con qué proyecto arranca para leer el modelo, y en cuál escribe los archivos nuevos?**
+ 
+ **Respuesta: el proyecto de destino (`--project`), donde están el contexto y las migraciones, y el proyecto de inicio (`--startup-project`), el programa que arranca para leer el contexto configurado.**
+ 
+-Resuelve cómo se entera la herramienta de la cadena de conexión y del proveedor, que en Clean no están en el mismo proyecto que el contexto. Microsoft lo dice así: el proyecto de destino es «where the commands add or remove files»; el de inicio «is the one that the tools build and run. The tools have to execute application code at design time to get information about the project, such as the database connection string and the configuration of the model» ([*EF Core tools reference*](https://learn.microsoft.com/en-us/ef/core/cli/dotnet), 2026-12-09). En el caso, el destino es Infrastructure, que tiene `TramosDbContext` y la carpeta `Persistence/Migrations`; el de inicio es la WebAPI, cuyo `Program.cs` llama a `AddInfrastructure` con la cadena `Tramos`, y que lleva el paquete `Design`: «Before you can use the tools on a specific project, you'll need to add the `Microsoft.EntityFrameworkCore.Design` package to it» (misma página). **Qué no es:** la referencia de proyecto ([T-N1.1.2](#t-n1-1-2)<!-- etapa 6 -->). La WebAPI referencia a Infrastructure para compilar; que sea el proyecto de inicio de la herramienta es otra cosa, y se dice en cada orden.
++Resuelve cómo se entera la herramienta de la cadena de conexión y del proveedor, que en Clean no están en el mismo proyecto que el contexto. Microsoft lo dice así: el proyecto de destino es «where the commands add or remove files»; el de inicio «is the one that the tools build and run. The tools have to execute application code at design time to get information about the project, such as the database connection string and the configuration of the model» ([*EF Core tools reference*](https://learn.microsoft.com/en-us/ef/core/cli/dotnet)). En el caso, el destino es Infrastructure, que tiene `TramosDbContext` y la carpeta `Persistence/Migrations`; el de inicio es la WebAPI, cuyo `Program.cs` llama a `AddInfrastructure` con la cadena `Tramos`, y que lleva el paquete `Design`: «Before you can use the tools on a specific project, you'll need to add the `Microsoft.EntityFrameworkCore.Design` package to it» (misma página). **Qué no es:** la referencia de proyecto ([T-N1.1.2](#t-n1-1-2)<!-- etapa 6 -->). La WebAPI referencia a Infrastructure para compilar; que sea el proyecto de inicio de la herramienta es otra cosa, y se dice en cada orden.
+ 
+ ```mermaid
+ flowchart LR
+@@ -217,10 +217,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué pasa si corrés `dotnet ef` con otro proyecto de inicio, y cómo lo reconocés en el mensaje?
++  - *Pista:* el segundo bloque de [T-N2.8.1, parte 2](#t-n2-8-1) y «Pasos 3 y 4: dos fallas provocadas» en la parte 4.
+ - Te pasan un repositorio en el que `dotnet ef --version` da 10.0.16 en una computadora y 10.0.12 en otra: ¿qué archivo mirás primero, y qué orden corrés?
++  - *Pista:* el primer bloque de [T-N2.8.1, parte 2](#t-n2-8-1), «El manifiesto» y «Paso 1» en la parte 4.
+ - Una orden terminó con código 0 y una línea `fail:`: ¿qué hizo y qué no hizo?
++  - *Pista:* «Paso 5: la orden correcta, con una trampa», en [T-N2.8.1, parte 4](#t-n2-8-1).
+ - ¿Por qué `migrations add` con el modelo sin cambios no da error, y qué te dice la migración vacía?
++  - *Pista:* «Paso 6: una migración sin cambios», en [T-N2.8.1, parte 4](#t-n2-8-1).
+ - ¿Cuándo no aplica? Cuando el proyecto no usa migraciones: un prototipo con base en memoria, o un esquema que manda otro equipo y vos sólo leés ([T-N2.8.2](#t-n2-8-2)). En producción tampoco se corre `dotnet ef`: se aplica el script revisado o el *bundle* ([T-N2.3.2](#t-n2-3-2)).
++  - *Pista:* la parte 3 de [T-N2.8.1](#t-n2-8-1) y [T-N2.3.2](#t-n2-3-2).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -294,13 +299,13 @@
+ 
+ **Respuesta: con el *scaffold* (ingeniería inversa), `dotnet ef dbcontext scaffold`, que lee el esquema y escribe un contexto y una clase por tabla.**
+ 
+-Resuelve leer una base ajena en el mismo idioma que el modelo: «Reverse engineering is the process of scaffolding entity type classes and a DbContext class based on a database schema» ([Microsoft Learn, *Reverse Engineering*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/scaffolding/), consultada el 2026-12-09). Según la misma página, lee «information about tables, columns, constraints, and indexes», arma un modelo y lo escribe como código. **Qué no es:** el camino del proyecto. Aquí el esquema sale de la migración, y la clase `Tramo` de Domain no se genera desde la base; el *scaffold* se escribe fuera del proyecto y se descarta. Tampoco es una migración: no cambia la base, sólo la lee. Y no es una copia fiel del modelo: «Not everything about a model can be represented using a database schema» (misma página, «Limitations»).
++Resuelve leer una base ajena en el mismo idioma que el modelo: «Reverse engineering is the process of scaffolding entity type classes and a DbContext class based on a database schema» ([Microsoft Learn, *Reverse Engineering*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/scaffolding/)). Según la misma página, lee «information about tables, columns, constraints, and indexes», arma un modelo y lo escribe como código. **Qué no es:** el camino del proyecto. Aquí el esquema sale de la migración, y la clase `Tramo` de Domain no se genera desde la base; el *scaffold* se escribe fuera del proyecto y se descarta. Tampoco es una migración: no cambia la base, sólo la lee. Y no es una copia fiel del modelo: «Not everything about a model can be represented using a database schema» (misma página, «Limitations»).
+ 
+ **¿Qué pasa con lo que escribí a mano en una clase generada si la vuelvo a generar, y dónde va lo propio para que sobreviva?**
+ 
+ **Respuesta: la regeneración pisa lo generado; lo propio va en otra parte de la clase parcial, en un archivo que el *scaffold* no escribe.**
+ 
+-Resuelve mantener código propio junto al generado. Microsoft: regenerar «will *overwrite* any previously scaffolded code, meaning any changes made to entity types or EF configuration in that code will be lost»; por omisión, las órdenes no pisan archivos existentes, y `--force` las obliga; por eso conviene apoyarse en clases parciales: «Both the `DbContext` class and the entity classes are generated as partial. This allows introducing additional members and code in a separate file which will not be overridden when scaffolding is run» ([*Reverse Engineering*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/scaffolding/), 2026-12-09). **Qué no es:** la instantánea de la migración ([T-N2.3.1](#t-n2-3-1)), que también es código generado, pero describe el modelo del proyecto, no la base.
++Resuelve mantener código propio junto al generado. Microsoft: regenerar «will *overwrite* any previously scaffolded code, meaning any changes made to entity types or EF configuration in that code will be lost»; por omisión, las órdenes no pisan archivos existentes, y `--force` las obliga; por eso conviene apoyarse en clases parciales: «Both the `DbContext` class and the entity classes are generated as partial. This allows introducing additional members and code in a separate file which will not be overridden when scaffolding is run» ([*Reverse Engineering*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/scaffolding/)). **Qué no es:** la instantánea de la migración ([T-N2.3.1](#t-n2-3-1)), que también es código generado, pero describe el modelo del proyecto, no la base.
+ 
+ El artefacto que deja este tema, la tabla «modelo frente a base», es el que usa [T-N2.8.3](#t-n2-8-3): con el esquema a la vista, ¿qué SQL manda la aplicación cuando da de alta un tramo?
+ 
+@@ -409,10 +414,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué perdés si editás una clase del *scaffold* y lo regenerás, y dónde tendría que haber ido ese cambio?
++  - *Pista:* el segundo bloque de [T-N2.8.2, parte 2](#t-n2-8-2) y «La falla provocada (paso 10)» en la parte 4.
+ - Comparás el *scaffold* con tu modelo y en la base hay una columna que tu modelo no tiene: ¿quién la agregó, y qué hacés con tu migración siguiente?
++  - *Pista:* el primer bloque de [T-N2.8.2, parte 2](#t-n2-8-2) y «La comparación» en la parte 4 (paso 9).
+ - ¿Qué tres cosas del modelo del tramo no podés recuperar leyendo la base, y por qué?
++  - *Pista:* «La comparación» en [T-N2.8.2, parte 4](#t-n2-8-2) (paso 9) y el párrafo que la sigue.
+ - ¿Cómo escribís la orden para que la clave de la base no quede en el código generado?
++  - *Pista:* la orden del *scaffold* en [T-N2.8.2, parte 4](#t-n2-8-2) (paso 8) y el párrafo que explica sus argumentos.
+ - ¿Cuándo no aplica? Cuando la base la crean sólo tus migraciones y nadie más escribe el esquema: la instantánea ya dice lo que hay. Tampoco sirve para «arreglar» el modelo: si adoptás el código generado como modelo, perdés el objeto de valor, el enum y las reglas.
++  - *Pista:* la parte 3 de [T-N2.8.2](#t-n2-8-2) y el párrafo de lo que la base no guarda, en la parte 4.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -451,7 +461,7 @@
+ 
+ **Fuentes.**
+ - Microsoft Learn, [*Reverse Engineering - EF Core*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/scaffolding/), consultada el 2026-12-09.
+-- Microsoft Learn, [*EF Core tools reference (.NET CLI)*](https://learn.microsoft.com/en-us/ef/core/cli/dotnet), sección `dotnet ef dbcontext scaffold`, consultada el 2026-12-09.
++- Microsoft Learn, [*EF Core tools reference (.NET CLI)*](https://learn.microsoft.com/en-us/ef/core/cli/dotnet), sección `dotnet ef dbcontext scaffold`.
+ - Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.16-CLI-Scaffold-Y-Registro/` (`SALIDA.md`, pasos 8 a 10, 2026-12-09; revisión `aa7a889`).
+ 
+ <a id="t-n2-8-3"></a>
+@@ -475,13 +485,13 @@
+ 
+ **Respuesta: registrando los mensajes de la categoría `Database.Command` de EF Core: con `LogTo` al configurar el contexto, o con el registro de la aplicación (`Microsoft.Extensions.Logging`), que el contexto toma del contenedor.**
+ 
+-Resuelve leer el SQL real, el que salió, no el que uno imagina. `LogTo` es el registro simple: «can be used to easily obtain logs while developing and debugging applications. This form of logging requires minimal configuration and no additional NuGet packages»; y EF Core «also integrates with Microsoft.Extensions.Logging, which requires more configuration, but is often more suitable for logging in production applications» ([Microsoft Learn, *Simple logging*](https://learn.microsoft.com/en-us/ef/core/logging-events-diagnostics/simple-logging), consultada el 2026-12-09). La categoría `Microsoft.EntityFrameworkCore.Database.Command` reúne los «Uses of a database command» (misma página). En EJ-N2.16, el contexto registrado con `AddDbContext` dentro de `AddInfrastructure`, sin `LogTo`, recibió el registro del contenedor y emitió el mismo SQL, con la categoría y el evento 20101 (`SALIDA.md`, paso 12). **Qué no es:** la auditoría de fecha y autor ([U-N2.5](#u-n2-5)). El registro es para quien desarrolla: va adonde lo mande quien lo configura (la consola, un archivo; *Simple logging* tiene «Logging to a file»), no a la fila del caso; la auditoría es un dato del caso, en la fila. Tampoco es `dotnet ef migrations script` ([T-N2.3.1](#t-n2-3-1)), que muestra el SQL de una migración antes de aplicarla; el registro muestra lo que la aplicación ya mandó.
++Resuelve leer el SQL real, el que salió, no el que uno imagina. `LogTo` es el registro simple: «can be used to easily obtain logs while developing and debugging applications. This form of logging requires minimal configuration and no additional NuGet packages»; y EF Core «also integrates with Microsoft.Extensions.Logging, which requires more configuration, but is often more suitable for logging in production applications» ([Microsoft Learn, *Simple logging*](https://learn.microsoft.com/en-us/ef/core/logging-events-diagnostics/simple-logging)). La categoría `Microsoft.EntityFrameworkCore.Database.Command` reúne los «Uses of a database command» (misma página). En EJ-N2.16, el contexto registrado con `AddDbContext` dentro de `AddInfrastructure`, sin `LogTo`, recibió el registro del contenedor y emitió el mismo SQL, con la categoría y el evento 20101 (`SALIDA.md`, paso 12). **Qué no es:** la auditoría de fecha y autor ([U-N2.5](#u-n2-5)). El registro es para quien desarrolla: va adonde lo mande quien lo configura (la consola, un archivo; *Simple logging* tiene «Logging to a file»), no a la fila del caso; la auditoría es un dato del caso, en la fila. Tampoco es `dotnet ef migrations script` ([T-N2.3.1](#t-n2-3-1)), que muestra el SQL de una migración antes de aplicarla; el registro muestra lo que la aplicación ya mandó.
+ 
+ **¿Qué tengo que activar para ver los valores que viajaron, y por qué no están por omisión?**
+ 
+ **Respuesta: `EnableSensitiveDataLogging()`, que agrega los valores al registro y a los mensajes de error; sólo en desarrollo.**
+ 
+-Resuelve depurar con los datos a la vista: qué código chocó, qué valor tenía el parámetro. Microsoft: «By default, EF Core will not include the values of any data in exception messages. This is because such data may be confidential, and could be revealed in production use if an exception is not handled» ([*Simple logging*](https://learn.microsoft.com/en-us/ef/core/logging-events-diagnostics/simple-logging), 2026-12-09). En la corrida, sin la opción los parámetros salen como `'?'`; con ella, con su valor. **Qué no es:** un nivel de detalle del registro. Bajar a `LogLevel.Debug` muestra más mensajes; que tampoco muestre los valores sin esta opción no se midió aquí: SIN VERIFICAR. Lo medido es con `Information`: los valores aparecen sólo con la opción.
++Resuelve depurar con los datos a la vista: qué código chocó, qué valor tenía el parámetro. Microsoft: «By default, EF Core will not include the values of any data in exception messages. This is because such data may be confidential, and could be revealed in production use if an exception is not handled» ([*Simple logging*](https://learn.microsoft.com/en-us/ef/core/logging-events-diagnostics/simple-logging)). En la corrida, sin la opción los parámetros salen como `'?'`; con ella, con su valor. **Qué no es:** un nivel de detalle del registro. Bajar a `LogLevel.Debug` muestra más mensajes; que tampoco muestre los valores sin esta opción no se midió aquí: SIN VERIFICAR. Lo medido es con `Information`: los valores aparecen sólo con la opción.
+ 
+ El artefacto que deja este tema, el SQL del alta con sus parámetros, es el que se lee antes de aprobar una migración o un cambio del caso de uso: así trabaja esta guía con cada migración; en la unidad siguiente, [U-N2.4](#u-n2-4), sirve también para ver qué inserta la semilla.
+ 
+@@ -520,7 +530,7 @@
+     .Options;
+ ```
+ 
+-`DbLoggerCategory.Database.Command.Name` es el nombre de la categoría sin escribirlo a mano. Los corchetes que lo rodean arman una lista de un solo elemento: es una *expresión de colección* de C#, que «contains a sequence of elements between `[` and `]` brackets» ([Microsoft Learn, *Collection expressions*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/collection-expressions), consultada el 2026-12-09). En *Simple logging*, una lista así, con otra categoría, se escribe como arreglo: `new[] { DbLoggerCategory.Database.Name }`. La salida del `INSERT` (paso 12, prueba `LogTo_muestra_el_SQL_del_alta_sin_los_valores`):
++`DbLoggerCategory.Database.Command.Name` es el nombre de la categoría sin escribirlo a mano. Los corchetes que lo rodean arman una lista de un solo elemento: es una *expresión de colección* de C#, que «contains a sequence of elements between `[` and `]` brackets» ([Microsoft Learn, *Collection expressions*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/collection-expressions)). En *Simple logging*, una lista así, con otra categoría, se escribe como arreglo: `new[] { DbLoggerCategory.Database.Name }`. La salida del `INSERT` (paso 12, prueba `LogTo_muestra_el_SQL_del_alta_sin_los_valores`):
+ 
+ ```text
+  info: 12/09/2026 09:57:58.262 RelationalEventId.CommandExecuted[20101] (Microsoft.EntityFrameworkCore.Database.Command) 
+@@ -635,10 +645,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué SQL mandó EF cuando guardé el bacheo, y cuántas órdenes fueron? Respondelo con la salida de EJ-N2.14, no de memoria.
++  - *Pista:* «El bacheo», al final de [T-N2.8.3, parte 4](#t-n2-8-3), que lleva a la salida de EJ-N2.14 en [T-N2.7.2](#t-n2-7-2).
+ - Antes de aprobar una migración o un cambio del caso de uso, ¿qué buscás en el SQL registrado: qué tabla, qué columnas, cuántas idas a la base?
++  - *Pista:* el primer bloque de [T-N2.8.3, parte 2](#t-n2-8-3) y «1. `LogTo`, sin los valores» en la parte 4 (paso 12).
+ - Un compañero sube `EnableSensitiveDataLogging()` sin condición en `AddInfrastructure`: ¿qué le pedís que cambie, y por qué?
++  - *Pista:* el segundo bloque de [T-N2.8.3, parte 2](#t-n2-8-3) y el comentario del código de «2. `LogTo` con `EnableSensitiveDataLogging`», en la parte 4.
+ - ¿Por qué el mensaje del choque de zonas no trae el número, y qué tendrías que hacer para verlo en tu computadora?
++  - *Pista:* «4. Los datos tampoco van en los errores (sin base)», en [T-N2.8.3, parte 4](#t-n2-8-3), y el segundo bloque de la parte 2.
+ - ¿Cuándo no aplica? Cuando lo que querés saber es quién cambió una fila y cuándo: eso es la auditoría de [U-N2.5](#u-n2-5), no el registro. Y cuando el que escribe es QGIS: su SQL no pasa por EF Core.
++  - *Pista:* la parte 3 de [T-N2.8.3](#t-n2-8-3) y [T-N2.5.1](#t-n2-5-1).
+ 
+ #### 6. Criterios de calidad
+ 

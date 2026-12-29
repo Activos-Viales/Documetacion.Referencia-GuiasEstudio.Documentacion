@@ -1,0 +1,10 @@
+.gitignore
+README.md
+PROMPTs/DEVs/Features/Crear-Temario/INPUTs/TMP/Base-Documental-Y-Ejemplos-Existente.md
+PROMPTs/DEVs/Features/Crear-Temario/INPUTs/TMP/Temarios-Tentativo.md
+PROMPTs/DEVs/Features/Crear-Temario/INPUTs/TMP/Tematica-Ejemplo.md
+PROMPTs/DEVs/Features/Crear-Temario/INPUTs/Temario-Desarrollo-Contenedores.md
+PROMPTs/DEVs/Features/Crear-Temario/INPUTs/Temario-SDD-En-Dot.NET.md
+PROMPTs/DEVs/Features/Crear-Temario/INPUTs/Temario-Stack-Dot-NET.md
+PROMPTs/DEVs/Features/Crear-Temario/INPUTs/Temario-Web-API-Authentificacion.md
+PROMPTs/DEVs/Features/Crear-Temario/INPUTs/Temarios-Arquitectura-En-Dot-Net.md
