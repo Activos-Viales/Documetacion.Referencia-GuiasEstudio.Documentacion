@@ -1,10 +1,12 @@
-# Tool-Prompt — Prompt Indexado - Crear indexado de Guias-Y-Ejemplos
+# Tool-Prompt — Prompt Indexado - Crear indexado de Documetacion.Referencia-GuiasEstudio
 
 > **Invocación**:
-> - Leer y ejecutar `/GROUPs/Activo-Viales/Guias-Y-Ejemplos/Guias-Y-Ejemplos.Documentacion/PROMPTs/Indexado/Crear-Indexado.md`
+> - ultracode Leer y ejecutar `/GROUPs/Activo-Viales/Documentacion-Referencia/Documetacion.Referencia-GuiasEstudio`
 >
-> **Overview**: Crear indexado de Guias-Y-Ejemplos
+> **Overview**: Crear indexado de Documetacion.Referencia-GuiasEstudio
 
 ---
 
-ultracode Leer y ejecutar `/IA/PROMPTs/IA.Prompts/Tool-Prompts/Indexado-Documentado/Iniciar-Indexado.md` de `/GROUPs/Activo-Viales/Guias-Y-Ejemplos/Guias-Y-Ejemplos` y deja la indexación en `/GROUPs/Activo-Viales/Guias-Y-Ejemplos/Guias-Y-Ejemplos.Documentacion/ia-db`
+Leer y ejecutar `/IA/PROMPTs/IA.Prompts/Tool-Prompts/Indexado-Documentado/Iniciar-Indexado.md` de `/GROUPs/Activo-Viales/Documentacion-Referencia/Documetacion.Referencia-GuiasEstudio` y deja la indexación en `/GROUPs/Activo-Viales/Documentacion-Referencia/Documetacion.Referencia-GuiasEstudio.Documentacion/ia-db`
+
+Al finalizar actualizar, changelog, stage, commits y push siguiendo este conocimiento `/IA/IA.Knowledge.Base/Knowledges/Knowledge-Conformacion-Pull-Request-Automatico.md`
