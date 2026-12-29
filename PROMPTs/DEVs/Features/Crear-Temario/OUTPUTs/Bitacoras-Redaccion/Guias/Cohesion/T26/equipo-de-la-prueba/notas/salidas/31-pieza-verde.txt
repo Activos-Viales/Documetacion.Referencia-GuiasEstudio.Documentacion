@@ -1,0 +1,15 @@
+$ bash rutaP.sh pieza
+inicio: 2026-12-22 13:05:39 -0300
+fin: 2026-12-22 13:06:13 -0300
+--- últimas 40 líneas ---
+ Container guias-pdc9-db-1 Running 
+ Container guias-pdc9-db-1 Waiting 
+ Container guias-pdc9-db-1 Healthy 
+ Container guias-pdc9-integracion-run-2127574e5c3d Creating 
+ Container guias-pdc9-integracion-run-2127574e5c3d Created 
+$ dotnet test tests/ID-1.Tramos.WebAPI.Tests --filter FullyQualifiedName~CapaDelCompromiso
+> GET /api/capa
+  Passed El_tramo_recien_dado_de_alta_no_va_en_la_capa_y_la_capa_avisa_que_le_falta_el_dibujo [2 s]
+Total tests: 1
+ Total time: 3.0465 Seconds
+rc=0

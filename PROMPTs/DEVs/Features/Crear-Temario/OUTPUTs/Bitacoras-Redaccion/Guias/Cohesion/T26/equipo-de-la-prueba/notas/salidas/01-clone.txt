@@ -1,0 +1,7 @@
+orden: git clone https://github.com/Activos-Viales/Documetacion.Referencia-GuiasEstudio.git /vm/wt/pdc9/repo && git -C /vm/wt/pdc9/repo remote set-url --push origin SIN-PUSH && git -C /vm/wt/pdc9/repo remote -v
+hora: 2026-12-22 11:23:13
+Clonando en '/vm/wt/pdc9/repo'...
+Actualizando archivos:  98% (5459/5517)Actualizando archivos:  99% (5462/5517)Actualizando archivos: 100% (5517/5517)Actualizando archivos: 100% (5517/5517), listo.
+origin	https://github.com/Activos-Viales/Documetacion.Referencia-GuiasEstudio.git (fetch)
+origin	SIN-PUSH (push)
+salida: 0

@@ -1,0 +1,10 @@
+CHANGELOG.md
+Presentaciones/Presentacion-001/Guion.md
+Presentaciones/Presentacion-001/Laminas/01-Portada.png
+Presentaciones/Presentacion-001/Laminas/LEEME.md
+Presentaciones/Presentacion-001/Laminas/fuentes/LP-portada.def.json
+Presentaciones/Presentacion-001/Laminas/fuentes/LP-portada.mapa.json
+Presentaciones/Presentacion-001/Laminas/fuentes/LP-portada.svg
+Presentaciones/Presentacion-001/Plan-Ejecucion-SDD.md
+Presentaciones/Presentacion-001/Plan-Ejecucion-Tradicional.md
+README.md

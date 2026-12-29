@@ -1,0 +1,243 @@
+--- a/U-N4.3.md
++++ b/U-N4.3.md
+@@ -1,15 +1,15 @@
+ <a id="u-n4-3"></a>
+ ## U-N4.3 Formularios, validación y ABM
+ 
+-Marca PPS: esencial (`ART:L845`). El compromiso de la PPS pide la «alta, modificación y consulta de un tramo con superficie» y el «Bacheo con valores de catálogo, modificación; rechazo de datos inválidos según el diccionario» (`PA:L205-L206`). [T-N4.3.4](#t-n4-3-4), el orden y el paginado, va «sin fuente en el Plan»: el compromiso pide la consulta, no su orden ni su paginado (`ART:L867`).
++Marca PPS: esencial<!-- etapa 6: ART:L845 -->. El compromiso de la PPS pide la «alta, modificación y consulta de un tramo con superficie» y el «Bacheo con valores de catálogo, modificación; rechazo de datos inválidos según el diccionario»<!-- etapa 6: PA:L205-L206 -->. [T-N4.3.4](#t-n4-3-4), el orden y el paginado, va «sin fuente en el Plan»: el compromiso pide la consulta, no su orden ni su paginado<!-- etapa 6: ART:L867 -->.
+ 
+ **Qué es.** La persona de carga necesita dar de alta un tramo, encontrarlo entre muchos, corregirlo y, si se cargó por error, darlo de baja; y registrar un bacheo sobre un tramo que ya existe. A ese conjunto de pantallas se lo llama **ABM**: alta, baja y modificación. Esta unidad enseña a construirlo de modo que **la pantalla no decida ninguna regla**: el formulario manda lo escrito a la API, la API llega al caso de uso y al dominio, y el rechazo vuelve y queda escrito debajo del campo que lo causó. También enseña a mostrar muchos tramos a la vez, a dejar el orden y la página en la dirección, y a avisar que algo se guardó sólo cuando el servidor lo confirmó.
+ 
+-Dos límites, para no buscar lo que no está. **La modificación del bacheo** (HC-6: corregir el área y marcarlo reparado) no tiene pantalla en esta unidad: la API de los ejemplos de esta guía no la publica todavía (el contrato de [T-N3.2.3](#t-n3-2-3)<!-- etapa 6 --> no cubre HC-6), y cuando la publique, su formulario es el de la modificación del tramo ([T-N4.3.1](#t-n4-3-1)) con los campos del bacheo. **La baja física del tramo** es del ejemplo: el temario pide una «baja con guarda que nombra el tramo» (`ART:L896`), pero la matriz del caso (`Caso-De-Estudio.md` §6) no tiene una fila de baja ni dice quién puede hacerla.<!-- para la presidencia (revisión U-N4.3, hallazgos 3 y 4): HC-6 no tiene lugar en ningún U-N4.x; la baja física pide una fila en la matriz, versión 0.3 del caso -->
++Dos límites, para no buscar lo que no está. **La modificación del bacheo** (HC-6: corregir el área y marcarlo reparado) no tiene pantalla en esta unidad: la API de los ejemplos de esta guía no la publica todavía (el contrato de [T-N3.2.3](#t-n3-2-3)<!-- etapa 6 --> no cubre HC-6), y cuando la publique, su formulario es el de la modificación del tramo ([T-N4.3.1](#t-n4-3-1)) con los campos del bacheo. **La baja física del tramo** es del ejemplo: el temario pide una «baja con guarda que nombra el tramo»<!-- etapa 6: ART:L896 -->, pero la matriz del caso (`Caso-De-Estudio.md` §6) no tiene una fila de baja ni dice quién puede hacerla.<!-- para la presidencia (revisión U-N4.3, hallazgos 3 y 4): HC-6 no tiene lugar en ningún U-N4.x; la baja física pide una fila en la matriz, versión 0.3 del caso -->
+ 
+-**Para quién.** El practicante (perfiles A, B y C) que arma el panel del caso, en el alta y la modificación del tramo (E1) y en el alta del bacheo con valores del catálogo (E2), cuando un dato llega fuera del diccionario (C5) o la superficie no es una del catálogo (C4). El panel es web, Blazor Interactive Server (C2).
++**Para quién.** El practicante (perfiles A, B y C) que arma el panel del caso, en el alta y la modificación del tramo (E1) y en el alta del bacheo con valores del catálogo (E2), cuando un dato llega fuera del diccionario (C5) o la superficie no es una del catálogo (C4). El panel es web, Blazor Interactive Server (C2). E1 a E7 son los escenarios y C1 a C5 los contextos del [marco de referencia](#mr-escenarios)<!-- etapa 6 -->: además de los de arriba, E3 es la edición de la geometría desde QGIS; E4, la demostración en otra computadora; E5, el relevamiento sin señal; E6, la revisión en oficina, y E7, el paso del problema a las tareas del equipo. C1 es el método, tradicional (B) o SDD (C), y C3, el alcance ([contextos](#mr-contextos)<!-- etapa 6 -->).
+ 
+-**Qué deja.** El ABM de tramos y el alta de un bacheo en el panel, que llaman a la API por HTTP y muestran el rechazo del centro debajo del campo, con la lista paginada en la dirección y el acuse sólo con el sí del servidor. Se comprueba con los puntos 2 y 3 de la definición de terminado del Plan de Trabajo de la PPS, «regla en la capa de aplicación con pruebas unitarias» y «expuesta en la API y, si escribe, integración contra PostGIS antes de construir la pantalla» (`PA:L239`; la fila de la unidad pide «DoD 2 y 3», `ART:L845`): en EJ-N4.20 y EJ-N4.11, las reglas se prueban en el dominio y en el caso de uso sin base, la API se prueba contra PostgreSQL con PostGIS, y el panel se prueba aparte, primero con una API falsa y después contra la API de verdad. Y el lector explica, sin mirar la salida, por qué falla cada una de las cinco fallas provocadas de los dos ejemplos.
++**Qué deja.** El ABM de tramos y el alta de un bacheo en el panel, que llaman a la API por HTTP y muestran el rechazo del centro debajo del campo, con la lista paginada en la dirección y el acuse sólo con el sí del servidor. Se comprueba con los puntos 2 y 3 de la definición de terminado del Plan de Trabajo de la PPS, «regla en la capa de aplicación con pruebas unitarias» y «expuesta en la API y, si escribe, integración contra PostGIS antes de construir la pantalla»<!-- etapa 6: PA:L239; la fila de la unidad pide «DoD 2 y 3», ART:L845 -->: en EJ-N4.20 y EJ-N4.11, las reglas se prueban en el dominio y en el caso de uso sin base, la API se prueba contra PostgreSQL con PostGIS, y el panel se prueba aparte, primero con una API falsa y después contra la API de verdad. Y el lector explica, sin mirar la salida, por qué falla cada una de las cinco fallas provocadas de los dos ejemplos.
+ 
+ **Qué hay que saber antes.**
+ - [U-N4.1](#u-n4-1) (guía 1, «Página Interactive Server»): una página con ruta, un componente con parámetros y eventos, y el circuito.
+@@ -31,6 +31,27 @@
+ - **Lo que no se comprobó** (SIN VERIFICAR): la pantalla en un navegador (el foco al abrir el modal, el anuncio del acuse por un lector de pantalla, F5 apretado por una persona); las pruebas miran el HTML que manda el servidor (`curl`) y el que dibuja bUnit.
+ - **La imagen de PostGIS, por su digest:** `postgis/postgis:18-3.7` es `postgis/postgis@sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269` (creada el 2026-12-07), leído con `docker image inspect` el 2026-12-09 sobre la imagen local con esa etiqueta, la que usó la segunda corrida de EJ-N4.11 y EJ-N4.20 (sus `SALIDA.md`, pasos 14 y 15).
+ - **Los datos.** Los del conjunto de ejemplo del caso (las rutas `RN9999` y `RN9998`, los tramos `RN99990020` y `RN99990030`, el bacheo del km 3,25), más 21 tramos de `RN9998` (`RN99980010` a `RN99980210`, de 5 en 5 km) para tener tres páginas: ILUSTRATIVO.
++- **Cómo se corre** (`SALIDA.md` de EJ-N4.20, «Qué se corrió»). Desde la raíz del repositorio de guías se abren dos contenedores, la base y el SDK; las órdenes del capítulo se escriben dentro del SDK, desde la carpeta del ejemplo. Para EJ-N4.11, la carpeta de `-w` es `/repo/Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo` (su `SALIDA.md`).
++
++```bash
++docker run -d --name ej-pg -e POSTGRES_PASSWORD=guias -v ej-pg:/var/lib/postgresql postgis/postgis:18-3.7
++docker run --rm -it --network container:ej-pg -v "$PWD":/repo \
++  -w /repo/Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos \
++  --user "$(id -u):$(id -g)" -e HOME=/tmp -e DOTNET_NOLOGO=1 -e DOTNET_CLI_TELEMETRY_OPTOUT=1 \
++  -e "ConnectionStrings__Tramos=Host=localhost;Port=5432;Database=tramos;Username=postgres;Password=guias" \
++  -e "ConnectionStrings__TramosPruebas=Host=localhost;Port=5432;Database=tramos_pruebas;Username=postgres;Password=guias" \
++  mcr.microsoft.com/dotnet/sdk:10.0.403 bash
++# la semilla, desde otra terminal, en la raíz del ejemplo:
++docker exec -i ej-pg psql -U postgres -d tramos < sembrar.sql
++```
++
++Dentro del SDK, la compilación y las 191 pruebas sin la API en marcha (pasos 1 y 14):
++
++```bash
++dotnet build EJ-N4.20-ABM-Tramos.slnx
++dotnet test EJ-N4.20-ABM-Tramos.slnx --filter Category\!=Api
++```
++<!-- para la presidencia (fase 1236): las 5 pruebas de la categoría Api (paso 8) piden la API en marcha en 127.0.0.1:5080 y el panel en 5081; la SALIDA.md no trae la orden que las levanta, ni la de los curl del paso 10. No se inventó. -->
+ 
+ El segundo ejemplo del capítulo, **EJ-N4.11 (AC), el alta de un bacheo**, se presenta en [T-N4.3.1](#t-n4-3-1) y lo usan también [T-N4.3.3](#t-n4-3-3) y [T-N4.3.5](#t-n4-3-5). **EJ-N4.12 (AC)**, la vista de consulta de sólo lectura del tramo con el estado «sin permiso», es de este capítulo en el temario, pero pide el ingreso: se construye con [U-N4.5](#u-n4-5) y se presenta allí.
+ 
+@@ -424,6 +445,12 @@
+ +                        general = rechazo.Mensaje;
+ ```
+ 
++Con el cambio hecho, dentro del SDK (ver «Cómo se corre» en la [apertura](#u-n4-3)):
++
++```bash
++dotnet test tests/EJ-N4.11.Tramos.Panel.Tests/EJ-N4.11.Tramos.Panel.Tests.csproj --filter FullyQualifiedName~FormularioDeBacheoTests --logger console\;verbosity=detailed
++```
++
+ La pantalla sigue diciendo que algo falló, pero ningún campo dice qué. Las dos pruebas que miran el mensaje en el campo quedan en rojo (paso 12, `rc=1`):
+ 
+ ```text
+@@ -462,12 +489,18 @@
+ 
+ #### 5. Preguntas guía
+ 
+-- ¿Qué decide la pantalla de carga, y qué tiene que mostrar cuando el que decide es otro? (sólo que no falte nada; el rechazo del centro, debajo de su campo).
+-- ¿Qué muestra el formulario si el centro rechaza la progresiva, y qué conserva de lo cargado? (debajo de la progresiva, el texto del centro; todo lo escrito, en su lugar).
++- ¿Qué decide la pantalla de carga, y qué tiene que mostrar cuando el que decide es otro?
++  - *Pista:* [T-N4.3.1, parte 2](#t-n4-3-1), el primer bloque y su «Qué no es».
++- ¿Qué muestra el formulario si el centro rechaza la progresiva, y qué conserva de lo cargado?
++  - *Pista:* [T-N4.3.1, parte 4](#t-n4-3-1), el «Resultado esperado» de EJ-N4.11 (pasos 4 y 8 de su `SALIDA.md`).
+ - Te pasan un formulario con `[Range(0.01, 99999.99)]` sobre el área: ¿qué regla está repetida, dónde vive la original y qué pasa el día que el diccionario cambie el tope?
++  - *Pista:* la primera fila de la [parte 6](#t-n4-3-1); dónde vive la regla, en [T-N4.3.3, parte 2](#t-n4-3-3), primer bloque, y la primera fila de su parte 6.
+ - ¿Qué tiene que traer el rechazo de la API para que el formulario lo ponga en un campo, y qué hace el formulario si el campo que nombra no está en la pantalla?
++  - *Pista:* [T-N4.3.1, parte 4](#t-n4-3-1): el archivo `Rechazo` y la última de las «Tres decisiones»; el 400 frente al 422, en [T-N4.3.3, parte 4](#t-n4-3-3).
+ - ¿Cuándo un mensaje del servidor deja de valer en la pantalla?
++  - *Pista:* [T-N4.3.1, parte 4](#t-n4-3-1), la segunda de las «Tres decisiones», y la fila de `OnFieldChanged` en la parte 6.
+ - ¿Cuándo no aplica? Cuando no hay nada que cargar: una consulta de sólo lectura no lleva formulario (EJ-N4.12, [U-N4.5](#u-n4-5)). Y el `EditForm` no hace falta si la pantalla lleva sus propios mensajes por campo, como el modal de EJ-N4.20; lo que no se negocia es que el rechazo llegue a su campo.
++  - *Pista:* [T-N4.3.1, parte 2](#t-n4-3-1), el `<form>` escrito a mano del segundo bloque, y el modal de EJ-N4.20 al final de la parte 4.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -1210,6 +1243,12 @@
+ +            tramos = _context.Tramos.Where(t => t.Codigo!.Valor.Contains(consulta.Texto.Trim().ToUpperInvariant()));
+ ```
+ 
++Con el cambio hecho, dentro del SDK (ver «Cómo se corre» en la [apertura](#u-n4-3)):
++
++```bash
++dotnet test tests/EJ-N4.20.Tramos.Infrastructure.Tests/EJ-N4.20.Tramos.Infrastructure.Tests.csproj --filter FullyQualifiedName~PaginaDeTramosTests --logger console\;verbosity=detailed
++```
++
+ Compila. Al correr contra la base, EF Core no puede traducirla, y fallan las tres pruebas que filtran (paso 13, `rc=1`):
+ 
+ ```text
+@@ -1228,10 +1267,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué estado muestra la grilla cuando el filtro no encuentra nada, y qué acción ofrece? ¿Y cuando no hay ningún tramo cargado?
++  - *Pista:* [T-N4.3.2, parte 2](#t-n4-3-2), segundo bloque; los dos vacíos dibujados, en la parte 4 (paso 4).
+ - ¿Qué se pierde si el filtro corre en la pantalla sobre la página recibida? Probalo con 23 tramos, páginas de 10 y un código que está en la página 3.
++  - *Pista:* [T-N4.3.2, parte 2](#t-n4-3-2), tercer bloque; los 23 tramos son los de `sembrar.sql` y su página 3, la del paso 10 en [T-N4.3.4, parte 4](#t-n4-3-4). Ningún ejemplo corre el filtro en memoria sobre una página: se responde con esas dos corridas.
+ - Un compañero filtra con `FromSqlRaw($"… LIKE '%{texto}%'")`: ¿qué escribe una persona en el buscador para romperlo, y qué cambia `FromSql`?
++  - *Pista:* el «Qué no es» del tercer bloque de la [parte 2](#t-n4-3-2) y la cita de `EF-SQL`; en la parte 4, el SQL del paso 5.
+ - ¿Por qué la consulta ordena también por `Id`?
++  - *Pista:* el comentario que precede a `.ThenBy(t => t.Id)` en `ConsultaDeTramos.cs`, [T-N4.3.2, parte 4](#t-n4-3-2).
+ - ¿Cuándo no aplica? Cuando la colección es corta y llega entera: la lista de bacheos de EJ-N4.11 no tiene filtro ni páginas, y un filtro en memoria como el de EJ-N4.5 alcanza mientras la lista entera llegue a la pantalla.
++  - *Pista:* la fila E2 de la [parte 3](#t-n4-3-2) y el tercer bloque de la parte 2.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -1283,7 +1327,7 @@
+ 
+ **Qué se necesita.** El caso de uso y su prueba sin base ([U-N1.5](#u-n1-5)<!-- etapa 6 -->), la entidad con sus reglas ([U-N1.4](#u-n1-4)<!-- etapa 6 -->), el controlador ([T-N3.1.2](#t-n3-1-2)<!-- etapa 6 -->) y el formulario de [T-N4.3.1](#t-n4-3-1).
+ 
+-El formulario de [T-N4.3.1](#t-n4-3-1) no rechaza un área de cero; aun así, nadie puede guardar un bacheo con área cero, ni desde el panel ni llamando a la API con otro programa. Eso es lo que enseña esta sección: dónde se escribe una regla para que valga para toda vía de carga. El Plan de Trabajo de la PPS lo pone como estructura del proyecto: «reglas de negocio escritas una vez en el centro, probadas sin base ni pantalla, compartidas por panel y API» (`PC:L230`). La sección recorre el camino de un rechazo, del dominio a la pantalla, y muestra qué pasa cuando una regla falta en el centro: la API la deja pasar, aunque el formulario no haya cambiado.
++El formulario de [T-N4.3.1](#t-n4-3-1) no rechaza un área de cero; aun así, nadie puede guardar un bacheo con área cero, ni desde el panel ni llamando a la API con otro programa. Eso es lo que enseña esta sección: dónde se escribe una regla para que valga para toda vía de carga. El Plan de Trabajo de la PPS lo pone como estructura del proyecto: «reglas de negocio escritas una vez en el centro, probadas sin base ni pantalla, compartidas por panel y API»<!-- etapa 6: PC:L230 -->. La sección recorre el camino de un rechazo, del dominio a la pantalla, y muestra qué pasa cuando una regla falta en el centro: la API la deja pasar, aunque el formulario no haya cambiado.
+ 
+ #### 2. Definición
+ 
+@@ -1303,7 +1347,7 @@
+ 
+ **Respuesta: una del diccionario: «Un tramo con bacheos no se puede borrar» (`Caso-De-Estudio.md` §4.4), que el caso de uso de la baja pregunta al repositorio antes de borrar, y que la base cumple también, como segunda defensa.**
+ 
+-Resuelve que la baja no deje bacheos colgando de un tramo que ya no existe. La baja física es del ejemplo (`ART:L896`): la matriz del caso no la fija, ni dice quién puede hacerla (`Caso-De-Estudio.md` §6). **Qué no es:** la baja lógica. En EJ-N4.20 la baja borra la fila; la baja lógica, en que el tramo queda en la base y sale de las consultas, es otra decisión del caso, con su fecha y su autor, y se enseña en [T-N2.5.2](#t-n2-5-2)<!-- etapa 6 -->. Tampoco es ocultar el botón: quién puede dar de baja lo decide la API, y la vista por nivel sólo lo refleja (EJ-N4.12, [U-N4.5](#u-n4-5)).
++Resuelve que la baja no deje bacheos colgando de un tramo que ya no existe. La baja física es del ejemplo<!-- etapa 6: ART:L896 -->: la matriz del caso no la fija, ni dice quién puede hacerla (`Caso-De-Estudio.md` §6). **Qué no es:** la baja lógica. En EJ-N4.20 la baja borra la fila; la baja lógica, en que el tramo queda en la base y sale de las consultas, es otra decisión del caso, con su fecha y su autor, y se enseña en [T-N2.5.2](#t-n2-5-2)<!-- etapa 6 -->. Tampoco es ocultar el botón: quién puede dar de baja lo decide la API, y la vista por nivel sólo lo refleja (EJ-N4.12, [U-N4.5](#u-n4-5)).
+ 
+ Cómo sabe el panel a qué campo corresponde un rechazo es de [T-N4.2.3](#t-n4-2-3): el rechazo lo dice. Aquí se ve de dónde sale ese dato: la excepción del dominio lo lleva, y el controlador lo publica.
+ 
+@@ -1646,6 +1690,12 @@
+ -            throw new DomainException("El área del bacheo admite hasta dos decimales.", nameof(AreaM2));
+ ```
+ 
++Con el cambio hecho, dentro del SDK (ver «Cómo se corre» en la [apertura](#u-n4-3)):
++
++```bash
++dotnet test tests/EJ-N4.11.Tramos.WebAPI.Tests/EJ-N4.11.Tramos.WebAPI.Tests.csproj --filter FullyQualifiedName~AltaDeBacheoTests --logger console\;verbosity=detailed
++```
++
+ La misma API acepta un área de 1,234 m² (en el JSON, `1.234`) y, con 100.000 m² (`100000`), responde 500 (paso 11, `rc=1`):
+ 
+ ```text
+@@ -2119,10 +2169,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué pasa si alguien llama a la API sin pasar por el formulario, con un área de cero? ¿Qué prueba lo demuestra, y pasa por la pantalla?
+-- ¿Qué prueba demuestra la regla sin pantalla y sin base? (definición de terminado, punto 2, `PA:L239`).
++  - *Pista:* [T-N4.3.3, parte 4](#t-n4-3-3), el «Resultado esperado» de EJ-N4.11 (paso 5) y el párrafo de sus pruebas que le sigue.
++- ¿Qué prueba demuestra la regla sin pantalla y sin base?
++  - *Pista:* el párrafo de las pruebas de EJ-N4.11 en la [parte 4](#t-n4-3-3); el criterio es el punto 2 de la definición de terminado, en «Qué deja» de la [apertura](#u-n4-3)<!-- etapa 6: PA:L239 -->.
+ - Para cada dato del bacheo: ¿qué regla tiene, quién la decide (contrato, entidad, caso de uso, base) y qué responde la API cuando se rompe?
++  - *Pista:* la plantilla del [anexo](#t-n4-3-3) (parte 7), «dónde se valida cada dato», y el primer bloque de la parte 2.
+ - Te pasan un `Modificar` que asigna la superficie y después revisa las progresivas: ¿qué queda en el tramo si el destino es menor que el origen, y quién lo podría confirmar?
++  - *Pista:* [T-N4.3.3, parte 2](#t-n4-3-3), el segundo bloque y su «Qué no es»; la corrida, en el «Resultado esperado» de EJ-N4.20 (paso 5) en la parte 4.
+ - ¿Cuándo no aplica? Cuando la pantalla no tiene un centro detrás: un prototipo de pantalla con datos de mentira, que se descarta, no necesita la regla en el centro. Y en el panel del caso, cuando lo que se quiere es ayudar a cargar (la lista de superficies, la ayuda «dentro del tramo»): eso es de la pantalla y no repite la regla.
++  - *Pista:* el último párrafo de la [parte 1](#t-n4-3-3) y, para la ayuda de carga, el formulario de EJ-N4.11 en [T-N4.3.1, parte 4](#t-n4-3-1).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -2170,7 +2225,7 @@
+ <a id="t-n4-3-4"></a>
+ ### T-N4.3.4 Orden y paginado con el estado en la URL
+ 
+-Marca PPS: sin fuente en el Plan (`ART:L867`: el compromiso pide la consulta, `PC:L178`, no el orden ni el paginado) · Escenarios: E1 · Ejemplos: EJ-N4.20 (AC, ver la [apertura](#u-n4-3); aquí, el estado de la lista, la página que lee la dirección y la acción de la API, con la falla provocada 2)
++Marca PPS: sin fuente en el Plan (el compromiso pide la consulta, no el orden ni el paginado)<!-- etapa 6: ART:L867; PC:L178 --> · Escenarios: E1 · Ejemplos: EJ-N4.20 (AC, ver la [apertura](#u-n4-3); aquí, el estado de la lista, la página que lee la dirección y la acción de la API, con la falla provocada 2)
+ 
+ #### 1. Resumen ejecutivo
+ 
+@@ -2372,6 +2427,12 @@
+      public EstadoDeLaLista SinFiltro() => this with { Q = null, Page = 1 };
+ ```
+ 
++Con el cambio hecho, dentro del SDK (ver «Cómo se corre» en la [apertura](#u-n4-3)):
++
++```bash
++dotnet test tests/EJ-N4.20.Tramos.Panel.Tests/EJ-N4.20.Tramos.Panel.Tests.csproj --filter FullyQualifiedName~EstadoDeLaListaTests\|FullyQualifiedName~La_pagina_3 --logger console\;verbosity=detailed
++```
++
+ El enlace del encabezado lleva ahora a la página 3 con el orden nuevo, y fallan las dos pruebas que lo miran (paso 12, `rc=1`):
+ 
+ ```text
+@@ -2394,10 +2455,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué parámetros tiene que llevar la dirección para que otra persona vea exactamente la misma parte de la lista? ¿Y cuál no hace falta, porque tiene un valor por omisión?
++  - *Pista:* [T-N4.3.4, parte 2](#t-n4-3-4), primer bloque, y la columna «Por omisión» del anexo (parte 7).
+ - ¿Qué hace la pantalla con `tramos?page=0&size=7`, y qué hace la API con el mismo pedido? ¿Por qué no es contradictorio?
++  - *Pista:* el segundo bloque de la [parte 2](#t-n4-3-4); en la parte 4, la conversión de cada parámetro (paso 4) y la API con un tamaño que no está en su lista (paso 9).
+ - ¿Qué cambios vuelven a la página 1, y cuál no?
++  - *Pista:* el tercer bloque de la [parte 2](#t-n4-3-4), la columna «Al cambiar» del anexo y la falla provocada 2 de EJ-N4.20 en la parte 4.
+ - Te pasan un paginador hecho con `<button @onclick="() => pagina++">`: ¿qué pierde la persona, y cómo lo comprobás sin navegador?
++  - *Pista:* el «Qué no es» del cuarto bloque de la [parte 2](#t-n4-3-4); sin navegador, el panel pedido con `curl` (paso 10) en la parte 4 y la primera casilla de la lista de verificación.
+ - ¿Cuándo no aplica? Cuando la colección cabe en una pantalla y no tiene orden propio: la lista de bacheos de EJ-N4.11. Y lo que no es estado de la lista, como el tema de colores, no va en la dirección.
++  - *Pista:* la fila E2 de la [parte 3](#t-n4-3-4) y el primer bloque de la parte 2: qué es el estado de la lista.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -2439,7 +2505,7 @@
+ <a id="t-n4-3-5"></a>
+ ### T-N4.3.5 El acuse: el resultado, no la intención
+ 
+-Marca PPS: esencial (`ART:L868`: el alta del tramo está en el compromiso, `PC:L178`) · Escenarios: E1, E2 · Ejemplos: EJ-N4.20 (AC, ver la [apertura](#u-n4-3); aquí, el acuse del alta, de la modificación y de la baja, con la falla provocada 1); EJ-N4.11 (AC, ver [T-N4.3.1](#t-n4-3-1); aquí, el acuse que sale de la lista del servidor)
++Marca PPS: esencial (el alta del tramo está en el compromiso)<!-- etapa 6: ART:L868; PC:L178 --> · Escenarios: E1, E2 · Ejemplos: EJ-N4.20 (AC, ver la [apertura](#u-n4-3); aquí, el acuse del alta, de la modificación y de la baja, con la falla provocada 1); EJ-N4.11 (AC, ver [T-N4.3.1](#t-n4-3-1); aquí, el acuse que sale de la lista del servidor)
+ 
+ #### 1. Resumen ejecutivo
+ 
+@@ -2669,6 +2735,12 @@
+          var resultado = await Api.AltaAsync(pedido);
+ ```
+ 
++Con el cambio hecho, dentro del SDK (ver «Cómo se corre» en la [apertura](#u-n4-3)):
++
++```bash
++dotnet test tests/EJ-N4.20.Tramos.Panel.Tests/EJ-N4.20.Tramos.Panel.Tests.csproj --filter FullyQualifiedName~AbmDeTramosTests --logger console\;verbosity=detailed
++```
++
+ Con el 422 del alta, el acuse verde queda en la pantalla junto al error, y la prueba que lo mira queda en rojo (paso 11, `rc=1`):
+ 
+ ```text
+@@ -2783,10 +2855,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿En qué rama del código se escribe el acuse, y qué pasa en las otras dos?
++  - *Pista:* [T-N4.3.5, parte 2](#t-n4-3-5), primer bloque; en la parte 4, `ClienteDeTramos` y el fragmento del alta del componente.
+ - ¿Qué lista ve la persona al lado del acuse, y de dónde salió?
++  - *Pista:* el primer bloque de la [parte 2](#t-n4-3-5) y la cuenta de tramos del «Resultado esperado» contra la API de verdad (paso 8), en la parte 4.
+ - Te pasan un ABM cuyas pruebas pasan todas con la API respondiendo 201: ¿qué prueba falta para saber si el acuse es del resultado o de la intención?
++  - *Pista:* la falla provocada 1 de EJ-N4.20, en la [parte 4](#t-n4-3-5), y la frase que la cierra.
+ - La persona escribió ` rn99990040 `: ¿qué código dice el acuse, y por qué?
++  - *Pista:* el segundo bloque de la [parte 2](#t-n4-3-5) y el alta con la API falsa (paso 4) en la parte 4.
+ - ¿Cuándo no aplica? Cuando no hay servidor que confirme: una captura sin señal (E5) necesita un acuse de otra clase, «guardado en el teléfono, pendiente de enviar», que es de la guía 7. Y en una acción que no cambia nada, como filtrar, no hay nada que acusar.
++  - *Pista:* la fila E5 de la [parte 3](#t-n4-3-5) y el «Qué no es» del primer bloque de la parte 2.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -2823,4 +2900,4 @@
+ - [ ] Después de cada acción, la prueba ve un segundo pedido de la lista.
+ - [ ] Sin respuesta, la pantalla lo dice y no da acuse.
+ 
+-**Fuentes.** Microsoft Learn, *ASP.NET Core Blazor forms validation* (`MS-FV`), versión 10.0, actualizada el 2026-12-02, «Display validation messages»: https://learn.microsoft.com/en-us/aspnet/core/blazor/forms/validation?view=aspnetcore-10.0 (consultada el 2026-12-09). Repositorio de guías: `01-Marco-De-Referencia/Caso-De-Estudio.md` §4; `Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/SALIDA.md` y `Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/SALIDA.md`, corridas del 2026-12-09.
++**Fuentes.** `MS-FV` (la cita completa, en las fuentes de [T-N4.3.1](#t-n4-3-1)), «Display validation messages». Repositorio de guías: `01-Marco-De-Referencia/Caso-De-Estudio.md` §4; `Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos/SALIDA.md` y `Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo/SALIDA.md`, corridas del 2026-12-09.

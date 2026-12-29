@@ -1,0 +1,46 @@
+--- a/BR/Guias/05-Desarrollo-Con-SDD/Trazado.md
++++ b/BR/Guias/05-Desarrollo-Con-SDD/Trazado.md
+@@ -74,7 +74,7 @@
+ 
+ **SDD (Spec Kit)**
+ 
+-*Apertura de la guía:* qué es, para quién, qué deja, qué hay que saber antes, cómo se lee (las dos partes) y la lámina. Dice qué es Spec Kit y qué no es, con esta línea: «Spec Kit es la herramienta abierta (MIT) que GitHub publicó el 2/9/2025 y mantiene con su personal y la comunidad; no es una norma de un organismo ni un consenso de la industria» (I1-F01; I1-F02: `LICENSE` y `SUPPORT.md`; la mitad negativa, «no es una norma… ni un consenso», es una ausencia y la sostienen las búsquedas R-B01, R-B05 y R-B16 de `IS/Busquedas.md`, que no hallaron a nadie que lo llame norma ni estándar de la industria; la desarrolla T-N8.1.1, §3). Lleva **una sola línea** sobre el equipo: «Cómo trabaja un equipo con SDD es otra guía, A CONSTRUIR» (carta 028 §0.2; `RN8` §4).
++*Apertura de la guía:* qué es, para quién, qué deja, qué hay que saber antes, cómo se lee (las dos partes) y la lámina. Dice qué es Spec Kit y qué no es, con esta línea: «Spec Kit es la herramienta abierta (MIT) que GitHub publicó el 2/9/2025 y mantiene con su personal y la comunidad; no es una norma de un organismo ni un consenso de la industria» (I1-F01; I1-F02: `LICENSE` y `SUPPORT.md`; la mitad negativa, «no es una norma… ni un consenso», es una ausencia y la sostienen las búsquedas R-B01, R-B05 y R-B16 de `IS/Busquedas.md`, que no hallaron a nadie que lo llame norma ni estándar de la industria; la desarrolla T-N8.1.1, §3). Lleva **una sola línea** sobre el equipo: «Cómo trabaja un equipo con SDD es la guía 8», con enlace a U-N14.5 (errata 2.1.3, `ERR` §2; antes, «…es otra guía, A CONSTRUIR»: carta 028 §0.2; `RN8` §4).
+ 
+ *Parte 1 · El diseño* (sobre la arquitectura de la guía 1; la guía 4 es la primera parte)
+ 
+@@ -86,7 +86,7 @@
+    - T-N8.0.3 Ubicarse: qué paso aplico
+ 2. **U-N8.1 Qué es SDD y por qué existe** — ¿Qué artefacto manda, en qué orden se produce y cuánto tiene que vivir?
+    - T-N8.1.1 SDD y sus vecinos
+-   - T-N8.1.3 El ciclo estándar
++   - T-N8.1.3 El ciclo de Spec Kit
+    - T-N8.1.2 Los tres niveles
+ 3. **U-N8.2 Constitución y especificación** — ¿Qué reglas valen siempre, y qué debe hacer esta funcionalidad sin decir cómo?
+    - T-N8.2.1 Constitución
+@@ -130,7 +130,7 @@
+ | T-N8.0.3 | Antes de elegir el paso, **si el cambio lleva spec:** «A small change can stay in an issue and PR» (`SK`, `docs/guides/agentic-sdlc.md:284`). Suma el dato de una medición, rotulado **autopublicado** (una consultora sobre sí misma, sin revisión externa): 50 tickets, una spec por ticket; «A spec paid for itself on feature and data-pipeline tickets and did not pay for itself on bug-fix, refactor, or test-writing tickets». Con su límite, que la fuente declara: «One team ran the benchmark» | I3-F1; R-F03, leída en parte |
+ | T-N8.1.2 | «spec-first only» va **con su fecha:** Böckeler, 15/10/2025. Suma el riesgo de conservar todo: «verbose, unmaintained and contradictory specs» (Thoughtworks, Radar, «AI-driven documentation sprawl», Caution, 4/11/2026) | I1-F03; I1-F07 |
+ | T-N8.4.3 | **El costo de revisar:** «I'd rather review code than all these markdown files» (Böckeler). Y su mitigación: «Customizing Spec Kit templates and instructions» (Thoughtworks, Radar, «GitHub Spec Kit», Assess, 15/4/2026) | I1-F03; I1-F05 |
+-| T-N8.3.2 | **Una línea:** las tareas de `tasks.md` pasan a issues de GitHub con la extensión `github`, incluida y opcional («bundled, **opt-in** extension»; su comando, `speckit.github.taskstoissues`: `SK`, `extensions/github/README.md:3`). No se enseña acá: remite a la guía de equipo, A CONSTRUIR (§4) | I3-F1 |
++| T-N8.3.2 | **Una línea:** las tareas de `tasks.md` pasan a issues de GitHub con la extensión `github`, incluida y opcional («bundled, **opt-in** extension»; su comando, `speckit.github.taskstoissues`: `SK`, `extensions/github/README.md:3`). No se enseña acá: remite a la guía 8, U-N14.5 (errata 2.1.3; antes, «A CONSTRUIR») (§4) | I3-F1 |
+ 
+ **Marca PPS.** Las cinco unidades y los 19 temas: «sin fuente en el Plan» (`ART:L497`). «Ruta PPS si toma C», como recomendación en la línea de cabecera (§10, PL-1): **esencial** T-N8.0.1, T-N8.0.3, T-N8.0.4, T-N8.0.5 (sin SK-0 no corre T-N8.2.2), T-N8.2.2 y T-N8.4.1; **opcional** las demás, con T-N8.0.6, T-N8.3.4 y T-N8.4.4 (`RN8` §2; `REF` 4).
+ 
+@@ -187,7 +187,7 @@
+ | Guía 2 | La prueba depende de la capa (T-N5.1.4); unitarias (U-N5.2); integración en proceso (U-N5.3) y contra PostGIS (U-N5.4); **E2E (U-N5.5), con la que se escribe el caso de EJ-N8.17**; del criterio al caso (U-N5.6) y plan de pruebas (U-N5.7), como contraste con B; U-N5.8, en su parte de verificación de la spec, con T-N5.8.2 (toda prueba generada con IA se ve fallar antes de aceptarla); la definición de terminado, cuyo dueño es T-N5.6.3 | Bloque de U-N8.4 (los capítulos de pruebas de la 5 «aplican» y no son dueños: `ENM-A` B5); T-N8.4.1 |
+ | Guía 3 | Sólo como contraste, en la tabla B ↔ C: la historia con criterios (U-N7.3), el refinamiento (T-N7.5.2) y las tareas por capa (EJ-N7.9). Ninguna sección la pide | T-N8.1.1 |
+ | Complemento de Entorno | Git y ramas cortas (U-N6.1); la CI (U-N6.6) para el contrato en el pipeline, opcional | U-N8.3; T-N8.4.1 |
+-| Guía aparte, «SDD en equipo» | A CONSTRUIR. Recibe T-N8.0.2, su tabla y EJ-N8.11 (`Guia-Equipo.semilla.md` §4) | Una línea, en la apertura; (2.2) otra en T-N8.3.2, por las tareas que pasan a issues (§3) |
++| Guía 8, «SDD en equipo» (N14; `ART` 2.1.3) | Existe desde la 2.1.3. La tabla de T-N8.0.2 entra reducida, como hipótesis, en T-N14.1.3; EJ-N8.11 no se retoma (`TR8` §3). T-N8.0.3 remite a T-N14.4.1 para clasificar el pedido | Una línea, en la apertura; (2.2) otra en T-N8.3.2, por las tareas que pasan a issues (§3) |
+ 
+ **Lo que otras toman de la guía 5:**
+ 
+@@ -424,6 +424,6 @@
+ | 2.0.1 | verificador (carta `EXP2/evidencia/028` §3.8, fase 1237), 2026-12-09 | De forma: en la tabla de §6, la fila SK-2 deja a T-N8.2.2 como tema del paso y a T-N8.0.1 como el que lo anticipa, sin paso propio, como dicen `RN8` §2 y §3. Detalle en `Notas/Rediseno/Verificacion.md` |
+ | 2.1 | ajustador del trazado (carta `EXP2/evidencia/029` §2.2, fase 1244), 2026-12-09 | Suma, en §3, la tabla SDLC clásico ↔ SDD como contraste, junto a la B ↔ C, con la fuente (`ESQ`: la imagen de quien pidió y su video) y las diferencias con Spec Kit; la fila de pruebas choca, y manda Spec Kit. Alinea con las tres observaciones de la verificación: converge no corre pruebas (§2, §3, §5 y §6), las partes en pasos (SK-0 a SK-8, y desde SK-9: §2 y §6) y la orden que fija la versión (`docs/installation.md:31`: §6, §8 y §9.1). §6 y §9.3 dan por resueltas las diferencias con la hoja que corrige la LG-05E 1.1. Sin ids nuevos. Detalle en `Notas/Rediseno/Trazado.v2-1.md` |
+ | 2.2 | ajustador (carta `EXP2/evidencia/034` §2.1, fase 1251), 2026-12-09 | Aplica la lista de `IS/Sintesis.md` §2, la investigación de la fase 1250. La apertura (§2) y T-N8.1.1 dicen qué es «estándar», con su fuente oficial, en lugar de «es una convención»; sale el apoyo en `BB`. §3 suma «Ajustes por tema», con seis temas: «no es cascada» con la crítica y la respuesta (T-N8.1.1), si el cambio lleva spec (T-N8.0.3), la fecha de «spec-first only» y el riesgo de conservar todo (T-N8.1.2), el costo de revisar (T-N8.4.3) y las tareas que pasan a issues (T-N8.3.2). §9.1, punto 7: lo que ya se releyó, y la fecha de Asana. Siglas y fuentes de §3: `IS`. De consistencia, fuera de la lista: §5 deja de dar la licencia por no abierta (es MIT) y §6 nombra la LG-05E 1.3. **No cambian** el título, las unidades, los 19 temas, los ids ni la línea del equipo. Detalle en `Notas/Rediseno/Ajuste-2-2.md` |
+-| 2.3 | presidencia, 2026-12-09 14:3x | **P-9 resuelta por quien pidió (14:34):** el título de la guía 5 y de su lámina es «SDD (Spec Kit)». «Estándar de la industria» servía para distinguir el SDD de la industria del de quien pidió, no para afirmar que hubiera una norma; «SDD (Spec Kit)» lo distingue igual. Cambian: la ficha, el título (§2 y §7), la línea de la apertura (ahora dice qué es Spec Kit y qué no es, con las mismas claves y búsquedas), T-N8.1.1, el rótulo de la LG-05E (§6) y el esquema. La carpeta `05-Desarrollo-Con-SDD` no cambia: es un id. La lámina y la serie las ajusta la cohesión |
++| 2.3 | presidencia, 2026-12-09 14:3x | **P-9 resuelta por quien pidió (14:34):** el título de la guía 5 y de su lámina es «SDD (Spec Kit)». «Estándar de la industria» servía para distinguir el SDD de la industria del de quien pidió, no para afirmar que hubiera una norma; «SDD (Spec Kit)» lo distingue igual. Cambian: la ficha, el título (§2 y §7), la línea de la apertura (ahora dice qué es Spec Kit y qué no es, con las mismas claves y búsquedas), T-N8.1.1, el rótulo de la LG-05E (§6) y el esquema. La carpeta `05-Desarrollo-Con-SDD` no cambia: es un id. La lámina y la serie las ajusta la cohesión || 2.3.1 | aplicador de la errata (carta `EXP2/evidencia/037` §3.4; fase 1163), 2026-12-10 | Con `ART` 2.1.3: T-N8.1.3 se titula «El ciclo de Spec Kit» (§2; `COH/Critica.md` §4), y la línea de la apertura, T-N8.3.2 y la remisión a la guía aparte (§4) nombran la guía 8 en lugar de «A CONSTRUIR» (`ERR` §2). Sin ids nuevos ni cambiados |
+ 
+ Sigue: verificación · verificador de la fase 1251

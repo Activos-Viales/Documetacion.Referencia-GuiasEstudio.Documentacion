@@ -1,0 +1,1520 @@
+{
+ "totales": {
+  "br": 8107866,
+  "br_sin_comentarios": 8003196,
+  "rg": 8120784
+ },
+ "rojos": [],
+ "alarmas": {
+  "mas_de_30000": [
+   {
+    "capitulo": "U-N2.5",
+    "ancla": "t-n2-5-1",
+    "caracteres": 48618
+   },
+   {
+    "capitulo": "U-N2.9",
+    "ancla": "t-n2-9-4",
+    "caracteres": 43342
+   },
+   {
+    "capitulo": "U-N3.1",
+    "ancla": "t-n3-1-2",
+    "caracteres": 42043
+   },
+   {
+    "capitulo": "U-N3.2",
+    "ancla": "t-n3-2-1",
+    "caracteres": 39660
+   },
+   {
+    "capitulo": "U-N3.3",
+    "ancla": "t-n3-3-1",
+    "caracteres": 42203
+   },
+   {
+    "capitulo": "U-N3.3",
+    "ancla": "t-n3-3-2",
+    "caracteres": 57905
+   },
+   {
+    "capitulo": "U-N3.3",
+    "ancla": "t-n3-3-3",
+    "caracteres": 33520
+   },
+   {
+    "capitulo": "U-N3.4",
+    "ancla": "t-n3-4-1",
+    "caracteres": 43117
+   },
+   {
+    "capitulo": "U-N3.4",
+    "ancla": "t-n3-4-3",
+    "caracteres": 31793
+   },
+   {
+    "capitulo": "U-N3.4",
+    "ancla": "t-n3-4-4",
+    "caracteres": 31386
+   },
+   {
+    "capitulo": "U-N3.5",
+    "ancla": "t-n3-5-2",
+    "caracteres": 31877
+   },
+   {
+    "capitulo": "U-N3.6",
+    "ancla": "t-n3-6-1",
+    "caracteres": 47571
+   },
+   {
+    "capitulo": "U-N4.1",
+    "ancla": "t-n4-1-1",
+    "caracteres": 46227
+   },
+   {
+    "capitulo": "U-N4.10",
+    "ancla": "t-n4-10-4",
+    "caracteres": 31635
+   },
+   {
+    "capitulo": "U-N4.2",
+    "ancla": "t-n4-2-2",
+    "caracteres": 35810
+   },
+   {
+    "capitulo": "U-N4.3",
+    "ancla": "t-n4-3-1",
+    "caracteres": 34259
+   },
+   {
+    "capitulo": "U-N4.3",
+    "ancla": "t-n4-3-2",
+    "caracteres": 44909
+   },
+   {
+    "capitulo": "U-N4.3",
+    "ancla": "t-n4-3-3",
+    "caracteres": 47819
+   },
+   {
+    "capitulo": "U-N4.5",
+    "ancla": "t-n4-5-1",
+    "caracteres": 32350
+   },
+   {
+    "capitulo": "U-N4.5",
+    "ancla": "t-n4-5-2",
+    "caracteres": 35780
+   },
+   {
+    "capitulo": "U-N4.7",
+    "ancla": "t-n4-7-4",
+    "caracteres": 53414
+   },
+   {
+    "capitulo": "U-N4.9",
+    "ancla": "t-n4-9-1",
+    "caracteres": 46595
+   },
+   {
+    "capitulo": "U-N5.3",
+    "ancla": "t-n5-3-1",
+    "caracteres": 45310
+   },
+   {
+    "capitulo": "U-N5.4",
+    "ancla": "t-n5-4-1",
+    "caracteres": 33156
+   },
+   {
+    "capitulo": "U-N5.4",
+    "ancla": "t-n5-4-2",
+    "caracteres": 53228
+   },
+   {
+    "capitulo": "U-N5.4",
+    "ancla": "t-n5-4-3",
+    "caracteres": 37987
+   },
+   {
+    "capitulo": "U-N5.5",
+    "ancla": "t-n5-5-1",
+    "caracteres": 31031
+   },
+   {
+    "capitulo": "U-N5.6",
+    "ancla": "t-n5-6-1",
+    "caracteres": 43239
+   },
+   {
+    "capitulo": "U-N5.7",
+    "ancla": "t-n5-7-2",
+    "caracteres": 46550
+   },
+   {
+    "capitulo": "U-N11.4",
+    "ancla": "t-n11-4-1",
+    "caracteres": 30090
+   },
+   {
+    "capitulo": "U-N11.4",
+    "ancla": "t-n11-4-3",
+    "caracteres": 41661
+   },
+   {
+    "capitulo": "U-N8.4",
+    "ancla": "t-n8-4-1",
+    "caracteres": 36640
+   },
+   {
+    "capitulo": "U-N12.1",
+    "ancla": "t-n12-1-1",
+    "caracteres": 31366
+   },
+   {
+    "capitulo": "U-N12.1",
+    "ancla": "t-n12-1-2",
+    "caracteres": 30246
+   },
+   {
+    "capitulo": "U-N12.3",
+    "ancla": "t-n12-3-4",
+    "caracteres": 36625
+   },
+   {
+    "capitulo": "U-N12.3",
+    "ancla": "t-n12-3-5",
+    "caracteres": 35263
+   },
+   {
+    "capitulo": "U-N12.4",
+    "ancla": "t-n12-4-5",
+    "caracteres": 34070
+   },
+   {
+    "capitulo": "U-N12.5",
+    "ancla": "t-n12-5-2",
+    "caracteres": 59632
+   },
+   {
+    "capitulo": "U-N12.5",
+    "ancla": "t-n12-5-3",
+    "caracteres": 50310
+   },
+   {
+    "capitulo": "U-N12.6",
+    "ancla": "t-n12-6-3",
+    "caracteres": 34539
+   },
+   {
+    "capitulo": "U-N12.8",
+    "ancla": "t-n12-8-1",
+    "caracteres": 36722
+   },
+   {
+    "capitulo": "U-N12.9",
+    "ancla": "t-n12-9-1",
+    "caracteres": 40449
+   },
+   {
+    "capitulo": "U-N12.9",
+    "ancla": "t-n12-9-2",
+    "caracteres": 47621
+   },
+   {
+    "capitulo": "U-N12.9",
+    "ancla": "t-n12-9-5",
+    "caracteres": 33536
+   },
+   {
+    "capitulo": "U-N13.6",
+    "ancla": "t-n13-6-3",
+    "caracteres": 36648
+   },
+   {
+    "capitulo": "U-N14.3",
+    "ancla": "t-n14-3-2",
+    "caracteres": 30424
+   },
+   {
+    "capitulo": "U-N14.4",
+    "ancla": "t-n14-4-1",
+    "caracteres": 39741
+   },
+   {
+    "capitulo": "U-N14.6",
+    "ancla": "t-n14-6-4",
+    "caracteres": 33662
+   },
+   {
+    "capitulo": "U-N6.5",
+    "ancla": "t-n6-5-1",
+    "caracteres": 36036
+   },
+   {
+    "capitulo": "U-N9.3",
+    "ancla": "t-n9-3-2",
+    "caracteres": 33394
+   }
+  ],
+  "mas_de_40000": [
+   {
+    "capitulo": "U-N2.5",
+    "ancla": "t-n2-5-1",
+    "caracteres": 48618
+   },
+   {
+    "capitulo": "U-N2.9",
+    "ancla": "t-n2-9-4",
+    "caracteres": 43342
+   },
+   {
+    "capitulo": "U-N3.1",
+    "ancla": "t-n3-1-2",
+    "caracteres": 42043
+   },
+   {
+    "capitulo": "U-N3.3",
+    "ancla": "t-n3-3-1",
+    "caracteres": 42203
+   },
+   {
+    "capitulo": "U-N3.3",
+    "ancla": "t-n3-3-2",
+    "caracteres": 57905
+   },
+   {
+    "capitulo": "U-N3.4",
+    "ancla": "t-n3-4-1",
+    "caracteres": 43117
+   },
+   {
+    "capitulo": "U-N3.6",
+    "ancla": "t-n3-6-1",
+    "caracteres": 47571
+   },
+   {
+    "capitulo": "U-N4.1",
+    "ancla": "t-n4-1-1",
+    "caracteres": 46227
+   },
+   {
+    "capitulo": "U-N4.3",
+    "ancla": "t-n4-3-2",
+    "caracteres": 44909
+   },
+   {
+    "capitulo": "U-N4.3",
+    "ancla": "t-n4-3-3",
+    "caracteres": 47819
+   },
+   {
+    "capitulo": "U-N4.7",
+    "ancla": "t-n4-7-4",
+    "caracteres": 53414
+   },
+   {
+    "capitulo": "U-N4.9",
+    "ancla": "t-n4-9-1",
+    "caracteres": 46595
+   },
+   {
+    "capitulo": "U-N5.3",
+    "ancla": "t-n5-3-1",
+    "caracteres": 45310
+   },
+   {
+    "capitulo": "U-N5.4",
+    "ancla": "t-n5-4-2",
+    "caracteres": 53228
+   },
+   {
+    "capitulo": "U-N5.6",
+    "ancla": "t-n5-6-1",
+    "caracteres": 43239
+   },
+   {
+    "capitulo": "U-N5.7",
+    "ancla": "t-n5-7-2",
+    "caracteres": 46550
+   },
+   {
+    "capitulo": "U-N11.4",
+    "ancla": "t-n11-4-3",
+    "caracteres": 41661
+   },
+   {
+    "capitulo": "U-N12.5",
+    "ancla": "t-n12-5-2",
+    "caracteres": 59632
+   },
+   {
+    "capitulo": "U-N12.5",
+    "ancla": "t-n12-5-3",
+    "caracteres": 50310
+   },
+   {
+    "capitulo": "U-N12.9",
+    "ancla": "t-n12-9-1",
+    "caracteres": 40449
+   },
+   {
+    "capitulo": "U-N12.9",
+    "ancla": "t-n12-9-2",
+    "caracteres": 47621
+   }
+  ],
+  "fuera_11000_26000": 124,
+  "secciones": 352
+ },
+ "capitulos": [
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "Anexo-Mapeos",
+   "br": 17998,
+   "br_sin_comentarios": 17598,
+   "documentos": [
+    "Anexo-Mapeos-EF-Core.md"
+   ],
+   "rg": 18810,
+   "rg_sobre_br_sc": 1.0689
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "H-1",
+   "br": 3848,
+   "br_sin_comentarios": 3415,
+   "documentos": [
+    "Arquitectura-NET-Clean-4-Panel.md"
+   ],
+   "rg": 3989,
+   "rg_sobre_br_sc": 1.1681
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N1.0",
+   "br": 47633,
+   "br_sin_comentarios": 47259,
+   "documentos": [
+    "Arquitectura-NET-Clean-1-Clean-Y-Arranque.md"
+   ],
+   "rg": 47718,
+   "rg_sobre_br_sc": 1.0097
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N1.1",
+   "br": 49973,
+   "br_sin_comentarios": 49692,
+   "documentos": [
+    "Arquitectura-NET-Clean-1-Clean-Y-Arranque.md"
+   ],
+   "rg": 50169,
+   "rg_sobre_br_sc": 1.0096
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N1.10",
+   "br": 135681,
+   "br_sin_comentarios": 134984,
+   "documentos": [
+    "Arquitectura-NET-Clean-1-Clean-Y-Arranque.md"
+   ],
+   "rg": 136180,
+   "rg_sobre_br_sc": 1.0089
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N1.2",
+   "br": 52916,
+   "br_sin_comentarios": 52179,
+   "documentos": [
+    "Arquitectura-NET-Clean-1-Clean-Y-Arranque.md"
+   ],
+   "rg": 52577,
+   "rg_sobre_br_sc": 1.0076
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N1.3",
+   "br": 61041,
+   "br_sin_comentarios": 60448,
+   "documentos": [
+    "Arquitectura-NET-Clean-1-Clean-Y-Arranque.md"
+   ],
+   "rg": 60894,
+   "rg_sobre_br_sc": 1.0074
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N1.4",
+   "br": 62835,
+   "br_sin_comentarios": 61934,
+   "documentos": [
+    "Arquitectura-NET-Clean-1-Clean-Y-Arranque.md"
+   ],
+   "rg": 62797,
+   "rg_sobre_br_sc": 1.0139
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N1.5",
+   "br": 67069,
+   "br_sin_comentarios": 66073,
+   "documentos": [
+    "Arquitectura-NET-Clean-1-Clean-Y-Arranque.md"
+   ],
+   "rg": 66981,
+   "rg_sobre_br_sc": 1.0137
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N1.6",
+   "br": 45367,
+   "br_sin_comentarios": 44530,
+   "documentos": [
+    "Arquitectura-NET-Clean-1-Clean-Y-Arranque.md"
+   ],
+   "rg": 45091,
+   "rg_sobre_br_sc": 1.0126
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N1.7",
+   "br": 64974,
+   "br_sin_comentarios": 63377,
+   "documentos": [
+    "Arquitectura-NET-Clean-1-Clean-Y-Arranque.md"
+   ],
+   "rg": 64263,
+   "rg_sobre_br_sc": 1.014
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N1.8",
+   "br": 15993,
+   "br_sin_comentarios": 15528,
+   "documentos": [
+    "Arquitectura-NET-Clean-1-Clean-Y-Arranque.md"
+   ],
+   "rg": 15709,
+   "rg_sobre_br_sc": 1.0117
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N1.9",
+   "br": 83390,
+   "br_sin_comentarios": 82656,
+   "documentos": [
+    "Arquitectura-NET-Clean-1-Clean-Y-Arranque.md"
+   ],
+   "rg": 83972,
+   "rg_sobre_br_sc": 1.0159
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N2.1",
+   "br": 84233,
+   "br_sin_comentarios": 83026,
+   "documentos": [
+    "Arquitectura-NET-Clean-2-Persistencia-EF-Core.md"
+   ],
+   "rg": 84661,
+   "rg_sobre_br_sc": 1.0197
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N2.2",
+   "br": 67505,
+   "br_sin_comentarios": 66549,
+   "documentos": [
+    "Arquitectura-NET-Clean-2-Persistencia-EF-Core.md"
+   ],
+   "rg": 68296,
+   "rg_sobre_br_sc": 1.0263
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N2.3",
+   "br": 67303,
+   "br_sin_comentarios": 67157,
+   "documentos": [
+    "Arquitectura-NET-Clean-2-Persistencia-EF-Core.md"
+   ],
+   "rg": 67562,
+   "rg_sobre_br_sc": 1.006
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N2.4",
+   "br": 69313,
+   "br_sin_comentarios": 69083,
+   "documentos": [
+    "Arquitectura-NET-Clean-2-Persistencia-EF-Core.md"
+   ],
+   "rg": 69591,
+   "rg_sobre_br_sc": 1.0074
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N2.5",
+   "br": 69269,
+   "br_sin_comentarios": 68885,
+   "documentos": [
+    "Arquitectura-NET-Clean-2-Persistencia-EF-Core.md"
+   ],
+   "rg": 69967,
+   "rg_sobre_br_sc": 1.0157
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N2.6",
+   "br": 51497,
+   "br_sin_comentarios": 50979,
+   "documentos": [
+    "Arquitectura-NET-Clean-2-Persistencia-EF-Core.md"
+   ],
+   "rg": 52123,
+   "rg_sobre_br_sc": 1.0224
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N2.7",
+   "br": 120606,
+   "br_sin_comentarios": 119926,
+   "documentos": [
+    "Arquitectura-NET-Clean-2-Persistencia-EF-Core.md"
+   ],
+   "rg": 121783,
+   "rg_sobre_br_sc": 1.0155
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N2.8",
+   "br": 106137,
+   "br_sin_comentarios": 106000,
+   "documentos": [
+    "Arquitectura-NET-Clean-2-Persistencia-EF-Core.md"
+   ],
+   "rg": 106541,
+   "rg_sobre_br_sc": 1.0051
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N2.9",
+   "br": 110412,
+   "br_sin_comentarios": 109686,
+   "documentos": [
+    "Arquitectura-NET-Clean-2-Persistencia-EF-Core.md"
+   ],
+   "rg": 110531,
+   "rg_sobre_br_sc": 1.0077
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N3.1",
+   "br": 113009,
+   "br_sin_comentarios": 111689,
+   "documentos": [
+    "Arquitectura-NET-Clean-3-API.md"
+   ],
+   "rg": 113958,
+   "rg_sobre_br_sc": 1.0203
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N3.2",
+   "br": 106259,
+   "br_sin_comentarios": 105765,
+   "documentos": [
+    "Arquitectura-NET-Clean-3-API.md"
+   ],
+   "rg": 106950,
+   "rg_sobre_br_sc": 1.0112
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N3.3",
+   "br": 138708,
+   "br_sin_comentarios": 138102,
+   "documentos": [
+    "Arquitectura-NET-Clean-3-API.md"
+   ],
+   "rg": 139125,
+   "rg_sobre_br_sc": 1.0074
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N3.4",
+   "br": 137379,
+   "br_sin_comentarios": 136402,
+   "documentos": [
+    "Arquitectura-NET-Clean-3-API.md"
+   ],
+   "rg": 137603,
+   "rg_sobre_br_sc": 1.0088
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N3.5",
+   "br": 72091,
+   "br_sin_comentarios": 71605,
+   "documentos": [
+    "Arquitectura-NET-Clean-3-API.md"
+   ],
+   "rg": 73030,
+   "rg_sobre_br_sc": 1.0199
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N3.6",
+   "br": 68336,
+   "br_sin_comentarios": 67587,
+   "documentos": [
+    "Arquitectura-NET-Clean-3-API.md"
+   ],
+   "rg": 69814,
+   "rg_sobre_br_sc": 1.033
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N3.7",
+   "br": 20763,
+   "br_sin_comentarios": 20171,
+   "documentos": [
+    "Arquitectura-NET-Clean-3-API.md"
+   ],
+   "rg": 20526,
+   "rg_sobre_br_sc": 1.0176
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N4.1",
+   "br": 79501,
+   "br_sin_comentarios": 78834,
+   "documentos": [
+    "Arquitectura-NET-Clean-4-Panel.md"
+   ],
+   "rg": 80095,
+   "rg_sobre_br_sc": 1.016
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N4.10",
+   "br": 108759,
+   "br_sin_comentarios": 108353,
+   "documentos": [
+    "Arquitectura-NET-Clean-4-Panel.md"
+   ],
+   "rg": 109328,
+   "rg_sobre_br_sc": 1.009
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N4.2",
+   "br": 90121,
+   "br_sin_comentarios": 89241,
+   "documentos": [
+    "Arquitectura-NET-Clean-4-Panel.md"
+   ],
+   "rg": 89854,
+   "rg_sobre_br_sc": 1.0069
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N4.3",
+   "br": 184132,
+   "br_sin_comentarios": 182930,
+   "documentos": [
+    "Arquitectura-NET-Clean-4-Panel.md"
+   ],
+   "rg": 184122,
+   "rg_sobre_br_sc": 1.0065
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N4.4",
+   "br": 137977,
+   "br_sin_comentarios": 137567,
+   "documentos": [
+    "Arquitectura-NET-Clean-4-Panel.md"
+   ],
+   "rg": 138257,
+   "rg_sobre_br_sc": 1.005
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N4.5",
+   "br": 74912,
+   "br_sin_comentarios": 74282,
+   "documentos": [
+    "Arquitectura-NET-Clean-4-Panel.md"
+   ],
+   "rg": 75158,
+   "rg_sobre_br_sc": 1.0118
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N4.6",
+   "br": 31332,
+   "br_sin_comentarios": 31152,
+   "documentos": [
+    "Arquitectura-NET-Clean-4-Panel.md"
+   ],
+   "rg": 31508,
+   "rg_sobre_br_sc": 1.0114
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N4.7",
+   "br": 108064,
+   "br_sin_comentarios": 106559,
+   "documentos": [
+    "Arquitectura-NET-Clean-4-Panel.md"
+   ],
+   "rg": 107184,
+   "rg_sobre_br_sc": 1.0059
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N4.8",
+   "br": 25335,
+   "br_sin_comentarios": 25032,
+   "documentos": [
+    "Arquitectura-NET-Clean-4-Panel.md"
+   ],
+   "rg": 26182,
+   "rg_sobre_br_sc": 1.0459
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "capitulo": "U-N4.9",
+   "br": 109724,
+   "br_sin_comentarios": 109293,
+   "documentos": [
+    "Arquitectura-NET-Clean-4-Panel.md"
+   ],
+   "rg": 109804,
+   "rg_sobre_br_sc": 1.0047
+  },
+  {
+   "pieza": "02-Pruebas",
+   "capitulo": "U-N5.1",
+   "br": 61929,
+   "br_sin_comentarios": 61153,
+   "documentos": [
+    "Pruebas.md"
+   ],
+   "rg": 63152,
+   "rg_sobre_br_sc": 1.0327
+  },
+  {
+   "pieza": "02-Pruebas",
+   "capitulo": "U-N5.2",
+   "br": 57794,
+   "br_sin_comentarios": 57180,
+   "documentos": [
+    "Pruebas.md"
+   ],
+   "rg": 58972,
+   "rg_sobre_br_sc": 1.0313
+  },
+  {
+   "pieza": "02-Pruebas",
+   "capitulo": "U-N5.3",
+   "br": 47820,
+   "br_sin_comentarios": 47297,
+   "documentos": [
+    "Pruebas.md"
+   ],
+   "rg": 49040,
+   "rg_sobre_br_sc": 1.0369
+  },
+  {
+   "pieza": "02-Pruebas",
+   "capitulo": "U-N5.4",
+   "br": 132595,
+   "br_sin_comentarios": 131232,
+   "documentos": [
+    "Pruebas.md"
+   ],
+   "rg": 135277,
+   "rg_sobre_br_sc": 1.0308
+  },
+  {
+   "pieza": "02-Pruebas",
+   "capitulo": "U-N5.5",
+   "br": 88053,
+   "br_sin_comentarios": 87701,
+   "documentos": [
+    "Pruebas.md"
+   ],
+   "rg": 89050,
+   "rg_sobre_br_sc": 1.0154
+  },
+  {
+   "pieza": "02-Pruebas",
+   "capitulo": "U-N5.6",
+   "br": 96305,
+   "br_sin_comentarios": 95753,
+   "documentos": [
+    "Pruebas.md"
+   ],
+   "rg": 96644,
+   "rg_sobre_br_sc": 1.0093
+  },
+  {
+   "pieza": "02-Pruebas",
+   "capitulo": "U-N5.7",
+   "br": 95691,
+   "br_sin_comentarios": 94346,
+   "documentos": [
+    "Pruebas.md"
+   ],
+   "rg": 96010,
+   "rg_sobre_br_sc": 1.0176
+  },
+  {
+   "pieza": "02-Pruebas",
+   "capitulo": "U-N5.8",
+   "br": 47307,
+   "br_sin_comentarios": 46366,
+   "documentos": [
+    "Pruebas.md"
+   ],
+   "rg": 48223,
+   "rg_sobre_br_sc": 1.0401
+  },
+  {
+   "pieza": "03-Desarrollo-Tradicional",
+   "capitulo": "00-Como-Leer",
+   "br": 21276,
+   "br_sin_comentarios": 20499,
+   "documentos": [
+    "Desarrollo-Tradicional.md"
+   ],
+   "rg": 21572,
+   "rg_sobre_br_sc": 1.0523
+  },
+  {
+   "pieza": "03-Desarrollo-Tradicional",
+   "capitulo": "G3-Pruebas",
+   "br": 20006,
+   "br_sin_comentarios": 18831,
+   "documentos": [
+    "Desarrollo-Tradicional.md"
+   ],
+   "rg": 20132,
+   "rg_sobre_br_sc": 1.0691
+  },
+  {
+   "pieza": "03-Desarrollo-Tradicional",
+   "capitulo": "U-N7.1",
+   "br": 46539,
+   "br_sin_comentarios": 45666,
+   "documentos": [
+    "Desarrollo-Tradicional.md"
+   ],
+   "rg": 46223,
+   "rg_sobre_br_sc": 1.0122
+  },
+  {
+   "pieza": "03-Desarrollo-Tradicional",
+   "capitulo": "U-N7.2",
+   "br": 44137,
+   "br_sin_comentarios": 43173,
+   "documentos": [
+    "Desarrollo-Tradicional.md"
+   ],
+   "rg": 44071,
+   "rg_sobre_br_sc": 1.0208
+  },
+  {
+   "pieza": "03-Desarrollo-Tradicional",
+   "capitulo": "U-N7.3",
+   "br": 60127,
+   "br_sin_comentarios": 58651,
+   "documentos": [
+    "Desarrollo-Tradicional.md"
+   ],
+   "rg": 59706,
+   "rg_sobre_br_sc": 1.018
+  },
+  {
+   "pieza": "03-Desarrollo-Tradicional",
+   "capitulo": "U-N7.4",
+   "br": 51136,
+   "br_sin_comentarios": 50217,
+   "documentos": [
+    "Desarrollo-Tradicional.md"
+   ],
+   "rg": 52330,
+   "rg_sobre_br_sc": 1.0421
+  },
+  {
+   "pieza": "03-Desarrollo-Tradicional",
+   "capitulo": "U-N7.5",
+   "br": 57149,
+   "br_sin_comentarios": 55953,
+   "documentos": [
+    "Desarrollo-Tradicional.md"
+   ],
+   "rg": 57062,
+   "rg_sobre_br_sc": 1.0198
+  },
+  {
+   "pieza": "03-Desarrollo-Tradicional",
+   "capitulo": "U-N7.6",
+   "br": 62050,
+   "br_sin_comentarios": 60885,
+   "documentos": [
+    "Desarrollo-Tradicional.md"
+   ],
+   "rg": 61794,
+   "rg_sobre_br_sc": 1.0149
+  },
+  {
+   "pieza": "03-Desarrollo-Tradicional",
+   "capitulo": "U-N7.7",
+   "br": 47871,
+   "br_sin_comentarios": 47016,
+   "documentos": [
+    "Desarrollo-Tradicional.md"
+   ],
+   "rg": 47552,
+   "rg_sobre_br_sc": 1.0114
+  },
+  {
+   "pieza": "03-Desarrollo-Tradicional",
+   "capitulo": "U-N7.8",
+   "br": 31388,
+   "br_sin_comentarios": 31388,
+   "documentos": [
+    "Desarrollo-Tradicional.md"
+   ],
+   "rg": 32438,
+   "rg_sobre_br_sc": 1.0335
+  },
+  {
+   "pieza": "04-Agentes",
+   "capitulo": "U-N11.1",
+   "br": 48078,
+   "br_sin_comentarios": 47819,
+   "documentos": [
+    "Agentes.md"
+   ],
+   "rg": 48308,
+   "rg_sobre_br_sc": 1.0102
+  },
+  {
+   "pieza": "04-Agentes",
+   "capitulo": "U-N11.2",
+   "br": 57777,
+   "br_sin_comentarios": 57331,
+   "documentos": [
+    "Agentes.md"
+   ],
+   "rg": 57730,
+   "rg_sobre_br_sc": 1.007
+  },
+  {
+   "pieza": "04-Agentes",
+   "capitulo": "U-N11.3",
+   "br": 89463,
+   "br_sin_comentarios": 88824,
+   "documentos": [
+    "Agentes.md"
+   ],
+   "rg": 89663,
+   "rg_sobre_br_sc": 1.0094
+  },
+  {
+   "pieza": "04-Agentes",
+   "capitulo": "U-N11.4",
+   "br": 112174,
+   "br_sin_comentarios": 111714,
+   "documentos": [
+    "Agentes.md"
+   ],
+   "rg": 112456,
+   "rg_sobre_br_sc": 1.0066
+  },
+  {
+   "pieza": "04-Agentes",
+   "capitulo": "U-N11.5",
+   "br": 79757,
+   "br_sin_comentarios": 79431,
+   "documentos": [
+    "Agentes.md"
+   ],
+   "rg": 80235,
+   "rg_sobre_br_sc": 1.0101
+  },
+  {
+   "pieza": "04-Agentes",
+   "capitulo": "U-N11.6",
+   "br": 55284,
+   "br_sin_comentarios": 55035,
+   "documentos": [
+    "Agentes.md"
+   ],
+   "rg": 55161,
+   "rg_sobre_br_sc": 1.0023
+  },
+  {
+   "pieza": "05-Desarrollo-Con-SDD",
+   "capitulo": "U-N8.0",
+   "br": 65711,
+   "br_sin_comentarios": 64867,
+   "documentos": [
+    "Desarrollo-Con-SDD.md"
+   ],
+   "rg": 66546,
+   "rg_sobre_br_sc": 1.0259
+  },
+  {
+   "pieza": "05-Desarrollo-Con-SDD",
+   "capitulo": "U-N8.1",
+   "br": 54716,
+   "br_sin_comentarios": 53675,
+   "documentos": [
+    "Desarrollo-Con-SDD.md"
+   ],
+   "rg": 54706,
+   "rg_sobre_br_sc": 1.0192
+  },
+  {
+   "pieza": "05-Desarrollo-Con-SDD",
+   "capitulo": "U-N8.2",
+   "br": 56185,
+   "br_sin_comentarios": 55256,
+   "documentos": [
+    "Desarrollo-Con-SDD.md"
+   ],
+   "rg": 55683,
+   "rg_sobre_br_sc": 1.0077
+  },
+  {
+   "pieza": "05-Desarrollo-Con-SDD",
+   "capitulo": "U-N8.3",
+   "br": 73025,
+   "br_sin_comentarios": 71715,
+   "documentos": [
+    "Desarrollo-Con-SDD.md"
+   ],
+   "rg": 72402,
+   "rg_sobre_br_sc": 1.0096
+  },
+  {
+   "pieza": "05-Desarrollo-Con-SDD",
+   "capitulo": "U-N8.4",
+   "br": 93202,
+   "br_sin_comentarios": 90973,
+   "documentos": [
+    "Desarrollo-Con-SDD.md"
+   ],
+   "rg": 91791,
+   "rg_sobre_br_sc": 1.009
+  },
+  {
+   "pieza": "06-Capa-IA",
+   "capitulo": "00-Como-Leer",
+   "br": 22593,
+   "br_sin_comentarios": 21475,
+   "documentos": [
+    "Capa-IA.md"
+   ],
+   "rg": 23141,
+   "rg_sobre_br_sc": 1.0776
+  },
+  {
+   "pieza": "06-Capa-IA",
+   "capitulo": "U-N12.1",
+   "br": 97159,
+   "br_sin_comentarios": 96439,
+   "documentos": [
+    "Capa-IA.md"
+   ],
+   "rg": 98116,
+   "rg_sobre_br_sc": 1.0174
+  },
+  {
+   "pieza": "06-Capa-IA",
+   "capitulo": "U-N12.2",
+   "br": 102009,
+   "br_sin_comentarios": 99958,
+   "documentos": [
+    "Capa-IA.md"
+   ],
+   "rg": 100770,
+   "rg_sobre_br_sc": 1.0081
+  },
+  {
+   "pieza": "06-Capa-IA",
+   "capitulo": "U-N12.3",
+   "br": 151038,
+   "br_sin_comentarios": 150355,
+   "documentos": [
+    "Capa-IA.md"
+   ],
+   "rg": 152058,
+   "rg_sobre_br_sc": 1.0113
+  },
+  {
+   "pieza": "06-Capa-IA",
+   "capitulo": "U-N12.4",
+   "br": 117875,
+   "br_sin_comentarios": 117619,
+   "documentos": [
+    "Capa-IA.md"
+   ],
+   "rg": 118375,
+   "rg_sobre_br_sc": 1.0064
+  },
+  {
+   "pieza": "06-Capa-IA",
+   "capitulo": "U-N12.5",
+   "br": 121448,
+   "br_sin_comentarios": 120745,
+   "documentos": [
+    "Capa-IA.md"
+   ],
+   "rg": 122227,
+   "rg_sobre_br_sc": 1.0123
+  },
+  {
+   "pieza": "06-Capa-IA",
+   "capitulo": "U-N12.6",
+   "br": 109217,
+   "br_sin_comentarios": 108016,
+   "documentos": [
+    "Capa-IA.md"
+   ],
+   "rg": 108776,
+   "rg_sobre_br_sc": 1.007
+  },
+  {
+   "pieza": "06-Capa-IA",
+   "capitulo": "U-N12.7",
+   "br": 87019,
+   "br_sin_comentarios": 86699,
+   "documentos": [
+    "Capa-IA.md"
+   ],
+   "rg": 87960,
+   "rg_sobre_br_sc": 1.0145
+  },
+  {
+   "pieza": "06-Capa-IA",
+   "capitulo": "U-N12.8",
+   "br": 75321,
+   "br_sin_comentarios": 74129,
+   "documentos": [
+    "Capa-IA.md"
+   ],
+   "rg": 76052,
+   "rg_sobre_br_sc": 1.0259
+  },
+  {
+   "pieza": "06-Capa-IA",
+   "capitulo": "U-N12.9",
+   "br": 186816,
+   "br_sin_comentarios": 184504,
+   "documentos": [
+    "Capa-IA.md"
+   ],
+   "rg": 185733,
+   "rg_sobre_br_sc": 1.0067
+  },
+  {
+   "pieza": "07-Aplicaciones-Moviles-UICascaron",
+   "capitulo": "U-N13.1",
+   "br": 68034,
+   "br_sin_comentarios": 67542,
+   "documentos": [
+    "Aplicaciones-Moviles-UICascaron.md"
+   ],
+   "rg": 68894,
+   "rg_sobre_br_sc": 1.02
+  },
+  {
+   "pieza": "07-Aplicaciones-Moviles-UICascaron",
+   "capitulo": "U-N13.2",
+   "br": 79004,
+   "br_sin_comentarios": 78662,
+   "documentos": [
+    "Aplicaciones-Moviles-UICascaron.md"
+   ],
+   "rg": 79884,
+   "rg_sobre_br_sc": 1.0155
+  },
+  {
+   "pieza": "07-Aplicaciones-Moviles-UICascaron",
+   "capitulo": "U-N13.3",
+   "br": 95144,
+   "br_sin_comentarios": 94697,
+   "documentos": [
+    "Aplicaciones-Moviles-UICascaron.md"
+   ],
+   "rg": 96194,
+   "rg_sobre_br_sc": 1.0158
+  },
+  {
+   "pieza": "07-Aplicaciones-Moviles-UICascaron",
+   "capitulo": "U-N13.4",
+   "br": 72673,
+   "br_sin_comentarios": 72475,
+   "documentos": [
+    "Aplicaciones-Moviles-UICascaron.md"
+   ],
+   "rg": 72890,
+   "rg_sobre_br_sc": 1.0057
+  },
+  {
+   "pieza": "07-Aplicaciones-Moviles-UICascaron",
+   "capitulo": "U-N13.5",
+   "br": 77907,
+   "br_sin_comentarios": 77805,
+   "documentos": [
+    "Aplicaciones-Moviles-UICascaron.md"
+   ],
+   "rg": 77976,
+   "rg_sobre_br_sc": 1.0022
+  },
+  {
+   "pieza": "07-Aplicaciones-Moviles-UICascaron",
+   "capitulo": "U-N13.6",
+   "br": 117544,
+   "br_sin_comentarios": 117090,
+   "documentos": [
+    "Aplicaciones-Moviles-UICascaron.md"
+   ],
+   "rg": 118618,
+   "rg_sobre_br_sc": 1.013
+  },
+  {
+   "pieza": "07-Aplicaciones-Moviles-UICascaron",
+   "capitulo": "U-N13.7",
+   "br": 74728,
+   "br_sin_comentarios": 74343,
+   "documentos": [
+    "Aplicaciones-Moviles-UICascaron.md"
+   ],
+   "rg": 75347,
+   "rg_sobre_br_sc": 1.0135
+  },
+  {
+   "pieza": "07-Aplicaciones-Moviles-UICascaron",
+   "capitulo": "U-N13.8",
+   "br": 46190,
+   "br_sin_comentarios": 45431,
+   "documentos": [
+    "Aplicaciones-Moviles-UICascaron.md"
+   ],
+   "rg": 47465,
+   "rg_sobre_br_sc": 1.0448
+  },
+  {
+   "pieza": "08-SDD-En-Equipo",
+   "capitulo": "U-N14.1",
+   "br": 65651,
+   "br_sin_comentarios": 62087,
+   "documentos": [
+    "SDD-En-Equipo.md"
+   ],
+   "rg": 64032,
+   "rg_sobre_br_sc": 1.0313
+  },
+  {
+   "pieza": "08-SDD-En-Equipo",
+   "capitulo": "U-N14.2",
+   "br": 88732,
+   "br_sin_comentarios": 83336,
+   "documentos": [
+    "SDD-En-Equipo.md"
+   ],
+   "rg": 84285,
+   "rg_sobre_br_sc": 1.0114
+  },
+  {
+   "pieza": "08-SDD-En-Equipo",
+   "capitulo": "U-N14.3",
+   "br": 101014,
+   "br_sin_comentarios": 95760,
+   "documentos": [
+    "SDD-En-Equipo.md"
+   ],
+   "rg": 97381,
+   "rg_sobre_br_sc": 1.0169
+  },
+  {
+   "pieza": "08-SDD-En-Equipo",
+   "capitulo": "U-N14.4",
+   "br": 99449,
+   "br_sin_comentarios": 95619,
+   "documentos": [
+    "SDD-En-Equipo.md"
+   ],
+   "rg": 97271,
+   "rg_sobre_br_sc": 1.0173
+  },
+  {
+   "pieza": "08-SDD-En-Equipo",
+   "capitulo": "U-N14.5",
+   "br": 78859,
+   "br_sin_comentarios": 74145,
+   "documentos": [
+    "SDD-En-Equipo.md"
+   ],
+   "rg": 74996,
+   "rg_sobre_br_sc": 1.0115
+  },
+  {
+   "pieza": "08-SDD-En-Equipo",
+   "capitulo": "U-N14.6",
+   "br": 112608,
+   "br_sin_comentarios": 105547,
+   "documentos": [
+    "SDD-En-Equipo.md"
+   ],
+   "rg": 107506,
+   "rg_sobre_br_sc": 1.0186
+  },
+  {
+   "pieza": "08-SDD-En-Equipo",
+   "capitulo": "U-N14.7",
+   "br": 62022,
+   "br_sin_comentarios": 59055,
+   "documentos": [
+    "SDD-En-Equipo.md"
+   ],
+   "rg": 59765,
+   "rg_sobre_br_sc": 1.012
+  },
+  {
+   "pieza": "Complemento-Entorno",
+   "capitulo": "U-N6.1",
+   "br": 51131,
+   "br_sin_comentarios": 50907,
+   "documentos": [
+    "Complemento-Entorno-Contenedores-Git-CI.md"
+   ],
+   "rg": 51720,
+   "rg_sobre_br_sc": 1.016
+  },
+  {
+   "pieza": "Complemento-Entorno",
+   "capitulo": "U-N6.2",
+   "br": 52957,
+   "br_sin_comentarios": 52639,
+   "documentos": [
+    "Complemento-Entorno-Contenedores-Git-CI.md"
+   ],
+   "rg": 53307,
+   "rg_sobre_br_sc": 1.0127
+  },
+  {
+   "pieza": "Complemento-Entorno",
+   "capitulo": "U-N6.3",
+   "br": 42725,
+   "br_sin_comentarios": 42295,
+   "documentos": [
+    "Complemento-Entorno-Contenedores-Git-CI.md"
+   ],
+   "rg": 42617,
+   "rg_sobre_br_sc": 1.0076
+  },
+  {
+   "pieza": "Complemento-Entorno",
+   "capitulo": "U-N6.4",
+   "br": 49755,
+   "br_sin_comentarios": 49386,
+   "documentos": [
+    "Complemento-Entorno-Contenedores-Git-CI.md"
+   ],
+   "rg": 50370,
+   "rg_sobre_br_sc": 1.0199
+  },
+  {
+   "pieza": "Complemento-Entorno",
+   "capitulo": "U-N6.5",
+   "br": 108065,
+   "br_sin_comentarios": 106912,
+   "documentos": [
+    "Complemento-Entorno-Contenedores-Git-CI.md"
+   ],
+   "rg": 109054,
+   "rg_sobre_br_sc": 1.02
+  },
+  {
+   "pieza": "Complemento-Entorno",
+   "capitulo": "U-N6.6",
+   "br": 52444,
+   "br_sin_comentarios": 51996,
+   "documentos": [
+    "Complemento-Entorno-Contenedores-Git-CI.md"
+   ],
+   "rg": 52550,
+   "rg_sobre_br_sc": 1.0107
+  },
+  {
+   "pieza": "Complemento-Mapas-Y-GIS",
+   "capitulo": "U-N9.1",
+   "br": 46603,
+   "br_sin_comentarios": 46475,
+   "documentos": [
+    "Complemento-Mapas-Y-GIS.md"
+   ],
+   "rg": 47482,
+   "rg_sobre_br_sc": 1.0217
+  },
+  {
+   "pieza": "Complemento-Mapas-Y-GIS",
+   "capitulo": "U-N9.2",
+   "br": 110717,
+   "br_sin_comentarios": 109814,
+   "documentos": [
+    "Complemento-Mapas-Y-GIS.md"
+   ],
+   "rg": 111338,
+   "rg_sobre_br_sc": 1.0139
+  },
+  {
+   "pieza": "Complemento-Mapas-Y-GIS",
+   "capitulo": "U-N9.3",
+   "br": 134816,
+   "br_sin_comentarios": 133337,
+   "documentos": [
+    "Complemento-Mapas-Y-GIS.md"
+   ],
+   "rg": 136022,
+   "rg_sobre_br_sc": 1.0201
+  },
+  {
+   "pieza": "Complemento-Mapas-Y-GIS",
+   "capitulo": "U-N9.4",
+   "br": 158620,
+   "br_sin_comentarios": 157043,
+   "documentos": [
+    "Complemento-Mapas-Y-GIS.md"
+   ],
+   "rg": 159070,
+   "rg_sobre_br_sc": 1.0129
+  },
+  {
+   "pieza": "Complemento-Mapas-Y-GIS",
+   "capitulo": "U-N9.5",
+   "br": 74039,
+   "br_sin_comentarios": 73384,
+   "documentos": [
+    "Complemento-Mapas-Y-GIS.md"
+   ],
+   "rg": 74910,
+   "rg_sobre_br_sc": 1.0208
+  }
+ ],
+ "control": "V7",
+ "veredicto": "VERDE",
+ "resumen": "104 capítulos: BR 8107866, BR sin comentarios 8003196, RG 8120784 caracteres; rojos 0; secciones 352, de más de 30.000: 50 (de más de 40.000, a la 2.2: 21); fuera de 11.000–26.000: 124 (alarma, no tope: D20)"
+}

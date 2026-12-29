@@ -1,0 +1,920 @@
+--- a/BR/Guias/04-Agentes/U-N11.1.md
++++ b/BR/Guias/04-Agentes/U-N11.1.md
+@@ -5,7 +5,7 @@
+ 
+ <!-- etapa 6: ART §5.4.1, fila U-N11.1, T-N11.1.1 y T-N11.1.2; N11 §3.2 (P1, P2) y §4.1; TR-G4 §3, fila U-N11.1; despacho 1152. -->
+ 
+-**Qué es.** Cuando le pedís algo a un asistente, intervienen tres cosas distintas: el modelo, que sólo lee texto y escribe texto; el programa que lo ejecuta, que arma ese texto y corre lo que haga falta; y el código que de verdad consulta una base o guarda un dato. Este capítulo enseña a separarlas en una corrida concreta: qué texto tenía delante el modelo, qué pidió y qué ejecutó el código. Todo el resto de la guía se apoya en esa separación: el agente ([U-N11.2](#u-n11-2)) es un modelo que decide qué pedir después, y la skill y la memoria ([U-N11.3](#u-n11-3)) son maneras de poner texto delante del modelo. El ejemplo que atraviesa la guía es **el asistente de inspección de tramos**, con dos tareas: «¿Qué defectos abiertos tiene el tramo T-12?» y «Anotá un bache en el km 3,2 del mismo tramo» (ILUSTRATIVO: el tramo, el defecto y las frases son inventados para la guía).
++**Qué es.** Cuando le pedís algo a un asistente, intervienen tres cosas distintas: el modelo, que sólo lee texto y escribe texto; el programa que lo ejecuta, que arma ese texto y corre lo que haga falta; y el código que de verdad consulta una base o guarda un dato. Este capítulo enseña a separarlas en una corrida concreta: qué texto tenía delante el modelo, qué pidió y qué ejecutó el código. Todo el resto de la guía se apoya en esa separación: el agente ([U-N11.2](#u-n11-2)) es un modelo que decide qué pedir después, y la skill y la memoria ([U-N11.3](#u-n11-3)) son maneras de poner texto delante del modelo. El ejemplo que atraviesa la guía es **el asistente de inspección de tramos**, con dos tareas: «¿Qué defectos abiertos tiene el tramo RN99990020?» y «Anotá un bache en el km 3,2 del mismo tramo» (ILUSTRATIVO: el tramo, el defecto y las frases son inventados para la guía).
+ 
+ **Para quién.** El practicante que ya usa un asistente de chat y quiere entender qué pasa adentro antes de construir con agentes, sea para el desarrollo con SDD de la guía 5 o para la IA dentro de la aplicación de la guía 6. Sirve a los escenarios E1 (alta y consulta de un tramo) y E2 (alta de un bacheo), recorridos **sin la aplicación**: en un asistente de consola con datos inventados. Los escenarios E1 a E7, los contextos C1 a C5 y CTX-EXISTENTE (la aplicación que ya existe, a la que se le agrega la capa de IA) son los del marco de referencia ([Marco de referencia, §2 y §3](#mr-escenarios)<!-- etapa 6 -->): el capítulo los usa por su id. El marco distingue además dos maneras de construir: el desarrollo tradicional (línea B) y el desarrollo con SDD (línea C) ([Marco de referencia, §7](#mr-lineas)<!-- etapa 6 -->). Si la práctica profesional supervisada (PPS) toma la línea C, este capítulo va antes de U-N11.2 y U-N11.3, que a su vez van antes de la unidad puente de la guía 5, [U-N8.0](#u-n8-0)<!-- etapa 6 -->.
+ 
+@@ -17,6 +17,8 @@
+ - Sólo para correr el ejemplo de [T-N11.1.2](#t-n11-1-2), no para leerlo: levantar una imagen con etiqueta fija ([U-N6.2](#u-n6-2)<!-- etapa 6 -->, complemento de Entorno). Quien no lo corre lee la salida que trae la sección.
+ - Abrir una terminal y correr una orden: se da por sabido, porque ninguna unidad del temario lo enseña.
+ 
++**Marcas de los ejemplos.** E: existe en un repositorio público, citado con ruta y revisión. E\*: existía sin salida; esta guía la capturó en su `SALIDA.md`. Er: sólo en el repositorio remoto, en el commit indicado. AC: construido para esta guía, con carpeta en `Ejemplos/` y `SALIDA.md`. Ext: externo, con su URL. **Marca PPS:** cuánto usa la práctica el tema: esencial, complementario, opcional o sin fuente en el Plan.
++
+ **Temas.** [T-N11.1.1 Modelo y contexto](#t-n11-1-1) · [T-N11.1.2 Herramienta](#t-n11-1-2)
+ 
+ <a id="t-n11-1-1"></a>
+@@ -34,7 +36,7 @@
+ 
+ #### 2. Definición
+ 
+-Un **modelo de lenguaje** (o simplemente **modelo**) es el programa entrenado que recibe un texto y produce una continuación de ese texto. El término va al glosario común.
++Un **modelo de lenguaje** (o simplemente **modelo**) es el programa entrenado que recibe un texto y produce una continuación de ese texto.
+ 
+ **Cuando le escribo a un asistente en un chat, ¿qué texto tiene delante el modelo al responder, y qué queda afuera aunque exista en el disco?**
+ 
+@@ -60,7 +62,7 @@
+ 
+ **Respuesta: el programa que ejecuta al modelo; en esta guía se llama agente de código.**
+ 
+-`CG-GEN` separa tres planos para no confundirlos (§1.1, L81-L91). El modelo «interpreta, razona y decide con el texto que tiene en contexto» (L88). El programa que lo ejecuta «carga archivos, corre herramientas, aplica configuración» (L89): Claude Code es de este tipo, y también lo es tu aplicación cuando el asistente vive dentro de ella ([U-N11.4](#u-n11-4)). El tercer plano es el **manejo**: las convenciones que adopta quien lo usa, como la forma de redactar las reglas (L90). Resuelve a quién reclamarle cada falla: si un archivo no se leyó, es el programa o su configuración; si se leyó y la respuesta lo contradice, es el modelo. **Qué no es:** el modelo, que no abre nada por su cuenta. Tampoco es, sin más, un agente: que lo sea depende de quién decide el próximo paso, el código o el modelo ([T-N11.2.1](#t-n11-2-1)). Una advertencia de vocabulario: `CG-GEN` llama a ese programa «la herramienta» (L89). En esta guía, **herramienta** es otra cosa, la función que el modelo pide y el código ejecuta ([T-N11.1.2](#t-n11-1-2)), y al programa se lo llama **agente de código**. Los dos términos van al glosario común.
++`CG-GEN` separa tres planos para no confundirlos (§1.1, L81-L91). El modelo «interpreta, razona y decide con el texto que tiene en contexto» (L88). El programa que lo ejecuta «carga archivos, corre herramientas, aplica configuración» (L89): Claude Code es de este tipo, y también lo es tu aplicación cuando el asistente vive dentro de ella ([U-N11.4](#u-n11-4)). El tercer plano es el **manejo**: las convenciones que adopta quien lo usa, como la forma de redactar las reglas (L90). Resuelve a quién reclamarle cada falla: si un archivo no se leyó, es el programa o su configuración; si se leyó y la respuesta lo contradice, es el modelo. **Qué no es:** el modelo, que no abre nada por su cuenta. Tampoco es, sin más, un agente: que lo sea depende de quién decide el próximo paso, el código o el modelo ([T-N11.2.1](#t-n11-2-1)). Una advertencia de vocabulario: `CG-GEN` llama a ese programa «la herramienta» (L89). En esta guía, **herramienta** es otra cosa, la función que el modelo pide y el código ejecuta ([T-N11.1.2](#t-n11-1-2)), y al programa se lo llama **agente de código**.
+ 
+ ```mermaid
+ flowchart LR
+@@ -82,8 +84,8 @@
+ 
+ | Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5, CTX-EXISTENTE) |
+ | --- | --- | --- |
+-| E1 | Ante «¿Qué defectos abiertos tiene el tramo T-12?», el modelo sólo puede responder con lo que esté en el contexto. Si los defectos del tramo no entraron, cualquier lista que escriba es inventada | Sin la aplicación: asistente de consola con datos inventados. C1: igual con el desarrollo tradicional (línea B) y con SDD (línea C), porque el concepto no depende del método. C2 a C5 y CTX-EXISTENTE no aplican: la guía 4 no toca la aplicación |
+-| E2 | «Anotá un bache en el km 3,2 del mismo tramo» sólo se entiende si el mensaje anterior, el del tramo T-12, sigue en el contexto | Igual que E1 |
++| E1 | Ante «¿Qué defectos abiertos tiene el tramo RN99990020?», el modelo sólo puede responder con lo que esté en el contexto. Si los defectos del tramo no entraron, cualquier lista que escriba es inventada | Sin la aplicación: asistente de consola con datos inventados. C1: igual con el desarrollo tradicional (línea B) y con SDD (línea C), porque el concepto no depende del método. C2 a C5 y CTX-EXISTENTE no aplican: la guía 4 no toca la aplicación |
++| E2 | «Anotá un bache en el km 3,2 del mismo tramo» sólo se entiende si el mensaje anterior, el del tramo RN99990020, sigue en el contexto | Igual que E1 |
+ | E3 a E6 | No aplica: la guía 4 trabaja sin la aplicación | — |
+ | E7 | No aplica en este capítulo: lo que un agente de desarrollo carga al trabajar sobre el proyecto (`CLAUDE.md`, skills) se ve en [U-N11.3](#u-n11-3), y E7 entra a la guía con [U-N11.2](#u-n11-2) | — |
+ 
+@@ -91,7 +93,7 @@
+ 
+ **EJ-N11.12 (AC, construido y corrido).** Demuestra, contra un modelo de verdad, qué tiene delante el modelo en cada llamada del asistente de inspección de tramos: qué texto puso el programa, qué pidió el modelo y qué ejecutó el código. En esta sección se lee sin código y sin decir con qué se construyó: se arma en [T-N11.4.3](#t-n11-4-3), que trae también la orden para correrlo. Precondiciones: ninguna para leerla. Resultado esperado: la lista del contexto de la corrida, con los campos de la parte 7. Dónde: su `SALIDA.md`, en la carpeta del ejemplo que presenta [T-N11.4.3](#t-n11-4-3) (corrida del 2026-12-09).
+ 
+-**La corrida.** El modelo es `qwen3.5:4b`, en un **servidor Ollama local** (versión 0.40.11): un programa que ejecuta modelos en tu propia máquina, sin un servicio externo; el término va al glosario común. Corrió en CPU, con un tope de 256 **tokens** por respuesta (el token es la unidad en que se cuenta el texto que el modelo lee y escribe: una palabra corta o un pedazo de una larga; va al glosario común) y sin un paso de razonamiento previo a la respuesta. Una corrida con modelo no es determinista: otra puede pedir otra cosa o redactar distinto, con otros tiempos y tokens; lo que sigue es esta. Las dos tareas son las del capítulo, con los datos del ejemplo, que son ILUSTRATIVOS: el tramo se llama `RN99990020`, un código inventado, con la forma de los del inventario del ejemplo común, y un **bacheo** es un bache anotado en ese inventario, con su progresiva (el km del tramo donde está), su área y su estado (el glosario del marco de referencia, §9, lo cuenta entre los activos, en la entrada «Activo»). `T-12`, el tramo de las frases de las partes anteriores, aparece en la falla provocada, más abajo, como el tramo que no existe.
++**La corrida.** El modelo es `qwen3.5:4b`, en un **servidor Ollama local** (versión 0.40.11): un programa que ejecuta modelos en tu propia máquina, sin un servicio externo. Corrió en CPU, con un tope de 256 **tokens** por respuesta (el token es la unidad en que se cuenta el texto que el modelo lee y escribe: una palabra corta o un pedazo de una larga) y sin un paso de razonamiento previo a la respuesta. Una corrida con modelo no es determinista: otra puede pedir otra cosa o redactar distinto, con otros tiempos y tokens; lo que sigue es esta. Las dos tareas son las del capítulo, con los datos del ejemplo, que son ILUSTRATIVOS: el tramo se llama `RN99990020`, un código inventado, con la forma de los del inventario del ejemplo común, y un **bacheo** es un bache anotado en ese inventario, con su progresiva (el km del tramo donde está), su área y su estado (el glosario del marco de referencia, §9, lo cuenta entre los activos, en la entrada «Activo»). `T-12`, un código que no está en el inventario, aparece en la falla provocada, más abajo, como el tramo que no existe.
+ 
+ El registro lo escribe el programa, no el modelo. `[llamada N al modelo]` dice qué se mandó en esa llamada, con los mensajes por su papel; `vuelve:` es lo que contestó el modelo, con el tiempo y los tokens; `[código]` es lo que ejecutó el programa, con lo que devolvió; `[respuesta]` es el texto final de la tarea. Las dos tareas (`SALIDA.md`, «Salida completa», L115-L141):
+ 
+@@ -218,11 +220,11 @@
+ 
+ **Qué se necesita.** [T-N11.1.1](#t-n11-1-1) (el contexto) y leer un método de C# ([U-N1.0](#u-n1-0)<!-- etapa 6 -->). Para correr el ejemplo, además, Docker ([U-N6.2](#u-n6-2)<!-- etapa 6 -->); para leerlo, nada más.
+ 
+-El asistente de inspección tiene que contestar «¿Qué defectos abiertos tiene el tramo T-12?» con los defectos que están en una base, no con los que el modelo imagina. El modelo no puede abrir la base: sólo escribe texto. Lo que sí puede escribir es un pedido con forma fija, «ejecutá `consultar_defectos` con el tramo T-12», y el programa que lo ejecuta lo reconoce, corre la función y pone el resultado en el contexto para la vuelta siguiente. Esa función es una **herramienta**. Esta sección la muestra funcionando en un ejemplo existente de Lab-Documentos, con dos herramientas de sólo lectura, una falla a propósito y un tope que corta el ida y vuelta.
++El asistente de inspección tiene que contestar «¿Qué defectos abiertos tiene el tramo RN99990020?» con los defectos que están en una base, no con los que el modelo imagina. El modelo no puede abrir la base: sólo escribe texto. Lo que sí puede escribir es un pedido con forma fija, «ejecutá `consultar_defectos` con el tramo RN99990020», y el programa que lo ejecuta lo reconoce, corre la función y pone el resultado en el contexto para la vuelta siguiente. Esa función es una **herramienta**. Esta sección la muestra funcionando en un ejemplo existente de Lab-Documentos, con dos herramientas de sólo lectura, una falla a propósito y un tope que corta el ida y vuelta.
+ 
+ #### 2. Definición
+ 
+-Un **argumento** es el valor que se le pasa a una función al llamarla, como `"Corrientes"` en `contar_localidades("Corrientes")`. Va al glosario común.
++Un **argumento** es el valor que se le pasa a una función al llamarla, como `"Corrientes"` en `contar_localidades("Corrientes")`.
+ 
+ **¿Cómo hace el modelo algo que el texto solo no hace, como leer una base o guardar un dato?**
+ 
+@@ -268,16 +270,16 @@
+ 
+ | Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5, CTX-EXISTENTE) |
+ | --- | --- | --- |
+-| E1 | La consulta del tramo T-12 se resuelve con una herramienta de sólo lectura, `consultar_defectos(tramo)` (ILUSTRATIVO). Si el tramo no existe, la herramienta devuelve un error con su motivo y el modelo no tiene cifra que repetir | Sin la aplicación: asistente de consola con datos inventados. C1: igual con la línea B y con la C. C2 a C5 y CTX-EXISTENTE no aplican: la guía 4 no toca la aplicación |
++| E1 | La consulta del tramo RN99990020 se resuelve con una herramienta de sólo lectura, `consultar_defectos(tramo)` (ILUSTRATIVO). Si el tramo no existe, la herramienta devuelve un error con su motivo y el modelo no tiene cifra que repetir | Sin la aplicación: asistente de consola con datos inventados. C1: igual con la línea B y con la C. C2 a C5 y CTX-EXISTENTE no aplican: la guía 4 no toca la aplicación |
+ | E2 | Anotar el bache es una herramienta de escritura: el modelo pide y el código ejecuta, y el código decide además si antes pregunta a la persona. La aprobación la presenta [T-N11.2.1](#t-n11-2-1); en la aplicación, la herramienta envuelve un caso de uso y el modelo nunca toca la base: lo enseña [T-N12.5.2](#t-n12-5-2)<!-- etapa 6 --> | Igual que E1 |
+ | E3 a E6 | No aplica: la guía 4 trabaja sin la aplicación | — |
+ | E7 | No aplica en este capítulo: las herramientas de un agente de desarrollo y los servidores MCP se eligen en [T-N11.3.3](#t-n11-3-3) | — |
+ 
+ #### 4. Ejemplos concretos
+ 
+-**EJ-N12.8 (E).** Demuestra el escalón 1 con dos herramientas de **sólo lectura**: el modelo pide, la aplicación ejecuta; una provincia fuera del catálogo vuelve como error y no como cantidad; y el código corta el bucle con un tope. Usa otro caso, el de las localidades por provincia de la guía de la capa de IA, no el caso vial: la forma es la misma que tendría `consultar_defectos`. Precondiciones: para leerlo, ninguna; para correrlo, Docker, conexión a internet para bajar la imagen y los paquetes, y un clon de Lab-Documentos en la revisión `19fa5b9`. No hace falta servidor de modelo: con la opción `--fake`, un **cliente guionado** (un sustituto del modelo que contesta con un guion fijo; va al glosario común) hace de modelo. Resultado esperado: 65 pruebas pasan y la consola termina con código 0, con la salida de más abajo. Dónde: `Guides/IA/Dot-Net-Integration-AI-Layer-Guide/Examples/08-Primera-Herramienta-Solo-Lectura/` de Lab-Documentos, revisión `19fa5b9`; su salida registrada, resumida, en `README.md`, L45-L60 de la carpeta. La corrida completa de esta guía, con la orden de abajo, está en `Ejemplos/04-Agentes/08-Lab-Documentos/EJ-N12.8/SALIDA.md` del repositorio de las guías.
++**EJ-N12.8 (E).** Demuestra el escalón 1 con dos herramientas de **sólo lectura**: el modelo pide, la aplicación ejecuta; una provincia fuera del catálogo vuelve como error y no como cantidad; y el código corta el bucle con un tope. Usa otro caso, el de las localidades por provincia de la guía de la capa de IA, no el caso vial: la forma es la misma que tendría `consultar_defectos`. Precondiciones: para leerlo, ninguna; para correrlo, Docker, conexión a internet para bajar la imagen y los paquetes, y un clon de Lab-Documentos en la revisión `19fa5b9`. No hace falta servidor de modelo: con la opción `--fake`, un **cliente guionado** (un sustituto del modelo que contesta con un guion fijo) hace de modelo. Resultado esperado: 65 pruebas pasan y la consola termina con código 0, con la salida de más abajo. Dónde: `Guides/IA/Dot-Net-Integration-AI-Layer-Guide/Examples/08-Primera-Herramienta-Solo-Lectura/` de Lab-Documentos, revisión `19fa5b9`; su salida registrada, resumida, en `README.md`, L45-L60 de la carpeta. La corrida completa de esta guía, con la orden de abajo, está en `Ejemplos/04-Agentes/08-Lab-Documentos/EJ-N12.8/SALIDA.md` del repositorio de las guías.
+ 
+-Entorno de la corrida, completo una vez: imagen `mcr.microsoft.com/dotnet/sdk:10.0.403` (`dotnet --version` = 10.0.403), `Microsoft.Extensions.AI` 10.11.0 (`Examples/Directory.Packages.props`, L22), sin modelo, 2026-12-09. El `README.md` del ejemplo usa la etiqueta `sdk:10.0` (L38); acá se fija la 10.0.403, la del resto de las guías.
++Entorno de la corrida, completo una vez: imagen `mcr.microsoft.com/dotnet/sdk:10.0.403` (`dotnet --version` = 10.0.403), `Microsoft.Extensions.AI` 10.11.0 (`Examples/Directory.Packages.props`, L22), sin modelo, 2026-12-09. El `README.md` del ejemplo usa la etiqueta `sdk:10.0` (L38); acá se fija la 10.0.403, la del resto de las guías. Lo pide `AIL`: «Para reproducir con el SDK de las corridas, fijá la imagen: `export SDK_IMAGEN=mcr.microsoft.com/dotnet/sdk:10.0.403`», porque con `sdk:10.0` sin fijar «un SDK más nuevo puede sumar advertencias que `-warnaserror` vuelve errores» (L4635). Las demás secciones de la guía usan la misma imagen fijada.
+ 
+ Las órdenes, desde una terminal bash (Linux, macOS o WSL en Windows):
+ 
+@@ -422,7 +424,7 @@
+ Nombre:            consultar_defectos
+ Descripción:       Devuelve los defectos abiertos de un tramo: código, tipo y km.
+                    No devuelve defectos cerrados ni fotos.
+-Parámetro:         tramo — código del tramo, como aparece en el catálogo (por ejemplo, T-12).
++Parámetro:         tramo — código del tramo, como aparece en el catálogo (por ejemplo, RN99990020).
+ Devuelve:          la lista de defectos abiertos del tramo.
+ No devuelve:       defectos cerrados, fotos, datos de la persona que los cargó.
+ Si no vale:        un tramo que no está en el catálogo vuelve como error con su motivo.
+--- a/BR/Guias/04-Agentes/U-N11.2.md
++++ b/BR/Guias/04-Agentes/U-N11.2.md
+@@ -35,7 +35,7 @@
+ 
+ #### 2. Definición
+ 
+-Dos términos de apoyo. El **bucle** es la repetición de pedir, ejecutar y devolver: el modelo pide una herramienta, el código la ejecuta, el resultado vuelve al modelo, y el modelo pide otra o responde. Un **workflow** (flujo de trabajo) es un camino de varios pasos escrito en el código, en el que alguno de los pasos puede llamar a un modelo. Los dos van al glosario común.
++Dos términos de apoyo. El **bucle** es la repetición de pedir, ejecutar y devolver: el modelo pide una herramienta, el código la ejecuta, el resultado vuelve al modelo, y el modelo pide otra o responde. Un **workflow** (flujo de trabajo) es un camino de varios pasos escrito en el código, en el que alguno de los pasos puede llamar a un modelo.
+ 
+ **¿Quién decide el próximo paso: el código o el modelo?**
+ 
+@@ -71,12 +71,12 @@
+ 
+ | Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
+ | --- | --- | --- |
+-| E1 | «¿Qué defectos abiertos tiene el tramo T-12?» es una lectura acotada: escalón 1, con una herramienta de sólo lectura. El código puede enumerar el pedido de antemano | Sin la aplicación: el asistente de consola lee datos inventados (ILUSTRATIVO). C1: igual con los dos métodos, B y C, que se explican abajo |
++| E1 | «¿Qué defectos abiertos tiene el tramo RN99990020?» es una lectura acotada: escalón 1, con una herramienta de sólo lectura. El código puede enumerar el pedido de antemano | Sin la aplicación: el asistente de consola lee datos inventados (ILUSTRATIVO). C1: igual con los dos métodos, las líneas B y C, que se explican abajo |
+ | E2 | «Anotá un bache en el km 3,2 del mismo tramo» es una escritura acotada: escalón 1 con aprobación de la persona. Un `AIAgent` se justifica sólo si la conversación tiene que sobrevivir entre dos peticiones, como en EJ-N12.11 | Sin la aplicación. El bache se valida contra el catálogo, y eso es una función, no un paso del modelo (escalón −1) |
+ | E3 a E6 | No aplica: la guía 4 trabaja sin la aplicación | — |
+ | E7 | Antes de construir, la decisión de escalón entra al plan del equipo como una tarea con su motivo, y evita construir un agente que nadie pidió | C1: ver el párrafo de abajo |
+ 
+-En C1, el contexto del método, los conceptos son los mismos con B (el desarrollo tradicional, de la guía 3) y con C (SDD, *Spec-Driven Development*: el desarrollo guiado por especificaciones, de la guía 5). Lo que cambia es dónde queda escrita la decisión. Con C, el análisis lleva a definir un agente revisor para la porción que se especifica, y eso se ve en [T-N11.2.2](#t-n11-2-2). Con B, el mismo análisis concluye que no hace falta agente: la tarea queda en el escalón 1, o en código.
++En C1, el contexto del método, los conceptos son los mismos con la línea B (el desarrollo tradicional, de la guía 3) y con la línea C (SDD, *Spec-Driven Development*: el desarrollo guiado por especificaciones, de la guía 5). Lo que cambia es dónde queda escrita la decisión. Con la línea C, el análisis lleva a definir un agente revisor para la porción que se especifica, y eso se ve en [T-N11.2.2](#t-n11-2-2). Con la línea B, el mismo análisis concluye que no hace falta agente: la tarea queda en el escalón 1, o en código.
+ 
+ <!-- etapa 6: ART §5.4.1, «Metodología»; TR-G4 §3, «Parte 3». -->
+ 
+@@ -100,7 +100,7 @@
+   mcr.microsoft.com/dotnet/sdk:10.0.403 sh -c 'dotnet test --filter "Category!=LLM" && dotnet run -- --fake --verificar'
+ ```
+ 
+-La orden es la de la fuente, con dos detalles. `-u 1000:1000` es el usuario de quien escribió el ejemplo; en tu máquina, `-u "$(id -u):$(id -g)"` hace lo mismo con el tuyo. Y la imagen va fijada en `10.0.403`, no con la etiqueta `10.0` del `README.md`, que sigue a la última versión del SDK 10. Lo pide `AIL`: «Para reproducir con el SDK de las corridas, fijá la imagen: `export SDK_IMAGEN=mcr.microsoft.com/dotnet/sdk:10.0.403`», porque con `sdk:10.0` sin fijar «un SDK más nuevo puede sumar advertencias que `-warnaserror` vuelve errores» (L4635). Con otra versión del SDK, la salida queda SIN VERIFICAR.
++La orden es la de la fuente, con dos detalles. `-u 1000:1000` es el usuario de quien escribió el ejemplo; en tu máquina, `-u "$(id -u):$(id -g)"` hace lo mismo con el tuyo. Y la imagen va fijada en `10.0.403`, no con la etiqueta `10.0` del `README.md`, que sigue a la última versión del SDK 10 (por qué, en [T-N11.1.2](#t-n11-1-2), parte 4). Con otra versión del SDK, la salida queda SIN VERIFICAR.
+ 
+ La salida registrada con `--fake` (guion de tres llamadas: lista, pide la baja y, en la segunda petición, cuenta el resultado). Corrida con esta orden y `sdk:10.0.403` el 2026-12-09, da las mismas líneas: 13 pruebas pasan y la consola sale con 0 (`Ejemplos/04-Agentes/08-Lab-Documentos/EJ-N12.11/SALIDA.md`, en el repositorio de las guías):
+ 
+@@ -145,11 +145,11 @@
+ 
+ **Contra el modelo.** El `ejemplo.json` registra la corrida del 2026-10-29 con `qwen3.5:4b` en un servidor Ollama 0.40.11: el oráculo pasó en 10 de 10 repeticiones, con una sola entrada y semilla fija, IC95 [0,692; 1]. IC95 es el intervalo de confianza del 95 % de esa tasa (`AIL` L157): con 10 de 10, la tasa real queda entre 0,692 y 1, y con tan pocas repeticiones es descriptiva. Una corrida con modelo no es determinista: con otro modelo o con otra versión, el modelo puede listar antes de borrar o no, y las dos conductas son válidas para el ejemplo. La garantía es del código.
+ 
+-**Al registro del bache le pasa lo mismo.** «Anotá un bache en el km 3,2 del tramo T-12» es acotado: escalón 1, una herramienta que escribe, la aprobación de la persona y una validación contra el catálogo hecha en código. Si la aprobación llega en otra petición y la conversación tiene que sobrevivir, se suma estado, no escalón. Ese es el razonamiento que pide la decisión de la parte 7.
++**Al registro del bache le pasa lo mismo.** «Anotá un bache en el km 3,2 del tramo RN99990020» es acotado: escalón 1, una herramienta que escribe, la aprobación de la persona y una validación contra el catálogo hecha en código. Si la aprobación llega en otra petición y la conversación tiene que sobrevivir, se suma estado, no escalón. Ese es el razonamiento que pide la decisión de la parte 7.
+ 
+ #### 5. Preguntas guía
+ 
+-- El asistente tiene que responder «¿Qué defectos abiertos tiene el tramo T-12?». ¿Qué escalón elegís, y con qué frase justificás que no es el 3?
++- El asistente tiene que responder «¿Qué defectos abiertos tiene el tramo RN99990020?». ¿Qué escalón elegís, y con qué frase justificás que no es el 3?
+   Pista: parte 2, el tercer bloque (la prueba de «enumerar de antemano»), y parte 3, fila E1.
+ - EJ-N12.11 usa un `AIAgent`. ¿En qué escalón está, y qué le agrega ese objeto que no sea subir de escalón?
+   Pista: parte 2, el «Qué no es» del segundo bloque, y parte 4, puntos 1 y 2 de «Lo que hay que mirar».
+@@ -232,13 +232,13 @@
+ 
+ **Qué se aprende.** A decidir cuándo una parte del trabajo conviene dársela a otro agente, con su propio contexto, y a escribir ese agente una vez, en un archivo, para que esté disponible en cada sesión.
+ 
+-**Qué se necesita.** [T-N11.2.1](#t-n11-2-1) (qué es un agente) y [T-N11.1.1](#t-n11-1-1) (qué entra al contexto). Para usar un agente definido, un agente de código, el programa que ejecuta al modelo sobre tu proyecto ([T-N11.1.2](#t-n11-1-2)). Para leer esta sección no hace falta ninguno.
++**Qué se necesita.** [T-N11.2.1](#t-n11-2-1) (qué es un agente) y [T-N11.1.1](#t-n11-1-1) (qué entra al contexto). Para usar un agente definido, un agente de código, el programa que ejecuta al modelo sobre tu proyecto ([T-N11.1.1](#t-n11-1-1)). Para leer esta sección no hace falta ninguno.
+ 
+ Un agente que hace todo solo acumula todo en su contexto: lo que buscó, lo que leyó y lo que descartó. Si una parte del trabajo produce mucho texto que después no se usa, o necesita otras instrucciones, conviene que la haga otro agente, que trabaja en su propio contexto y devuelve sólo el resultado. Ese otro agente puede escribirse en el momento, para una sola vez, o quedar escrito en un archivo con nombre propio, para que lo use cualquiera del equipo. La sección enseña esa diferencia con el formato de un agente de código concreto, Claude Code. El artefacto que deja es la ficha de un agente, con la plantilla de la parte 7.
+ 
+ #### 2. Definición
+ 
+-Término de apoyo: un **encabezado YAML** es el bloque entre dos líneas `---` al principio de un archivo markdown, con pares `campo: valor` que un programa lee antes que el texto. Va al glosario común.
++Término de apoyo: un **encabezado YAML** es el bloque entre dos líneas `---` al principio de un archivo markdown, con pares `campo: valor` que un programa lee antes que el texto.
+ 
+ **¿Cuándo conviene que otro agente haga una parte, con su propio contexto?**
+ 
+@@ -250,9 +250,9 @@
+ 
+ **Respuesta: se lo escribe una vez como un archivo markdown con encabezado YAML y nombre propio, en la carpeta de agentes del proyecto.**
+ 
+-Resuelve que el equipo use siempre el mismo revisor, con las mismas reglas, y que esas reglas se versionen. La *Guía general de Claude Code* de Lab-Documentos (en adelante `CG-GEN`, repositorio público) distingue dos formas. El agente efímero «nace con una carta escrita en ese momento y desaparece al terminar» y no deja «nada reutilizable salvo los archivos que escribieron» (`CG-GEN` §7.1, L446-L448). El agente definido es «un archivo markdown con encabezado YAML que describe un agente con nombre propio» (L450). Para el proyecto va en `.claude/agents/<nombre>.md`, que «se versiona en su repositorio»; para todas las sesiones de una persona, en `~/.claude/agents/<nombre>.md` (L452-L457). La documentación oficial confirma la ubicación: «**Project subagents** (`.claude/agents/`) are ideal for subagents specific to a codebase» (los subagentes de proyecto, en `.claude/agents/`, son los indicados para un código en particular). **Qué no es:** una skill. «El agente es el *quién*, la skill el *cómo*» (*Guía de metodologías de Claude Code* de Lab-Documentos, en adelante `CG-MET`, L242). La skill es un procedimiento que un agente lee ([T-N11.3.1](#t-n11-3-1)). El agente definido es quien trabaja, con su contexto y sus herramientas.
++Resuelve que el equipo use siempre el mismo revisor, con las mismas reglas, y que esas reglas se versionen. La *Guía general de Claude Code* de Lab-Documentos (en adelante `CG-GEN`, repositorio público) distingue dos formas. El agente efímero «nace con una carta escrita en ese momento y desaparece al terminar» (la carta es el encargo escrito que recibe: rol, instrucciones y criterio) y no deja «nada reutilizable salvo los archivos que escribieron» (`CG-GEN` §7.1, L446-L448). El agente definido es «un archivo markdown con encabezado YAML que describe un agente con nombre propio» (L450). Para el proyecto va en `.claude/agents/<nombre>.md`, que «se versiona en su repositorio»; para todas las sesiones de una persona, en `~/.claude/agents/<nombre>.md` (L452-L457). La documentación oficial confirma la ubicación: «**Project subagents** (`.claude/agents/`) are ideal for subagents specific to a codebase» (los subagentes de proyecto, en `.claude/agents/`, son los indicados para un código en particular). **Qué no es:** una skill. «El agente es el *quién*, la skill el *cómo*» (*Guía de metodologías de Claude Code* de Lab-Documentos, en adelante `CG-MET`, L242). La skill es un procedimiento que un agente lee ([T-N11.3.1](#t-n11-3-1)). El agente definido es quien trabaja, con su contexto y sus herramientas.
+ 
+-Las dos respuestas se combinan, pero no son lo mismo. «Subagente» dice a quién se le pasa el trabajo. «Efímero» o «definido» dice cómo está escrito ese agente. Un subagente puede ser efímero, con una carta escrita en el momento, o definido, con su archivo.
++Las dos respuestas se combinan, pero no son lo mismo. «Subagente» dice a quién se le pasa el trabajo. «Efímero» o «definido» dice cómo está escrito ese agente. Un subagente puede ser efímero, con un encargo escrito en el momento, o definido, con su archivo.
+ 
+ ```mermaid
+ flowchart LR
+@@ -274,7 +274,7 @@
+ | E3 a E6 | No aplica: la guía 4 trabaja sin la aplicación | — |
+ | E7 | Un agente revisor definido, versionado con el proyecto, revisa el trabajo del agente que construye, con su propio contexto | C1: ver el párrafo de abajo |
+ 
+-En C1, el concepto es el mismo con B y con C. Con C, quien desarrolla define en `.claude/agents/` el revisor de la porción que especifica: un agente que lee la especificación y lo construido, sin el razonamiento del autor. El ciclo donde se usa es el de la guía 5, [U-N8.1](#u-n8-1)<!-- etapa 6 -->. Con B, el mismo análisis decide que no hace falta agente: la revisión la hace un compañero.
++En C1, el concepto es el mismo con la línea B y con la C. Con la línea C, quien desarrolla define en `.claude/agents/` el revisor de la porción que especifica: un agente que lee la especificación y lo construido, sin el razonamiento del autor. El ciclo donde se usa es el de la guía 5, [U-N8.1](#u-n8-1)<!-- etapa 6 -->. Con la línea B, el mismo análisis decide que no hace falta agente: la revisión la hace un compañero.
+ 
+ <!-- etapa 6: ART §5.4.1, «Metodología» (DEV:L54, DEV:L65 como notas de trazado). -->
+ 
+@@ -308,7 +308,7 @@
+ - `tools` limita las herramientas: este verificador lee y busca, y no tiene una herramienta para editar archivos. Si el campo falta, el subagente «Inherits every tool available to subagents» (hereda todas las herramientas disponibles para los subagentes) (Claude Code, *Create custom subagents*, «Frontmatter reference»).
+ - `model` elige el modelo.
+ - `memory: project` le da una memoria propia que se guarda con el proyecto. Qué es esa memoria y cuándo conviene es de [T-N11.3.2](#t-n11-3-2).
+-- El cuerpo es la carta: rol («Sos un verificador»), instrucciones (abrir la evidencia y comprobar), criterio («Sin evidencia, la afirmación queda refutada») y contexto previo («leé tu memoria»).
++- El cuerpo es el encargo escrito: rol («Sos un verificador»), instrucciones (abrir la evidencia y comprobar), criterio («Sin evidencia, la afirmación queda refutada») y contexto previo («leé tu memoria»).
+ 
+ `CG-GEN` agrega en la línea siguiente: «Sólo `name` y `description` son obligatorios» (L477). La documentación oficial dice lo mismo: «Only `name` and `description` are required».
+ 
+@@ -341,9 +341,9 @@
+   Pista: parte 2, «Cómo elige el agente principal».
+ - ¿Qué le cambia a un revisor tener `tools: Read, Grep, Glob` en lugar de no tener el campo?
+   Pista: parte 4, la lectura de `tools` en EJ-N11.1 y la primera de las tres decisiones del revisor del caso.
+-- ¿En qué se diferencia una carta escrita para una sola tarea de un archivo en `.claude/agents/`, y cuál deja algo en el repositorio?
++- ¿En qué se diferencia un encargo escrito para una sola tarea de un archivo en `.claude/agents/`, y cuál deja algo en el repositorio?
+   Pista: parte 2, el segundo bloque, las dos citas de `CG-GEN` §7.1.
+-- ¿Cuándo no aplica? Cuando la parte es corta y su resultado entra sin problema en el contexto principal, o cuando no necesita reglas propias: ahí un subagente suma una carta que mantener y no ahorra nada. Tampoco aplica en E1 y E2 de esta guía.
++- ¿Cuándo no aplica? Cuando la parte es corta y su resultado entra sin problema en el contexto principal, o cuando no necesita reglas propias: ahí un subagente suma un encargo escrito que mantener y no ahorra nada. Tampoco aplica en E1 y E2 de esta guía.
+   Pista: parte 3, filas E1 y E2.
+ 
+ #### 6. Criterios de calidad
+@@ -353,7 +353,7 @@
+ | «Ahora actuá como revisor», en el mismo chat del autor | Un subagente revisor, con su propio contexto, que recibe la especificación y lo construido |
+ | `description: Revisor` | «Revisa una porción ya construida contra su especificación… Usar al cerrar cada porción» |
+ | Revisor sin `tools`, que hereda la de editar | `tools: Read, Grep, Glob`: lee y busca, no edita |
+-| La carta del revisor pegada a mano en cada sesión | `.claude/agents/revisor-de-porcion.md`, versionada con el proyecto |
++| El encargo escrito del revisor, pegado a mano en cada sesión | `.claude/agents/revisor-de-porcion.md`, versionada con el proyecto |
+ 
+ **Antipatrones.** Crear un subagente para cada paso, «por las dudas»; escribir una descripción que no dice cuándo usarlo; dejar al revisor con herramientas para cambiar lo que revisa; confundir un agente definido con una skill.
+ 
+@@ -425,7 +425,7 @@
+ 
+ **Qué se necesita.** [T-N11.2.1](#t-n11-2-1) (los escalones) y [T-N11.2.2](#t-n11-2-2) (cuándo otro agente). Leer un diagrama mermaid, un diagrama escrito como texto, y un fragmento corto de C#.
+ 
+-Antes de los nombres, un caso. La persona le escribe al asistente de inspección: «Anotá un bache en el km 3,2 del tramo T-12 y decime qué otros defectos abiertos tiene». Son dos tareas. Alguien tiene que separarlas, decidir si van una después de la otra o a la vez, y decidir qué respuesta recibe la persona. Si lo decide el código, el camino es fijo. Si lo decide un modelo, el modelo reparte. Y antes de escribir, alguien tiene que aprobar. Eso es la orquestación: no un servidor ni una plataforma, sino un esquema de quién reparte, en qué orden y quién decide al final. Esta sección le pone nombre a los esquemas, muestra uno que corre y mide lo que cuesta un segundo agente. Y con la regla de [T-N11.2.1](#t-n11-2-1) se ve que este pedido no necesita un esquema: se resuelve más abajo (parte 4).
++Antes de los nombres, un caso. La persona le escribe al asistente de inspección: «Anotá un bache en el km 3,2 del tramo RN99990020 y decime qué otros defectos abiertos tiene». Son dos tareas. Alguien tiene que separarlas, decidir si van una después de la otra o a la vez, y decidir qué respuesta recibe la persona. Si lo decide el código, el camino es fijo. Si lo decide un modelo, el modelo reparte. Y antes de escribir, alguien tiene que aprobar. Eso es la orquestación: no un servidor ni una plataforma, sino un esquema de quién reparte, en qué orden y quién decide al final. Esta sección le pone nombre a los esquemas, muestra uno que corre y mide lo que cuesta un segundo agente. Y con la regla de [T-N11.2.1](#t-n11-2-1) se ve que este pedido no necesita un esquema: se resuelve más abajo (parte 4).
+ 
+ #### 2. Definición
+ 
+@@ -462,7 +462,7 @@
+ | E3 a E6 | No aplica: la guía 4 trabaja sin la aplicación | — |
+ | E7 | La verificación de una porción: el agente que construye, el revisor ([T-N11.2.2](#t-n11-2-2)) y la persona que decide si la porción se integra | C1: ver el párrafo de abajo |
+ 
+-En C1, el concepto es el mismo con B y con C. Con C, la orquestación de la verificación es un esquema concreto: el agente construye, el revisor definido revisa con su propio contexto y la persona decide. Dibujarlo es la actividad de la parte 5, y el ciclo es el de [U-N8.1](#u-n8-1)<!-- etapa 6 -->. Con B, el esquema tiene personas en lugar de agentes, y el análisis concluye que no hace falta agente.
++En C1, el concepto es el mismo con la línea B y con la C. Con la línea C, la orquestación de la verificación es un esquema concreto: el agente construye, el revisor definido revisa con su propio contexto y la persona decide. Dibujarlo es la actividad de la parte 5, y el ciclo es el de [U-N8.1](#u-n8-1)<!-- etapa 6 -->. Con la línea B, el esquema tiene personas en lugar de agentes, y el análisis concluye que no hace falta agente.
+ 
+ #### 4. Ejemplos concretos
+ 
+@@ -556,7 +556,7 @@
+   Pista: parte 2, el «Qué no es» del primer bloque, y parte 4, punto 2 de «Lo que hay que mirar».
+ - En un *handoff*, ¿quién decide a qué agente va la tarea? ¿Y en un esquema secuencial?
+   Pista: parte 2, la tabla de esquemas, columna «Quién elige el siguiente».
+-- Dibujá en mermaid la orquestación de la verificación de una porción con C: quién construye, quién revisa, quién decide si se integra.
++- Dibujá en mermaid la orquestación de la verificación de una porción con la línea C: quién construye, quién revisa, quién decide si se integra.
+   Pista: parte 3, fila E7 y el párrafo de C1, y la plantilla de la parte 7.
+ - ¿Cuándo no aplica? Cuando la tarea es un solo paso, como la consulta de E1, o cuando un método de C# con un `if` ordena los pasos sin que haga falta nombrar un esquema. Un esquema se dibuja cuando hay más de una parte y alguien tiene que decidir entre ellas.
+   Pista: parte 3, fila E1.
+--- a/BR/Guias/04-Agentes/U-N11.3.md
++++ b/BR/Guias/04-Agentes/U-N11.3.md
+@@ -3,7 +3,7 @@
+ 
+ Marca PPS: sin fuente en el Plan<!-- etapa 6: ART §5.4.1, fila de U-N11.3 -->
+ 
+-**Qué es.** En [U-N11.2](#u-n11-2) el agente decide el próximo paso; pero cada sesión nueva empieza sin nada, y el pasante termina repitiendo en cada pedido cómo se redacta una historia del caso, con qué orden se compila o que nunca se toca la base real. Este capítulo enseña a escribir eso una sola vez, en el lugar que corresponde: el procedimiento que se sigue cuando la tarea lo pide va en una skill; lo que el agente tiene que saber en todas las sesiones, en el archivo de memoria del proyecto; lo que tiene que cumplirse siempre, aunque el modelo opine otra cosa, en un mecanismo que no depende del modelo. El agente de código que se usa como ejemplo es Claude Code, porque sus fuentes son públicas y están en Lab-Documentos; los conceptos valen para cualquier otro.
++**Qué es.** En [U-N11.2](#u-n11-2) el agente decide el próximo paso; pero cada sesión nueva empieza sin nada, y el practicante termina repitiendo en cada pedido cómo se redacta una historia del caso, con qué orden se compila o que nunca se toca la base real. Este capítulo enseña a escribir eso una sola vez, en el lugar que corresponde: el procedimiento que se sigue cuando la tarea lo pide va en una skill; lo que el agente tiene que saber en todas las sesiones, en el archivo de memoria del proyecto; lo que tiene que cumplirse siempre, aunque el modelo opine otra cosa, en un mecanismo que no depende del modelo. El agente de código que se usa como ejemplo es Claude Code, porque sus fuentes son públicas y están en Lab-Documentos; los conceptos valen para cualquier otro.
+ 
+ **Para quién.** El practicante que trabaja con un agente de código sobre el repositorio del caso, en el escenario E7, el que va «del problema a las tareas del equipo» antes de escribir código (marco, [§2](#mr-escenarios)<!-- etapa 6 -->): redactar historias, ordenar el trabajo, dejar las reglas del equipo por escrito. Lo necesita quien va a la guía 5 (desarrollo con SDD), que usa skills, memoria y subagentes en cada paso, y quien va a la guía 6. Si la PPS toma la línea C, este capítulo se lee antes de [U-N8.0](#u-n8-0)<!-- etapa 6 --> (guía 5).
+ 
+@@ -17,9 +17,9 @@
+ 
+ **Temas.** [T-N11.3.1 Skill](#t-n11-3-1) · [T-N11.3.2 Memoria](#t-n11-3-2) · [T-N11.3.3 Elegir el mecanismo](#t-n11-3-3)
+ 
+-**Fuentes del capítulo.** Dos guías del repositorio público Lab-Documentos, en la revisión `19fa5b9`, se citan desde aquí por sigla: `Guides/IA/Claude-Guide/Metodologias-Guide.md` (en adelante, CG-MET) y `Guides/IA/Claude-Guide/General-Guide.md` (CG-GEN). Los ejemplos de la guía de la capa de IA del mismo repositorio, `Guides/IA/Dot-Net-Integration-AI-Layer-Guide/Examples/`, se citan como `AIX/`. Las páginas oficiales van en la parte 7 de cada sección, con su fecha. Lo que se dice de Claude Code es lo que describe su página oficial; la versión de referencia de estas guías es Claude Code 2.1.332, del canal `stable` (npm, 2026-12-08).
++**Fuentes del capítulo.** Dos guías del repositorio público Lab-Documentos, en la revisión `19fa5b9`, se citan desde aquí por sigla: `Guides/IA/Claude-Guide/Metodologias-Guide.md` (en adelante, CG-MET) y `Guides/IA/Claude-Guide/General-Guide.md` (CG-GEN). La guía de la capa de IA del mismo repositorio, `Guides/IA/Dot-Net-Integration-AI-Layer-Guide/Dot-Net-Integration-AI-Layer-Guide.md`, se cita como `AIL`, y sus ejemplos, `Guides/IA/Dot-Net-Integration-AI-Layer-Guide/Examples/`, como `AIX/`. Las páginas oficiales van en la parte 7 de cada sección, con su fecha. Lo que se dice de Claude Code es lo que describe su página oficial; la versión de referencia de estas guías es Claude Code 2.1.332, del canal `stable` (npm, 2026-12-08).
+ 
+-**Cómo se leen las líneas de cada sección.** Junto a cada ejemplo va su estado: «E», un ejemplo que ya existe en un repositorio y se cita con su revisión; «AC», uno que se construyó para esta guía (marca A CONSTRUIR del marco, [§10](#mr-fuentes)<!-- etapa 6 -->, hasta que tiene su corrida). Las historias del caso se nombran HC-1, HC-2…, como en `Caso-De-Estudio.md` §3.2.
++**Cómo se leen las líneas de cada sección.** Las marcas de cada ejemplo (E, AC…) son las de la apertura de la guía, en [U-N11.1](#u-n11-1). Las historias del caso se nombran HC-1, HC-2…, como en `Caso-De-Estudio.md` §3.2.
+ 
+ <a id="t-n11-3-1"></a>
+ ### T-N11.3.1 Skill
+@@ -44,13 +44,13 @@
+ 
+ **Qué no es:** no es una herramienta ([T-N11.1.2](#t-n11-1-2)). La herramienta es una función que el modelo pide y el código ejecuta; la skill no es una función que el modelo pide: es texto que lee y sigue. Si trae una carpeta `scripts/` («Contains executable code that agents can run», dice la especificación), el agente los corre con sus herramientas, cuando el cuerpo lo indica. Tampoco es la regla escrita en el prompt de una tarea, que vale sólo para ese pedido y se pierde con él.
+ 
+-Dos términos de apoyo, que van al glosario común. **YAML:** un formato de texto para datos, con líneas `clave: valor`. **Encabezado YAML** (en inglés, *frontmatter*): el bloque YAML al principio de un archivo markdown, entre dos líneas `---`.
++Un término de apoyo. **YAML:** un formato de texto para datos, con líneas `clave: valor`. El encabezado YAML (en inglés, *frontmatter*) es el de [T-N11.2.2](#t-n11-2-2).
+ 
+ **Si el agente tiene veinte procedimientos escritos, ¿cómo evita llenar su contexto con todos antes de saber cuál necesita?**
+ 
+ **Respuesta: carga cada skill por partes, a medida que la tarea lo pide: primero sólo el nombre y la descripción, después el cuerpo y, al final, los archivos de apoyo.**
+ 
+-La especificación lo llama *progressive disclosure*, carga progresiva, en tres niveles: «**Metadata** (~100 tokens): The `name` and `description` fields are loaded at startup for all skills»; «**Instructions** (< 5000 tokens recommended): The full `SKILL.md` body is loaded when the skill is activated»; «**Resources** (as needed): Files (e.g. those in `scripts/`, `references/`, or `assets/`) are loaded only when required». Un *token* es un trozo de texto, la unidad en que el modelo mide lo que lee y escribe. CG-MET lo dice para Claude Code: «Su **descripción** está siempre en contexto; el **cuerpo** entra sólo cuando se usa» (L93-L94).
++La especificación lo llama *progressive disclosure*, carga progresiva, en tres niveles: «**Metadata** (~100 tokens): The `name` and `description` fields are loaded at startup for all skills»; «**Instructions** (< 5000 tokens recommended): The full `SKILL.md` body is loaded when the skill is activated»; «**Resources** (as needed): Files (e.g. those in `scripts/`, `references/`, or `assets/`) are loaded only when required». El *token* es la unidad de texto de [T-N11.1.1](#t-n11-1-1). CG-MET lo dice para Claude Code: «Su **descripción** está siempre en contexto; el **cuerpo** entra sólo cuando se usa» (L93-L94).
+ 
+ De ahí salen dos reglas de escritura. La primera: la descripción es lo único que el modelo ve antes de elegir, así que tiene que decir qué hace la skill y cuándo usarla; la especificación pide que «Should describe both what the skill does and when to use it» y da como ejemplo pobre «Helps with PDFs.». La segunda: el cuerpo se carga entero al activarla, así que conviene corto; la especificación recomienda «Keep your main `SKILL.md` under 500 lines. Move detailed reference material to separate files», y que las referencias queden «one level deep from `SKILL.md`».
+ 
+@@ -64,7 +64,7 @@
+ | E3 a E6 | No aplica: la guía 4 trabaja sin la aplicación | — |
+ | E7 | La skill fija cómo redacta el equipo sus historias, con sus criterios «dado, cuando, entonces», y el agente la sigue igual para todos | C1, abajo |
+ 
+-En C1, el contexto del método (marco, [§3](#mr-contextos)<!-- etapa 6 -->), el concepto no cambia y cambia qué procedimiento se escribe. Con el desarrollo tradicional (B), la skill redacta una historia de usuario como las de la guía 3 ([U-N7.3](#u-n7-3)<!-- etapa 6 --> y sus criterios de aceptación, [T-N7.3.4](#t-n7-3-4)<!-- etapa 6 -->): es lo que hace EJ-N11.8. Con SDD (C), el practicante escribe las skills de especificar y de verificar del ciclo de la guía 5 ([T-N8.2.2](#t-n8-2-2)<!-- etapa 6 --> y [T-N8.4.1](#t-n8-4-1)<!-- etapa 6 -->); la forma de la carpeta y del encabezado es la misma.
++En C1, el contexto del método (marco, [§3](#mr-contextos)<!-- etapa 6 -->), el concepto no cambia y cambia qué procedimiento se escribe. Con el desarrollo tradicional (línea B), la skill redacta una historia de usuario como las de la guía 3 ([U-N7.3](#u-n7-3)<!-- etapa 6 --> y sus criterios de aceptación, [T-N7.3.4](#t-n7-3-4)<!-- etapa 6 -->): es lo que hace EJ-N11.8. Con SDD (línea C), el practicante escribe las skills de especificar y de verificar del ciclo de la guía 5 ([T-N8.2.2](#t-n8-2-2)<!-- etapa 6 --> y [T-N8.4.1](#t-n8-4-1)<!-- etapa 6 -->); la forma de la carpeta y del encabezado es la misma.
+ 
+ #### 4. Ejemplos concretos
+ 
+@@ -216,75 +216,15 @@
+ Una skill con cuatro errores a propósito, para ver qué dice el verificador.
+ ```
+ 
+-**El verificador: `verificar_skill.py`.** Se escribió para este ejemplo, sólo con la biblioteca estándar de Python, y compara cada carpeta con las reglas del encabezado de la especificación: los campos permitidos, `name` y `description` obligatorios, sus largos, la forma de `name` y que sea igual a la carpeta; además, que existan los archivos que enlaza el cuerpo, y cuenta las líneas del cuerpo. No es la herramienta de referencia de la especificación, `skills-ref` (parte 7).
++**El verificador: `verificar_skill.py`.** Se escribió para este ejemplo, sólo con la biblioteca estándar de Python, y compara cada carpeta con las reglas del encabezado de la especificación: los campos permitidos, `name` y `description` obligatorios, sus largos, la forma de `name` y que sea igual a la carpeta; además, que existan los archivos que enlaza el cuerpo, y cuenta las líneas del cuerpo. No es la herramienta de referencia de la especificación, `skills-ref` (parte 7). El archivo entero está en `Ejemplos/04-Agentes/07-Skill-Del-Caso/verificar_skill.py`, en el repositorio de las guías; aquí van las reglas del encabezado y la de `name`:
+ 
+ ```python
+-"""Verifica la forma de una skill contra la especificación de Agent Skills.
+-
+-Uso: python verificar_skill.py <carpeta-de-la-skill> [<otra-carpeta> ...]
+-
+-Comprueba las reglas del encabezado de https://agentskills.io/specification
+-(consultada el 2026-12-09): los campos permitidos, `name` y `description`
+-obligatorios, sus largos, la forma de `name` y que `name` sea igual al nombre
+-de la carpeta. Además, que los archivos que el cuerpo enlaza existan.
+-
+-No juzga si la skill sirve: eso sólo se ve cuando un agente la usa.
+-Lee sólo el YAML simple que usan estas skills (`clave: valor` y un mapa de un
+-nivel). La herramienta de referencia de la especificación es `skills-ref`.
+-Sale con 0 si todas las skills pasan, y con 1 si alguna falla.
+-"""
+-
+-import re
+-import sys
+-import unicodedata
+-from pathlib import Path
+-
+ CAMPOS_PERMITIDOS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
+ LARGO_MAXIMO = {"name": 64, "description": 1024, "compatibility": 500}
+ LINEAS_RECOMENDADAS = 500
+ 
+ 
+-def quitar_comillas(valor):
+-    if len(valor) >= 2 and valor[0] == valor[-1] and valor[0] in "\"'":
+-        return valor[1:-1]
+-    return valor
+-
+-
+-def leer_encabezado(texto):
+-    """Devuelve (campos, cuerpo, errores). Los campos son un dict de texto o de dict."""
+-    lineas = texto.split("\n")
+-    if not lineas or lineas[0].strip() != "---":
+-        return {}, texto, ["SKILL.md no empieza con un encabezado YAML entre líneas '---'"]
+-    try:
+-        fin = next(i for i in range(1, len(lineas)) if lineas[i].strip() == "---")
+-    except StopIteration:
+-        return {}, texto, ["el encabezado YAML no se cierra con una línea '---'"]
+-
+-    campos, errores, mapa_abierto = {}, [], None
+-    for numero, linea in enumerate(lineas[1:fin], start=2):
+-        if not linea.strip() or linea.lstrip().startswith("#"):
+-            continue
+-        if linea.startswith("  ") and mapa_abierto is not None:
+-            clave, separador, valor = linea.strip().partition(":")
+-            if not separador:
+-                errores.append(f"línea {numero}: se esperaba 'clave: valor' dentro de '{mapa_abierto}'")
+-                continue
+-            campos[mapa_abierto][clave.strip()] = quitar_comillas(valor.strip())
+-            continue
+-        clave, separador, valor = linea.partition(":")
+-        if not separador or linea[0].isspace():
+-            errores.append(f"línea {numero}: este verificador no lee '{linea.strip()}' (sólo 'clave: valor')")
+-            continue
+-        clave, valor = clave.strip(), valor.strip()
+-        if valor in ("|", ">", "|-", ">-"):
+-            errores.append(f"línea {numero}: '{clave}' usa un bloque de varias líneas, que este verificador no lee")
+-            continue
+-        if valor == "" and clave == "metadata":
+-            campos[clave], mapa_abierto = {}, clave
+-        else:
+-            campos[clave], mapa_abierto = quitar_comillas(valor), None
+-    return campos, "\n".join(lineas[fin + 1:]), errores
+-
++# …
+ 
+ def verificar_nombre(nombre, carpeta):
+     errores = []
+@@ -303,70 +243,7 @@
+     if nombre != unicodedata.normalize("NFKC", carpeta.name):
+         errores.append(f"'name' ({nombre}) no es igual al nombre de la carpeta ({carpeta.name})")
+     return errores
+-
+-
+-def verificar(carpeta):
+-    carpeta = Path(carpeta)
+-    archivo = carpeta / "SKILL.md"
+-    if not archivo.is_file():
+-        return [f"no hay SKILL.md en {carpeta}"], {}
+-    campos, cuerpo, errores = leer_encabezado(archivo.read_text(encoding="utf-8"))
+-
+-    for clave in sorted(set(campos) - CAMPOS_PERMITIDOS):
+-        errores.append(f"'{clave}' no es un campo de la especificación (lo propio va dentro de 'metadata')")
+-    for clave in ("name", "description"):
+-        if clave not in campos:
+-            errores.append(f"falta '{clave}', que es obligatorio")
+-    if isinstance(campos.get("name"), str):
+-        errores += verificar_nombre(campos["name"], carpeta)
+-    descripcion = campos.get("description")
+-    if isinstance(descripcion, str):
+-        if not descripcion:
+-            errores.append("'description' está vacía; la especificación pide de 1 a 1024 caracteres")
+-        elif len(descripcion) > LARGO_MAXIMO["description"]:
+-            errores.append(f"'description' tiene {len(descripcion)} caracteres; el máximo es 1024")
+-    compatibilidad = campos.get("compatibility")
+-    if isinstance(compatibilidad, str) and not 1 <= len(compatibilidad) <= LARGO_MAXIMO["compatibility"]:
+-        errores.append(f"'compatibility' tiene {len(compatibilidad)} caracteres; la especificación pide de 1 a 500")
+-    if "metadata" in campos and not isinstance(campos["metadata"], dict):
+-        errores.append("'metadata' tiene que ser un mapa de 'clave: valor'")
+-
+-    for enlace in re.findall(r"\]\(([^)#:]+)\)", cuerpo):
+-        if not (carpeta / enlace).is_file():
+-            errores.append(f"el cuerpo enlaza '{enlace}', que no está en la carpeta de la skill")
+-
+-    datos = {
+-        "name": campos.get("name"),
+-        "description": len(descripcion) if isinstance(descripcion, str) else None,
+-        "lineas": len(cuerpo.strip().split("\n")),
+-        "archivos": sorted(str(p.relative_to(carpeta)) for p in carpeta.rglob("*") if p.is_file()),
+-    }
+-    return errores, datos
+-
+-
+-def main(carpetas):
+-    if not carpetas:
+-        print(__doc__.strip().split("\n")[2])
+-        return 2
+-    fallo = False
+-    for carpeta in carpetas:
+-        errores, datos = verificar(carpeta)
+-        print(f"== {carpeta}")
+-        if datos:
+-            print(f"   name: {datos['name']}")
+-            print(f"   description: {datos['description']} caracteres (máximo 1024)")
+-            aviso = "" if datos["lineas"] <= LINEAS_RECOMENDADAS else "  <- la especificación recomienda menos de 500"
+-            print(f"   cuerpo: {datos['lineas']} líneas{aviso}")
+-            print(f"   archivos: {', '.join(datos['archivos'])}")
+-        for error in errores:
+-            print(f"   ERROR: {error}")
+-        print(f"   {'NO PASA' if errores else 'PASA'} ({len(errores)} errores)")
+-        fallo = fallo or bool(errores)
+-    return 1 if fallo else 0
+-
+-
+-if __name__ == "__main__":
+-    sys.exit(main(sys.argv[1:]))
++# … (la lectura del encabezado, los enlaces del cuerpo y el informe, en el archivo)
+ ```
+ 
+ **Paso 1: la skill del caso.** Desde la carpeta `07-Skill-Del-Caso/`, con la carpeta montada en sólo lectura (`:ro`) dentro del contenedor:
+@@ -540,7 +417,7 @@
+ 
+ **Respuesta: por la memoria de la conversación: el historial que el programa guarda entre pedidos y vuelve a poner en el contexto.**
+ 
+-Resuelve que una conversación de varios pasos tenga sentido: el segundo pedido llega con el primero. En una aplicación hecha con Microsoft Agent Framework (MAF; se ve en [T-N11.4.3](#t-n11-4-3)), esa pieza es la `AgentSession`, que guarda el «estado de conversación entre peticiones» (guía de la capa de IA de Lab-Documentos, `Dot-Net-Integration-AI-Layer-Guide.md`, L2125). En otros marcos tiene otro nombre: en el Agents SDK de OpenAI, *Sessions* ([T-N11.4.2](#t-n11-4-2)). **Qué no es:** no es el contexto de una sola corrida ([T-N11.1.1](#t-n11-1-1)); la memoria es una de las fuentes de ese contexto. Y no dura más que la conversación: si nadie la guarda, se pierde al cerrar.
++Resuelve que una conversación de varios pasos tenga sentido: el segundo pedido llega con el primero. En una aplicación hecha con Microsoft Agent Framework (MAF; se ve en [T-N11.4.3](#t-n11-4-3)), esa pieza es la `AgentSession`, que guarda el «estado de conversación entre peticiones» (`AIL`, L2125). En otros marcos tiene otro nombre: en el Agents SDK de OpenAI, *Sessions* ([T-N11.4.2](#t-n11-4-2)). **Qué no es:** no es el contexto de una sola corrida ([T-N11.1.1](#t-n11-1-1)); la memoria es una de las fuentes de ese contexto. Y no dura más que la conversación: si nadie la guarda, se pierde al cerrar.
+ 
+ **¿Dónde queda lo que el agente aprendió de una corrección, para que mañana, en una sesión nueva, no repita el error?**
+ 
+@@ -554,9 +431,9 @@
+ 
+ La página oficial separa las dos memorias por quién escribe: en la fila «Who writes it», «You» para los `CLAUDE.md` y «Claude» para la *auto memory*; los primeros se cargan en «Every session». El del proyecto va en `./CLAUDE.md` o `./.claude/CLAUDE.md` y se comparte con el control de versiones. Resuelve que todos los que trabajan en el repositorio, y el agente de cada uno, partan de las mismas reglas: cómo se compila y se prueba, las convenciones, lo que nunca se hace. CG-GEN lo pone en su tabla con alcance «Cada sesión de ese proyecto» y «se carga siempre» (§3, L216). Claude Code también lee un `AGENTS.md` cuando el repositorio no tiene `CLAUDE.md` (página oficial, «AGENTS.md»), desde la versión 2.1.277: «Reading `AGENTS.md` directly requires Claude Code v2.1.277 or later».
+ 
+-**Qué no es:** no es una configuración que se cumpla a la fuerza. La página oficial lo dice: «Claude treats CLAUDE.md files and auto memory as context. They aren't enforced configuration», y para bloquear una acción remite a un hook ([T-N11.3.3](#t-n11-3-3)). Tampoco es la constitución del ciclo SDD como artefacto: en la guía 5, el mismo archivo lleva las reglas que valen para todas las porciones, y su contenido se trata en [T-N8.2.1](#t-n8-2-1)<!-- etapa 6 -->; aquí se ve el mecanismo.
++**Qué no es:** no es una configuración que se cumpla a la fuerza. La página oficial lo dice: «Claude treats CLAUDE.md files and auto memory as context. They aren't enforced configuration», y para bloquear una acción remite a un hook ([T-N11.3.3](#t-n11-3-3)). Tampoco es la constitución del ciclo SDD: en la guía 5, la constitución es `.specify/memory/constitution.md` ([T-N8.2.1](#t-n8-2-1)<!-- etapa 6 -->); aquí se ve el mecanismo de la memoria.
+ 
+-Un término de apoyo, para el glosario común. **Sesión:** cada vez que se abre el agente de código y se trabaja con él hasta cerrarlo; cada sesión empieza con el contexto vacío, salvo lo que se carga al arrancar.
++Un término de apoyo. **Sesión:** cada vez que se abre el agente de código y se trabaja con él hasta cerrarlo; cada sesión empieza con el contexto vacío, salvo lo que se carga al arrancar.
+ 
+ ```mermaid
+ flowchart LR
+@@ -575,17 +452,11 @@
+ | E3 a E6 | No aplica: la guía 4 trabaja sin la aplicación | — |
+ | E7 | El `CLAUDE.md` deja escritas, una vez, las reglas que el equipo acordó al partir el problema en tareas: cómo se compila, qué no se toca, dónde están las historias | C1, abajo |
+ 
+-En C1 cambia el contenido del archivo, no el mecanismo. Con SDD (C), el `CLAUDE.md` o el `AGENTS.md` es la constitución del ciclo, el paso 0, con las reglas que valen para todas las porciones ([T-N8.2.1](#t-n8-2-1)<!-- etapa 6 -->). Con el desarrollo tradicional (B), lleva las convenciones del repositorio y las órdenes de compilar y probar, sin constitución. En los dos, lo escribe la persona y lo lee el agente en cada sesión.
++En C1 cambia el contenido del archivo, no el mecanismo. Con SDD (línea C), la constitución del ciclo, con las reglas que valen para todas las porciones, es `.specify/memory/constitution.md` ([T-N8.2.1](#t-n8-2-1)<!-- etapa 6 -->); el `CLAUDE.md` o el `AGENTS.md` es la memoria (este tema). Con el desarrollo tradicional (línea B), lleva las convenciones del repositorio y las órdenes de compilar y probar, sin constitución. En los dos, lo escribe la persona y lo lee el agente en cada sesión.
+ 
+ #### 4. Ejemplos concretos
+ 
+-**EJ-N12.11 (E; ver [T-N11.2.1](#t-n11-2-1)).** De este ejemplo, la sección usa sólo la memoria de la conversación. El agente arma un pedido de aprobación en una petición y recibe la decisión en otra; entre las dos, lo único que pasa es la `AgentSession` guardada (`SerializeSessionAsync` / `DeserializeSessionAsync`, `AIX/11-Agente-Con-Aprobacion/README.md`, L9). El README registra, en su salida con `--fake` (el modo sin modelo, con respuestas guionadas):
+-
+-```text
+-  peticiones: 2 · AgentSession serializada entre peticiones: 2 vez/veces · base: 2 → 1 localidades
+-```
+-
+-Y lo explica: «La primera llamada de la petición 2 lleva el «Borrá Resistencia.» de la 1: llegó por la sesión deserializada, no porque el código lo reenviara» (L58 y L69, Lab-Documentos @ `19fa5b9`). Es la respuesta del primer bloque de la parte 2, vista en una corrida. Usa los datos de su propio ejemplo (localidades), no los del caso vial.
++**EJ-N12.11 (E; ver [T-N11.2.1](#t-n11-2-1)).** De este ejemplo, la sección usa sólo la memoria de la conversación. El agente arma un pedido de aprobación en una petición y recibe la decisión en otra; entre las dos, lo único que pasa es la `AgentSession` guardada (`SerializeSessionAsync` / `DeserializeSessionAsync`, `AIX/11-Agente-Con-Aprobacion/README.md`, L9). Su salida con `--fake` está en [T-N11.2.1](#t-n11-2-1), parte 4. El README lo explica: «La primera llamada de la petición 2 lleva el «Borrá Resistencia.» de la 1: llegó por la sesión deserializada, no porque el código lo reenviara» (L58 y L69, Lab-Documentos @ `19fa5b9`). Es la respuesta del primer bloque de la parte 2, vista en una corrida. Usa los datos de su propio ejemplo (localidades), no los del caso vial.
+ 
+ **El formato de una memoria automática.** CG-GEN muestra una memoria de un solo hecho (§4.3, L263-L280): encabezado con `name`, `description` y `metadata.type`, y un cuerpo con la regla, el porqué (`**Why:**`) y cómo aplicarla (`**How to apply:**`). Los tipos son `user`, `feedback`, `project` y `reference` (L282-L289). La escribe el agente cuando la persona lo corrige o le pide recordar algo. Son archivos markdown comunes: «plain markdown you can edit or delete at any time», dice la página oficial, y se abren con la orden `/memory` dentro de una sesión. El practicante la lee y la corrige si quedó mal.
+ 
+@@ -701,7 +572,7 @@
+ 
+ #### 2. Definición
+ 
+-**Para fijar un comportamiento, ¿regla, memoria, `CLAUDE.md`, hook, skill, agente o servidor MCP?**
++**Para fijar un comportamiento, ¿regla, memoria, `CLAUDE.md`, hook, skill, agente, servidor MCP o plugin?**
+ 
+ **Respuesta: se elige por dos ejes, el alcance (cuándo se carga) y quién garantiza que se cumpla, y casi siempre se combinan varios.**
+ 
+@@ -721,7 +592,7 @@
+ 
+ La página oficial define MCP como «an open-source standard for connecting AI applications to external systems». CG-GEN, en sus definiciones: MCP es el «Protocolo abierto para que una aplicación de IA use herramientas y datos de un servidor externo», y el servidor MCP, el «Programa que expone *tools* (funciones que el modelo puede llamar) por un transporte» (§10.1, L792-L793). Resuelve el «*de dónde*»: un cuerpo de conocimiento o una base que no entra en el contexto se consulta por partes, y lo pueden usar varios agentes. **Qué no es:** no es una base de datos («el servidor puede tener detrás cualquier almacenamiento»), ni un plugin, que «puede *traer* un servidor MCP» (L792-L793). Y no hace falta si la herramienta la usa sólo tu aplicación: «Si la herramienta la usa sólo tu app, alcanza con un `AIFunction` local» (`AIX/13-Servidor-Y-Cliente-MCP/README.md`, L7). Cómo una aplicación .NET expone sus casos de uso como herramientas es de la guía 6 ([T-N12.5.2](#t-n12-5-2)<!-- etapa 6 -->).
+ 
+-Un término de apoyo, para el glosario común. **Plugin:** un paquete que se instala en el agente de código y trae juntos skills, agentes definidos y un servidor MCP; «el contenido es de los demás mecanismos» (CG-GEN, L226).
++Un término de apoyo. **Plugin:** un paquete que se instala en el agente de código y trae juntos skills, agentes definidos y un servidor MCP; «el contenido es de los demás mecanismos» (CG-GEN, L226).
+ 
+ ```mermaid
+ flowchart TD
+@@ -749,7 +620,7 @@
+ | E3 a E6 | No aplica: la guía 4 trabaja sin la aplicación | — |
+ | E7 | Al partir el trabajo, el equipo decide dónde vive cada regla: las del equipo en el `CLAUDE.md`, los procedimientos en skills, las que no admiten excepción en hooks | C1, abajo |
+ 
+-En C1, con SDD (C), cada paso del ciclo usa un mecanismo distinto, y la guía 5 lo muestra paso por paso: la constitución es el `CLAUDE.md`, especificar usa una skill, revisar puede hacerlo un subagente ([T-N8.0.4](#t-n8-0-4)<!-- etapa 6 -->). Con el desarrollo tradicional (B), el mismo análisis suele quedar en un `CLAUDE.md` y una skill de historias, sin agente: el análisis de escalón de [T-N11.2.1](#t-n11-2-1) suele concluir que no hace falta. El criterio para elegir es el mismo.
++En C1, con SDD (línea C), cada paso del ciclo usa un mecanismo distinto, y la guía 5 lo muestra paso por paso: la constitución es `.specify/memory/constitution.md` ([T-N8.2.1](#t-n8-2-1)<!-- etapa 6 -->) y el `CLAUDE.md` o el `AGENTS.md`, la memoria ([T-N11.3.2](#t-n11-3-2)); especificar usa una skill, revisar puede hacerlo un subagente ([T-N8.0.4](#t-n8-0-4)<!-- etapa 6 -->). Con el desarrollo tradicional (línea B), el mismo análisis suele quedar en un `CLAUDE.md` y una skill de historias, sin agente: el análisis de escalón de [T-N11.2.1](#t-n11-2-1) suele concluir que no hace falta. El criterio para elegir es el mismo.
+ 
+ #### 4. Ejemplos concretos
+ 
+@@ -775,7 +646,7 @@
+ cliente: monta listar_localidades; descarta nada
+ ```
+ 
+-*Loopback* es la dirección de red de la propia computadora: nadie de afuera llega al servidor. El protocolo negociado es la versión de MCP que acordaron cliente y servidor al conectarse. El README es claro en su límite: «Ninguna de las tres cosas es control de acceso. El servidor no autentica a nadie» (L16). Las órdenes para correrlo están en el README, «Cómo se corre» (L29-L44). Usan la etiqueta `mcr.microsoft.com/dotnet/sdk:10.0`, sin versión de parche, pero la corrida registrada fue con el SDK 10.0.403, el de estas guías: la guía de la capa de IA (`Dot-Net-Integration-AI-Layer-Guide.md`) lo registra como `sdk_validado: ".NET SDK 10.0.403 en la imagen mcr.microsoft.com/dotnet/sdk:10.0"` (L18) y, para reproducir, pide «fijá la imagen: `export SDK_IMAGEN=mcr.microsoft.com/dotnet/sdk:10.0.403`» (L4635). La orden a mano del README, con la imagen fijada, desde la carpeta de esa guía:
++*Loopback* es la dirección de red de la propia computadora: nadie de afuera llega al servidor. El protocolo negociado es la versión de MCP que acordaron cliente y servidor al conectarse. El README es claro en su límite: «Ninguna de las tres cosas es control de acceso. El servidor no autentica a nadie» (L16). Las órdenes para correrlo están en el README, «Cómo se corre» (L29-L44). Usan la etiqueta `mcr.microsoft.com/dotnet/sdk:10.0`, sin versión de parche, pero la corrida registrada fue con el SDK 10.0.403, el de estas guías (`AIL`, L18); la imagen va fijada en esa versión, como en [T-N11.1.2](#t-n11-1-2), parte 4. La orden a mano del README, con la imagen fijada, desde la carpeta de esa guía:
+ 
+ ```bash
+ docker run --rm -u 1000:1000 -e HOME=/tmp -v "$PWD/Examples":/src -w /src/13-Servidor-Y-Cliente-MCP \
+--- a/BR/Guias/04-Agentes/U-N11.4.md
++++ b/BR/Guias/04-Agentes/U-N11.4.md
+@@ -78,7 +78,7 @@
+ 
+ **Lo común a los tres ejemplos.**
+ 
+-**El servidor.** Los tres corren contra tu servidor Ollama local, el que se monta con Compose en [T-N12.3.5](#t-n12-3-5)<!-- etapa 6 -->: escucha en `http://localhost:11435`, con la API nativa de Ollama en `/api/…` y la compatible con OpenAI en `/v1/…`. Cada ejemplo toma la dirección de la variable `OLLAMA_URL` y el modelo de `MODELO`: la dirección sale de la configuración, no del código. Con los otros dos proveedores de la guía 6, Gemini y Claude por su API ([T-N12.3.4](#t-n12-3-4)<!-- etapa 6 -->), estos ejemplos no se corrieron: SIN VERIFICAR. Ninguno necesita una clave. A diferencia de lo que dice el marco de referencia para los ejemplos con IA, estos tres no tienen cliente guionado: lo que enseñan es lo que hizo el modelo. Sin servidor, se lee la `SALIDA.md`.
++**El servidor.** Los tres corren contra tu servidor Ollama local, el que se monta con Compose en [T-N12.3.5](#t-n12-3-5)<!-- etapa 6 -->: escucha en `http://localhost:11435`, con la API nativa de Ollama en `/api/…` y la compatible con OpenAI en `/v1/…`. Cada ejemplo toma la dirección de la variable `OLLAMA_URL` y el modelo de `MODELO`: la dirección sale de la configuración, no del código. Con los otros dos proveedores de la guía 6, Gemini y Claude por su API ([T-N12.3.4](#t-n12-3-4)<!-- etapa 6 -->), estos ejemplos no se corrieron: SIN VERIFICAR. Ninguno necesita una clave. El marco de referencia dice que todo ejemplo con IA corre también sin modelo, con un cliente guionado, salvo EJ-N11.10 a 12: estos tres no lo tienen, porque lo que enseñan es lo que hizo el modelo. Sin servidor, se lee la `SALIDA.md`.
+ 
+ **El razonamiento, apagado.** El modelo de los ejemplos, `qwen3.5:4b`, «piensa» antes de responder: escribe un razonamiento que no es la respuesta. Sin limitarlo, gasta todos los tokens en pensar y devuelve el contenido vacío ([T-N12.3.5](#t-n12-3-5)<!-- etapa 6 -->, «Problemas frecuentes»). Cada ejemplo lo apaga, y la forma depende de la API: por la nativa, `"think": false`; por la compatible, `"reasoning_effort": "none"`. Por la compatible, el ejemplo del Agents SDK escribe ese campo tal cual. Por la nativa, LangChain (`reasoning=False`) y MAF (`ReasoningEffort.None`) lo traducen ellos: que salga como `"think": false` no se comprobó, porque no se capturó el pedido (SIN VERIFICAR). Lo que se observó es que en las tres corridas las respuestas llegaron con texto, no vacías. Además, cada respuesta tiene un tope de 256 tokens. Si tu servidor usa otro modelo, revisá las dos cosas.
+ 
+@@ -120,7 +120,7 @@
+ 
+ **Respuesta: con LangChain, que da cada pieza como un objeto propio y las junta con `create_agent`, y con LangGraph debajo, que corre el bucle como un grafo y guarda su estado por conversación.**
+ 
+-*Qué es y quién lo mantiene.* LangChain publica dos paquetes que aquí van juntos. `langchain` define el agente; su documentación lo dice en una línea: «An agent is a model calling tools in a loop until a given task is complete» (un agente es un modelo que llama herramientas en un bucle hasta terminar la tarea), y presenta a `create_agent` como «a highly configurable harness» (un arnés muy configurable) ([LangChain, *Agents*](https://docs.langchain.com/oss/python/langchain/agents)). `langgraph` es la capa de abajo: «a low-level orchestration framework and runtime for building, managing, and deploying long-running, stateful agents» (un marco de orquestación de bajo nivel y un entorno de ejecución para construir, gestionar y desplegar agentes con estado y de larga duración), según la cita de la guía de la capa de IA en .NET de Lab-Documentos (en adelante, `AIL`, [§10.4, L2190](https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/IA/Dot-Net-Integration-AI-Layer-Guide/Dot-Net-Integration-AI-Layer-Guide.md#L2190)). Las dos las publica LangChain, la empresa que da nombre al marco, en PyPI, el registro de paquetes de Python.
++*Qué es y quién lo mantiene.* LangChain publica dos paquetes que aquí van juntos. `langchain` define el agente; su documentación lo dice en una línea: «An agent is a model calling tools in a loop until a given task is complete» (un agente es un modelo que llama herramientas en un bucle hasta terminar la tarea), y presenta a `create_agent` como «a highly configurable harness» (un arnés muy configurable; aquí la palabra nombra la función que arma el bucle, no el agente de código de [T-N11.3.3](#t-n11-3-3)) ([LangChain, *Agents*](https://docs.langchain.com/oss/python/langchain/agents)). `langgraph` es la capa de abajo: «a low-level orchestration framework and runtime for building, managing, and deploying long-running, stateful agents» (un marco de orquestación de bajo nivel y un entorno de ejecución para construir, gestionar y desplegar agentes con estado y de larga duración), según la cita de la guía de la capa de IA en .NET de Lab-Documentos (en adelante, `AIL`, [§10.4, L2190](https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/IA/Dot-Net-Integration-AI-Layer-Guide/Dot-Net-Integration-AI-Layer-Guide.md#L2190)). Las dos las publica LangChain, la empresa que da nombre al marco, en PyPI, el registro de paquetes de Python.
+ 
+ *Qué resuelve.* El bucle de un agente se escribe siempre igual: mandar la conversación al modelo, ver si pidió una herramienta, ejecutarla, sumar el resultado a la conversación y volver a llamar. LangChain lo trae escrito, y deja al programa lo que cambia de un caso a otro: qué modelo, qué herramientas, qué instrucciones y dónde se guarda la conversación. Cada una de esas cosas es un objeto que se cambia sin tocar las demás: en EJ-N11.10 el modelo es `ChatOllama`, y pasar a otro proveedor es cambiar ese objeto. LangGraph agrega lo que hace falta cuando el proceso es largo: el estado de cada conversación, identificado por un `thread_id`, guardado por un *checkpointer* (el objeto que guarda el estado del grafo después de cada paso). La documentación lo pone como condición: «Persisting conversation history with `thread_id` requires the agent to be configured with a checkpointer» (para guardar la historia de una conversación con `thread_id`, el agente tiene que tener un *checkpointer*) ([LangChain, *Agents*](https://docs.langchain.com/oss/python/langchain/agents), «Invocation»).
+ 
+@@ -169,55 +169,15 @@
+ 
+ **EJ-N11.10 (AC, construido y corrido).** Demuestra el asistente de inspección armado con LangChain contra el servidor Ollama local, sin claves: las dos tareas de EJ-N11.9, el verificador común y la falla provocada, el mismo agente sin memoria. Precondiciones: el entorno del capítulo (imagen de Python) y el servidor Ollama local encendido con `qwen3.5:4b`. Resultado esperado: con memoria, el verificador da las dos tareas por buenas y sale con 0; sin memoria, la tarea 2 no registra nada y el verificador sale con 1. Dónde: `Ejemplos/04-Agentes/01-LangChain/`, con `README.md`, `SALIDA.md` y las carpetas `corrida/` y `corrida-sin-memoria/` (corrida del 2026-12-09). Los datos son ILUSTRATIVOS.
+ 
+-El ejemplo tiene dos archivos de código. El primero, `inventario.py`, no usa ningún marco: son las dos funciones del inventario, con sus reglas. Es el mismo archivo en [T-N11.4.2](#t-n11-4-2), y en [T-N11.4.3](#t-n11-4-3) tiene su versión en C#. Las líneas `[código]` de la corrida las imprime este archivo:
++El ejemplo tiene dos archivos de código. El primero, `inventario.py`, no usa ningún marco: son las dos funciones del inventario, con sus reglas. Es el mismo archivo en [T-N11.4.2](#t-n11-4-2), y en [T-N11.4.3](#t-n11-4-3) tiene su versión en C#. Las líneas `[código]` de la corrida las imprime este archivo. Entero, en `Ejemplos/04-Agentes/01-LangChain/inventario.py`; aquí, la identidad y `registrar_bacheo`, con sus reglas:
+ 
+ ```python
+-"""Las dos herramientas del asistente de inspección, sin ningún marco.
+-
+-Este archivo es igual en 01-LangChain/ y en 02-Agents-SDK/: cada marco envuelve las mismas dos
+-funciones a su manera (un decorador distinto), y así se ve qué pone el marco y qué pone el código.
+-Los datos son ILUSTRATIVOS: una copia de ../00-Comun/datos/inventario.json.
+-"""
+-import json
+-import os
+-import shutil
+-import uuid
+-from datetime import datetime
+-from pathlib import Path
+-
+-ORIGINAL = Path(__file__).resolve().parent.parent / "00-Comun" / "datos" / "inventario.json"
+-
+ # La identidad la pone el código, no el modelo: no es un parámetro de ninguna herramienta.
+ AUTOR = os.environ.get("INSPECTOR", "inspector.ejemplo")
+ 
+ 
+ class Inventario:
+-    """La copia de trabajo del inventario: el original de 00-Comun no se toca."""
+-
+-    def __init__(self, copia: Path):
+-        copia.parent.mkdir(parents=True, exist_ok=True)
+-        shutil.copyfile(ORIGINAL, copia)
+-        self.ruta = copia
+-
+-    def _leer(self) -> dict:
+-        return json.loads(self.ruta.read_text(encoding="utf-8"))
+-
+-    def _tramo(self, datos: dict, codigo: str):
+-        return next((t for t in datos["tramos"] if t["codigo"] == codigo), None)
+-
+-    def consultar_defectos(self, tramo: str) -> str:
+-        """Sólo lee. Devuelve los bacheos sin reparar del tramo, o un error con su motivo."""
+-        datos = self._leer()
+-        if self._tramo(datos, tramo) is None:
+-            validos = ", ".join(t["codigo"] for t in datos["tramos"])
+-            salida = {"error": f"El tramo {tramo} no está en el inventario. Tramos válidos: {validos}."}
+-        else:
+-            salida = {"tramo": tramo, "bacheosSinReparar": [
+-                {"progresivaKm": b["progresivaKm"], "areaM2": b["areaM2"], "estado": b["estado"]}
+-                for b in datos["bacheos"] if b["tramo"] == tramo and b["estado"] != "Reparado"]}
+-        texto = json.dumps(salida, ensure_ascii=False)
+-        print(f"   [código] consultar_defectos(tramo={tramo!r}) -> {texto}", flush=True)
+-        return texto
++    # … (la copia de trabajo y consultar_defectos, en el archivo)
+ 
+     def registrar_bacheo(self, tramo: str, progresiva_km: float, area_m2: float) -> str:
+         """Escribe. Agrega un bacheo Detectado con id, fecha y autor, o devuelve un error con su motivo."""
+@@ -855,7 +815,7 @@
+ 
+ *Qué resuelve.* El bucle del agente y el estado de la conversación, en .NET, sin atar el código a un proveedor. Según la misma página de Microsoft, el marco trae, además de los agentes, «an agent session for state management, context providers for agent memory» (una sesión del agente para el estado y proveedores de contexto para su memoria), y *workflows* que «connect agents and functions through explicit execution paths» (conectan agentes y funciones por caminos de ejecución explícitos). El agente se arma sobre cualquier cliente de chat de M.E.AI: en el ejemplo, el de OllamaSharp, que habla con el servidor Ollama local; cambiar de proveedor es cambiar ese cliente. La misma página pone el límite: «If you can write a function to handle the task, do that instead of using an AI agent» (si podés escribir una función que resuelva la tarea, hacé eso en lugar de usar un agente), la regla de [T-N11.2.1](#t-n11-2-1).
+ 
+-**Qué no es:** no es Microsoft.Extensions.AI, la base sobre la que se construye. M.E.AI define la interfaz `IChatClient` (un cliente de chat, cualquiera sea el proveedor) y `AIFunction` (una herramienta), y con ella sola se arma una llamada con herramientas, el escalón anterior al agente ([T-N11.2.1](#t-n11-2-1)); MAF agrega el agente, la sesión y la orquestación: «Agentes (`AsAIAgent`, `AgentSession`), workflows en grafo y orquestaciones ya armadas, construidos sobre M.E.AI» ([`AIL` §10.1, L2125](https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/IA/Dot-Net-Integration-AI-Layer-Guide/Dot-Net-Integration-AI-Layer-Guide.md#L2125)). Tampoco es Semantic Kernel con otro nombre: las herramientas se anotan distinto y el agente se arma distinto (tabla de abajo); el criterio de `AIL` es «SK sólo si ya está» ([L2333](https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/IA/Dot-Net-Integration-AI-Layer-Guide/Dot-Net-Integration-AI-Layer-Guide.md#L2333)). Y no es un LangGraph para .NET, que no existe ([T-N11.4.1](#t-n11-4-1)).
++**Qué no es:** no es Microsoft.Extensions.AI (M.E.AI), la base sobre la que se construye: su interfaz `IChatClient` se explica en [T-N12.3.1](#t-n12-3-1)<!-- etapa 6 -->, y con M.E.AI sola, más `AIFunction` (una herramienta), ya se arma una llamada con herramientas. El objeto que la biblioteca llama agente no fija el escalón ([T-N11.2.1](#t-n11-2-1)): lo fija quién decide el próximo paso. MAF agrega el agente, la sesión y la orquestación: «Agentes (`AsAIAgent`, `AgentSession`), workflows en grafo y orquestaciones ya armadas, construidos sobre M.E.AI» ([`AIL` §10.1, L2125](https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/IA/Dot-Net-Integration-AI-Layer-Guide/Dot-Net-Integration-AI-Layer-Guide.md#L2125)). Tampoco es Semantic Kernel con otro nombre: las herramientas se anotan distinto y el agente se arma distinto (tabla de abajo); el criterio de `AIL` es «SK sólo si ya está» ([L2333](https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/IA/Dot-Net-Integration-AI-Layer-Guide/Dot-Net-Integration-AI-Layer-Guide.md#L2333)). Y no es un LangGraph para .NET, que no existe ([T-N11.4.1](#t-n11-4-1)).
+ 
+ **Cómo nombra los siete conceptos de la guía.** Es la pregunta 3. Dónde quedó cada uno en EJ-N11.12, con `Microsoft.Agents.AI` 1.26.0 y `Microsoft.SemanticKernel` 1.81.0, las dos columnas sobre el mismo cliente de chat:
+ 
+@@ -922,28 +882,10 @@
+ 
+ **EJ-N11.12 (AC, construido y corrido).** Demuestra el asistente de inspección en C# con MAF y, en el mismo proyecto, con la forma de SK, sobre el mismo cliente de chat y las mismas dos herramientas, contra el servidor Ollama local y sin claves; un registro de cada llamada al modelo; las dos tareas de EJ-N11.9 en los dos marcos, el verificador común y la falla provocada con MAF, un tramo que no existe. Precondiciones: el entorno del capítulo (imagen del SDK de .NET 10.0.403, y la de Python para el verificador) y el servidor Ollama local encendido con `qwen3.5:4b`. Resultado esperado: con MAF y con SK, el verificador da las dos tareas por buenas y sale con 0; con la falla, la herramienta devuelve el error con los tramos válidos, no se registra nada y el verificador sale con 1. Dónde: `Ejemplos/04-Agentes/03-Agent-Framework/`, con el proyecto `src/EJ-N11.12.Asistente/`, `README.md`, `SALIDA.md` y las carpetas `corrida-maf/`, `corrida-sk/` y `corrida-maf-falla/` (corrida del 2026-12-09). Los datos son ILUSTRATIVOS. La corrida `--marco maf` es la que lee [T-N11.1.1](#t-n11-1-1).
+ 
+-El proyecto tiene cinco archivos de código. `Inventario.cs` tiene las mismas reglas que `inventario.py` ([T-N11.4.1](#t-n11-4-1)), sin ningún marco. Cumple el papel que, dentro de la aplicación, cumple un caso de uso ([U-N1.5](#u-n1-5)<!-- etapa 6 -->): la herramienta no decide nada, delega en la operación que valida y guarda. Las líneas `[código]` de la corrida las imprime este archivo:
++El proyecto tiene cinco archivos de código. `Inventario.cs` tiene las mismas reglas que `inventario.py` ([T-N11.4.1](#t-n11-4-1)), sin ningún marco. Cumple el papel que, dentro de la aplicación, cumple un caso de uso ([U-N1.5](#u-n1-5)<!-- etapa 6 -->): la herramienta no decide nada, delega en la operación que valida y guarda. Las líneas `[código]` de la corrida las imprime este archivo. Entero, en `Ejemplos/04-Agentes/03-Agent-Framework/src/EJ-N11.12.Asistente/Inventario.cs`; aquí, la identidad en el constructor y las reglas de `RegistrarBacheo`:
+ 
+ ```csharp
+-// Las dos herramientas del asistente de inspección, sin ningún marco: las mismas reglas que
+-// 01-LangChain/inventario.py y 02-Agents-SDK/inventario.py. HerramientasMaf.cs y HerramientasSk.cs
+-// las envuelven, cada una con las anotaciones de su marco. Los datos son ILUSTRATIVOS.
+-using System.Text.Json;
+-using System.Text.Json.Nodes;
+-
+-namespace Inspeccion.Asistente;
+-
+-public sealed class Inventario
+-{
+-    private static readonly JsonSerializerOptions Json = new()
+-    {
+-        WriteIndented = true,
+-        Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+-    };
+-
+-    private readonly string _ruta;
+-    private readonly string _autor;
+-
++    // …
+     /// <summary>Copia el inventario de partida a la carpeta de la corrida: el original no se toca.</summary>
+     public Inventario(string original, string copia, string autor)
+     {
+@@ -953,31 +895,7 @@
+         _autor = autor; // la identidad la pone el código: no es un parámetro de ninguna herramienta
+     }
+ 
+-    private JsonObject Leer() => JsonNode.Parse(File.ReadAllText(_ruta))!.AsObject();
+-
+-    private static JsonObject? Tramo(JsonObject datos, string codigo) =>
+-        datos["tramos"]!.AsArray().Select(t => t!.AsObject()).FirstOrDefault(t => (string?)t["codigo"] == codigo);
+-
+-    /// <summary>Sólo lee. Los bacheos sin reparar del tramo, o un error con su motivo.</summary>
+-    public string ConsultarDefectos(string tramo)
+-    {
+-        var datos = Leer();
+-        JsonObject salida;
+-        if (Tramo(datos, tramo) is null)
+-        {
+-            var validos = string.Join(", ", datos["tramos"]!.AsArray().Select(t => (string?)t!["codigo"]));
+-            salida = new() { ["error"] = $"El tramo {tramo} no está en el inventario. Tramos válidos: {validos}." };
+-        }
+-        else
+-        {
+-            var abiertos = new JsonArray();
+-            foreach (var b in datos["bacheos"]!.AsArray().Select(b => b!.AsObject())
+-                         .Where(b => (string?)b["tramo"] == tramo && (string?)b["estado"] != "Reparado"))
+-                abiertos.Add(new JsonObject { ["progresivaKm"] = b["progresivaKm"]!.DeepClone(), ["areaM2"] = b["areaM2"]!.DeepClone(), ["estado"] = b["estado"]!.DeepClone() });
+-            salida = new() { ["tramo"] = tramo, ["bacheosSinReparar"] = abiertos };
+-        }
+-        return Informar($"consultar_defectos(tramo: \"{tramo}\")", salida);
+-    }
++    // … (Leer, Tramo y ConsultarDefectos, en el archivo)
+ 
+     /// <summary>Escribe. Agrega un bacheo Detectado con id, fecha y autor, o devuelve un error con su motivo.</summary>
+     public string RegistrarBacheo(string tramo, double progresivaKm, double areaM2)
+@@ -991,32 +909,7 @@
+             salida = new() { ["error"] = $"La progresiva {progresivaKm} está fuera del tramo {tramo} (km {t["progresivaOrigenKm"]} a km {t["progresivaDestinoKm"]}). No se registró nada." };
+         else if (areaM2 <= 0)
+             salida = new() { ["error"] = "El área tiene que ser mayor que cero. No se registró nada." };
+-        else
+-        {
+-            var nuevo = new JsonObject
+-            {
+-                ["id"] = Guid.NewGuid().ToString(),
+-                ["tramo"] = tramo,
+-                ["progresivaKm"] = progresivaKm,
+-                ["areaM2"] = areaM2,
+-                ["estado"] = "Detectado",
+-                ["fechaAlta"] = DateTimeOffset.Now.ToString("yyyy-MM-ddTHH:mm:sszzz"),
+-                ["autorAlta"] = _autor,
+-            };
+-            datos["bacheos"]!.AsArray().Add(nuevo);
+-            File.WriteAllText(_ruta, datos.ToJsonString(Json) + "\n");
+-            salida = new() { ["registrado"] = nuevo.DeepClone() };
+-        }
+-        return Informar($"registrar_bacheo(tramo: \"{tramo}\", progresivaKm: {progresivaKm}, areaM2: {areaM2})", salida);
+-    }
+-
+-    private static string Informar(string llamada, JsonObject salida)
+-    {
+-        var texto = salida.ToJsonString(new JsonSerializerOptions { Encoder = Json.Encoder });
+-        Console.WriteLine($"   [código] {llamada} -> {texto}");
+-        return texto;
+-    }
+-}
++        // … (el alta, con fechaAlta y autorAlta = _autor, y Informar, en el archivo)
+ ```
+ 
+ `HerramientasMaf.cs` es la forma de MAF: métodos comunes con `[Description]` (de `System.ComponentModel`), que `AIFunctionFactory` convierte en herramientas. El nombre que ve el modelo se pasa explícito, con `name:`:
+@@ -1082,16 +975,9 @@
+ }
+ ```
+ 
+-`RegistroDeLlamadas.cs` no es de ningún marco y no cambia nada: es un eslabón del cliente de chat que, por cada llamada al modelo, escribe qué contexto se mandó, qué herramientas se ofrecieron y qué volvió. Un **eslabón** (en M.E.AI, un `DelegatingChatClient`) es un cliente que envuelve a otro y pasa cada pedido hacia adentro, como un filtro de Spring o un *middleware*. Gracias a él la corrida se lee sin mirar el código:
++`RegistroDeLlamadas.cs` no es de ningún marco y no cambia nada: es un eslabón del cliente de chat que, por cada llamada al modelo, escribe qué contexto se mandó, qué herramientas se ofrecieron y qué volvió. Un **eslabón** (en M.E.AI, un `DelegatingChatClient`) es un cliente que envuelve a otro y pasa cada pedido hacia adentro, como un filtro de Spring o un *middleware*. Gracias a él la corrida se lee sin mirar el código. Entero, en `Ejemplos/04-Agentes/03-Agent-Framework/src/EJ-N11.12.Asistente/RegistroDeLlamadas.cs`; aquí, lo que escribe antes de cada llamada:
+ 
+ ```csharp
+-// Un eslabón del cliente de chat que no cambia nada: escribe, por cada llamada al modelo, qué
+-// contexto se le mandó y qué devolvió. Así la corrida se puede leer sin mirar el código (T-N11.1.1):
+-// en cada llamada viaja la conversación entera, otra vez.
+-using Microsoft.Extensions.AI;
+-
+-namespace Inspeccion.Asistente;
+-
+ public sealed class RegistroDeLlamadas(IChatClient interno) : DelegatingChatClient(interno)
+ {
+     private int _numero;
+@@ -1109,47 +995,7 @@
+         Console.WriteLine($"      herramientas ofrecidas: {(herramientas.Count == 0 ? "ninguna" : string.Join(", ", herramientas))}");
+         var inicio = DateTimeOffset.UtcNow;
+         var respuesta = await base.GetResponseAsync(lista, options, cancellationToken);
+-        var segundos = (DateTimeOffset.UtcNow - inicio).TotalSeconds;
+-        foreach (var contenido in respuesta.Messages.SelectMany(m => m.Contents))
+-        {
+-            switch (contenido)
+-            {
+-                case FunctionCallContent llamada:
+-                    var argumentos = string.Join(", ", (llamada.Arguments ?? new Dictionary<string, object?>()).Select(a => $"{a.Key}: {a.Value}"));
+-                    Console.WriteLine($"      vuelve: pide {llamada.Name}({argumentos})");
+-                    break;
+-                case TextContent texto when !string.IsNullOrWhiteSpace(texto.Text):
+-                    Console.WriteLine($"      vuelve: «{texto.Text.Trim()}»");
+-                    break;
+-            }
+-        }
+-        var uso = respuesta.Usage;
+-        Console.WriteLine($"      ({segundos:0.0} s · tokens: {uso?.InputTokenCount} de entrada, {uso?.OutputTokenCount} de salida)");
+-        return respuesta;
+-    }
+-
+-    /// <summary>Cuántos mensajes de cada clase van en el contexto, en orden.</summary>
+-    private static string Resumir(IEnumerable<ChatMessage> mensajes)
+-    {
+-        static string Clase(ChatMessage m) => m.Role.Value switch
+-        {
+-            "system" => "instrucciones",
+-            "user" => "persona",
+-            "tool" => "resultado de herramienta",
+-            "assistant" when m.Contents.Any(c => c is FunctionCallContent) => "pedido de herramienta",
+-            "assistant" => "respuesta del modelo",
+-            var otro => otro,
+-        };
+-        var grupos = new List<(string Clase, int Cuantos)>();
+-        foreach (var clase in mensajes.Select(Clase))
+-        {
+-            if (grupos.Count > 0 && grupos[^1].Clase == clase) grupos[^1] = (clase, grupos[^1].Cuantos + 1);
+-            else grupos.Add((clase, 1));
+-        }
+-        var partes = grupos.Select(g => g.Cuantos == 1 ? g.Clase : $"{g.Cuantos}×{g.Clase}");
+-        return string.Join(" → ", partes);
+-    }
+-}
++        // … (lo que vuelve, el tiempo y los tokens; y Resumir, en el archivo)
+ ```
+ 
+ `Program.cs` arma todo. El cliente de chat se arma una vez, con el razonamiento apagado, la temperatura en 0, el tope de 256 tokens y el registro; después, según `--marco`, se arma el agente de MAF o el Kernel de SK:
+--- a/BR/Guias/04-Agentes/U-N11.5.md
++++ b/BR/Guias/04-Agentes/U-N11.5.md
+@@ -79,7 +79,7 @@
+ | E3 a E6 | No aplica: la guía 4 trabaja sin la aplicación | — |
+ | E7 | Del problema a las tareas: la analista aclara el pedido, el gerente de producto, la diseñadora y el arquitecto lo planifican y la dueña de producto lo parte en tickets, que es lo que E7 pide antes de escribir código | C1, abajo |
+ 
+-En C1, el contexto del método (marco, [§3](#mr-contextos)<!-- etapa 6 -->), cambia con qué se compara BMAD. Con SDD (C), el practicante pone al lado los archivos que dejó BMAD y las piezas del ciclo de la guía 5 ([U-N8.1](#u-n8-1)<!-- etapa 6 -->) y anota cuál ocupa cada uno: es la lista de la parte 4. Con el desarrollo tradicional (B), la comparación es con los tres roles de Scrum de la guía 3 ([U-N7.6](#u-n7-6)<!-- etapa 6 -->): en el caso, los Developers son los practicantes, el Product Owner tiene un análogo parcial en los tutores que aprueban la lista, y el Scrum Master no tiene análogo (marco, [§4](#mr-actores)<!-- etapa 6 -->). BMAD tiene una «Product Owner», Sofia, pero es un procedimiento que el agente sigue para partir el trabajo; la responsabilidad sobre la lista sigue siendo de personas (criterio de esta guía). Con B, el mismo análisis puede concluir que el equipo no necesita el método: la historia ya la escribe la persona.
++En C1, el contexto del método (marco, [§3](#mr-contextos)<!-- etapa 6 -->), cambia con qué se compara BMAD. Con SDD (línea C), el practicante pone al lado los archivos que dejó BMAD y las piezas del ciclo de la guía 5 ([U-N8.1](#u-n8-1)<!-- etapa 6 -->) y anota cuál ocupa cada uno: es la lista de la parte 4. Con el desarrollo tradicional (línea B), la comparación es con los tres roles de Scrum de la guía 3 ([U-N7.6](#u-n7-6)<!-- etapa 6 -->): en el caso, los Developers son los practicantes, el Product Owner tiene un análogo parcial en los tutores que aprueban la lista, y el Scrum Master no tiene análogo (marco, [§4](#mr-actores)<!-- etapa 6 -->). BMAD tiene una «Product Owner», Sofia, pero es un procedimiento que el agente sigue para partir el trabajo; la responsabilidad sobre la lista sigue siendo de personas (criterio de esta guía). Cómo se reparte el trabajo con SDD en un equipo, con un dueño por spec, una persona con su agente, lo enseña la guía 8 ([T-N14.5.1](#t-n14-5-1)<!-- etapa 6 -->): los roles de BMAD no reemplazan a ese dueño. Con la línea B, el mismo análisis puede concluir que el equipo no necesita el método: la historia ya la escribe la persona.
+ 
+ #### 4. Ejemplos concretos
+ 
+@@ -204,7 +204,7 @@
+ | `.claude/skills/bmad/` | El coordinador («Chief of Staff») | Ninguna: ordena el recorrido | El instalador | Ídem |
+ | `.claude/skills/bmod-core-tools/`, `bmod-method/` | Registros de módulo: «Never invoke this skill» | Ninguna | El instalador | Ídem |
+ | `skills-lock.json` | Origen, etiqueta, commit y huella de cada skill | Ninguna: es de la instalación | La CLI `skills` | `cat skills-lock.json` |
+-| `AGENTS.md` (un bloque dentro del archivo) | Las instrucciones del repositorio para los agentes: «the AGENTS.md block» | Constitución (criterio de esta guía: es el archivo de memoria del proyecto, [T-N11.3.2](#t-n11-3-2)) | La skill `bmad-project-context`, dentro de una sesión | El propósito, en su `SKILL.md` de `v7.2.1`; la ruta y el contenido, SIN VERIFICAR: no se corrió ninguna sesión |
++| `AGENTS.md` (un bloque dentro del archivo) | Las instrucciones del repositorio para los agentes: «the AGENTS.md block» | Ninguna: es la memoria ([T-N11.3.2](#t-n11-3-2)); la constitución es `.specify/memory/constitution.md` ([T-N8.2.1](#t-n8-2-1)<!-- etapa 6 -->) | La skill `bmad-project-context`, dentro de una sesión | El propósito, en su `SKILL.md` de `v7.2.1`; la ruta y el contenido, SIN VERIFICAR: no se corrió ninguna sesión |
+ | Especificaciones, arquitectura, tickets | Lo que producen los roles en una sesión | Especificación, plan y tareas | Un rol, dentro de una sesión | SIN VERIFICAR: no se corrió ninguna sesión |
+ 
+ **Lo que no se comprobó.** La conversación con los roles y los documentos que producen: piden un agente de código con un modelo, y un agente de código con suscripción no se usa como motor de un ejemplo de la guía. `bmad setup` completo, que pide `uv`. Y que las skills sirvan: [T-N11.5.3](#t-n11-5-3) mira su forma, no lo que hacen.
+@@ -338,7 +338,7 @@
+ | E3 a E6 | No aplica: la guía 4 trabaja sin la aplicación | — |
+ | E7 | Antes de escribir código, deja escritos los estándares del equipo y da forma a la especificación de cada historia, para que el agente escriba como el equipo | C1, abajo |
+ 
+-En C1, con SDD (C), los estándares ocupan la parte de la constitución que habla del código, y «Shape Spec» ocupa los pasos de especificar y aclarar, y el plan con sus tareas, del ciclo de la guía 5 ([U-N8.1](#u-n8-1)<!-- etapa 6 -->); la lista de la parte 4 lo muestra archivo por archivo. Con el desarrollo tradicional (B), los estándares siguen sirviendo, porque son las convenciones del equipo, pero no hay especificación que darle forma: la historia «dado, cuando, entonces» se parte en tareas por capa a mano (marco, [§7](#mr-lineas)<!-- etapa 6 -->). Con B, Agent OS se reduce a los estándares (criterio de esta guía).
++En C1, con SDD (línea C), los estándares ocupan la parte de la constitución que habla del código, y «Shape Spec» ocupa los pasos de especificar y aclarar, y el plan con sus tareas, del ciclo de la guía 5 ([U-N8.1](#u-n8-1)<!-- etapa 6 -->); la lista de la parte 4 lo muestra archivo por archivo. Con el desarrollo tradicional (línea B), los estándares siguen sirviendo, porque son las convenciones del equipo, pero no hay especificación que darle forma: la historia «dado, cuando, entonces» se parte en tareas por capa a mano (marco, [§7](#mr-lineas)<!-- etapa 6 -->). Con la línea B, Agent OS se reduce a los estándares (criterio de esta guía).
+ 
+ #### 4. Ejemplos concretos
+ 
+@@ -471,7 +471,7 @@
+ - ¿Cuándo conviene y cuándo no? Compará un repositorio con dos años de código y uno recién creado.
+   *Pista:* parte 1, la última frase del segundo párrafo; parte 2, «Discover Standards».
+ - ¿Cuándo no aplica?
+-  *Pista:* parte 3, el párrafo de C1: con B, qué queda de Agent OS.
++  *Pista:* parte 3, el párrafo de C1: con la línea B, qué queda de Agent OS.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -533,7 +533,7 @@
+ 
+ *Qué es y quién lo mantiene.* La portada de la especificación lo define así: «Agent Skills are a lightweight, open format for extending AI agent capabilities with specialized knowledge and workflows», un formato abierto y liviano para ampliar lo que puede hacer un agente con conocimiento y procedimientos. Su origen: «The Agent Skills format was originally developed by Anthropic, released as an open standard, and has been adopted by a growing number of agent products»; hoy se discute en un repositorio público, `agentskills/agentskills`. La página de la especificación no trae número de versión: la versión del estándar queda SIN VERIFICAR, y lo que se fija es la herramienta con que se instala (parte 4).
+ 
+-*Qué resuelve.* Que cada agente de código tuviera su propio formato obligaría a escribir el mismo procedimiento una vez por producto. La portada lo dice entre sus motivos: «**Cross-product reuse**: Build a skill once and use it across any skills-compatible agent». Lo que cada agente comparte es la forma (la carpeta, el encabezado con `name` y `description`, el cuerpo y las carpetas opcionales `scripts/`, `references/` y `assets/`) y la carga progresiva en tres etapas, que la portada llama «Discovery», «Activation» y «Execution». La forma está explicada en [T-N11.3.1](#t-n11-3-1), parte 2, y no se repite aquí.
++*Qué resuelve.* Que cada agente de código tuviera su propio formato obligaría a escribir el mismo procedimiento una vez por producto. La portada lo dice entre sus motivos: «**Cross-product reuse**: Build a skill once and use it across any skills-compatible agent». Lo que cada agente comparte es la forma (la carpeta, el encabezado con `name` y `description`, el cuerpo y las carpetas opcionales `scripts/`, `references/` y `assets/`) y la carga progresiva en tres etapas, que la portada llama «Discovery», «Activation» y «Execution»: son los tres niveles que la especificación llama «Metadata», «Instructions» y «Resources» ([T-N11.3.1](#t-n11-3-1)), con otro nombre. La forma está explicada en [T-N11.3.1](#t-n11-3-1), parte 2, y no se repite aquí.
+ 
+ **Qué no es:** no es una función ejecutable, una herramienta ([T-N11.1.2](#t-n11-1-2)): el agente la lee y la sigue; la diferencia en el mismo caso es de [T-N11.6.3](#t-n11-6-3). No es un servidor MCP ([T-N11.3.3](#t-n11-3-3)): el MCP es el *de dónde* salen los datos, la skill el *cómo* se hace la tarea, según la guía de metodologías de Claude de Lab-Documentos (`Guides/IA/Claude-Guide/Metodologias-Guide.md`, en adelante CG-MET, L242). Tampoco es lo que descarta la pregunta, la skill de un solo producto: una carpeta escrita para un agente, con campos o rutas que sólo ese agente entiende. Y no es un marco con proceso como BMAD: no trae roles ni ciclo; es el formato sobre el que BMAD se apoya.
+ 
+@@ -564,7 +564,7 @@
+ | E3 a E6 | No aplica: la guía 4 trabaja sin la aplicación | — |
+ | E7 | Las skills del equipo (redactar historias, verificar, consultar) se escriben una vez y las usa cada integrante con el agente que tenga | C1, abajo |
+ 
+-En C1, el formato es el mismo con los dos métodos y cambia qué skills se escriben. Con SDD (C), las del ciclo de la guía 5, la de especificar ([T-N8.2.2](#t-n8-2-2)<!-- etapa 6 -->) y la de verificar ([T-N8.4.1](#t-n8-4-1)<!-- etapa 6 -->), que con este formato sirven a cualquier agente del equipo. Con el desarrollo tradicional (B), la que redacta historias, EJ-N11.8. En los dos, la lista de archivos de la parte 4 dice qué pieza ocupa cada una.
++En C1, el formato es el mismo con los dos métodos y cambia qué skills se escriben. Con SDD (línea C), las del ciclo de la guía 5, la de especificar ([T-N8.2.2](#t-n8-2-2)<!-- etapa 6 -->) y la de verificar ([T-N8.4.1](#t-n8-4-1)<!-- etapa 6 -->), que con este formato sirven a cualquier agente del equipo. Con el desarrollo tradicional (línea B), la que redacta historias, EJ-N11.8. En los dos, la lista de archivos de la parte 4 dice qué pieza ocupa cada una.
+ 
+ #### 4. Ejemplos concretos
+ 
+--- a/BR/Guias/04-Agentes/U-N11.6.md
++++ b/BR/Guias/04-Agentes/U-N11.6.md
+@@ -28,7 +28,7 @@
+   T --> F["tu fila<br/>para un marco que no estudiaste"]
+ ```
+ 
+-**El entorno de las corridas, una vez para todo el capítulo.** Todas son del 2026-12-09. Los tres marcos de construir corrieron contra el servidor Ollama local 0.40.11 con el modelo `qwen3.5:4b`, en CPU, con el razonamiento apagado y un tope de 256 tokens por respuesta; en Python 3.13.18 (`python:3.13.18-slim`) los dos primeros y en el SDK de .NET 10.0.403 el tercero. Los tres de organizar se instalaron con Node.js 26.14.0 (`node:26.14.0-slim`), sin modelo. Las versiones de cada marco van en la tabla de [T-N11.6.2](#t-n11-6-2). Ninguna corrida con modelo es determinista: con el mismo pedido, otra corrida puede pedir otra herramienta o contestar otro texto.
++**El entorno de las corridas, una vez para todo el capítulo.** Todas son del 2026-12-09. Los tres marcos de construir corrieron en el entorno de [U-N11.4](#u-n11-4) («El entorno de las corridas del capítulo»): el servidor Ollama local con `qwen3.5:4b`, Python 3.13.18 los dos primeros y el SDK de .NET 10.0.403 el tercero. Los tres de organizar se instalaron con Node.js 26.14.0 (`node:26.14.0-slim`), sin modelo. Las versiones de cada marco van en la tabla de [T-N11.6.2](#t-n11-6-2). Ninguna corrida con modelo es determinista: con el mismo pedido, otra corrida puede pedir otra herramienta o contestar otro texto.
+ 
+ <a id="t-n11-6-1"></a>
+ ### T-N11.6.1 El enunciado común
+@@ -61,11 +61,11 @@
+ 
+ **Qué no es:**
+ - **No es una prueba de rendimiento.** Los tiempos de cada `SALIDA.md` son de un modelo chico en CPU, en una máquina compartida, y cada marco hace un número distinto de llamadas al modelo: no se comparan entre filas (`Comparacion.md`, «Lo que no se comparó»).
+-- **No es una prueba de calidad del marco.** Mide si el asistente resolvió dos tareas con un modelo, `qwen3.5:4b`. Con otro modelo, las fallas pueden ser otras. Que en el Agents SDK el registrador recién llamara a la herramienta cuando se filtró lo que recibe en el *handoff*, el paso del trabajo de un agente a otro ([T-N11.4.2](#t-n11-4-2)), en la corrida 3 (que también exigía la herramienta con `tool_choice="required"`; cuál de los dos alcanza no se separó, `02-Agents-SDK/SALIDA.md`, «Las corridas 1 y 2»), dice algo de ese marco con ese modelo, no de ese marco en general.
++- **No es una prueba de calidad del marco.** Mide si el asistente resolvió dos tareas con un modelo, `qwen3.5:4b`. Con otro modelo, las fallas pueden ser otras. En el Agents SDK, el registrador recién llamó a la herramienta en la corrida 3, cuando se filtró lo que recibe en el *handoff*, el paso del trabajo de un agente a otro ([T-N11.4.2](#t-n11-4-2)). Esa corrida también exigía la herramienta con `tool_choice="required"`, y cuál de los dos cambios alcanza no se separó (`02-Agents-SDK/SALIDA.md`, «Las corridas 1 y 2»). Eso dice algo de ese marco con ese modelo, no de ese marco en general.
+ - **No es el caso de estudio entero.** Es una porción de E1 y E2 sin la aplicación: no hay base, ni API, ni usuarios con nivel. La guía 6 suma el asistente a la aplicación de la guía 1 ([U-N12.8](#u-n12-8)<!-- etapa 6 -->).
+ - **No es la demostración del fabricante.** El enunciado es el mismo para los seis y lo escribió esta guía; ningún marco eligió el problema que mejor le sale.
+ 
+-`AIL` resume la idea de fondo en su escalera de agencia: con herramientas, «el modelo pide, la aplicación ejecuta» (`AIL` §4.2, L807). El enunciado está armado para que eso se vea: el modelo puede decir cualquier cosa, pero el inventario sólo cambia si el código ejecutó la herramienta, y el verificador mira el inventario.
++`AIL`, la guía de la capa de IA en .NET de Lab-Documentos (repositorio público, revisión `19fa5b9`), resume la idea de fondo en su escalera de agencia: con herramientas, «el modelo pide, la aplicación ejecuta» (`AIL` §4.2, L807). El enunciado está armado para que eso se vea: el modelo puede decir cualquier cosa, pero el inventario sólo cambia si el código ejecutó la herramienta, y el verificador mira el inventario.
+ 
+ #### 3. Aplicación por escenario
+ 
+@@ -236,7 +236,7 @@
+ | E3 a E6 | No aplica: la guía 4 trabaja sin la aplicación | — |
+ | E7 | Las filas de organizar dicen qué archivos deja cada marco en el repositorio antes de que el agente de código empiece a trabajar sobre el problema | C1, abajo |
+ 
+-En C1, el contexto del método, la tabla se llena igual con B y con C: se lee la `SALIDA.md` de cada ejemplo contra `00-Comun/` y se completa columna por columna. Con SDD (C), en las tres filas de organizar se agrega qué pieza del ciclo de la guía 5 ocupa cada archivo que deja el marco, como en la lista de [U-N11.5](#u-n11-5) (parte 7 de [T-N11.5.1](#t-n11-5-1)). Con el desarrollo tradicional (B), esa columna no hace falta: el mismo análisis puede concluir que el equipo no necesita un marco de organizar.
++En C1, el contexto del método, la tabla se llena igual con la línea B y con la C: se lee la `SALIDA.md` de cada ejemplo contra `00-Comun/` y se completa columna por columna. Con SDD (línea C), en las tres filas de organizar se agrega qué pieza del ciclo de la guía 5 ocupa cada archivo que deja el marco, como en la lista de [U-N11.5](#u-n11-5) (parte 7 de [T-N11.5.1](#t-n11-5-1)). Con el desarrollo tradicional (línea B), esa columna no hace falta: el mismo análisis puede concluir que el equipo no necesita un marco de organizar.
+ 
+ #### 4. Ejemplos concretos
+ 
+@@ -250,7 +250,7 @@
+ | **Agents SDK** | Dos `Agent`: `recepcion` y `registrador` | Funciones con `@function_tool` | El *handoff*: `recepcion` pide `transfer_to_registrador` y la conversación sigue con el otro | `SQLiteSession`: de 4 a 8 elementos entre la tarea 1 y la 2 | — |
+ | **MAF** | Uno: `cliente.AsAIAgent(…)`; las instrucciones viajan aparte de los mensajes | Métodos de C# con `[Description]`, convertidos con `AIFunctionFactory.Create` | — (un agente) | `AgentSession`, que se pasa en cada `RunAsync` | — |
+ | *SK, al lado de MAF* | No hay objeto agente: un `Kernel` con el plugin | Los mismos métodos con `[KernelFunction]`, en un plugin | — (un bucle) | `ChatHistory`, que el programa completa | — |
+-| **BMAD Method** | Roles escritos como skills (`bmad-agent-analyst`, `-pm`, `-architect`…); trabaja el agente de código | — | La persona llama cada rol; la skill `bmad` asesora. Sin sesión corrida | Los documentos que escriben los roles; dónde: SIN VERIFICAR | Todo: 24 skills de trabajo y 2 registros de módulo |
++| **BMAD Method** | Roles escritos como skills (`bmad-agent-analyst`, `-pm`, `-architect`…); trabaja el agente de código | — | La persona llama cada rol; la skill `bmad` coordina. Sin sesión corrida | Los documentos que escriben los roles; dónde: SIN VERIFICAR | Todo: 24 skills de trabajo y 2 registros de módulo |
+ | **Agent OS** | — | — | — | Los estándares del proyecto, en `agent-os/standards/`, que se inyectan cuando la tarea los pide (según el script y el README, leído, no corrido: la corrida no llega a crearlos) | — (trae cinco **comandos**, no skills) |
+ | **Agent Skills** | — (el agente de código que lea el formato) | — (son instrucciones, no funciones) | — | — | Dos: `consultar-bacheos` y `registrar-bacheo` |
+ 
+@@ -347,7 +347,7 @@
+ - [ ] La fila no dice «PASA» ni «NO PASA»: eso va en la lista de verificaciones, separada por familia.
+ - [ ] Un compañero la comparó con la fila de `Comparacion.md` y marcó las diferencias.
+ 
+-**Fuentes.** EJ-N11.16, `Ejemplos/04-Agentes/Comparacion.md` (2026-12-09), y las `SALIDA.md` de `01-LangChain/`, `02-Agents-SDK/`, `03-Agent-Framework/`, `04-BMAD/`, `05-Agent-OS/` y `06-Agent-Skills/` (corridas del 2026-12-09). Agent OS, repositorio público, el script de instalación consultado el 2026-12-09: [en la etiqueta `v3.0.0`](https://github.com/buildermethods/agent-os/blob/v3.0.0/scripts/project-install.sh) y [en el commit `e892e61`](https://github.com/buildermethods/agent-os/blob/e892e61d322759165e7d9173e92c1010406c9f4d/scripts/project-install.sh). Las fuentes de cada marco, en la parte 7 de su sección.
++**Fuentes.** EJ-N11.16, `Ejemplos/04-Agentes/Comparacion.md` (2026-12-09), y las `SALIDA.md` de `01-LangChain/`, `02-Agents-SDK/`, `03-Agent-Framework/`, `04-BMAD/`, `05-Agent-OS/` y `06-Agent-Skills/` (corridas del 2026-12-09). Agent OS, repositorio público, el script de instalación consultado el 2026-12-09: [en la etiqueta `v3.0.0`](https://github.com/buildermethods/agent-os/blob/v3.0.0/scripts/project-install.sh) y [en el commit `e892e61`](https://github.com/buildermethods/agent-os/blob/e892e61d322759165e7d9173e92c1010406c9f4d/scripts/project-install.sh), de la rama `main`, donde el perfil tampoco trae estándares. Las fuentes de cada marco, en la parte 7 de su sección.
+ 
+ <a id="t-n11-6-3"></a>
+ ### T-N11.6.3 Herramienta frente a skill en el mismo caso
+@@ -373,14 +373,14 @@
+ Resuelve la confusión más común entre los dos conceptos: pensar que una skill es «una herramienta escrita en texto». No lo es. La herramienta es código que corre fuera del modelo: «el modelo pide, la aplicación ejecuta» (`AIL` §4.2, L807). La skill es contexto: el agente la lee y decide cómo cumplirla. La diferencia se ve en tres preguntas sobre la misma operación:
+ - **Qué decide el modelo.** Con la herramienta, sólo los argumentos: tramo, progresiva y área. Con la skill, todo: leer el archivo, validar, pedir confirmación, escribir.
+ - **Quién hace cumplir las reglas.** Con la herramienta, el código: rechaza el tramo que no existe, la progresiva fuera del tramo y el área no positiva, y no escribe nada. Con la skill, el agente, si sigue el paso 2.
+-- **Quién pone lo que el modelo no debe inventar.** Con la herramienta, el código pone `id`, `fechaAlta` y `autorAlta`; el autor sale de la configuración y el modelo no lo ve. Con la skill, el agente, que tiene que preguntar quién pidió si no lo sabe (paso 4).
++- **Quién pone lo que el modelo no debe inventar.** Con la herramienta, el código pone `id`, `fechaAlta` y `autorAlta`; el autor sale de la configuración y el modelo no lo ve. Con la skill, el agente, que tiene que preguntar quién hizo el pedido si no lo sabe (paso 4 del `SKILL.md`, en [T-N11.5.3](#t-n11-5-3)).
+ 
+ **Qué no es:**
+ - **No son dos formatos de lo mismo.** Cambiar la skill por la función, o al revés, cambia quién garantiza la regla.
+ - **No es «la skill es más débil».** La skill sirve donde no hay un programa propio: cualquier agente de código que lea el formato puede usarla, y el procedimiento queda escrito y versionado. La función sirve donde el agente vive dentro de un programa que se entrega.
+-- **No es la elección del mecanismo de [T-N11.3.3](#t-n11-3-3), entera.** Aquélla elige entre siete mecanismos para fijar un comportamiento de un agente de código; ésta compara dos, sobre una operación que escribe datos.
++- **No es la elección del mecanismo de [T-N11.3.3](#t-n11-3-3), entera.** Aquélla elige entre ocho mecanismos para fijar un comportamiento de un agente de código; ésta compara dos, sobre una operación que escribe datos.
+ 
+-La regla de fondo está en CG-GEN, la guía general de Claude de Lab-Documentos: «si debe valer siempre y sin excepción, hook; […] si es una norma extensa que aplican ciertos roles, skill precargada» (`CG-GEN`, L233-L235). Un *hook* es una orden que el agente de código ejecuta solo, cada vez que ocurre un evento configurado, sin pasar por la decisión del modelo ([T-N11.3.3](#t-n11-3-3)). En un programa propio, lo que debe valer siempre lo hace cumplir el código de la herramienta; en un agente de código, un hook ([T-N11.3.3](#t-n11-3-3)). Una skill, sola, no lo garantiza (criterio de esta guía, sobre esa regla).
++La regla de fondo es la de [T-N11.3.3](#t-n11-3-3), tomada de CG-GEN, la guía general de Claude de Lab-Documentos (L233-L235): lo que debe valer siempre y sin excepción va en un *hook*, la orden que el agente de código ejecuta solo ante un evento; una norma extensa que aplican ciertos roles, en una skill. En un programa propio, lo que debe valer siempre lo hace cumplir el código de la herramienta; en un agente de código, un hook ([T-N11.3.3](#t-n11-3-3)). Una skill, sola, no lo garantiza (criterio de esta guía, sobre esa regla).
+ 
+ #### 3. Aplicación por escenario
+ 
+@@ -419,12 +419,10 @@
+ 
+ y el autor, que no es un parámetro: `_autor` sale de la variable de entorno `INSPECTOR` (`Program.cs`, L31).
+ 
+-**La skill** (fragmento de `06-Agent-Skills/registrar-bacheo/SKILL.md`, pasos 1, 2 y 4; el archivo entero, en [T-N11.5.3](#t-n11-5-3)):
++**La skill** (fragmento de `06-Agent-Skills/registrar-bacheo/SKILL.md`, el paso 2; el archivo entero, con los pasos que piden los datos y escriben el registro, en [T-N11.5.3](#t-n11-5-3)):
+ 
+ ```markdown
+-1. **Los datos del pedido.** Hacen falta tres: el código del tramo, la progresiva en km y el área en m². Si falta alguno, preguntalo; no lo inventes. «El mismo tramo» se refiere al último tramo nombrado en la conversación.
+ 2. **Las reglas.** Leé `datos/inventario.json` y comprobá las reglas de `references/formato-del-registro.md`: el tramo existe, la progresiva está dentro del tramo y el área es mayor que cero. Si una falla, no escribas nada: decí cuál falló y por qué.
+-4. **El registro.** Agregá un objeto al final de `bacheos`, con la forma del archivo de referencia: un `id` nuevo, `estado` `Detectado`, `fechaAlta` con la fecha y la hora de ahora y `autorAlta` con el nombre de la cuenta de quien pidió. Si no sabés quién pidió, preguntalo.
+ ```
+ 
+ Las mismas tres reglas están en los dos lados. Lo que cambia es quién las ejecuta:
+@@ -460,7 +458,7 @@
+ | --- | --- | --- |
+ | Qué decide el modelo | Tres argumentos: tramo, progresiva y área | Todo: lee el archivo, valida, pide confirmación, escribe |
+ | Quién valida las reglas | El código: rechazó `'el mismo tramo'`, el km 32 y `T-12` | El agente, siguiendo el paso 2 y `references/formato-del-registro.md` |
+-| Quién pone `id`, `fechaAlta` y `autorAlta` | El código; el autor sale de `INSPECTOR` y el modelo no lo ve | El agente, que pregunta quién pidió si no lo sabe |
++| Quién pone `id`, `fechaAlta` y `autorAlta` | El código; el autor sale de `INSPECTOR` y el modelo no lo ve | El agente, que pregunta quién hizo el pedido si no lo sabe |
+ | Quién escribe `inventario.json` | El código | El agente, con sus propias herramientas |
+ | Qué se probó | Las dos tareas, con el verificador | La forma y la instalación; que un agente la siga: SIN VERIFICAR |
+ 

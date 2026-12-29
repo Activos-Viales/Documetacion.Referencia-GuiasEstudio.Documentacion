@@ -1,0 +1,34 @@
+$ bash limpiar.sh
+inicio: 2026-12-22 13:09:40 -0300
+fin: 2026-12-22 13:09:45 -0300
+--- últimas 40 líneas ---
+ Container guias-pdc9-panel-1 Stopping 
+ Container guias-pdc9-panel-1 Stopped 
+ Container guias-pdc9-panel-1 Removing 
+ Container guias-pdc9-panel-1 Removed 
+ Container guias-pdc9-api-1 Stopping 
+ Container guias-pdc9-api-1 Stopped 
+ Container guias-pdc9-api-1 Removing 
+ Container guias-pdc9-api-1 Removed 
+ Container guias-pdc9-db-1 Stopping 
+ Container guias-pdc9-db-1 Stopped 
+ Container guias-pdc9-db-1 Removing 
+ Container guias-pdc9-db-1 Removed 
+ Volume guias-pdc9_datos Removing 
+ Volume guias-pdc9_claves Removing 
+ Network guias-pdc9_default Removing 
+ Volume guias-pdc9_datos Removed 
+ Volume guias-pdc9_claves Removed 
+ Network guias-pdc9_default Removed 
+down -v rc=0
+Untagged: tramos-api:pdc9
+Deleted: sha256:b875fc07ff5ab6ccdf9c324ae3de0cb70ba1571c96a39dd05bd2eb2078ad853c
+Untagged: tramos-panel:pdc9
+Deleted: sha256:61588d359ab7f2ff6926294c643177a50a7c90e78ccca253458fdec2587fde3a
+rmi rc=0
+imagenes tramos-api/panel con la etiqueta: 0 0
+contenedores guias-pdc9: 0
+volumenes guias-pdc9: 0 / por nombre: 0
+redes guias-pdc9: 0 / por nombre: 0
+contenedores turno-2660: 0
+rc=0

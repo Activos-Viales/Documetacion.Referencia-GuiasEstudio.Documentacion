@@ -1,0 +1,124 @@
+--- U-N2.6.md (antes, fase 1236)
++++ U-N2.6.md (después, fase 1236)
+@@ -5,9 +5,9 @@
+ 
+ **Qué es.** La base del caso ya tiene sus tablas por migraciones ([U-N2.3](#u-n2-3)) y una cuenta por vía, con sus permisos ([T-N2.2.2](#t-n2-2-2)). Si mañana esa base se rompe, las migraciones vuelven a crear las tablas y la semilla del catálogo ([T-N2.4.1](#t-n2-4-1)), pero no los tramos cargados ni los permisos de cada cuenta: ésos se pierden. Este capítulo responde dos preguntas: cómo se guarda una copia de la base que la devuelva como estaba, y qué tiene que haber en un servidor nuevo, que no tiene nada, para que esa copia vuelva con sus dueños y sus permisos. El respaldo programado, cada cuánto y dónde se guarda fuera del servidor, no se trata en la guía.
+ 
+-**Para quién.** El practicante del perfil A del Plan de Trabajo de la PPS (red, mapa y respaldo), que tiene que demostrar el sistema en otra computadora (E4). Para el compromiso alcanza con levantar la base desde cero; el respaldo es de los Bloques de la tarea 7 (contexto C3): «Bloques: capas, cuentas, QGIS, guía, respaldo», con la evidencia «restauración» (anexos, L390).
++**Para quién.** El practicante del perfil A del Plan de Trabajo de la PPS (red, mapa y respaldo), que tiene que demostrar el sistema en otra computadora (E4). Para el compromiso alcanza con levantar la base desde cero; el respaldo es de los Bloques de la tarea 7 (contexto C3): «Bloques: capas, cuentas, QGIS, guía, respaldo», con la evidencia «restauración» (anexos, L390). Los escenarios (E1 a E7) y los contextos (C1 a C5) son los del marco de referencia: [escenarios](#mr-escenarios)<!-- etapa 6 --> y [contextos](#mr-contextos)<!-- etapa 6 -->.
+ 
+-**Qué deja.** Volcar la base del caso en dos formatos, guardar aparte las cuentas, y restaurarla en un contenedor limpio con los mismos dueños y los mismos permisos, comprobado con una comparación y no con el código de salida. Se comprueba reproduciendo el paso 0 (el esquema) y los guiones 1 a 3 de EJ-N2.12 contra su `SALIDA.md`, y con la cláusula del Plan que evalúa esta unidad: «Restauración en contenedor limpio con permisos intactos» (anexos, L228; `ART` §5.1.3, ficha de U-N2.6).
++**Qué deja.** Volcar la base del caso en dos formatos, guardar aparte las cuentas, y restaurarla en un contenedor limpio con los mismos dueños y los mismos permisos, comprobado con una comparación y no con el código de salida. Se comprueba reproduciendo el paso 0 (el esquema) y los guiones 1 a 3 de EJ-N2.12 contra su `SALIDA.md`, y con la cláusula del Plan que evalúa esta unidad: «Restauración en contenedor limpio con permisos intactos» (anexos, L228; temario, ficha de U-N2.6<!-- etapa 6: `ART` §5.1.3 -->).
+ 
+ **Qué hay que saber antes.**
+ - [U-N2.2](#u-n2-2) (esta guía), en especial [T-N2.2.2](#t-n2-2-2): qué es una cuenta de la base y un permiso, y la tabla vía × permiso del caso.
+@@ -65,7 +65,7 @@
+ 
+ **Respuesta: con un volcado lógico, un archivo que escribe `pg_dump` con las órdenes que vuelven a crear la base como estaba en el momento de volcarla.**
+ 
+-Resuelve recuperar la base entera, no sólo su forma: la documentación de PostgreSQL lo describe como «a file with SQL commands that, when fed back to the server, will recreate the database in the same state as it was at the time of the dump» (PostgreSQL 18, *SQL Dump*, consultada el 2026-12-09). `pg_dump` es el programa de PostgreSQL que escribe ese archivo; se corre mientras la base está en uso: «It makes consistent exports even if the database is being used concurrently» (PostgreSQL 18, *pg_dump*, 2026-12-09). **Qué no es:** no es una migración. El script de la migración `Inicial` de EJ-N2.7 sólo crea las tablas vacías y anota la migración en el historial (`SALIDA.md`, paso 0); el volcado de la misma base trae, además, las filas de cada tabla (`COPY`), los dueños (`OWNER TO`) y los permisos (`GRANT`) (paso 1.7). Tampoco es copiar la carpeta de datos del servidor o su volumen: esas copias son «extremely server-version-specific», mientras que la salida de `pg_dump` «can generally be re-loaded into newer versions of PostgreSQL» (*SQL Dump*). El ejemplo no restauró en otra versión: lo segundo queda como cita, sin medir.
++Resuelve recuperar la base entera, no sólo su forma: la documentación de PostgreSQL lo describe como «a file with SQL commands that, when fed back to the server, will recreate the database in the same state as it was at the time of the dump» (PostgreSQL 18, *SQL Dump*). `pg_dump` es el programa de PostgreSQL que escribe ese archivo; se corre mientras la base está en uso: «It makes consistent exports even if the database is being used concurrently» (PostgreSQL 18, *pg_dump*). **Qué no es:** no es una migración. El script de la migración `Inicial` de EJ-N2.7 sólo crea las tablas vacías y anota la migración en el historial (`SALIDA.md`, paso 0); el volcado de la misma base trae, además, las filas de cada tabla (`COPY`), los dueños (`OWNER TO`) y los permisos (`GRANT`) (paso 1.7). Tampoco es copiar la carpeta de datos del servidor o su volumen: esas copias son «extremely server-version-specific», mientras que la salida de `pg_dump` «can generally be re-loaded into newer versions of PostgreSQL» (*SQL Dump*). El ejemplo no restauró en otra versión: lo segundo queda como cita, sin medir.
+ 
+ **¿En qué forma queda la copia, y qué programa la devuelve a la base?**
+ 
+@@ -89,7 +89,7 @@
+ | E4 | El volcado es lo que se lleva a la otra computadora cuando la base tiene que volver con sus datos, no vacía | C3: en el compromiso se levanta desde cero, con migraciones y semilla; el respaldo es de los Bloques (anexos, L390) |
+ | E5 a E7 · No aplica | E5 y E6 no tienen base propia en la guía 1; E7 es anterior al código | — |
+ 
+-En C1 no hay diferencia: con el desarrollo tradicional (B) o con SDD (C), el volcado se hace igual (`DET` §3.6, «Metodología»: «B y C no difieren»). Con C, la especificación puede pedir la restauración como criterio de aceptación de E4.
++En C1 no hay diferencia: con el desarrollo tradicional (B) o con SDD (C), el volcado se hace igual (temario, detalle del núcleo, «Metodología»: «B y C no difieren»<!-- etapa 6: `DET` §3.6 -->). Con C, la especificación puede pedir la restauración como criterio de aceptación de E4.
+ 
+ #### 4. Ejemplos concretos
+ 
+@@ -224,16 +224,20 @@
+ ALTER ROLE tramos_tecnico WITH NOSUPERUSER INHERIT NOCREATEROLE NOCREATEDB LOGIN NOREPLICATION NOBYPASSRLS;
+ ```
+ 
+-Con `--no-role-passwords` sale sin claves. Trae también `postgres`, la cuenta de administración de la imagen, y dos líneas `\restrict` y `\unrestrict` con una clave. Que es al azar lo dice la documentación: «If no restrict key is specified, pg_dumpall will generate a random one as needed» (PostgreSQL 18, *pg_dumpall*, opción `--restrict-key`, consultada el 2026-12-09); EJ-N2.12 la vio una sola vez, y que cambie de una corrida a otra no se midió. En EJ-N2.12 las cuentas no se restauran desde esta salida: viven en `sql/cuentas.sql`, versionado, y se corre el mismo script en los dos lados. Es un criterio de esta guía, y deja abierta la cuestión de las claves (parte 6).
++Con `--no-role-passwords` sale sin claves. Trae también `postgres`, la cuenta de administración de la imagen, y dos líneas `\restrict` y `\unrestrict` con una clave. Que es al azar lo dice la documentación: «If no restrict key is specified, pg_dumpall will generate a random one as needed» (PostgreSQL 18, *pg_dumpall*, opción `--restrict-key`); EJ-N2.12 la vio una sola vez, y que cambie de una corrida a otra no se midió. En EJ-N2.12 las cuentas no se restauran desde esta salida: viven en `sql/cuentas.sql`, versionado, y se corre el mismo script en los dos lados. Es un criterio de esta guía, y deja abierta la cuestión de las claves (parte 6).
+ 
+ **Lo que este ejemplo no muestra:** la geometría (el esquema de EJ-N2.7 no tiene columnas de PostGIS), el respaldo programado y su retención, y la copia del volcado fuera de la computadora.
+ 
+ #### 5. Preguntas guía
+ 
+ - ¿Qué trae el volcado que la migración no trae? Respondé con dos salidas: el script de `Inicial` (paso 0) y el `grep` del volcado (paso 1.7).
++  - *Pista:* el paso 0 y «Qué trae el volcado de texto» (paso 1.7), en [T-N2.6.1, parte 4](#t-n2-6-1), leídos con el tercer bloque de la parte 2.
+ - ¿Cómo sé que el respaldo sirve sin restaurarlo? (`pg_restore --list` dice qué trae; que sirve, sólo lo dice restaurarlo: [T-N2.6.2](#t-n2-6-2).)
++  - *Pista:* «Leer el volcado personalizado sin restaurarlo», en [T-N2.6.1, parte 4](#t-n2-6-1) (paso 1.8), y el segundo bloque de [T-N2.6.2, parte 2](#t-n2-6-2).
+ - Un compañero te pasa `tramos.dump` y te dice «es el respaldo de ayer». ¿Qué te falta para restaurarlo con sus permisos, y dónde lo buscás?
++  - *Pista:* el tercer bloque de [T-N2.6.1, parte 2](#t-n2-6-1) y «Las cuentas, aparte» en la parte 4 (paso 1.9).
+ - ¿Cuándo no aplica? Cuando la base no tiene nada que no se pueda volver a crear: una base de prueba que nace de las migraciones y la semilla ([T-N2.4.1](#t-n2-4-1)) y se borra al terminar. Ahí alcanza con migrar.
++  - *Pista:* la parte 3 de [T-N2.6.1](#t-n2-6-1) y el primer bloque de [T-N2.4.1, parte 2](#t-n2-4-1).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -297,13 +301,13 @@
+ 
+ **Respuesta: las cuentas que son dueñas de algo o reciben permisos en el volcado, y una base vacía creada para recibirlo.**
+ 
+-Un **contenedor limpio** es un contenedor nuevo de la misma imagen, con la carpeta de datos vacía: en EJ-N2.12, sin volumen, con los datos en memoria (`--tmpfs`). Al arrancar sólo tiene la cuenta de administración de la imagen, `postgres`, que es superusuario: la cuenta que puede todo en el servidor (paso 2.1). La documentación pone la condición: «Before restoring an SQL dump, all the users who own objects or were granted permissions on objects in the dumped database must already exist. If they do not, the restore will fail to recreate the objects with the original ownership and/or permissions» (PostgreSQL 18, *SQL Dump*, consultada el 2026-12-09). Y la base tampoco la crea el volcado de texto: «The database dbname will not be created by this command, so you must create it yourself from template0 before executing psql» (*SQL Dump*). **Qué no es:** no es el volcado. El volcado nombra las cuentas, pero no las crea ([T-N2.6.1](#t-n2-6-1): ningún `CREATE ROLE`); lo que tiene que existir antes es justo lo que el volcado no trae.
++Un **contenedor limpio** es un contenedor nuevo de la misma imagen, con la carpeta de datos vacía: en EJ-N2.12, sin volumen, con los datos en memoria (`--tmpfs`). Al arrancar sólo tiene la cuenta de administración de la imagen, `postgres`, que es superusuario: la cuenta que puede todo en el servidor (paso 2.1). La documentación pone la condición: «Before restoring an SQL dump, all the users who own objects or were granted permissions on objects in the dumped database must already exist. If they do not, the restore will fail to recreate the objects with the original ownership and/or permissions» (PostgreSQL 18, *SQL Dump*). Y la base tampoco la crea el volcado de texto: «The database dbname will not be created by this command, so you must create it yourself from template0 before executing psql» (*SQL Dump*). **Qué no es:** no es el volcado. El volcado nombra las cuentas, pero no las crea ([T-N2.6.1](#t-n2-6-1): ningún `CREATE ROLE`); lo que tiene que existir antes es justo lo que el volcado no trae.
+ 
+ **¿Cómo sé que la base volvió con los mismos dueños y permisos, si la orden terminó bien?**
+ 
+ **Respuesta: comparando los dueños y los permisos guardados de la base de ayer con los de la restaurada, y pidiéndole a la herramienta que se detenga en el primer error.**
+ 
+-Resuelve la falla silenciosa. La documentación lo avisa: «By default, the psql script will continue to execute after an SQL error is encountered. You might wish to run psql with the ON_ERROR_STOP variable set to alter that behavior and have psql exit with an exit status of 3 if an SQL error occurs» (*SQL Dump*). `pg_restore` hace lo mismo por omisión: «The default is to continue and to display a count of errors at the end of the restoration», salvo con `--exit-on-error` (PostgreSQL 18, *pg_restore*, 2026-12-09). **Qué no es:** el código de salida. El código de salida es el número que devuelve una orden al terminar (0 dice que terminó bien); en EJ-N2.12, `psql` sin `ON_ERROR_STOP` mostró 18 errores y devolvió 0 (paso 2.3). Detenerse en el primer error tampoco basta solo: evita seguir con una base a medias, pero no dice si lo que quedó es igual a lo de ayer. Eso lo dice la comparación.
++Resuelve la falla silenciosa. La documentación lo avisa: «By default, the psql script will continue to execute after an SQL error is encountered. You might wish to run psql with the ON_ERROR_STOP variable set to alter that behavior and have psql exit with an exit status of 3 if an SQL error occurs» (*SQL Dump*). `pg_restore` hace lo mismo por omisión: «The default is to continue and to display a count of errors at the end of the restoration», salvo con `--exit-on-error` (PostgreSQL 18, *pg_restore*). **Qué no es:** el código de salida. El código de salida es el número que devuelve una orden al terminar (0 dice que terminó bien); en EJ-N2.12, `psql` sin `ON_ERROR_STOP` mostró 18 errores y devolvió 0 (paso 2.3). Detenerse en el primer error tampoco basta solo: evita seguir con una base a medias, pero no dice si lo que quedó es igual a lo de ayer. Eso lo dice la comparación.
+ 
+ #### 3. Aplicación por escenario
+ 
+@@ -315,7 +319,7 @@
+ | E4 | La restauración en un contenedor limpio es la evidencia de la cláusula 12 del Plan (anexos, L228). Con Compose, sobre el servicio y el volumen del sistema entero, la aplica [T-N6.5.3](#t-n6-5-3)<!-- etapa 6 -->, que no repite el procedimiento | C3: en los Bloques; el compromiso levanta desde cero con migraciones ([U-N2.3](#u-n2-3)) |
+ | E5 a E7 · No aplica | E5 y E6 no tienen base propia en la guía 1; E7 es anterior al código | — |
+ 
+-En C1 no hay diferencia entre B y C (`DET` §3.6, «Metodología»: «B y C no difieren»). Con C, la comparación de dueños y permisos es un buen criterio de aceptación de la especificación, porque se puede correr.
++En C1 no hay diferencia entre B y C (temario, detalle del núcleo, «Metodología»: «B y C no difieren»<!-- etapa 6: `DET` §3.6 -->). Con C, la comparación de dueños y permisos es un buen criterio de aceptación de la especificación, porque se puede correr.
+ 
+ #### 4. Ejemplos concretos
+ 
+@@ -395,7 +399,7 @@
+         |                       |       | tramos_consulta=r/tramos_duenio      |   tramos_tecnico=w/tramos_duenio | 
+ ```
+ 
+-Cada línea es «cuenta=permisos/quién los dio»; la documentación escribe esa forma `grantee=privilege-abbreviation[*].../grantor` (PostgreSQL 18, *Privileges*, consultada el 2026-12-09). Las letras se leen contra los `GRANT` del volcado (paso 1.7): la consulta tiene `SELECT` y aparece `r`; el técnico, `SELECT,INSERT` y aparece `ar`; la aplicación, `SELECT,INSERT,UPDATE` y aparece `arw`; los dos permisos por columna del técnico aparecen como `w` en la columna de la derecha. La fila de la dueña lleva todas las letras de una tabla. Las otras cinco salen de la tabla «ACL Privilege Abbreviations» de esa página: `d` es `DELETE`, `D` es `TRUNCATE`, `x` es `REFERENCES`, `t` es `TRIGGER` y `m` es `MAINTAIN`; las de arriba, `r` («read») `SELECT`, `a` («append») `INSERT` y `w` («write») `UPDATE`, coinciden con lo medido.
++Cada línea es «cuenta=permisos/quién los dio»; la documentación escribe esa forma `grantee=privilege-abbreviation[*].../grantor` (PostgreSQL 18, *Privileges*). Las letras se leen contra los `GRANT` del volcado (paso 1.7): la consulta tiene `SELECT` y aparece `r`; el técnico, `SELECT,INSERT` y aparece `ar`; la aplicación, `SELECT,INSERT,UPDATE` y aparece `arw`; los dos permisos por columna del técnico aparecen como `w` en la columna de la derecha. La fila de la dueña lleva todas las letras de una tabla. Las otras cinco salen de la tabla «ACL Privilege Abbreviations» de esa página: `d` es `DELETE`, `D` es `TRUNCATE`, `x` es `REFERENCES`, `t` es `TRIGGER` y `m` es `MAINTAIN`; las de arriba, `r` («read») `SELECT`, `a` («append») `INSERT` y `w` («write») `UPDATE`, coinciden con lo medido.
+ 
+ Además, la restaurada tiene las mismas filas y la migración `20261209052518_Inicial` en su historial, y las siete pruebas, repartidas entre las tres cuentas, dan lo mismo que en la base de ayer, orden por orden (paso 3.4):
+ 
+@@ -411,7 +415,7 @@
+ 
+ Cada `UPDATE` permitido vuelve a escribir el mismo valor: las pruebas no cambian los datos. De paso, esta tabla mide, sobre el esquema de EJ-N2.7 y con los nombres de cuenta de este ejemplo, celdas que la tabla vía × permiso de [T-N2.2.2](#t-n2-2-2) no había corrido: tres de la aplicación que allí van sin medir o SIN VERIFICAR (cambia la superficie, no borra, no cambia la estructura), y cuatro que allí son ILUSTRATIVAS (la consulta lee y no cambia la superficie; el técnico cambia la ruta y no la superficie).
+ 
+-**¿Por qué pudo restaurar la dueña, sin ser superusuario?** Los `OWNER TO` del volcado «will fail when the script is run unless it is started by a superuser (or the same user that owns all of the objects in the script)» (PostgreSQL 18, *pg_dump*, opción `-O`, 2026-12-09). En la base del caso, todas las tablas son de `tramos_duenio`, así que la dueña puede. Restaurar con una cuenta que no sea ni la dueña ni superusuario no se probó: SIN VERIFICAR.
++**¿Por qué pudo restaurar la dueña, sin ser superusuario?** Los `OWNER TO` del volcado «will fail when the script is run unless it is started by a superuser (or the same user that owns all of the objects in the script)» (PostgreSQL 18, *pg_dump*, opción `-O`). En la base del caso, todas las tablas son de `tramos_duenio`, así que la dueña puede. Restaurar con una cuenta que no sea ni la dueña ni superusuario no se probó: SIN VERIFICAR.
+ 
+ **El otro formato.** El volcado personalizado, con `pg_restore`, en una base nueva de la misma dueña, da el mismo resultado (paso 3.5; aquí restauró `postgres`):
+ 
+@@ -579,10 +583,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué cuenta necesito para restaurar? Respondé con lo que corrió: la dueña restauró el texto; `postgres`, el personalizado.
++  - *Pista:* «Con las cuentas creadas antes» y «¿Por qué pudo restaurar la dueña, sin ser superusuario?», en [T-N2.6.2, parte 4](#t-n2-6-2).
+ - ¿Con qué herramienta restauro cada formato, y qué opción la hace detenerse en el primer error?
++  - *Pista:* el segundo bloque de [T-N2.6.2, parte 2](#t-n2-6-2) y «El otro formato» en la parte 4 (paso 3.5).
+ - Una restauración terminó con 0. ¿Qué dos salidas mirás antes de decir que la base quedó como la de ayer?
++  - *Pista:* el segundo bloque de [T-N2.6.2, parte 2](#t-n2-6-2) y la comparación de «Con las cuentas creadas antes», en la parte 4.
+ - Un compañero restauró sin crear las cuentas y dice «los datos están todos». ¿Qué le contestás, y qué prueba le pedís correr?
++  - *Pista:* «La falla provocada: sin las cuentas», en [T-N2.6.2, parte 4](#t-n2-6-2) (pasos 2.3 y 2.4), y la comparación del guion 3.
+ - ¿Cuándo no aplica? Cuando la base se puede volver a crear entera desde las migraciones y la semilla, sin perder nada: la demostración desde cero del compromiso (E4) migra y siembra; no restaura.
++  - *Pista:* la parte 3 de [T-N2.6.2](#t-n2-6-2) y «Migrar, sembrar y levantar» de EJ-N2.I, en la parte 4.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -639,8 +648,8 @@
+ - [ ] La cuenta de la aplicación entra y puede lo mismo que ayer.
+ 
+ **Fuentes.**
+-- PostgreSQL 18, *SQL Dump*: https://www.postgresql.org/docs/18/backup-dump.html, consultada el 2026-12-09 (documentación 18.7).
+-- PostgreSQL 18, *pg_dump*: https://www.postgresql.org/docs/18/app-pgdump.html, consultada el 2026-12-09.
++- PostgreSQL 18, *SQL Dump*: cita completa en [T-N2.6.1](#t-n2-6-1), parte 7.
++- PostgreSQL 18, *pg_dump*: cita completa en [T-N2.6.1](#t-n2-6-1), parte 7.
+ - PostgreSQL 18, *pg_restore*: https://www.postgresql.org/docs/18/app-pgrestore.html, consultada el 2026-12-09.
+ - PostgreSQL 18, *Privileges* (tabla «ACL Privilege Abbreviations»): https://www.postgresql.org/docs/18/ddl-priv.html, consultada el 2026-12-09 (documentación 18.7).
+ - Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.12-Volcado-Y-Restauracion/` (`README.md`, `2-restaurar-sin-cuentas.sh`, `3-restaurar-con-cuentas.sh`, `probar-permisos.sh`, `SALIDA.md`, pasos 2.1 a 3.5, 2026-12-09), revisión `aa7a889`.

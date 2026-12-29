@@ -1,0 +1,63 @@
+--- Notas/antes-cierre/U-N5.4.md	2026-12-10 06:22:18.152375515 -0300
++++ U-N5.4.md	2026-12-10 07:00:48.618797798 -0300
+@@ -431,21 +431,21 @@
+ 
+ La primera prueba de la clase de escrituras, `La_prueba_escribe_con_la_cuenta_de_la_aplicacion_no_con_la_de_administracion` (el archivo entero va en [T-N5.4.2](#t-n5-4-2)), le pregunta a la base con qué cuenta entró y falla si es superusuario, si no está en `tramos_aplicacion` o si puede actuar como `tramos_duenio`. Es la que dice qué pasó cuando las demás dan resultados raros.
+ 
+-**La corrida en verde.** El paso 5 de `SALIDA.md`, con lo que importa a este tema:
++**La corrida en verde.** El paso 12b de `SALIDA.md`, con lo que importa a este tema:
+ 
+ ```text
+ $ docker compose --env-file ../../../../pruebas.env run --rm pruebas
+ […]
+    NUnit3TestExecutor discovered 10 of 11 NUnit test cases using Current Discovery mode, Non-Explicit run
+-La_base_de_un_solo_uso_tiene_la_cuenta_de_la_aplicacion_en_su_rol: OneTimeSetUp: Variante opcional: levanta su propio contenedor desde la prueba. Compilada, sin corrida.
++La_base_de_un_solo_uso_tiene_la_cuenta_de_la_aplicacion_en_su_rol: OneTimeSetUp: Variante opcional: levanta su propio contenedor desde la prueba y pide acceso a Docker.
+   Skipped La_base_de_un_solo_uso_tiene_la_cuenta_de_la_aplicacion_en_su_rol [7 ms]
+ […]
+-  Passed La_prueba_escribe_con_la_cuenta_de_la_aplicacion_no_con_la_de_administracion [12 ms]
++  Passed La_prueba_escribe_con_la_cuenta_de_la_aplicacion_no_con_la_de_administracion [10 ms]
+   Standard Output Messages:
+  Cuenta: tramos_app; superusuario: False; en tramos_aplicacion: True; en tramos_duenio: False
+  PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5), PostGIS 3.7.0
+ […]
+-  Passed No_borra_un_tramo [12 ms]
++  Passed No_borra_un_tramo [22 ms]
+   Standard Output Messages:
+  DELETE FROM "Tramos" WHERE "Codigo" = 'RN99990070' → SqlState 42501: permission denied for table Tramos
+ 
+@@ -455,19 +455,19 @@
+  DELETE FROM "Bacheos" → SqlState 42501: permission denied for table Bacheos
+ 
+ 
+-  Passed No_apaga_el_disparador_de_la_fecha_y_del_autor [1 ms]
++  Passed No_apaga_el_disparador_de_la_fecha_y_del_autor [< 1 ms]
+   Standard Output Messages:
+  ALTER TABLE "Tramos" DISABLE TRIGGER "TR_Tramos_Trazabilidad" → SqlState 42501: must be owner of table Tramos
+ 
+ 
+-  Passed No_actua_como_la_duenia_de_las_tablas [2 ms]
++  Passed No_actua_como_la_duenia_de_las_tablas [< 1 ms]
+   Standard Output Messages:
+  SET ROLE tramos_duenio → SqlState 42501: permission denied to set role "tramos_duenio"
+ […]
+ Test Run Successful.
+ Total tests: 10
+      Passed: 10
+- Total time: 4.9910 Seconds
++ Total time: 4.7751 Seconds
+ [rc=0]
+ ```
+ 
+# vuelta 2 (2026-12-10): V1 L3782, U-N5.5 L169
+--- Notas/antes-cierre/U-N5.5.md	2026-12-10 06:14:44.666666944 -0300
++++ U-N5.5.md	2026-12-10 07:36:01.689604193 -0300
+@@ -166,7 +166,7 @@
+ 
+ Ningún puerto se publica en el equipo: los tres se hablan por la red del proyecto.
+ 
+-El navegador corre en otro contenedor, así que la prueba no lo lanza: se conecta a él. La documentación de Playwright lo pide con una condición: «When running tests remotely, ensure the Playwright version in your tests matches the version running in the Docker container» (Playwright para .NET, «Docker», «Remote Connection»). Por eso el servidor es el 1.62.0 (`SALIDA.md`, paso 1, muestra `"version": "1.62.0"`). El cliente es el paquete Microsoft.Playwright, que llega con Microsoft.Playwright.NUnit 1.62.0: su ficha de nuget.org declara «Microsoft.Playwright (>= 1.62.0)», y NuGet elige, de un rango así, la versión más baja que lo cumple (regla «Lowest applicable version», documentación de NuGet). La restauración lo resuelve así: `dotnet list package --include-transitive` muestra `Microsoft.Playwright` 1.62.0 entre los paquetes transitivos (`SALIDA.md`, paso 7). La imagen es la de la 1.62.1, y su Chromium es la revisión que pide la 1.62.0, la 1234 (`SALIDA.md`, paso 1).
++El navegador corre en otro contenedor, así que la prueba no lo lanza: se conecta a él. La documentación de Playwright lo pide con una condición: «When running tests remotely, ensure the Playwright version in your tests matches the version running in the Docker container» (Playwright para .NET, «Docker», «Remote Connection»). Por eso el servidor es el 1.62.0 (`SALIDA.md`, paso 1, muestra `"version": "1.62.0"`). El cliente es el paquete Microsoft.Playwright, que llega con Microsoft.Playwright.NUnit 1.62.0: su ficha de nuget.org declara «Microsoft.Playwright (>= 1.62.0)», y NuGet elige, de un rango así, la versión más baja que lo cumple (regla «Lowest applicable version», documentación de NuGet). La restauración lo resuelve así: `dotnet list package --include-transitive` muestra `Microsoft.Playwright` 1.62.0 entre los paquetes transitivos (`SALIDA.md`, paso 7). La imagen es la de la 1.62.1, y trae la revisión 1234 de Chromium, la que pide la 1.62.0 (`SALIDA.md`, paso 1).
+ 
+ La promesa dice «al recargar la consulta», pero la lista de tramos del panel de EJ-N4.10 todavía muestra datos de ejemplo: la pantalla lo anuncia con la marca «datos de ejemplo». Por eso la última verificación le pregunta a la API (`GET api/tramos?ruta=RN9999`). Es una concesión, y conviene verla como tal: esa línea comprueba que el tramo llegó a la base, no que la persona lo vea en su lista. Criterio de esta guía: cuando la lista lea de la API, la verificación vuelve a la pantalla.
+ 

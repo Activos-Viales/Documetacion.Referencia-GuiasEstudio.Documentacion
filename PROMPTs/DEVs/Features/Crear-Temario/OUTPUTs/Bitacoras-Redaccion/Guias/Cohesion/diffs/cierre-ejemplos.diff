@@ -1,0 +1,83 @@
+diff --git a/Ejemplos/01-Clean/EJ-N1.20-Program-Comentado/SALIDA.md b/Ejemplos/01-Clean/EJ-N1.20-Program-Comentado/SALIDA.md
+index 9da373b..24d5e5d 100644
+--- a/Ejemplos/01-Clean/EJ-N1.20-Program-Comentado/SALIDA.md
++++ b/Ejemplos/01-Clean/EJ-N1.20-Program-Comentado/SALIDA.md
+@@ -4,7 +4,7 @@ # EJ-N1.20 · Salida
+ 
+ ## Qué se corrió
+ 
+-- **Fecha:** 2026-12-09, de 09:37:15 a 09:38:53 (hora de Argentina; 12:37:15 a 12:38:53 UTC, como la muestra el contenedor). Los pasos 2 y 7 se volvieron a correr en la fase 1324, el 2026-12-09 de 11:16:35 a 11:16:42 (14:16:35 a 14:16:42 UTC), con la misma imagen del SDK (`dotnet --version` da 10.0.403; `dotnet build`, 0 avisos y 0 errores): el 2, después de corregir los comentarios de `Program.cs`; el 7, para mostrar la orden que quita la variable (`unset ConnectionStrings__Tramos`).
++- **Fecha:** 2026-12-09, de 09:37:15 a 09:38:53 (hora de Argentina; 12:37:15 a 12:38:53 UTC, como la muestra el contenedor). Los pasos 2 y 7 se volvieron a correr el 2026-12-09 de 11:16:35 a 11:16:42 (14:16:35 a 14:16:42 UTC), con la misma imagen del SDK (`dotnet --version` da 10.0.403; `dotnet build`, 0 avisos y 0 errores): el 2, después de corregir los comentarios de `Program.cs`; el 7, para mostrar la orden que quita la variable (`unset ConnectionStrings__Tramos`).
+ - **Imágenes:** `mcr.microsoft.com/dotnet/sdk:10.0.403` (digest `sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e`; `dotnet --version` da 10.0.403) y `postgis/postgis:18-3.7` (digest `sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269`). Digests leídos con `docker image inspect`.
+ - **Paquetes y herramienta:** los de EJ-N3.16, de `Directory.Packages.props` en la raíz del repo, y `dotnet-ef` 10.0.12 del manifiesto `.config/dotnet-tools.json`. Nada nuevo.
+ - **Cómo se abren los contenedores** (desde la raíz del repo; las órdenes de abajo se escriben adentro del segundo):
+@@ -115,7 +115,7 @@ ### 1. La solución compila, con el Program.cs comentado
+ 
+ 
+ ### 2. El código es el de EJ-N3.16: sin los comentarios, los dos Program.cs son iguales
+-(Vuelto a correr en la fase 1324, el 2026-12-09 a las 11:16:35, hora de Argentina, después de corregir los comentarios de `Program.cs`.)
++(Vuelto a correr el 2026-12-09 a las 11:16:35, hora de Argentina, después de corregir los comentarios de `Program.cs`.)
+ 
+ $ diff <(sed -e 's@[[:space:]]*//.*$@@' -e '/^[[:space:]]*$/d' ../EJ-N3.16-DTO-Y-Mapeo/src/EJ-N3.16.Tramos.WebAPI/Program.cs) <(sed -e 's@[[:space:]]*//.*$@@' -e '/^[[:space:]]*$/d' src/EJ-N1.20.Tramos.WebAPI/Program.cs)
+ [rc=0]
+@@ -359,7 +359,7 @@ ### 6. La API levantada: lo que atiende cada línea de la segunda mitad
+ 
+ 
+ ### 7. Sin la cadena de conexión: arranca, y el error sale con el primer pedido que usa la base
+-(Vuelto a correr en la fase 1324, el 2026-12-09 a las 11:16:36, hora de Argentina, con la orden que quita la variable. El registro va sin las líneas de la pila, las que empiezan con `at`.)
++(Vuelto a correr el 2026-12-09 a las 11:16:36, hora de Argentina, con la orden que quita la variable. El registro va sin las líneas de la pila, las que empiezan con `at`.)
+ 
+ $ unset ConnectionStrings__Tramos
+ [rc=0]
+diff --git a/Ejemplos/01-Clean/EJ-N2.18-Niveles-De-Aislamiento/README.md b/Ejemplos/01-Clean/EJ-N2.18-Niveles-De-Aislamiento/README.md
+index c0d036a..b296aa8 100644
+--- a/Ejemplos/01-Clean/EJ-N2.18-Niveles-De-Aislamiento/README.md
++++ b/Ejemplos/01-Clean/EJ-N2.18-Niveles-De-Aislamiento/README.md
+@@ -21,7 +21,7 @@ # EJ-N2.18 · Niveles de aislamiento: qué ve una transacción de lo que escribe
+ - `Casos.cs`: la siembra, los dos casos de lectura y los de cupo, y el reintento de B ante el 40001.
+ - `Program.cs`: la versión de la base, su nivel por defecto y la lista de casos.
+ 
+-**Una trampa de EF Core.** Las lecturas de A van con `AsNoTracking()`. Con seguimiento, la segunda consulta le devolvería el mismo objeto que el contexto ya sigue, con los valores de la primera lectura, y no mostraría lo que hace la base.
++**Una trampa de EF Core.** Las lecturas de A van con `AsNoTracking()`, pero aquí no cambia nada: son proyecciones a `string` (`.Select(t => t.Estado)`), y una proyección sin entidades no se sigue. La trampa está en leer el `Tramo` entero con seguimiento: la segunda consulta le devolvería el mismo objeto que el contexto ya sigue, con los valores de la primera lectura, y no mostraría lo que hace la base. Ni la lectura sin `AsNoTracking()` ni la del `Tramo` entero se corrieron: SIN VERIFICAR.
+ 
+ **Datos.** Un tramo `RN99990020` en estado «Regular», con un bacheo de 4 m². Son ILUSTRATIVOS. Antes de cada caso se vacían las dos tablas y se vuelven a sembrar.
+ 
+diff --git a/Ejemplos/01-Clean/EJ-N2.18-Niveles-De-Aislamiento/src/EJ-N2.18.Aislamiento/Casos.cs b/Ejemplos/01-Clean/EJ-N2.18-Niveles-De-Aislamiento/src/EJ-N2.18.Aislamiento/Casos.cs
+index 69d6e62..e1ad3d1 100644
+--- a/Ejemplos/01-Clean/EJ-N2.18-Niveles-De-Aislamiento/src/EJ-N2.18.Aislamiento/Casos.cs
++++ b/Ejemplos/01-Clean/EJ-N2.18-Niveles-De-Aislamiento/src/EJ-N2.18.Aislamiento/Casos.cs
+@@ -58,7 +58,8 @@ public async Task LecturaAsync(IsolationLevel nivel)
+         await using var tx = await a.Database.BeginTransactionAsync(nivel);
+         Console.WriteLine($"  A abre su transacción; la base dice: transaction_isolation = {await NivelEnLaBaseAsync(a)}");
+ 
+-        // AsNoTracking: una consulta con seguimiento devolvería el objeto que el contexto ya sigue, con los valores
++        // AsNoTracking: con esta proyección a string no cambia nada, porque una proyección sin entidades no se sigue.
++        // Leer el Tramo entero con seguimiento sí devolvería el objeto que el contexto ya sigue, con los valores
+         // de la primera lectura, y escondería lo que hace la base.
+         var primera = await a.Tramos.AsNoTracking().Where(t => t.Codigo == Codigo).Select(t => t.Estado).SingleAsync();
+         Console.WriteLine($"  A lee el estado: {primera}");
+diff --git a/Ejemplos/04-Agentes/Comparacion.md b/Ejemplos/04-Agentes/Comparacion.md
+index 6eb8f6f..da7f79b 100644
+--- a/Ejemplos/04-Agentes/Comparacion.md
++++ b/Ejemplos/04-Agentes/Comparacion.md
+@@ -101,6 +101,7 @@ ## Lo que no se comparó
+ - **La velocidad.** Los tiempos de cada `SALIDA.md` son de un modelo chico en CPU, en una máquina compartida, y cada marco hace un número distinto de llamadas: no se comparan entre filas.
+ - **La calidad con otro modelo.** Todas las corridas usan `qwen3.5:4b` en el servidor Ollama local, con el razonamiento apagado y un tope de 256 tokens. Con otro modelo, las fallas pueden ser otras.
+ - **El Claude Agent SDK.** Se menciona en T-N11.4.2, sin ejemplo ni fila.
++- **El prompt estructurado.** No es un marco: es un archivo que se escribe una vez y se reusa, en [`09-Prompt-Estructurado/`](09-Prompt-Estructurado/README.md) (EJ-N11.17, T-N11.3.4), sin fila.
+ - **Los marcos de organizar, resolviendo las tareas.** Piden una sesión con un agente de código y un modelo; no se corrió ninguna.
+ 
+ ## Cotejo
+diff --git a/Ejemplos/Complementos/Mapas/EJ-N9.8-Mapa-Sin-Conexion/SALIDA.md b/Ejemplos/Complementos/Mapas/EJ-N9.8-Mapa-Sin-Conexion/SALIDA.md
+index 35b1613..6145a7e 100644
+--- a/Ejemplos/Complementos/Mapas/EJ-N9.8-Mapa-Sin-Conexion/SALIDA.md
++++ b/Ejemplos/Complementos/Mapas/EJ-N9.8-Mapa-Sin-Conexion/SALIDA.md
+@@ -21,7 +21,7 @@ ## 1. Qué se corrió
+ - **Red:** sólo el contenedor de npm (apartado 2) tiene red, para bajar los paquetes. Las teselas (1) y el navegador (3) corren con `--network none`: ningún pedido podía salir de la computadora. Además, la captura corta en el navegador todo pedido que no vaya al anfitrión, y lo cuenta.
+ - **Volúmenes:** ninguno. **Base:** ninguna.
+ - **Antes de esta corrida** hubo una, a las 14:00:19, que creó `package-lock.json` con `npm install` (desde ahí, sólo `npm ci`) y en la que `gdal2tiles` dejó un `.png.aux.xml` junto a cada tesela del nivel 15. Se corrigió con `GDAL_PAM_ENABLED=NO` en el contenedor de las teselas; los resultados del navegador fueron los mismos.
+-- **Datos ILUSTRATIVOS.** El fondo no es un mapa: es un ráster dibujado por `src/teselas/generar.py` (una cuadrícula cada 0,01 grados, una laguna y dos caminos). La línea roja es el tramo sintético `RN99990020` de EJ-N6.6, `LINESTRING(-58.4 -34.6, -58.35 -34.62)`: no es una ruta real.
++- **Datos ILUSTRATIVOS.** El fondo no es un mapa: es un ráster dibujado por `src/teselas/generar.py` (una cuadrícula cada 0,01 grados, una laguna y dos caminos). La línea roja es el tramo sintético `RN99990020`, con la línea de EJ-N6.6, `LINESTRING(-58.4 -34.6, -58.35 -34.62)`: no es una ruta real. EJ-N6.6 guarda ahora esa línea con el código `RN99990040`; este ejemplo no se volvió a correr y conserva `RN99990020`.
+ - **Sin .NET:** en la app, `mapa.js` lo carga el contenido Blazor WebAssembly por la costura de U-N4.10 (EJ-N4.21); acá lo carga una página HTML mínima (`src/contenido/index.html`), para mirar sólo el mapa. `global.json` y `Directory.Packages.props` no aplican.
+ - **El canal de las teselas:** acá viajan con el contenido y se piden por ruta relativa. Si en la app llegan por el canal OTA o por el servidor del producto sigue abierto: el ejemplo no elige.
+ 

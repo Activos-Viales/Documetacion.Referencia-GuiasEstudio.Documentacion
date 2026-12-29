@@ -1,0 +1,302 @@
+--- a/U-N3.4.md
++++ b/U-N3.4.md
+@@ -1,13 +1,13 @@
+ <a id="u-n3-4"></a>
+ ## U-N3.4 Autorización por niveles
+ 
+-Marca PPS: esencial (los niveles 1 y 2, «comprobados en el servidor», `PC:L277`) · complementario (las cuentas de técnico y de consulta en la base, que son de [T-N2.2.2](#t-n2-2-2)<!-- etapa 6 -->) · opcional (la autorización por recurso, [T-N3.4.4](#t-n3-4-4)) · niveles 3 y 4, sin fuente en el Plan
++Marca PPS: esencial (los niveles 1 y 2, «comprobados en el servidor»<!-- etapa 6: PC:L277 -->) · complementario (las cuentas de técnico y de consulta en la base, que son de [T-N2.2.2](#t-n2-2-2)<!-- etapa 6 -->) · opcional (la autorización por recurso, [T-N3.4.4](#t-n3-4-4)) · niveles 3 y 4, sin fuente en el Plan
+ 
+-**Qué es.** Al terminar [U-N3.3](#u-n3-3), la API del tramo sabe quién llama: sin cookie responde 401 y con la cookie del ingreso responde 200. Pero a cualquier persona identificada le deja hacer todo, y el caso de estudio pide otra cosa: quien consulta «ve todo y no modifica, ni por panel ni por API» (`PA:L207`; `Caso-De-Estudio.md`, HC-7). Esta unidad convierte los niveles del organismo en reglas que el servidor comprueba en cada pedido, con la respuesta 403 («sé quién sos, y tu nivel no alcanza») y con una red para el endpoint que alguien se olvida de marcar. También muestra la pregunta que el nivel no responde, «¿este registro en particular?», y dice qué pasa si el panel no pasa por la API.
++**Qué es.** Al terminar [U-N3.3](#u-n3-3), la API del tramo sabe quién llama: sin cookie responde 401 y con la cookie del ingreso responde 200. Pero a cualquier persona identificada le deja hacer todo, y el caso de estudio pide otra cosa: quien consulta «ve todo y no modifica, ni por panel ni por API» (Plan de Trabajo de la PPS y `Caso-De-Estudio.md`, HC-7)<!-- etapa 6: PA:L207 -->. Esta unidad convierte los niveles del organismo en reglas que el servidor comprueba en cada pedido, con la respuesta 403 («sé quién sos, y tu nivel no alcanza») y con una red para el endpoint que alguien se olvida de marcar. También muestra la pregunta que el nivel no responde, «¿este registro en particular?», y dice qué pasa si el panel no pasa por la API.
+ 
+-**Para quién.** El practicante de cualquier perfil, y sobre todo el del perfil C (acceso y trazabilidad), cuyo compromiso dice «Niveles 1 y 2 comprobados en el servidor» (`PC:L277`). Toca el alta y la consulta del tramo (E1), que ahora dependen del nivel de la cuenta, y las del bacheo (E2), que usan las mismas políticas cuando se publique su endpoint. Los usuarios del caso son los del marco de referencia (`Marco-De-Referencia.md`, sección 4, «Actores»): consulta (nivel 1), carga (nivel 2) y el administrador del primer arranque (nivel 4).
++**Para quién.** El practicante de cualquier perfil, y sobre todo el del perfil C (acceso y trazabilidad), cuyo compromiso dice «Niveles 1 y 2 comprobados en el servidor»<!-- etapa 6: PC:L277 -->. Toca el alta y la consulta del tramo (E1), que ahora dependen del nivel de la cuenta, y las del bacheo (E2), que usan las mismas políticas cuando se publique su endpoint. Los usuarios del caso son los del marco de referencia (`Marco-De-Referencia.md`, sección 4, «Actores»): consulta (nivel 1), carga (nivel 2) y el administrador del primer arranque (nivel 4). E1 a E7 son los escenarios del caso y C1 a C5 sus contextos, definidos en el marco de referencia ([escenarios](#mr-escenarios)<!-- etapa 6 -->, [contextos](#mr-contextos)<!-- etapa 6 -->); C1, por ejemplo, es el método: tradicional (B) o SDD (C).
+ 
+-**Qué deja.** Escribir la matriz nivel × operación de una API, convertir cada columna en una política del servidor y probar cada celda con su respuesta: 200 (o 201) donde el nivel alcanza, y un 403 en cada fila que escribe. Se comprueba con la evaluación que pide el temario para esta unidad, la matriz con su 200 y su 403, y con el punto 1 de la definición de terminado del Plan de Trabajo de la PPS, «criterios de aceptación demostrados ante un compañero» (`PA:L239`): aquí, los criterios 1 y 4 de HC-7 y el 2 en la parte del tramo (la del bacheo, cuando se publique su endpoint), con las pruebas de la matriz de EJ-N3.11 en verde y el recorrido del paso 10 de su `SALIDA.md` repetido ante otra persona. El criterio 3 de HC-7 (el nivel 1 recibe en el panel la misma negativa) no se mide en este capítulo: el panel de esta cadena todavía no tiene alta, y lo prueba EJ-N4.12, en [U-N4.5](#u-n4-5)<!-- etapa 6 -->.
++**Qué deja.** Escribir la matriz nivel × operación de una API, convertir cada columna en una política del servidor y probar cada celda con su respuesta: 200 (o 201) donde el nivel alcanza, y un 403 en cada fila que escribe. Se comprueba con la evaluación que pide el temario para esta unidad, la matriz con su 200 y su 403, y con el punto 1 de la definición de terminado del Plan de Trabajo de la PPS, «criterios de aceptación demostrados ante un compañero»<!-- etapa 6: PA:L239 -->: aquí, los criterios 1 y 4 de HC-7 y el 2 en la parte del tramo (la del bacheo, cuando se publique su endpoint), con las pruebas de la matriz de EJ-N3.11 en verde y el recorrido del paso 10 de su `SALIDA.md` repetido ante otra persona. El criterio 3 de HC-7 (el nivel 1 recibe en el panel la misma negativa) no se mide en este capítulo: el panel de esta cadena todavía no tiene alta, y lo prueba EJ-N4.12, en [U-N4.5](#u-n4-5)<!-- etapa 6 -->.
+ 
+ **Qué hay que saber antes.**
+ - [U-N3.3](#u-n3-3) (guía 1, la autenticación): la cookie de sesión, `ClaimsPrincipal`, el 401 y los dos eventos de la cookie que cambian la redirección por un código. Aquí se usa el otro evento, el del 403.
+@@ -45,7 +45,7 @@
+ 
+ **Respuesta: la autorización, que en ASP.NET Core se escribe como una política: un conjunto de requisitos con nombre que el framework evalúa.**
+ 
+-Resuelve que la regla de quién puede qué viva en un solo lugar y no repartida en `if` dentro de cada acción. Microsoft define la política como «a set of one or more authorization requirements that the framework evaluates to decide whether a user is allowed to access a resource», y «If an authorization policy contains multiple authorization requirements, all of the requirements must pass in order for the policy evaluation to succeed» ([*Policy-based authorization in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/security/authorization/policies?view=aspnetcore-10.0), actualizada el 2026-12-08). Un requisito (*requirement*) es una condición; el manejador (*handler*) es el código que la comprueba. **Qué no es:** autenticación. La autenticación arma la identidad ([T-N3.3.1](#t-n3-3-1)); la autorización la usa. Si falta la identidad, la respuesta es 401; si la identidad está y no alcanza, 403. **Tampoco es validación de negocio:** que una ruta no exista o un código no respete el diccionario es una regla del caso y se responde 422, aunque quien llama tenga todos los permisos. El laboratorio de Lab-Documentos lo dice así: «su incumplimiento produce `409` o `422`, no `403`» (`TAUTH:L46`).
++Resuelve que la regla de quién puede qué viva en un solo lugar y no repartida en `if` dentro de cada acción. Microsoft define la política como «a set of one or more authorization requirements that the framework evaluates to decide whether a user is allowed to access a resource», y «If an authorization policy contains multiple authorization requirements, all of the requirements must pass in order for the policy evaluation to succeed» ([*Policy-based authorization in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/security/authorization/policies?view=aspnetcore-10.0), actualizada el 2026-12-08). Un requisito (*requirement*) es una condición; el manejador (*handler*) es el código que la comprueba. **Qué no es:** autenticación. La autenticación arma la identidad ([T-N3.3.1](#t-n3-3-1)); la autorización la usa. Si falta la identidad, la respuesta es 401; si la identidad está y no alcanza, 403. **Tampoco es validación de negocio:** que una ruta no exista o un código no respete el diccionario es una regla del caso y se responde 422, aunque quien llama tenga todos los permisos. El laboratorio de Lab-Documentos lo dice así: «su incumplimiento produce `409` o `422`, no `403`» (Lab-Documentos, *Autenticación y autorización*, L46; en adelante, `TAUTH`).
+ 
+ **¿Cómo le dice el código a una operación qué tiene que cumplir quien la llama, sin escribir la comprobación adentro?**
+ 
+@@ -59,7 +59,7 @@
+ 
+ Resuelve escribir «pueden los de carga y los administradores» en lugar de una lista de usuarios. Con el sistema de identidad de la plataforma, los roles se activan con `AddRoles`: «AddRoles must be called to add Role services when setting up the app's identity system» ([*Role-based authorization in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/security/authorization/roles?view=aspnetcore-10.0), actualizada el 2026-12-04). Varios roles en un mismo `RequireRole` se combinan con «o»: «users are authorized if they belong to the `Admin` *or* `SuperUser` roles» (*Role-based authorization*). **Qué no es:** la política. El rol es un dato de la cuenta; la política es la regla que lo lee. En EJ-N3.11 cada nivel del caso se guarda como un rol, y las operaciones no piden roles: piden políticas (`Lectura`, `AltaYModificacion`), que dicen qué roles las cumplen. Así, si mañana se agrega un nivel, cambia una línea de la política y ningún controlador.
+ 
+-**Si venís de Spring.** En Spring Security, `@PreAuthorize("hasRole('ADMIN')")` sobre un método cumple un papel parecido al de `[Authorize(Policy = …)]`: el método «is only invoked if the `Authentication` has the `ROLE_ADMIN` authority» ([Spring Security 7.2.0, *Method Security*](https://docs.spring.io/spring-security/reference/servlet/authorization/method-security.html), consultada el 2026-12-09). La diferencia que importa aquí: en ASP.NET Core la política tiene nombre propio y se define una vez en `Program.cs`, y el atributo sólo la nombra.
++**Si venís de Spring.** En Spring Security, `@PreAuthorize("hasRole('ADMIN')")` sobre un método cumple un papel parecido al de `[Authorize(Policy = …)]`: el método «is only invoked if the `Authentication` has the `ROLE_ADMIN` authority» ([Spring Security 7.2.0, *Method Security*](https://docs.spring.io/spring-security/reference/servlet/authorization/method-security.html)). La diferencia que importa aquí: en ASP.NET Core la política tiene nombre propio y se define una vez en `Program.cs`, y el atributo sólo la nombra.
+ 
+ ```mermaid
+ flowchart LR
+@@ -487,6 +487,26 @@
+ }
+ ```
+ 
++**Cómo se corre** (`SALIDA.md`, «Qué se corrió» y pasos 1, 4 y 5). La base y el SDK, en contenedores, desde la raíz del repositorio de ejemplos; dentro del SDK, la compilación y las pruebas de la matriz:
++
++```bash
++docker run -d --rm --name ej-n3-11-pg -e POSTGRES_PASSWORD=guias \
++  --tmpfs /var/lib/postgresql postgis/postgis:18-3.7
++
++docker run --rm -it --network container:ej-n3-11-pg -v "$PWD":/repo \
++  -w /repo/Ejemplos/01-Clean/EJ-N3.11-Politicas-Por-Nivel \
++  --user "$(id -u):$(id -g)" -e HOME=/tmp -e DOTNET_NOLOGO=1 -e DOTNET_CLI_TELEMETRY_OPTOUT=1 \
++  -e "ConnectionStrings__Tramos=Host=localhost;Port=5432;Database=tramos;Username=postgres;Password=guias" \
++  mcr.microsoft.com/dotnet/sdk:10.0.403 bash
++
++dotnet tool restore
++dotnet build EJ-N3.11-Politicas-Por-Nivel.slnx -v q -nologo
++export ConnectionStrings__TramosPruebas="Host=localhost;Port=5432;Database=tramos_pruebas;Username=postgres;Password=guias"
++dotnet test tests/EJ-N3.11.Tramos.WebAPI.Tests --no-build --filter "FullyQualifiedName~MatrizNivelPorOperacionTests|FullyQualifiedName~SeguroPorDefectoTests|FullyQualifiedName~PrimerAdministradorTests|FullyQualifiedName~DocumentoDeLaSesionTests" --logger "console;verbosity=normal"
++
++docker stop ej-n3-11-pg  # al terminar
++```
++
+ **Lo que salió** (paso 5 de `SALIDA.md`, extracto: las líneas del alta y de la autorización antes que la validación, tal cual):
+ 
+ ```text
+@@ -619,6 +639,13 @@
+      Failed: 4
+ ```
+ 
++La orden que la pone en rojo y la que la deshace (`SALIDA.md`, paso 6):
++
++```bash
++dotnet test tests/EJ-N3.11.Tramos.WebAPI.Tests --filter "FullyQualifiedName~Dar_de_alta_un_tramo|FullyQualifiedName~La_autorizacion_va_antes_que_la_validacion" --logger "console;verbosity=normal" -v q
++cp /tmp/TramosController.cs.original src/EJ-N3.11.Tramos.WebAPI/Controllers/TramosController.cs
++```
++
+ Compila, arranca y el nivel 1 **escribe**: 201, y el tramo queda en la base. Con un código fuera del diccionario, el nivel 1 llega a la validación y recibe 422 en lugar de 403. Nada avisa: lo detecta sólo la prueba de la celda del 403. Las líneas marcadas `(…)` se omitieron aquí; están completas en `SALIDA.md`.
+ 
+ **EJ-N1.22, tercer caso (AC, con `SALIDA.md`): la autorización antes que la autenticación.** Viene de [T-N1.10.7](#t-n1-10-7)<!-- etapa 6 -->, donde se presentó con una autenticación de juguete: un encabezado `X-Usuario` que manda el nombre (ILUSTRATIVO, no es seguridad), con `ana` y `beto` como usuarios inventados. Demuestra que el pipeline corre en el orden en que se escribió. Precondiciones: las de EJ-N1.22 (el SDK 10.0.403, sin base). Resultado esperado: con `UseAuthorization()` antes de `UseAuthentication()`, compila y arranca, pero `ana` y `beto` reciben 401 aunque mandan su usuario, en Development y en Production. Dónde: `Ejemplos/01-Clean/EJ-N1.22-Errores-De-Arranque/SALIDA.md`, «Falla 3» (corrida del 2026-12-09, la segunda con el mismo código: los tres casos dieron lo mismo), en la revisión `aa7a889`. El código de EJ-N1.22 está transcripto en [U-N1.10](#u-n1-10)<!-- etapa 6 -->; aquí va lo que salió:
+@@ -686,6 +713,13 @@
+      Failed: 10
+ ```
+ 
++La orden que la pone en rojo y la que la deshace (`SALIDA.md`, paso 8):
++
++```bash
++dotnet test tests/EJ-N3.11.Tramos.WebAPI.Tests --filter "FullyQualifiedName~MatrizNivelPorOperacionTests" --logger "console;verbosity=normal" -v q
++cp /tmp/Program.cs.original src/EJ-N3.11.Tramos.WebAPI/Program.cs
++```
++
+ Diez de catorce en rojo: todo lo que pide política responde 401, aun a las cuentas con nivel; el nivel 2 no da de alta y el nivel 1 recibe 401 en lugar de 403. Las cuatro en verde son las tres de quien no se identificó, que esperan 401, y la del formato del rechazo (parte 6). Development no avisa: compila con 0 errores.
+ 
+ **EJ-N3.10 (Ext pendiente; ruta y revisión: A CONSTRUIR, al publicarse).** Es el controlador de productos de la solución `RestApiJwt` del laboratorio Lab-Documentos: lectura para cualquier autenticado (`[Authorize] // lectura: cualquier usuario autenticado`) y escritura con una política que exige el rol `Admin` (`[Authorize(Policy = Policies.ProductsWrite)] // escritura: exige rol Admin (si no, 403)`), registrada con `AddAuthorizationBuilder().AddPolicy(Policies.ProductsWrite, policy => policy.RequireRole(Roles.Admin))`, con una captura de `curl` donde un lector recibe 403 al crear. Todavía no está publicado en el repositorio público del laboratorio, así que nada de esto se puede comprobar hoy: queda SIN VERIFICAR para el lector hasta que se publique. Se cita porque tiene la misma forma que EJ-N3.11 (lectura frente a escritura = nivel 1 frente a nivel 2) en otro dominio y con token Bearer en lugar de cookie.
+@@ -693,8 +727,11 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué requisitos tiene la política de escritura del tramo, y qué pasa si se le agrega otro con `.RequireRole(...)` encadenado en lugar de sumar el rol a la lista?
++  *Pista:* [T-N3.4.1, parte 2](#t-n3-4-1), la pregunta de los roles; en la parte 4, las políticas de `Program.cs` y «Cómo se leen las líneas de este tema».
+ - Una acción tiene `[Authorize(Policy = "Lectura")]` en la clase y `[Authorize(Policy = "AltaYModificacion")]` en el método: ¿qué tiene que cumplir una cuenta para ejecutarla? Comprobalo con la celda del nivel 1 en el paso 5.
++  *Pista:* [T-N3.4.1, parte 2](#t-n3-4-1), la pregunta del atributo `[Authorize]`; en la parte 4, `TramosController.cs` y «Lo que salió» (paso 5).
+ - Te pasan una prueba del 403 que manda un tramo con la ruta `RN1234`, que no existe. ¿Qué afirma de verdad? ¿Qué pasaría con ella si se borra la política del alta (paso 6)?
++  *Pista:* en la parte 4 de [T-N3.4.1](#t-n3-4-1), `MatrizNivelPorOperacionTests.cs` (la prueba de la autorización antes que la validación) y la falla del paso 6.
+ - ¿Cuándo no aplica? Cuando el rechazo no depende de quién llama sino del dato: una ruta que no existe o un código fuera del diccionario son 422, no 403. Y `[Authorize]` sin nombre alcanza cuando la operación sólo pide una persona identificada, sin nivel: la política por defecto pide eso y nada más (*Policy-based authorization*).
+ 
+ #### 6. Criterios de calidad
+@@ -882,6 +919,12 @@
+ 
+ En esta prueba, el rótulo «(por defecto)» marca un `[Authorize]` sin nombre de política: es la política por defecto (`DefaultPolicy`), no la de respaldo. Lo que no lleva ninguna marca sale como «sin marcar: la política de respaldo».
+ 
++La orden del paso 5 (con los contenedores de «Cómo se corre», en [T-N3.4.1](#t-n3-4-1)):
++
++```bash
++dotnet test tests/EJ-N3.11.Tramos.WebAPI.Tests --no-build --filter "FullyQualifiedName~MatrizNivelPorOperacionTests|FullyQualifiedName~SeguroPorDefectoTests|FullyQualifiedName~PrimerAdministradorTests|FullyQualifiedName~DocumentoDeLaSesionTests" --logger "console;verbosity=normal"
++```
++
+ **Lo que salió** (paso 5, extracto): la lista de endpoints con su marca, y las dos políticas.
+ 
+ ```text
+@@ -938,13 +981,23 @@
+      Failed: 2
+ ```
+ 
++La orden que la pone en rojo y la que la deshace (`SALIDA.md`, paso 7):
++
++```bash
++dotnet test tests/EJ-N3.11.Tramos.WebAPI.Tests --filter "FullyQualifiedName~SeguroPorDefectoTests" --logger "console;verbosity=normal" -v q
++cp /tmp/Program.cs.original src/EJ-N3.11.Tramos.WebAPI/Program.cs
++```
++
+ Sin la línea, la política de respaldo es `null` y `GET /api/cuentas/sesion`, que nadie marcó, **responde 200** a quien no se identificó, con `{"usuario":null}`. La falla abre: no da un error, deja pasar. La lista de lo público a propósito sigue en verde, porque los metadatos no cambiaron; por eso hacen falta las dos pruebas, la de la configuración y la del pedido. Las operaciones del tramo tienen su marca, y según la tabla de Microsoft una política con nombre se usa «instead of the fallback policy» (*Policy-based authorization*): la red sólo cuenta en lo que nadie marcó. Este paso no corrió las pruebas de la matriz, así que eso no está medido aquí.
+ 
+ #### 5. Preguntas guía
+ 
+ - ¿Qué endpoints de tu API quedarían abiertos si se borra la política de respaldo? Escribí la lista antes de correr la prueba de los endpoints y compará con el paso 5.
++  *Pista:* en la parte 4 de [T-N3.4.2](#t-n3-4-2), «Lo que salió» (paso 5): la marca de cada endpoint; y la falla del paso 7.
+ - ¿Qué endpoints son públicos a propósito, y por qué cada uno? ¿Alguno lo es sólo en desarrollo?
++  *Pista:* [T-N3.4.2, parte 2](#t-n3-4-2), «¿Cómo se deja abierto, a propósito…?»; la lista del paso 5 en la parte 4, y el `Program.cs` de [T-N3.4.1, parte 4](#t-n3-4-1).
+ - Leyendo una prueba ajena del seguro por defecto: ¿mira la configuración, el pedido o los dos? ¿Pasaría con la falla del paso 7?
++  *Pista:* `SeguroPorDefectoTests.cs`, en la parte 4 de [T-N3.4.2](#t-n3-4-2): qué mira cada una de sus pruebas; y la falla del paso 7.
+ - ¿Cuándo no aplica? En una aplicación donde casi todo es público (un sitio de lectura abierta), la política de respaldo que pide sesión obligaría a marcar `AllowAnonymous` casi en todo; Microsoft la recomienda «For a server-side app where most or all endpoints require authentication» (*Policy-based authorization*). Y no cubre lo que se sirve antes del middleware de autorización, como los archivos estáticos.
+ 
+ #### 6. Criterios de calidad
+@@ -981,7 +1034,7 @@
+ - [ ] Lo público a propósito está listado en una prueba, con su motivo.
+ - [ ] Ningún controlador entero es `[AllowAnonymous]` para abrir una sola acción.
+ 
+-**Fuentes.** [Microsoft Learn, *Policy-based authorization in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/security/authorization/policies?view=aspnetcore-10.0) (actualizada el 2026-12-08; consultada el 2026-12-09); `RG/Ejemplos/01-Clean/EJ-N3.11-Politicas-Por-Nivel/SALIDA.md` (2026-12-09).
++**Fuentes.** [Microsoft Learn, *Policy-based authorization in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/security/authorization/policies?view=aspnetcore-10.0) (actualizada el 2026-12-08); `RG/Ejemplos/01-Clean/EJ-N3.11-Politicas-Por-Nivel/SALIDA.md` (2026-12-09).
+ 
+ <a id="t-n3-4-3"></a>
+ ### T-N3.4.3 Niveles como políticas
+@@ -994,7 +1047,7 @@
+ 
+ **Qué se necesita.** [T-N3.4.1](#t-n3-4-1), [T-N3.4.2](#t-n3-4-2) y la matriz de `Caso-De-Estudio.md` §6.
+ 
+-El Plan de Trabajo de la PPS define los niveles del organismo: el 1, «Consulta», con «Solo lectura»; el 2, «Carga de datos», con «Alta y modificación» (`PA:L249-L250`). Y fija la regla de dónde se comprueban: «Autorización siempre en el servidor [8]», con el contraste del sistema de referencia, que «muestra acciones deshabilitadas que igual se ejecutan» (`PA:L255`). Esta sección baja esas dos líneas a código: la matriz como documento, los niveles como roles, las columnas como políticas, el primer administrador y las cuentas de ejemplo, y el recorrido con `curl` con una cuenta de cada nivel.
++El Plan de Trabajo de la PPS define los niveles del organismo: el 1, «Consulta», con «Solo lectura»; el 2, «Carga de datos», con «Alta y modificación»<!-- etapa 6: PA:L249-L250 -->. Y fija la regla de dónde se comprueban: «Autorización siempre en el servidor [8]», con el contraste del sistema de referencia, que «muestra acciones deshabilitadas que igual se ejecutan»<!-- etapa 6: PA:L255 -->. Esta sección baja esas dos líneas a código: la matriz como documento, los niveles como roles, las columnas como políticas, el primer administrador y las cuentas de ejemplo, y el recorrido con `curl` con una cuenta de cada nivel.
+ 
+ #### 2. Definición
+ 
+@@ -1002,7 +1055,7 @@
+ 
+ **Respuesta: con una matriz nivel × operación escrita antes del código, una política por columna que dice qué niveles la cumplen, y una prueba por celda.**
+ 
+-Resuelve que «quién puede qué» sea un documento que se revisa y no una suma de decisiones sueltas en el código. La matriz del caso está dada en `Caso-De-Estudio.md` §6: una fila por operación, una columna por nivel y otra para quien no se identificó; los niveles son acumulativos («el 2 puede todo lo del 1») y la matriz «vale igual para el panel y para la API, porque el panel pasa por la API». En EJ-N3.11 las columnas se vuelven dos políticas: `Lectura`, que cumplen los niveles 1, 2 y 4, y `AltaYModificacion`, que cumplen el 2 y el 4. **Qué no es:** ocultar el botón en la pantalla. El Plan de Trabajo da el malo con nombre: el sistema de referencia «muestra acciones deshabilitadas que igual se ejecutan» (`PA:L255`). El bueno es que la API rechace con 403 aunque la pantalla muestre el botón; mostrar u ocultar acciones por nivel es de [U-N4.5](#u-n4-5)<!-- etapa 6 -->, y no protege nada.
++Resuelve que «quién puede qué» sea un documento que se revisa y no una suma de decisiones sueltas en el código. La matriz del caso está dada en `Caso-De-Estudio.md` §6: una fila por operación, una columna por nivel y otra para quien no se identificó; los niveles son acumulativos («el 2 puede todo lo del 1») y la matriz «vale igual para el panel y para la API, porque el panel pasa por la API». En EJ-N3.11 las columnas se vuelven dos políticas: `Lectura`, que cumplen los niveles 1, 2 y 4, y `AltaYModificacion`, que cumplen el 2 y el 4. **Qué no es:** ocultar el botón en la pantalla. El Plan de Trabajo da el malo con nombre: el sistema de referencia «muestra acciones deshabilitadas que igual se ejecutan»<!-- etapa 6: PA:L255 -->. El bueno es que la API rechace con 403 aunque la pantalla muestre el botón; mostrar u ocultar acciones por nivel es de [U-N4.5](#u-n4-5)<!-- etapa 6 -->, y no protege nada.
+ 
+ **¿Dónde se guarda el nivel de una cuenta, para que llegue al servidor en cada pedido sin consultarlo de nuevo?**
+ 
+@@ -1014,7 +1067,7 @@
+ 
+ **Respuesta: los niveles 3 y 4: el Plan de Trabajo no los ubica en ningún bloque, y la matriz del caso no les da filas.**
+ 
+-El nivel 3, analista de priorización, figura «Previsto, sin funciones propias (Etapa 2)» (`PA:L251`); el 4, administrador, «Por datos iniciales y procedimiento; pantalla en ampliación; resto en Etapas 1 y 2» (`PA:L252`). En EJ-N3.11 el nivel 4 existe porque el primer arranque crea una cuenta con él, y como los niveles son acumulativos cumple las dos políticas; el 3 no tiene rol. **Qué no es:** una omisión del ejemplo. Es el alcance del caso (`Caso-De-Estudio.md` §6, «Lo que la matriz no cubre en esta versión»); qué hacen el 3 y el 4 lo decide la integración del proyecto.
++El nivel 3, analista de priorización, figura «Previsto, sin funciones propias (Etapa 2)» (Plan de Trabajo de la PPS)<!-- etapa 6: PA:L251 -->; el 4, administrador, «Por datos iniciales y procedimiento; pantalla en ampliación; resto en Etapas 1 y 2»<!-- etapa 6: PA:L252 -->. En EJ-N3.11 el nivel 4 existe porque el primer arranque crea una cuenta con él, y como los niveles son acumulativos cumple las dos políticas; el 3 no tiene rol. **Qué no es:** una omisión del ejemplo. Es el alcance del caso (`Caso-De-Estudio.md` §6, «Lo que la matriz no cubre en esta versión»); qué hacen el 3 y el 4 lo decide la integración del proyecto.
+ 
+ ```mermaid
+ flowchart LR
+@@ -1042,9 +1095,9 @@
+ | E3 | No aplica: el técnico QGIS no tiene columna; sus permisos son los de su cuenta de base ([T-N2.2.2](#t-n2-2-2)<!-- etapa 6 -->) | Bloques 1 y 2 |
+ | E4 | En una base vacía, el primer arranque crea los roles y el administrador con el nivel 4; las cuentas de ejemplo, sólo en desarrollo | El directorio de claves compartido entre contenedores, en [U-N6.5](#u-n6-5)<!-- etapa 6 --> |
+ | E5, E6 | No aplica: fuera del compromiso | — |
+-| E7 | La matriz se escribe como documento en la tarea 4 del Plan, que pide la «matriz de permisos por cuenta» (`PC:L340`), antes del código; las políticas llegan después | — |
++| E7 | La matriz se escribe como documento en la tarea 4 del Plan, que pide la «matriz de permisos por cuenta»<!-- etapa 6: PC:L340 -->, antes del código; las políticas llegan después | — |
+ 
+-**En C1.** Con B, la matriz es un entregable de la tarea 4 (`PC:L340`) y cada fila es un criterio de aceptación de su historia. Con C, la matriz va a la especificación como requisito y la verificación la recorre celda por celda ([U-N8.4](#u-n8-4)<!-- etapa 6 -->).
++**En C1.** Con B, la matriz es un entregable de la tarea 4 del Plan<!-- etapa 6: PC:L340 --> y cada fila es un criterio de aceptación de su historia. Con C, la matriz va a la especificación como requisito y la verificación la recorre celda por celda ([U-N8.4](#u-n8-4)<!-- etapa 6 -->).
+ 
+ #### 4. Ejemplos concretos
+ 
+@@ -1326,6 +1379,14 @@
+ 
+ **De punta a punta, con una cuenta de cada nivel** (paso 10). La base de la aplicación se migró vacía, sin el conjunto de ejemplo: por eso el alta que la autorización acepta termina en el 422 del caso de uso («La ruta RN9999 no existe.»). El 201 está medido en las pruebas con base ([T-N3.4.1](#t-n3-4-1)). Las claves y el valor de cada cookie van tapados.
+ 
++Antes de levantar la API, la base de la aplicación desde cero (`SALIDA.md`, paso 10; la salida resume las tres órdenes, que aquí llevan el proyecto y el de arranque de su paso 2):
++
++```bash
++dotnet ef database drop --force --context TramosDbContext --project src/EJ-N3.11.Tramos.Infrastructure --startup-project src/EJ-N3.11.Tramos.WebAPI
++dotnet ef database update --context TramosDbContext --project src/EJ-N3.11.Tramos.Infrastructure --startup-project src/EJ-N3.11.Tramos.WebAPI
++dotnet ef database update --context CuentasDbContext --project src/EJ-N3.11.Tramos.Infrastructure --startup-project src/EJ-N3.11.Tramos.WebAPI
++```
++
+ ```text
+ $ ASPNETCORE_ENVIRONMENT=Development Sesion__DirectorioDeClaves=/tmp/claves AdministradorInicial__Usuario=admin AdministradorInicial__Clave=<tapada> CuentasDeEjemplo__Clave=<tapada> dotnet run --project src/EJ-N3.11.Tramos.WebAPI --no-build --no-launch-profile --urls http://localhost:5071 &
+ (la API responde en http://localhost:5071)
+@@ -1431,15 +1492,18 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Tiene cada celda de tu matriz su respuesta probada, y cada fila que escribe su 403? ¿Por qué una fila de consulta no puede tener 403? ¿Qué filas no pueden probarse todavía, y por qué?
++  *Pista:* [T-N3.4.3, parte 2](#t-n3-4-3), la primera pregunta; la matriz, en `Caso-De-Estudio.md` §6; las celdas medidas, en «Lo que salió» (paso 5) de [T-N3.4.1](#t-n3-4-1); lo que falta publicar, en la parte 3.
+ - Si la pantalla le muestra a un nivel 1 el botón de alta, ¿qué responde la API? ¿Qué prueba lo afirma?
++  *Pista:* [T-N3.4.3, parte 2](#t-n3-4-3), el «Qué no es» de la primera pregunta; la prueba, en `MatrizNivelPorOperacionTests.cs` ([T-N3.4.1, parte 4](#t-n3-4-1)).
+ - Agregá a la matriz la fila «Modificar un tramo» con la política que ya existe: ¿qué cambia en el controlador cuando se publique su endpoint, y qué en `Program.cs`?
+-- ¿Cuándo no aplica? A los niveles 3 y 4, que no tienen filas en la matriz del compromiso (`PA:L251-L252`); y a lo que no pasa por la API, como QGIS, cuyos permisos son los de su cuenta de base.
++  *Pista:* las marcas de `TramosController.cs` y las políticas de `Program.cs`, en [T-N3.4.1, parte 4](#t-n3-4-1); la fila E1 de la parte 3 de [T-N3.4.3](#t-n3-4-3).
++- ¿Cuándo no aplica? A los niveles 3 y 4, que no tienen filas en la matriz del compromiso<!-- etapa 6: PA:L251-L252 -->; y a lo que no pasa por la API, como QGIS, cuyos permisos son los de su cuenta de base.
+ 
+ #### 6. Criterios de calidad
+ 
+ | Malo | Bueno |
+ | --- | --- |
+-| El botón de alta se oculta al nivel 1 y la API acepta su pedido | La API responde 403 al nivel 1 aunque la pantalla muestre el botón (`PA:L255`) |
++| El botón de alta se oculta al nivel 1 y la API acepta su pedido | La API responde 403 al nivel 1 aunque la pantalla muestre el botón (Plan de Trabajo de la PPS)<!-- etapa 6: PA:L255 --> |
+ | La cuenta de carga tiene los roles `Carga` y `Consulta` | Una cuenta, un rol; la política `Lectura` lista los roles que leen |
+ | La matriz vive en la cabeza de quien escribió el controlador | La matriz es un documento con una prueba por celda |
+ | El administrador se crea con una clave escrita en el código | El primer arranque lo crea con usuario y clave de la configuración, fuera del repositorio |
+@@ -1476,7 +1540,7 @@
+ - [ ] El primer arranque crea los roles y el administrador desde la configuración.
+ - [ ] El documento OpenAPI declara el 403 en cada operación con política de nivel.
+ 
+-**Fuentes.** [Microsoft Learn, *Role-based authorization in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/security/authorization/roles?view=aspnetcore-10.0) (actualizada el 2026-12-04; consultada el 2026-12-09); [Microsoft Learn, *Policy-based authorization in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/security/authorization/policies?view=aspnetcore-10.0) (actualizada el 2026-12-08; consultada el 2026-12-09); `RG/Ejemplos/01-Clean/EJ-N3.11-Politicas-Por-Nivel/SALIDA.md` (2026-12-09); `RG/01-Marco-De-Referencia/Caso-De-Estudio.md` §3 (HC-7) y §6.
++**Fuentes.** [Microsoft Learn, *Role-based authorization in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/security/authorization/roles?view=aspnetcore-10.0) (actualizada el 2026-12-04); [Microsoft Learn, *Policy-based authorization in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/security/authorization/policies?view=aspnetcore-10.0) (actualizada el 2026-12-08); `RG/Ejemplos/01-Clean/EJ-N3.11-Politicas-Por-Nivel/SALIDA.md` (2026-12-09); `RG/01-Marco-De-Referencia/Caso-De-Estudio.md` §3 (HC-7) y §6.
+ 
+ <a id="t-n3-4-4"></a>
+ ### T-N3.4.4 Autorización por recurso
+@@ -1959,13 +2023,23 @@
+      Failed: 2
+ ```
+ 
++La orden que la pone en rojo y la que la deshace (`SALIDA.md`, paso 6):
++
++```bash
++dotnet test tests/EJ-N3.12.Tramos.WebAPI.Tests --filter "FullyQualifiedName~AutorizacionPorRecursoTests" --logger "console;verbosity=normal" -v q
++cp /tmp/TramosController.cs.original src/EJ-N3.12.Tramos.WebAPI/Controllers/TramosController.cs
++```
++
+ Compila con 0 errores, la acción sigue preguntando, y la cuenta de la zona 1 **da de alta en la zona 2** (201); la cuenta sin zona, también. Nada avisa: lo detecta la prueba que usa el dato de otro.
+ 
+ #### 5. Preguntas guía
+ 
+ - ¿Qué prueba usa el registro de otra persona (aquí, la ruta de otra zona)? Si no existe, ¿qué detectaría la falla del paso 6?
++  *Pista:* `AutorizacionPorRecursoTests.cs`, en la parte 4 de [T-N3.4.4](#t-n3-4-4), y la falla del paso 6.
+ - ¿Dónde se llama `AuthorizeAsync` con el recurso, y qué hace la acción cuando la respuesta es no?
++  *Pista:* [T-N3.4.4, parte 2](#t-n3-4-4), «¿Quién hace la comparación entre la persona y el dato…?»; `TramosController.cs` de EJ-N3.12, en la parte 4.
+ - Si la ruta no existe, ¿por qué responde 422 y no 403? ¿Qué pasaría si la acción respondiera 403 sin recurso?
++  *Pista:* lo que imprime el paso 5 para `RN1234`, en la parte 4 de [T-N3.4.4](#t-n3-4-4); la diferencia entre los dos códigos, en [T-N3.3.1, parte 2](#t-n3-3-1).
+ - ¿Cuándo no aplica? Mientras el caso no fije un dueño por registro: la matriz del compromiso es por nivel, y esta regla es ILUSTRATIVA. Una regla por recurso sin historia que la pida es código que nadie pidió.
+ 
+ #### 6. Criterios de calidad
+@@ -2023,7 +2097,7 @@
+ - [ ] Hay una prueba con el dato de otra persona, y otra sin el dato en la identidad.
+ - [ ] Un recurso que no existe no se responde con 403.
+ 
+-**Fuentes.** [Microsoft Learn, *Resource-based authorization in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/security/authorization/resourcebased?view=aspnetcore-10.0) (actualizada el 2026-12-08; consultada el 2026-12-09); [Microsoft Learn, *Policy-based authorization in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/security/authorization/policies?view=aspnetcore-10.0) (actualizada el 2026-12-08; consultada el 2026-12-09); `TAUTH`, [Lab-Documentos, *Autenticación y autorización*, en `19fa5b9`](https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Arquitectura/Organizacion-Estilo-Rest-API/70-Seguridad-y-Robustez/Autenticacion-y-Autorizacion.md), L194, L196, L200, L204; `RG/Ejemplos/01-Clean/EJ-N3.12-Autorizacion-Por-Recurso/SALIDA.md` (2026-12-09).
++**Fuentes.** [Microsoft Learn, *Resource-based authorization in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/security/authorization/resourcebased?view=aspnetcore-10.0) (actualizada el 2026-12-08); [Microsoft Learn, *Policy-based authorization in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/security/authorization/policies?view=aspnetcore-10.0) (actualizada el 2026-12-08); `TAUTH`, [Lab-Documentos, *Autenticación y autorización*, en `19fa5b9`](https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Arquitectura/Organizacion-Estilo-Rest-API/70-Seguridad-y-Robustez/Autenticacion-y-Autorizacion.md), L194, L196, L200, L204; `RG/Ejemplos/01-Clean/EJ-N3.12-Autorizacion-Por-Recurso/SALIDA.md` (2026-12-09).
+ 
+ <a id="t-n3-4-5"></a>
+ ### T-N3.4.5 La misma política en el panel
+@@ -2036,7 +2110,7 @@
+ 
+ **Qué se necesita.** [T-N3.4.3](#t-n3-4-3) y el ADR de [U-N1.7](#u-n1-7)<!-- etapa 6 --> con las dos variantes.
+ 
+-El Plan de Trabajo de la PPS pide «Autorización siempre en el servidor [8]» (`PA:L255`), y su referencia [8] es «Microsoft Learn, autenticación y autorización en Blazor» (`PG:L199`). En los ejemplos de esta guía el panel consume la API por *loopback*, con la cookie de la persona ([U-N3.3](#u-n3-3), [T-N3.3.2](#t-n3-3-2)): todo pedido del panel pasa por los endpoints y sus políticas, y este tema no agrega nada. Pero es una decisión de los ejemplos, que se asienta como ADR; el proyecto puede elegir la otra variante, y entonces cambia quién comprueba.
++El Plan de Trabajo de la PPS pide «Autorización siempre en el servidor [8]»<!-- etapa 6: PA:L255 -->, y su referencia [8] es «Microsoft Learn, autenticación y autorización en Blazor»<!-- etapa 6: PG:L199 -->. En los ejemplos de esta guía el panel consume la API por *loopback*, con la cookie de la persona ([U-N3.3](#u-n3-3), [T-N3.3.2](#t-n3-3-2)): todo pedido del panel pasa por los endpoints y sus políticas, y este tema no agrega nada. Pero es una decisión de los ejemplos, que se asienta como ADR; el proyecto puede elegir la otra variante, y entonces cambia quién comprueba.
+ 
+ #### 2. Definición
+ 
+@@ -2056,7 +2130,7 @@
+ | E2 | Igual para el alta del bacheo | — |
+ | E3 a E7 | No aplica: ninguno depende de cómo se conecta el panel | — |
+ 
+-En C1 no hay diferencia: con B o con C, la variante la decide el ADR de la tarea 3, que pide «justificar la plataforma con fuentes oficiales y ADR» (`PC:L339`).
++En C1 no hay diferencia: con B o con C, la variante la decide el ADR de la tarea 3 del Plan, que pide «justificar la plataforma con fuentes oficiales y ADR»<!-- etapa 6: PC:L339 -->.
+ 
+ #### 4. Ejemplos concretos
+ 
+@@ -2065,7 +2139,9 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué variante eligió el ADR de tu proyecto? Con esa variante, ¿qué pieza devuelve la negativa al nivel 1?
++  *Pista:* las dos variantes, en [T-N3.4.5, parte 2](#t-n3-4-5), y el ADR de [U-N1.7](#u-n1-7)<!-- etapa 6 -->. Cuál eligió tu proyecto lo dice tu ADR, no esta guía.
+ - Si el panel está en el mismo proceso: ¿qué componente o qué caso de uso lleva la política, cuál es su prueba negativa, y es la misma política que protege la API?
++  *Pista:* [T-N3.4.5, parte 2](#t-n3-4-5), la respuesta de su pregunta, y la lista de verificación de la parte 7. No hay ejemplo propio (parte 4): la prueba negativa sigue el modelo de `MatrizNivelPorOperacionTests.cs` ([T-N3.4.1](#t-n3-4-1)).
+ - ¿Cuándo no aplica? Cuando el panel consume la API, como en la variante de los ejemplos: lo cubre [T-N3.4.3](#t-n3-4-3).
+ 
+ #### 6. Criterios de calidad
+@@ -2099,4 +2175,4 @@
+ - [ ] En la variante del mismo proceso, cada componente o caso de uso que escribe lleva la política y su prueba negativa.
+ - [ ] Ninguna regla de nivel está escrita dos veces: los dos `Program.cs` registran las políticas con las constantes de `Contracts`.
+ 
+-**Fuentes.** [Microsoft Learn, *Policy-based authorization in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/security/authorization/policies?view=aspnetcore-10.0), «Apply policies to Razor components» (actualizada el 2026-12-08; consultada el 2026-12-09); `RG/01-Marco-De-Referencia/Caso-De-Estudio.md` §3 (HC-7).
++**Fuentes.** [Microsoft Learn, *Policy-based authorization in ASP.NET Core*](https://learn.microsoft.com/en-us/aspnet/core/security/authorization/policies?view=aspnetcore-10.0), «Apply policies to Razor components» (actualizada el 2026-12-08); `RG/01-Marco-De-Referencia/Caso-De-Estudio.md` §3 (HC-7).

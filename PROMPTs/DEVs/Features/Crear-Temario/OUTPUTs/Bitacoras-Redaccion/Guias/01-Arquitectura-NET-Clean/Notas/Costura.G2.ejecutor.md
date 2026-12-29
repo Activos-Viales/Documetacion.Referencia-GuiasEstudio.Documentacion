@@ -1,0 +1,17 @@
+# Costura G2 · ejecutor (fase 1234)
+
+Capítulos: U-N1.10, U-N1.2, U-N1.3. Imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`. Turnos 1151 (corridas, 2 CPU, 2026-12-09 09:59:58 a 10:00:37) y 1164 (`dotnet sln add`), los dos cerrados «terminado». Contenedores `guias-g2-1234` y `guias-g2-1234-sln`, con `--rm`: al terminar, `docker ps --filter name=guias-` no muestra nada mío.
+
+| Pendiente (lista) | Estado | Detalle |
+| --- | --- | --- |
+| U-N1.10, H12: `Ripio` pasa a `NoPavimentada` | hecho | `pedidos.sh` de EJ-N1.21 y EJ-N1.22: los cuatro `Ripio` pasan a `NoPavimentada`. Las dos se volvieron a correr enteras y las dos `SALIDA.md` se reescribieron con la salida nueva. Los resultados no cambian: EJ-N1.21 da los mismos códigos en las tres versiones (`diff` rc 0) y el 201 del paso 6. EJ-N1.22 da las mismas tres fallas (rc 134 en Development por las fallas 1 y 2; en Production, 500 por la falla 1 y `"registradoPor":"ana"` en el tramo de `beto` por la falla 2; 401 por la falla 3). En el capítulo: L27 reescrita (ya no habla de un valor fuera del catálogo) y siete `Ripio` en L57, L58, L814, L1536, L1537 y L1575. Cotejo: los dos `pedidos.sh` del capítulo son iguales a los de `RG/` (`diff` vacío), y L814, L1574 y L1575 están, tal cual, en sus `SALIDA.md`. |
+| `EJ-N1.22/SALIDA.md` L32: «cuatro compilaciones» | hecho (ya estaba) | En `HEAD` (`73a6603`) ya dice «cinco», ahora en L33. La corrida nueva lo confirma: cinco `dotnet build`, todas con 0 avisos y 0 errores. De paso, la «Salida completa» no tenía apertura de bloque y le sobraba un cierre suelto. Ahora va entre `text` y su cierre. |
+| U-N1.3: el hash de EJ-N1.14 en el capítulo, `Ejemplos.sln`, `README.md` y `sdk_validado` | hecho en parte | La carpeta ya está en `264647b` y no tiene cambios locales. U-N1.3 L24 pasa de «revisión … todavía pendiente» a «Revisión `264647b`». Los 10 proyectos se sumaron a `Ejemplos/Ejemplos.sln` (`dotnet sln add`: rc 0; el `git diff` del `.sln` sólo suma líneas) y su fila al catálogo de `Ejemplos/README.md`, después de EJ-N1.13. **`sdk_validado` no:** está en `Trazado.md` L420, y la carta 019 §1.2 no deja editar un trazado. Queda para la presidencia: «SDK 10.0.403 (EJ-N1.14, 2026-12-09)». |
+| U-N1.2: las anclas de la bitácora (`001`, `DET`, `N`) y las cinco menciones de `883da15` | no hecho: es de la revisión | La lista los pone en «Entre capítulos», no como corrida ni en `RG/`. Son correcciones de forma del texto, y las hace el revisor de costura. |
+| U-N1.2: el mermaid nuevo (L49-L60) sin probar | no hecho | La lista no lo marca como corrida. Para renderizarlo hace falta mermaid, que no hay en el disco, y bajarlo es traer algo de afuera. La imagen de Playwright es sólo para la corrida en navegador de G7 y G12. Queda para la presidencia o para la vista previa de la publicación. |
+| U-N1.3: medir el repositorio de la bitácora para `VIS` | no hecho: no es de este rol | Va en «Para `PL` 0.5 y `VIS`»: es de la presidencia o del medidor. |
+
+**Para la presidencia, al hacer el commit:**
+- U-N1.10 L26 y L321 citan EJ-N1.21 con «revisión pendiente». Ese ejemplo cambió en esta fase, así que la revisión es la del commit nuevo.
+- EJ-N1.21 y EJ-N1.22 no están en `Ejemplos.sln` ni en `Ejemplos/README.md`. La nota de ejecución de U-N1.10 ya lo pedía, y EJ-N1.22 lo tiene asignado G8, por U-N3.4. No los toqué.
+- Archivos cambiados en `RG/`: los dos `pedidos.sh`, las dos `SALIDA.md`, `Ejemplos/Ejemplos.sln` y `Ejemplos/README.md`.

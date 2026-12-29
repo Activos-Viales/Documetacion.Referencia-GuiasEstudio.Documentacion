@@ -1,0 +1,162 @@
+--- a/U-N2.3.md
++++ b/U-N2.3.md
+@@ -5,7 +5,7 @@
+ 
+ **Qué es.** Hasta [U-N2.2](#u-n2-2) la base del caso nació una sola vez, vacía, con la primera migración; en un proyecto vivo el modelo sigue cambiando cuando la base ya tiene tramos cargados, y la base no se entera sola. Esta unidad enseña a llevar cada cambio del modelo a la base sin perder lo que ya está, a aplicarlo en otra computadora, y qué no se hace.
+ 
+-**Para quién.** El practicante que cambia el modelo del tramo cuando ya hay tramos en la base (escenario E1; la superficie es el contexto C4) y el que tiene que levantar el sistema en una computadora que nunca lo tuvo (E4). Sirve igual con el desarrollo tradicional o con SDD (contexto C1), y en el compromiso y en los Bloques (contexto C3): cambia quién aplica las migraciones y cómo se pide la evidencia, no la migración.
++**Para quién.** El practicante que cambia el modelo del tramo cuando ya hay tramos en la base (escenario E1; la superficie es el contexto C4) y el que tiene que levantar el sistema en una computadora que nunca lo tuvo (E4). Sirve igual con el desarrollo tradicional o con SDD (contexto C1), y en el compromiso y en los Bloques (contexto C3): cambia quién aplica las migraciones y cómo se pide la evidencia, no la migración. Los ids de escenario (E1 a E7) y de contexto (C1 a C5) son los del marco de referencia ([escenarios](#mr-escenarios)<!-- etapa 6 --> y [contextos](#mr-contextos)<!-- etapa 6 -->).
+ 
+ **Qué deja.** Cambiar el modelo, generar la migración, leer su código y su SQL antes de aplicarla, corregirla cuando choca con los datos que ya están, aplicarla con la actualización local a una base vacía y a una que tiene la migración anterior, y explicar por qué el esquema no se crea desde el modelo; en complementario, producir el script idempotente y aplicarlo dos veces sin cambiar nada. Se comprueba reproduciendo los pasos 4 a 15 de EJ-N2.8 contra su `SALIDA.md`, desde el estado de partida que esa salida describe (la carpeta guarda el estado final: ver [T-N2.3.1](#t-n2-3-1)), distinguiendo la migración de la instantánea (la pregunta de identificación de la unidad) y con el punto 4 de la definición de terminado del Plan de Trabajo de la PPS: «revisada (por los dos cuando corresponde, D.3), integrada, y el sistema levanta desde cero» (anexos, L239).
+ 
+@@ -38,7 +38,7 @@
+ 
+ **Respuesta: no se entera sola; se entera por una migración, un archivo de código que describe el paso del esquema anterior al nuevo y que vos aplicás.**
+ 
+-Resuelve cambiar el esquema sin tirar la base: «The migrations feature in EF Core provides a way to incrementally update the database schema to keep it in sync with the application's data model while preserving existing data in the database» ([Microsoft Learn, *Migrations Overview*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/), consultada el 2026-12-09). Cada migración tiene dos métodos: `Up`, que hace el paso, y `Down`, que lo deshace. En EJ-N2.8, cambiar el modelo no toca la base (paso 3); la herramienta avisa que falta una migración (paso 4) y `dotnet ef migrations add SuperficieDelTramo` la escribe (paso 5). **Qué no es:** crear el esquema desde el modelo. Eso arma las tablas de hoy, de una vez, sin anotar ningún paso, y deja una base que ya no se puede migrar ([T-N2.3.3](#t-n2-3-3)). Tampoco es un `ALTER TABLE` escrito a mano en tu base: cambia esa base y ninguna otra, no queda en el historial, y la próxima migración que genere la herramienta no lo sabe. Ni es la instantánea, que se define abajo.
++Resuelve cambiar el esquema sin tirar la base: «The migrations feature in EF Core provides a way to incrementally update the database schema to keep it in sync with the application's data model while preserving existing data in the database» ([Microsoft Learn, *Migrations Overview*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/)). Cada migración tiene dos métodos: `Up`, que hace el paso, y `Down`, que lo deshace. En EJ-N2.8, cambiar el modelo no toca la base (paso 3); la herramienta avisa que falta una migración (paso 4) y `dotnet ef migrations add SuperficieDelTramo` la escribe (paso 5). **Qué no es:** crear el esquema desde el modelo. Eso arma las tablas de hoy, de una vez, sin anotar ningún paso, y deja una base que ya no se puede migrar ([T-N2.3.3](#t-n2-3-3)). Tampoco es un `ALTER TABLE` escrito a mano en tu base: cambia esa base y ninguna otra, no queda en el historial, y la próxima migración que genere la herramienta no lo sabe. Ni es la instantánea, que se define abajo.
+ 
+ **¿Contra qué compara la herramienta mi modelo para saber qué cambió desde la última migración?**
+ 
+@@ -50,7 +50,7 @@
+ 
+ **Respuesta: con `dotnet ef migrations script <desde> <hasta>`, que imprime el SQL de esas migraciones sin aplicarlo.**
+ 
+-Resuelve leer antes de aplicar: «always inspect the generated migrations and test them before applying to a production database. A migration may drop a column when the intent was to rename it, or may fail for various reasons when applied to a database» ([Microsoft Learn, *Applying Migrations*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying), consultada el 2026-12-09). En EJ-N2.8 el SQL mostró la columna obligatoria con `DEFAULT 0` antes de una restricción que sólo admite 1 y 2 (paso 7); aplicada sobre dos tramos, falló (paso 11). **Qué no es:** el script idempotente de [T-N2.3.2](#t-n2-3-2), que se arma para aplicar en otra base; este es para leer.
++Resuelve leer antes de aplicar: «always inspect the generated migrations and test them before applying to a production database. A migration may drop a column when the intent was to rename it, or may fail for various reasons when applied to a database» ([Microsoft Learn, *Applying Migrations*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying)). En EJ-N2.8 el SQL mostró la columna obligatoria con `DEFAULT 0` antes de una restricción que sólo admite 1 y 2 (paso 7); aplicada sobre dos tramos, falló (paso 11). **Qué no es:** el script idempotente de [T-N2.3.2](#t-n2-3-2), que se arma para aplicar en otra base; este es para leer.
+ 
+ **¿Con qué orden llevo la base de mi computadora hasta la última migración mientras desarrollo?**
+ 
+@@ -172,6 +172,20 @@
+ dotnet ef database update $P                                 # la segunda, sobre los datos
+ ```
+ 
++Las órdenes de `psql` de los pasos 9, 12 y 14 corren en otra terminal, en el host, desde la raíz del repositorio; después de corregir la migración (paso 13), los pasos 14 y 15 vuelven al contenedor del SDK (las órdenes, de `SALIDA.md`):
++
++```bash
++# en el host: paso 9, los datos que ya estaban
++docker exec -i tramos-pg psql -U postgres -d tramos -c "INSERT INTO \"Zonas\" VALUES (1, 'Zona Norte'), (2, 'Zona Sur'); INSERT INTO \"Rutas\" (\"Codigo\", \"Nombre\", \"ZonaId\") VALUES ('RN9999', 'Ruta de ejemplo', 1), ('RN9998', 'Ruta del puerto', 1), ('RH0001', 'Ruta del sur', 2); INSERT INTO \"Tramos\" (\"Id\", \"Codigo\", \"ProgresivaOrigenKm\", \"ProgresivaDestinoKm\", \"RutaCodigo\") VALUES (gen_random_uuid(), 'RN99990020', 0, 12.5, 'RN9999'), (gen_random_uuid(), 'RN99990030', 12.5, 20, 'RN9999');"
++# en el host: pasos 12 y 14, el historial y los tramos
++docker exec -i tramos-pg psql -U postgres -d tramos -c 'SELECT "MigrationId", "ProductVersion" FROM "__EFMigrationsHistory"'
++docker exec -i tramos-pg psql -U postgres -d tramos -c 'SELECT "Codigo", "Superficie", "ProgresivaOrigenKm", "ProgresivaDestinoKm" FROM "Tramos" ORDER BY 1'
++# en el contenedor del SDK: paso 14, la migración corregida; paso 15, otra vez y la compuerta
++dotnet ef database update $P
++dotnet ef database update $P
++dotnet ef migrations has-pending-model-changes $P
++```
++
+ Lo que salió (`SALIDA.md`, pasos 4, 7, 11 y 12):
+ 
+ ```text
+@@ -232,10 +246,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué busco en la migración antes de aceptarla? Columnas obligatorias que llegan a una tabla con filas, valores por omisión que no están en el catálogo, un `DropColumn` donde querías renombrar, una restricción que rechaza lo que ya está.
++  - *Pista:* la falla del paso 11 y su corrección, en [T-N2.3.1, parte 4](#t-n2-3-1), y la lista de verificación de la parte 7.
+ - Agregás al tramo una columna obligatoria `FechaDeRelevamiento`. ¿Qué valor les va a poner la herramienta a los tramos que ya están, y quién decide el valor correcto?
++  - *Pista:* lo que la herramienta le puso a la superficie en EJ-N2.8 (pasos 7 y 11) y quién da el valor en la corrección, en [T-N2.3.1, parte 4](#t-n2-3-1).
+ - En un pedido de revisión viene una migración nueva y la instantánea no cambió. ¿Qué va a pasar con la próxima migración que genere otra persona?
++  - *Pista:* el segundo concepto de [T-N2.3.1, parte 2](#t-n2-3-1).
+ - Te piden «arreglar la migración que falló en la base de un compañero» y ya está aplicada en la tuya. ¿Editás esa migración o escribís otra? (Si ya la recibió alguna base, otra: [T-N2.3.3](#t-n2-3-3).)
++  - *Pista:* el párrafo de la corrección (paso 13), en [T-N2.3.1, parte 4](#t-n2-3-1): mirá dónde estaba aplicada la migración cuando se editó; y el primer concepto de [T-N2.3.2, parte 2](#t-n2-3-2).
+ - ¿Cuándo no hacen falta migraciones? Cuando la base se tira y se vuelve a crear cada vez, como un laboratorio que no versiona el esquema (EJ-N2.4, en [T-N2.3.3](#t-n2-3-3)). En el caso no se cumple: la base guarda lo relevado.
++  - *Pista:* EJ-N2.4, en [T-N2.3.3, parte 4](#t-n2-3-3).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -333,6 +352,15 @@
+ 
+ **EJ-N2.8 (ver [T-N2.3.1](#t-n2-3-1)).** Aquí se usan los pasos 16 a 19. Precondición propia: una segunda base, `tramos_script`, con sólo `Inicial` y los mismos dos tramos (paso 17), y una tercera, `tramos_bundle`, que no existe.
+ 
++Cómo se prepara `tramos_script` (paso 17), con `$P` como en [T-N2.3.1](#t-n2-3-1):
++
++```bash
++# en el contenedor del SDK: la base, sólo con Inicial
++dotnet ef database update Inicial $P --connection "Host=localhost;Port=5432;Database=tramos_script;Username=postgres;Password=guias"
++# en el host, desde la raíz del repositorio: los mismos dos tramos
++docker exec -i tramos-pg psql -U postgres -d tramos_script -c "INSERT INTO \"Zonas\" VALUES (1, 'Zona Norte'); INSERT INTO \"Rutas\" (\"Codigo\", \"Nombre\", \"ZonaId\") VALUES ('RN9999', 'Ruta de ejemplo', 1); INSERT INTO \"Tramos\" (\"Id\", \"Codigo\", \"ProgresivaOrigenKm\", \"ProgresivaDestinoKm\", \"RutaCodigo\") VALUES (gen_random_uuid(), 'RN99990020', 0, 12.5, 'RN9999'), (gen_random_uuid(), 'RN99990030', 12.5, 20, 'RN9999');"
++```
++
+ ```bash
+ # en el contenedor del SDK, desde la carpeta del ejemplo:
+ dotnet ef migrations script --idempotent $P -o idempotente.sql
+@@ -363,10 +391,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué dejo archivado para que otro aplique lo mismo? (El script idempotente de esa entrega, con el nombre de la última migración que trae.)
++  - *Pista:* el script idempotente de EJ-N2.8, pasos 16 a 18, en [T-N2.3.2, parte 4](#t-n2-3-2).
+ - ¿Qué pierdo si uso el *bundle* en vez del script? (Leer el SQL antes; ganás no depender de `psql` ni de quién lo corre.)
++  - *Pista:* el tercer concepto de [T-N2.3.2, parte 2](#t-n2-3-2) y EJ-N2.5, en la parte 4.
+ - Te dan una base y no sabés en qué migración quedó. ¿Qué orden te lo dice sin cambiarla, y qué script le aplicás?
++  - *Pista:* los dos primeros conceptos de [T-N2.3.2, parte 2](#t-n2-3-2); la orden que lista las migraciones, en las órdenes de [T-N2.3.1, parte 4](#t-n2-3-1).
+ - ¿Qué cuenta de la base aplica el script, y es la misma con la que se conecta la aplicación? (La identidad de despliegue cambia el esquema; la de la aplicación, en general, no: *Applying Migrations*, «Use a separate identity for deployment that has permission to change the schema».)
++  - *Pista:* la fila de la migración en la tabla vía × permiso de [T-N2.2.2, parte 4](#t-n2-2-2).
+ - ¿Cuándo no aplica? En tu computadora, mientras desarrollás: ahí basta `dotnet ef database update`. Y con SQLite no hay script idempotente.
++  - *Pista:* la tabla de vías de [T-N2.3.2, parte 7](#t-n2-3-2), fila «Desarrollo».
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -411,7 +444,7 @@
+ - [ ] Antes de aplicar en una base con datos, hay respaldo ([U-N2.6](#u-n2-6)).
+ 
+ **Fuentes.**
+-- Microsoft Learn, [*Applying Migrations - EF Core*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying) y [*Migrations Overview - EF Core*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/), consultadas el 2026-12-09.
++- Microsoft Learn, [*Applying Migrations - EF Core*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying) y [*Migrations Overview - EF Core*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/).
+ - Lab-Documentos (repositorio público), revisión `19fa5b9`: `…/60-Patrones-de-Codigo/Patrones-de-Acceso-a-Datos.md` y `Guides/Documentacion-Tecnica/Creacion-Guias-Tecnicas/50-Operativa/Deployment-Guide.md`.
+ - Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.8-Migracion-Aditiva/SALIDA.md`, pasos 16 a 19 (2026-12-09; revisión `264647b`).
+ 
+@@ -434,7 +467,7 @@
+ 
+ **Respuesta: porque crear desde el modelo (`EnsureCreated`) arma las tablas sin el historial; para EF Core ninguna migración corrió, y la primera intenta crear lo que ya está.**
+ 
+-Lo advierte Microsoft: «Don't call `EnsureCreatedAsync()` before `MigrateAsync()`. `EnsureCreatedAsync()` bypasses Migrations to create the schema, which causes `MigrateAsync()` to fail» (*Applying Migrations*). En EJ-N2.13, `EnsureCreatedAsync` creó `Zonas`, `Rutas` y `Tramos` y ningún historial; EF Core vio `Inicial` pendiente, y `MigrateAsync` intentó `CREATE TABLE "Zonas"`: **42P07**, `relation "Zonas" already exists` (paso 2). Lo mismo con `dotnet ef database update` (paso 4). La migración no se anotó, así que cada intento falla igual. **Qué no es:** la migración inicial. `Inicial` crea las mismas tablas, pero anota su fila en el historial; desde ahí, la base se puede seguir migrando. Spring Boot da la misma recomendación para `spring.jpa.hibernate.ddl-auto` frente a Flyway o Liquibase: «It is recommended to use a single mechanism for schema generation» ([Spring Boot 4.2.0, *Database Initialization*](https://docs.spring.io/spring-boot/how-to/data-initialization.html), consultada el 2026-12-09).
++Lo advierte Microsoft: «Don't call `EnsureCreatedAsync()` before `MigrateAsync()`. `EnsureCreatedAsync()` bypasses Migrations to create the schema, which causes `MigrateAsync()` to fail» (*Applying Migrations*). En EJ-N2.13, `EnsureCreatedAsync` creó `Zonas`, `Rutas` y `Tramos` y ningún historial; EF Core vio `Inicial` pendiente, y `MigrateAsync` intentó `CREATE TABLE "Zonas"`: **42P07**, `relation "Zonas" already exists` (paso 2). Lo mismo con `dotnet ef database update` (paso 4). La migración no se anotó, así que cada intento falla igual. **Qué no es:** la migración inicial. `Inicial` crea las mismas tablas, pero anota su fila en el historial; desde ahí, la base se puede seguir migrando. Spring Boot da la misma recomendación para `spring.jpa.hibernate.ddl-auto` frente a Flyway o Liquibase: «It is recommended to use a single mechanism for schema generation» ([Spring Boot 4.2.0, *Database Initialization*](https://docs.spring.io/spring-boot/how-to/data-initialization.html)).
+ 
+ **¿Por qué no dejo que la aplicación se aplique sus migraciones cada vez que arranca?**
+ 
+@@ -501,10 +534,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Por qué el laboratorio usa `EnsureCreated` y el proyecto no? (El laboratorio no versiona el esquema ni conserva datos; el caso sí.)
++  - *Pista:* EJ-N2.4, en [T-N2.3.3, parte 4](#t-n2-3-3), y el primer concepto de la parte 2.
+ - Encontrás `Database.EnsureCreated()` en el `Program.cs` de un proyecto que tiene carpeta `Migrations/`. ¿Qué le pasa a la próxima persona que corre `dotnet ef database update` sobre esa base?
++  - *Pista:* el primer concepto de [T-N2.3.3, parte 2](#t-n2-3-3) y EJ-N2.13, en la parte 4.
+ - ¿Qué avisa que cambié el modelo y no generé la migración, antes de que lo descubra la primera consulta?
++  - *Pista:* el tercer concepto de [T-N2.3.3, parte 2](#t-n2-3-3).
+ - El equipo despliega dos instancias de la API. ¿Qué cuenta de la base necesitaría cada una para migrarse al arrancar, y quién leyó ese SQL?
++  - *Pista:* el segundo concepto de [T-N2.3.3, parte 2](#t-n2-3-3) y la fila de la migración en la tabla vía × permiso de [T-N2.2.2, parte 4](#t-n2-2-2).
+ - ¿Cuándo no aplica? Cuando la base se recrea siempre y no guarda nada que haya que conservar: un laboratorio, una prueba con su propia base desechable.
++  - *Pista:* EJ-N2.4 y EJ-N2.13, en [T-N2.3.3, parte 4](#t-n2-3-3).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -541,7 +579,7 @@
+ - [ ] Ninguna migración ya aplicada cambió.
+ 
+ **Fuentes.**
+-- Microsoft Learn, [*Applying Migrations - EF Core*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying), consultada el 2026-12-09.
++- Microsoft Learn, [*Applying Migrations - EF Core*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying).
+ - Spring Boot 4.2.0, [*Database Initialization*](https://docs.spring.io/spring-boot/how-to/data-initialization.html), consultada el 2026-12-09.
+ - Lab-E2E.WebBlazor (repositorio público), revisión `59399ba`: `src/MovilidadUrbana.Web/Infrastructure/Persistence/DatabaseInitializer.cs`.
+ - Lab-Documentos (repositorio público), revisión `19fa5b9`: `…/60-Patrones-de-Codigo/Patrones-de-Acceso-a-Datos.md` y `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/MyProject/src/Backend/MyProject.Infrastructure/DependencyInjection.cs`.
+@@ -610,9 +648,13 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué dice una migración que no se puede volver? ¿Dónde lo escribís para que lo lea quien la aplica?
++  - *Pista:* el segundo concepto de [T-N2.3.4, parte 2](#t-n2-3-4) y el boceto de la parte 4.
+ - ¿Qué recupera la reversión y qué no? Con `SuperficieDelTramo`, ¿qué tendrías que tener guardado antes de volver a `Inicial`? (Un respaldo: [U-N2.6](#u-n2-6).)
++  - *Pista:* la cita de *Applying Migrations* del segundo concepto de [T-N2.3.4, parte 2](#t-n2-3-4).
+ - ¿Quién escribe el número de esquema: la migración o la aplicación? ¿Qué pasa si una entrega trae dos migraciones?
++  - *Pista:* el primer concepto de [T-N2.3.4, parte 2](#t-n2-3-4) y el boceto de la parte 4.
+ - ¿Cuándo no aplica? Mientras la base se recrea en cada prueba o demostración y no se aplica sobre una base vieja; y en el compromiso, donde el tema es opcional.
++  - *Pista:* el boceto de [T-N2.3.4, parte 4](#t-n2-3-4) y la marca del tema, en su cabecera.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -665,5 +707,5 @@
+ - [ ] El programa compara el número al arrancar, y la constante cambió en el mismo commit.
+ 
+ **Fuentes.**
+-- Microsoft Learn, [*Applying Migrations - EF Core*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying), consultada el 2026-12-09.
++- Microsoft Learn, [*Applying Migrations - EF Core*](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying).
+ - Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.8-Migracion-Aditiva/SALIDA.md`, paso 7 (2026-12-09; revisión `264647b`), y `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, paso 17 (revisión `aa7a889`).

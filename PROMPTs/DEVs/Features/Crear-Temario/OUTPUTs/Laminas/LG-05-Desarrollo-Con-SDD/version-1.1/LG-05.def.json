@@ -1,0 +1,2117 @@
+{
+ "lamina": "LG-05",
+ "titulo": "Guía 5 · Desarrollo con SDD: el mapa en dos niveles",
+ "version": "1.1",
+ "fecha": "2026-12-08",
+ "estado": "borrador para la revisión de quien pidió",
+ "fuentes": [
+  "BR/Guias/05-Desarrollo-Con-SDD/Trazado.md §6 (concepto de la lámina)",
+  "BR/Guias/03-Desarrollo-Tradicional/Trazado.md §6 (pastillas 1, 2, 3, 4, 5, 6 y 9)",
+  "ART 2.1 §5.5.1 (tabla del mapa en dos niveles)",
+  "LC/LEEME.md (método y familia)"
+ ],
+ "lienzo": {
+  "ancho": 4961,
+  "alto": 3508,
+  "fondo": "fondo",
+  "ppp": 300,
+  "formato": "A3 apaisado",
+  "marco": 50,
+  "png_impresion": 4961,
+  "png_pantalla": 2400
+ },
+ "niveles": {
+  "TT": 120,
+  "T1": 83,
+  "T2": 67,
+  "T3": 58,
+  "T4": 50,
+  "T5": 46
+ },
+ "minimo_px": 46,
+ "paleta": {
+  "tinta": "#1F2328",
+  "secundario": "#3B4150",
+  "fondo": "#FAF7F0",
+  "blanco": "#FFFFFF",
+  "ciudad": "#EDEBE6",
+  "ciudadBorde": "#3A3A3A",
+  "barrioBorde": "#BDB8AE",
+  "zonaBorde": "#BDB8AE",
+  "preg": "#2D6A4F",
+  "poste": "#3B4150",
+  "etiqueta": "#FFF4C7",
+  "etiquetaBorde": "#C99700",
+  "amarillo": "#F2C230",
+  "rl1": "#B03A2E",
+  "rl2": "#E3A33B",
+  "rl3": "#4A8FD6",
+  "parador": "#1D3F6E",
+  "ia": "#009E73",
+  "iaFondo": "#E6F5EF",
+  "carrilB": "#8A5A12",
+  "carrilC": "#0072B2",
+  "asfalto": "#3A3A3A",
+  "senalE": "#9C3D26",
+  "capa1": "#3A3A3A",
+  "capa2": "#5F5F5F",
+  "capa3": "#A8A39A",
+  "capa4": "#D9D3C7",
+  "banquina": "#E4DED2",
+  "barra": "#E7E4DD",
+  "rl6": "#6A3D9A",
+  "prod": "#5F5F5F",
+  "bandaFondo": "#EFEDE8",
+  "carril": "#F3F0E8",
+  "vuelta": "#3B4150",
+  "cicloFondo": "#FFFFFF"
+ },
+ "tipos": {
+  "grupo": {
+   "pad": 0,
+   "gap": 12
+  },
+  "texto": {
+   "pad": 0
+  },
+  "cartel": {
+   "fill": "preg",
+   "rx": 14,
+   "pad": 16,
+   "pie": 0,
+   "txt": {
+    "color": "blanco",
+    "fam": "cond"
+   }
+  },
+  "num": {
+   "fill": "tinta",
+   "valign": "middle",
+   "txt": {
+    "color": "blanco",
+    "peso": "b",
+    "align": "middle"
+   }
+  },
+  "pastilla": {
+   "fill": "tinta",
+   "rx": 26,
+   "pad": 8,
+   "min_alto": 110,
+   "valign": "middle",
+   "txt": {
+    "color": "blanco",
+    "peso": "b",
+    "fam": "cond",
+    "align": "middle"
+   }
+  },
+  "placa": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 12,
+   "pad": 14,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "rotulo": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "pad": 12,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "icono": {},
+  "zona": {
+   "stroke": "zonaBorde",
+   "sw": 3,
+   "rx": 24,
+   "pad": 18,
+   "gap": 12
+  },
+  "banda": {
+   "fill": "bandaFondo",
+   "stroke": "barrioBorde",
+   "sw": 4,
+   "dash": "18 10",
+   "rx": 24,
+   "pad": 18,
+   "gap": 14,
+   "txt": {
+    "color": "secundario",
+    "fam": "cond"
+   }
+  },
+  "prod": {
+   "fill": "prod",
+   "rx": 26,
+   "pad": 8,
+   "min_alto": 100,
+   "valign": "middle",
+   "txt": {
+    "color": "blanco",
+    "peso": "b",
+    "fam": "cond",
+    "align": "middle",
+    "n": "T4"
+   }
+  },
+  "numprod": {
+   "fill": "prod",
+   "valign": "middle",
+   "txt": {
+    "color": "blanco",
+    "peso": "b",
+    "align": "middle",
+    "n": "T4"
+   }
+  },
+  "ciclo": {
+   "fill": "cicloFondo",
+   "stroke": "carrilC",
+   "sw": 5,
+   "rx": 28,
+   "pad": 18,
+   "dash": "22 12"
+  },
+  "paso": {
+   "fill": "ciudad",
+   "stroke": "ciudadBorde",
+   "sw": 5,
+   "rx": 24,
+   "pad": 13,
+   "gap": 12
+  },
+  "build": {
+   "fill": "bandaFondo",
+   "stroke": "ciudadBorde",
+   "sw": 5,
+   "rx": 28,
+   "pad": 16
+  },
+  "pregunta": {
+   "pad": 0,
+   "txt": {
+    "n": "T3",
+    "fam": "cond"
+   }
+  },
+  "nombre": {
+   "pad": 0,
+   "valign": "middle",
+   "sep": 0,
+   "txt": {
+    "n": "T3",
+    "peso": "b",
+    "fam": "cond"
+   }
+  },
+  "carril": {
+   "fill": "carril",
+   "stroke": "barrioBorde",
+   "sw": 3,
+   "rx": 18,
+   "pad": 0
+  },
+  "persona": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 5,
+   "rx": 50,
+   "pad": 14,
+   "sangria": 86,
+   "valign": "middle",
+   "txt": {
+    "n": "T4",
+    "peso": "b",
+    "fam": "cond"
+   }
+  },
+  "asistente": {
+   "fill": "iaFondo",
+   "stroke": "ia",
+   "sw": 5,
+   "rx": 50,
+   "pad": 14,
+   "sangria": 86,
+   "valign": "middle",
+   "txt": {
+    "n": "T4",
+    "peso": "b",
+    "fam": "cond"
+   }
+  },
+  "cabeza_carril": {
+   "pad": 0,
+   "valign": "middle",
+   "txt": {
+    "n": "T3",
+    "peso": "b",
+    "fam": "cond"
+   }
+  },
+  "vuelta_rot": {
+   "pad": 0,
+   "valign": "middle",
+   "txt": {
+    "n": "T4",
+    "fam": "cond",
+    "color": "secundario"
+   }
+  },
+  "item": {
+   "pad": 0,
+   "sangria": 120,
+   "min_alto": 60,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond"
+   }
+  }
+ },
+ "trazos": {
+  "eje": {
+   "color": "tinta",
+   "ancho": 6,
+   "flecha": true
+  },
+  "ejeprod": {
+   "color": "prod",
+   "ancho": 5,
+   "flecha": true
+  },
+  "bajada": {
+   "color": "carrilC",
+   "ancho": 10,
+   "flecha": true,
+   "dash": "18 10"
+  },
+  "liga": {
+   "color": "secundario",
+   "ancho": 4,
+   "dash": "10 8"
+  },
+  "vuelta": {
+   "color": "vuelta",
+   "ancho": 8,
+   "flecha": true
+  },
+  "flecha": {
+   "color": "tinta",
+   "ancho": 6,
+   "flecha": true
+  }
+ },
+ "zonas": [
+  {
+   "id": "Z0",
+   "tipo": "grupo",
+   "rect": [
+    120,
+    105,
+    4841,
+    470
+   ],
+   "gap": 10,
+   "hijos": [
+    {
+     "id": "Z0-SUP",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "Guías de estudio · Activos viales",
+       "n": "T2",
+       "peso": "b",
+       "color": "secundario"
+      }
+     ]
+    },
+    {
+     "id": "TITULO",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "Guía 5 · Desarrollo con SDD: el mapa en dos niveles",
+       "n": "TT",
+       "peso": "b"
+      }
+     ]
+    },
+    {
+     "id": "ENTRADA",
+     "tipo": "cartel",
+     "pad": 20,
+     "texto": [
+      {
+       "t": "Si ya sé bajar de un problema a las tareas, ¿qué cambia cuando una porción se construye con SDD?",
+       "n": "T2",
+       "peso": "b"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BANDA",
+   "tipo": "banda",
+   "rect": [
+    120,
+    500,
+    4841,
+    790
+   ],
+   "hijos": [
+    {
+     "id": "BANDA-T",
+     "tipo": "texto",
+     "texto": [
+      [
+       {
+        "t": "Nivel de producto (guía 3) ",
+        "n": "T3",
+        "peso": "b",
+        "fam": "sans"
+       },
+       {
+        "t": "· Producto: ¿Qué problema, visión, Goal, épicas e historias? · Sprint: ¿Qué historias entran en este período? → Sprint Goal y Sprint Backlog",
+        "n": "T4"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "BANDA-F",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 64,
+     "igualar": false,
+     "centrar": true,
+     "hijos": [
+      {
+       "id": "P1",
+       "tipo": "grupo",
+       "disp": "fila",
+       "gap": 10,
+       "igualar": false,
+       "centrar": true,
+       "peso": 0.8,
+       "hijos": [
+        {
+         "id": "P1-N",
+         "tipo": "numprod",
+         "ancho": 64,
+         "alto": 64,
+         "texto": [
+          "1"
+         ]
+        },
+        {
+         "id": "P1-A",
+         "tipo": "prod",
+         "texto": [
+          "Problema"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "P2",
+       "tipo": "grupo",
+       "disp": "fila",
+       "gap": 10,
+       "igualar": false,
+       "centrar": true,
+       "peso": 0.8,
+       "hijos": [
+        {
+         "id": "P2-N",
+         "tipo": "numprod",
+         "ancho": 64,
+         "alto": 64,
+         "texto": [
+          "2"
+         ]
+        },
+        {
+         "id": "P2-A",
+         "tipo": "prod",
+         "texto": [
+          "Visión"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "P3",
+       "tipo": "grupo",
+       "disp": "fila",
+       "gap": 10,
+       "igualar": false,
+       "centrar": true,
+       "peso": 0.95,
+       "hijos": [
+        {
+         "id": "P3-N",
+         "tipo": "numprod",
+         "ancho": 64,
+         "alto": 64,
+         "texto": [
+          "3"
+         ]
+        },
+        {
+         "id": "P3-A",
+         "tipo": "prod",
+         "texto": [
+          "Product Goal"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "P4",
+       "tipo": "grupo",
+       "disp": "fila",
+       "gap": 10,
+       "igualar": false,
+       "centrar": true,
+       "peso": 0.8,
+       "hijos": [
+        {
+         "id": "P4-N",
+         "tipo": "numprod",
+         "ancho": 64,
+         "alto": 64,
+         "texto": [
+          "4"
+         ]
+        },
+        {
+         "id": "P4-A",
+         "tipo": "prod",
+         "texto": [
+          "Épicas"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "P5",
+       "tipo": "grupo",
+       "disp": "fila",
+       "gap": 10,
+       "igualar": false,
+       "centrar": true,
+       "peso": 1.25,
+       "hijos": [
+        {
+         "id": "P5-N",
+         "tipo": "numprod",
+         "ancho": 64,
+         "alto": 64,
+         "texto": [
+          "5"
+         ]
+        },
+        {
+         "id": "P5-A",
+         "tipo": "prod",
+         "texto": [
+          "Funcionalidades descubiertas"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "P6",
+       "tipo": "grupo",
+       "disp": "fila",
+       "gap": 10,
+       "igualar": false,
+       "centrar": true,
+       "peso": 1.2,
+       "hijos": [
+        {
+         "id": "P6-N",
+         "tipo": "numprod",
+         "ancho": 64,
+         "alto": 64,
+         "texto": [
+          "6"
+         ]
+        },
+        {
+         "id": "P6-A",
+         "tipo": "prod",
+         "texto": [
+          "Historia con criterios"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "P9",
+       "tipo": "grupo",
+       "disp": "fila",
+       "gap": 10,
+       "igualar": false,
+       "centrar": true,
+       "peso": 1.6,
+       "hijos": [
+        {
+         "id": "P9-N",
+         "tipo": "numprod",
+         "ancho": 64,
+         "alto": 64,
+         "texto": [
+          "9"
+         ]
+        },
+        {
+         "id": "P9-A",
+         "tipo": "prod",
+         "texto": [
+          "Período (Sprint): hasta el próximo Encuentro"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BAJADA",
+   "tipo": "placa",
+   "rect": [
+    "P9-A.cx-2800",
+    800,
+    "P9-A.cx-50",
+    904
+   ],
+   "valign": "middle",
+   "pad": 14,
+   "txt": {
+    "n": "T4"
+   },
+   "texto": [
+    [
+     "**Una historia del Sprint es la porción:** ",
+     "una funcionalidad que atraviesa todas las capas · sale del Sprint Backlog"
+    ]
+   ]
+  },
+  {
+   "id": "CICLO",
+   "tipo": "ciclo",
+   "rect": [
+    120,
+    990,
+    4841,
+    2780
+   ],
+   "hijos": [
+    {
+     "id": "CICLO-T",
+     "tipo": "texto",
+     "rect": [
+      360,
+      1008,
+      4821,
+      1086
+     ],
+     "texto": [
+      [
+       {
+        "t": "Nivel de porción (guía 5): constitución y cuatro fases ",
+        "n": "T3",
+        "peso": "b"
+       },
+       {
+        "t": "· la spec es el artefacto del que se deriva el código y contra el que se lo verifica",
+        "n": "T4",
+        "fam": "cond"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "S0",
+     "tipo": "paso",
+     "rect": [
+      470,
+      1380,
+      958,
+      2100
+     ],
+     "hijos": [
+      {
+       "id": "S0-C",
+       "tipo": "grupo",
+       "disp": "fila",
+       "gap": 5,
+       "igualar": false,
+       "centrar": true,
+       "hijos": [
+        {
+         "id": "S0-N",
+         "tipo": "num",
+         "ancho": 72,
+         "alto": 72,
+         "texto": [
+          "0"
+         ],
+         "txt": {
+          "n": "T5",
+          "fam": "cond"
+         }
+        },
+        {
+         "id": "S0-T",
+         "tipo": "nombre",
+         "texto": [
+          "Constitución"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "S0-P",
+       "tipo": "pregunta",
+       "estirar": true,
+       "texto": [
+        "¿Qué es siempre cierto en este proyecto?"
+       ]
+      },
+      {
+       "id": "S0-A",
+       "tipo": "pastilla",
+       "texto": [
+        "`CLAUDE.md` o `AGENTS.md`"
+       ],
+       "txt": {
+        "n": "T4"
+       }
+      }
+     ]
+    },
+    {
+     "id": "S1",
+     "tipo": "paso",
+     "rect": [
+      1016,
+      1380,
+      1504,
+      2100
+     ],
+     "hijos": [
+      {
+       "id": "S1-C",
+       "tipo": "grupo",
+       "disp": "fila",
+       "gap": 5,
+       "igualar": false,
+       "centrar": true,
+       "hijos": [
+        {
+         "id": "S1-N",
+         "tipo": "num",
+         "ancho": 72,
+         "alto": 72,
+         "texto": [
+          "1"
+         ],
+         "txt": {
+          "n": "T5",
+          "fam": "cond"
+         }
+        },
+        {
+         "id": "S1-T",
+         "tipo": "nombre",
+         "texto": [
+          "Research",
+          {
+           "t": "(investigar)",
+           "n": "T4",
+           "peso": "r"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "S1-P",
+       "tipo": "pregunta",
+       "estirar": true,
+       "texto": [
+        "¿Qué existe, qué opciones hay y qué no sé?"
+       ]
+      },
+      {
+       "id": "S1-A",
+       "tipo": "pastilla",
+       "texto": [
+        "Notas de una página, con fuente"
+       ],
+       "txt": {
+        "n": "T4"
+       }
+      }
+     ]
+    },
+    {
+     "id": "S2",
+     "tipo": "paso",
+     "rect": [
+      1562,
+      1380,
+      2050,
+      2100
+     ],
+     "hijos": [
+      {
+       "id": "S2-C",
+       "tipo": "grupo",
+       "disp": "fila",
+       "gap": 5,
+       "igualar": false,
+       "centrar": true,
+       "hijos": [
+        {
+         "id": "S2-N",
+         "tipo": "num",
+         "ancho": 72,
+         "alto": 72,
+         "texto": [
+          "2"
+         ],
+         "txt": {
+          "n": "T5",
+          "fam": "cond"
+         }
+        },
+        {
+         "id": "S2-T",
+         "tipo": "nombre",
+         "texto": [
+          "Specify",
+          {
+           "t": "(especificar)",
+           "n": "T4",
+           "peso": "r"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "S2-P",
+       "tipo": "pregunta",
+       "estirar": true,
+       "texto": [
+        "¿Qué debe hacer y por qué, sin decir cómo?"
+       ]
+      },
+      {
+       "id": "S2-A",
+       "tipo": "pastilla",
+       "texto": [
+        "`spec.md`"
+       ],
+       "txt": {
+        "n": "T4"
+       }
+      }
+     ]
+    },
+    {
+     "id": "S3",
+     "tipo": "paso",
+     "rect": [
+      2108,
+      1380,
+      2596,
+      2100
+     ],
+     "hijos": [
+      {
+       "id": "S3-C",
+       "tipo": "grupo",
+       "disp": "fila",
+       "gap": 5,
+       "igualar": false,
+       "centrar": true,
+       "hijos": [
+        {
+         "id": "S3-N",
+         "tipo": "num",
+         "ancho": 72,
+         "alto": 72,
+         "texto": [
+          "3"
+         ],
+         "txt": {
+          "n": "T5",
+          "fam": "cond"
+         }
+        },
+        {
+         "id": "S3-T",
+         "tipo": "nombre",
+         "texto": [
+          "Clarify",
+          {
+           "t": "(aclarar)",
+           "n": "T4",
+           "peso": "r"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "S3-P",
+       "tipo": "pregunta",
+       "estirar": true,
+       "texto": [
+        "¿Qué quedó ambiguo o sin decir?"
+       ]
+      },
+      {
+       "id": "S3-A",
+       "tipo": "pastilla",
+       "texto": [
+        "La spec corregida"
+       ],
+       "txt": {
+        "n": "T4"
+       }
+      }
+     ]
+    },
+    {
+     "id": "BUILD",
+     "tipo": "build",
+     "rect": [
+      2654,
+      1380,
+      4821,
+      2100
+     ],
+     "hijos": [
+      {
+       "id": "BUILD-T",
+       "tipo": "texto",
+       "rect": [
+        2674,
+        1388,
+        3554,
+        1458
+       ],
+       "valign": "middle",
+       "texto": [
+        {
+         "t": "4 · Build",
+         "n": "T3",
+         "peso": "b"
+        }
+       ]
+      },
+      {
+       "id": "S4a",
+       "tipo": "paso",
+       "rect": [
+        2670,
+        1466,
+        3161.8,
+        2084
+       ],
+       "hijos": [
+        {
+         "id": "S4a-C",
+         "tipo": "grupo",
+         "disp": "fila",
+         "gap": 5,
+         "igualar": false,
+         "centrar": true,
+         "hijos": [
+          {
+           "id": "S4a-N",
+           "tipo": "num",
+           "ancho": 92,
+           "alto": 72,
+           "texto": [
+            "4a"
+           ],
+           "txt": {
+            "n": "T5",
+            "fam": "cond"
+           }
+          },
+          {
+           "id": "S4a-T",
+           "tipo": "nombre",
+           "texto": [
+            "plan"
+           ],
+           "txt": {
+            "n": "T4"
+           }
+          }
+         ]
+        },
+        {
+         "id": "S4a-P",
+         "tipo": "pregunta",
+         "estirar": true,
+         "texto": [
+          "¿Cómo se hace con nuestro stack y nuestras capas?"
+         ]
+        },
+        {
+         "id": "S4a-A",
+         "tipo": "pastilla",
+         "texto": [
+          "`plan.md`"
+         ],
+         "txt": {
+          "n": "T4"
+         }
+        }
+       ]
+      },
+      {
+       "id": "S4b",
+       "tipo": "paso",
+       "rect": [
+        3217.8,
+        1466,
+        3709.5,
+        2084
+       ],
+       "hijos": [
+        {
+         "id": "S4b-C",
+         "tipo": "grupo",
+         "disp": "fila",
+         "gap": 5,
+         "igualar": false,
+         "centrar": true,
+         "hijos": [
+          {
+           "id": "S4b-N",
+           "tipo": "num",
+           "ancho": 92,
+           "alto": 72,
+           "texto": [
+            "4b"
+           ],
+           "txt": {
+            "n": "T5",
+            "fam": "cond"
+           }
+          },
+          {
+           "id": "S4b-T",
+           "tipo": "nombre",
+           "texto": [
+            "tareas"
+           ],
+           "txt": {
+            "n": "T4"
+           }
+          }
+         ]
+        },
+        {
+         "id": "S4b-P",
+         "tipo": "pregunta",
+         "estirar": true,
+         "texto": [
+          "¿En qué orden, y qué criterio cierra cada paso?"
+         ]
+        },
+        {
+         "id": "S4b-A",
+         "tipo": "pastilla",
+         "texto": [
+          "La lista de tareas"
+         ],
+         "txt": {
+          "n": "T4"
+         }
+        }
+       ]
+      },
+      {
+       "id": "S4c",
+       "tipo": "paso",
+       "rect": [
+        3765.5,
+        1466,
+        4257.2,
+        2084
+       ],
+       "hijos": [
+        {
+         "id": "S4c-C",
+         "tipo": "grupo",
+         "disp": "fila",
+         "gap": 5,
+         "igualar": false,
+         "centrar": true,
+         "hijos": [
+          {
+           "id": "S4c-N",
+           "tipo": "num",
+           "ancho": 92,
+           "alto": 72,
+           "texto": [
+            "4c"
+           ],
+           "txt": {
+            "n": "T5",
+            "fam": "cond"
+           }
+          },
+          {
+           "id": "S4c-T",
+           "tipo": "nombre",
+           "texto": [
+            "implementar"
+           ],
+           "txt": {
+            "n": "T4"
+           }
+          }
+         ]
+        },
+        {
+         "id": "S4c-P",
+         "tipo": "pregunta",
+         "estirar": true,
+         "texto": [
+          "¿Cómo hago esta tarea sin decidir lo que la spec no dice?"
+         ]
+        },
+        {
+         "id": "S4c-A",
+         "tipo": "pastilla",
+         "texto": [
+          "El código de la tarea"
+         ],
+         "txt": {
+          "n": "T4"
+         }
+        }
+       ]
+      },
+      {
+       "id": "S4d",
+       "tipo": "paso",
+       "rect": [
+        4313.2,
+        1466,
+        4805.0,
+        2084
+       ],
+       "hijos": [
+        {
+         "id": "S4d-C",
+         "tipo": "grupo",
+         "disp": "fila",
+         "gap": 5,
+         "igualar": false,
+         "centrar": true,
+         "hijos": [
+          {
+           "id": "S4d-N",
+           "tipo": "num",
+           "ancho": 92,
+           "alto": 72,
+           "texto": [
+            "4d"
+           ],
+           "txt": {
+            "n": "T5",
+            "fam": "cond"
+           }
+          },
+          {
+           "id": "S4d-T",
+           "tipo": "nombre",
+           "texto": [
+            "verificar"
+           ],
+           "txt": {
+            "n": "T4"
+           }
+          }
+         ]
+        },
+        {
+         "id": "S4d-P",
+         "tipo": "pregunta",
+         "estirar": true,
+         "texto": [
+          "¿Hace lo que la spec pide?"
+         ]
+        },
+        {
+         "id": "S4d-A",
+         "tipo": "pastilla",
+         "texto": [
+          "Matriz criterio → prueba"
+         ],
+         "txt": {
+          "n": "T4"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "H-PASO",
+     "tipo": "cabeza_carril",
+     "rect": [
+      140,
+      1380,
+      450,
+      2100
+     ],
+     "texto": [
+      "Paso",
+      {
+       "t": "número · pregunta → artefacto",
+       "n": "T4",
+       "peso": "r",
+       "fam": "cond",
+       "color": "secundario"
+      }
+     ]
+    },
+    {
+     "id": "CARRIL-PER",
+     "tipo": "carril",
+     "rect": [
+      140,
+      2136,
+      4821,
+      2446
+     ],
+     "hijos": [
+      {
+       "id": "H-PER",
+       "tipo": "cabeza_carril",
+       "rect": [
+        160,
+        2146,
+        450,
+        2436
+       ],
+       "texto": [
+        "Persona",
+        {
+         "t": "decide y firma",
+         "n": "T4",
+         "peso": "r",
+         "fam": "cond",
+         "color": "secundario"
+        }
+       ]
+      },
+      {
+       "id": "PER-2",
+       "tipo": "persona",
+       "rect": [
+        1552,
+        2173,
+        2060,
+        2409
+       ],
+       "texto": [
+        "La firma"
+       ]
+      },
+      {
+       "id": "PER-4a",
+       "tipo": "persona",
+       "rect": [
+        2660,
+        2173,
+        3171.8,
+        2409
+       ],
+       "texto": [
+        "Lo aprueba antes del código"
+       ]
+      },
+      {
+       "id": "PER-4d",
+       "tipo": "persona",
+       "rect": [
+        4303.2,
+        2173,
+        4815.0,
+        2409
+       ],
+       "texto": [
+        "Revisa y firma"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CARRIL-ASI",
+     "tipo": "carril",
+     "rect": [
+      140,
+      2476,
+      4821,
+      2760
+     ],
+     "hijos": [
+      {
+       "id": "H-ASI",
+       "tipo": "cabeza_carril",
+       "rect": [
+        160,
+        2486,
+        450,
+        2750
+       ],
+       "texto": [
+        "Asistente",
+        {
+         "t": "pieza de la guía 4",
+         "n": "T4",
+         "peso": "r",
+         "fam": "cond",
+         "color": "secundario"
+        }
+       ]
+      },
+      {
+       "id": "ASI-1",
+       "tipo": "asistente",
+       "rect": [
+        1006,
+        2508,
+        2060,
+        2728
+       ],
+       "texto": [
+        "Subagentes: cada uno investiga un área y devuelve un resumen"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "V2-ROT",
+     "tipo": "vuelta_rot",
+     "rect": [
+      "S0.cx+40",
+      1114,
+      "S4d.cx+60",
+      1184
+     ],
+     "texto": [
+      [
+       "**↺ Mejorar el cómo: constitución o skill corregida** · ",
+       "¿Qué regla o procedimiento repetimos mal?"
+      ]
+     ]
+    },
+    {
+     "id": "V1-ROT",
+     "tipo": "vuelta_rot",
+     "rect": [
+      "S2.cx+40",
+      1238,
+      "S4d.cx-120",
+      1308
+     ],
+     "texto": [
+      [
+       "**↺ Volver: primero la spec, después el código** · ",
+       "¿El código descubrió un caso que nadie previó?"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NOTA",
+   "tipo": "persona",
+   "rect": [
+    120,
+    2830,
+    2300,
+    2990
+   ],
+   "sangria": 96,
+   "rx": 60,
+   "texto": [
+    {
+     "t": "Lo que decide la persona no se delega",
+     "n": "T2"
+    }
+   ]
+  },
+  {
+   "id": "PIE",
+   "tipo": "placa",
+   "rect": [
+    120,
+    3030,
+    2300,
+    3230
+   ],
+   "valign": "middle",
+   "pad": 20,
+   "txt": {
+    "n": "T3",
+    "fam": "sans"
+   },
+   "texto": [
+    [
+     "**Parte 1, el diseño:** pasos 0 a 4c"
+    ],
+    [
+     "**Parte 2, las pruebas:** paso 4d y las vueltas"
+    ]
+   ]
+  },
+  {
+   "id": "LEYENDA",
+   "tipo": "zona",
+   "rect": [
+    2360,
+    2805,
+    4841,
+    3251
+   ],
+   "disp": "grilla",
+   "cols": 2,
+   "gap": 10,
+   "hijos": [
+    {
+     "id": "LEY-T",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "Leyenda",
+       "n": "T3",
+       "peso": "b"
+      }
+     ]
+    },
+    {
+     "id": "LEY-0",
+     "tipo": "texto",
+     "texto": [
+      " "
+     ]
+    },
+    {
+     "id": "LEY-7",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "igualar": false,
+     "centrar": true,
+     "hijos": [
+      {
+       "id": "LEY-7-I",
+       "tipo": "icono",
+       "icono": "cartel",
+       "ancho": 110,
+       "alto": 60
+      },
+      {
+       "id": "LEY-7-T",
+       "tipo": "texto",
+       "valign": "middle",
+       "txt": {
+        "fam": "cond"
+       },
+       "texto": [
+        "cartel verde = la pregunta que abre"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "LEY-1",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "igualar": false,
+     "centrar": true,
+     "hijos": [
+      {
+       "id": "LEY-1-I",
+       "tipo": "icono",
+       "icono": "num",
+       "ancho": 110,
+       "alto": 60
+      },
+      {
+       "id": "LEY-1-T",
+       "tipo": "texto",
+       "valign": "middle",
+       "txt": {
+        "fam": "cond"
+       },
+       "texto": [
+        "número = paso"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "LEY-2",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "igualar": false,
+     "centrar": true,
+     "hijos": [
+      {
+       "id": "LEY-2-I",
+       "tipo": "icono",
+       "icono": "pastilla",
+       "ancho": 110,
+       "alto": 60
+      },
+      {
+       "id": "LEY-2-T",
+       "tipo": "texto",
+       "valign": "middle",
+       "txt": {
+        "fam": "cond"
+       },
+       "texto": [
+        "pastilla negra = artefacto"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "LEY-8",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "igualar": false,
+     "centrar": true,
+     "hijos": [
+      {
+       "id": "LEY-8-I",
+       "tipo": "icono",
+       "icono": "flecha_v",
+       "ancho": 110,
+       "alto": 60
+      },
+      {
+       "id": "LEY-8-T",
+       "tipo": "texto",
+       "valign": "middle",
+       "txt": {
+        "fam": "cond"
+       },
+       "texto": [
+        "flecha vertical = la pregunta deja su artefacto"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "LEY-9",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "igualar": false,
+     "centrar": true,
+     "hijos": [
+      {
+       "id": "LEY-9-I",
+       "tipo": "icono",
+       "icono": "eje_h",
+       "ancho": 110,
+       "alto": 60
+      },
+      {
+       "id": "LEY-9-T",
+       "tipo": "texto",
+       "valign": "middle",
+       "txt": {
+        "fam": "cond"
+       },
+       "texto": [
+        "flecha horizontal = lleva al paso siguiente"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "LEY-6",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "igualar": false,
+     "centrar": true,
+     "hijos": [
+      {
+       "id": "LEY-6-I",
+       "tipo": "icono",
+       "icono": "vuelta",
+       "ancho": 110,
+       "alto": 60
+      },
+      {
+       "id": "LEY-6-T",
+       "tipo": "texto",
+       "valign": "middle",
+       "txt": {
+        "fam": "cond"
+       },
+       "texto": [
+        "↺ vuelta a un paso anterior"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "LEY-3",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "igualar": false,
+     "centrar": true,
+     "hijos": [
+      {
+       "id": "LEY-3-I",
+       "tipo": "icono",
+       "icono": "pastilla_prod",
+       "ancho": 110,
+       "alto": 60
+      },
+      {
+       "id": "LEY-3-T",
+       "tipo": "texto",
+       "valign": "middle",
+       "txt": {
+        "fam": "cond"
+       },
+       "texto": [
+        "pastilla gris = paso de la guía 3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "LEY-4",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "igualar": false,
+     "centrar": true,
+     "hijos": [
+      {
+       "id": "LEY-4-I",
+       "tipo": "icono",
+       "icono": "persona",
+       "ancho": 110,
+       "alto": 60
+      },
+      {
+       "id": "LEY-4-T",
+       "tipo": "texto",
+       "valign": "middle",
+       "txt": {
+        "fam": "cond"
+       },
+       "texto": [
+        "lo que hace la persona"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "LEY-5",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "igualar": false,
+     "centrar": true,
+     "hijos": [
+      {
+       "id": "LEY-5-I",
+       "tipo": "icono",
+       "icono": "asistente",
+       "ancho": 110,
+       "alto": 60
+      },
+      {
+       "id": "LEY-5-T",
+       "tipo": "texto",
+       "valign": "middle",
+       "txt": {
+        "fam": "cond"
+       },
+       "texto": [
+        "pieza del asistente"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "LEY-10",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "igualar": false,
+     "centrar": true,
+     "hijos": [
+      {
+       "id": "LEY-10-I",
+       "tipo": "icono",
+       "icono": "sdd",
+       "ancho": 110,
+       "alto": 60
+      },
+      {
+       "id": "LEY-10-T",
+       "tipo": "texto",
+       "valign": "middle",
+       "txt": {
+        "fam": "cond"
+       },
+       "texto": [
+        "azul a trazos = SDD (guía 5)"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ROTULO",
+   "tipo": "rotulo",
+   "rect": [
+    3100,
+    3275,
+    4841,
+    3433
+   ],
+   "pad": 16,
+   "texto": [
+    "LG-05 · borrador para la revisión de quien pidió · 2026-12-08",
+    "A3 apaisado · generada desde `LG-05.def.json`"
+   ]
+  }
+ ],
+ "conexiones": [
+  {
+   "id": "V1",
+   "de": "S4d",
+   "a": "S2",
+   "estilo": "vuelta",
+   "puntos": [
+    [
+     "S4d.cx-80",
+     "S4d.y0"
+    ],
+    [
+     "S4d.cx-80",
+     1322
+    ],
+    [
+     "S2.cx",
+     1322
+    ],
+    [
+     "S2.cx",
+     "S2.y0"
+    ]
+   ]
+  },
+  {
+   "id": "V2",
+   "de": "S4d",
+   "a": "S0",
+   "estilo": "vuelta",
+   "puntos": [
+    [
+     "S4d.cx+80",
+     "S4d.y0"
+    ],
+    [
+     "S4d.cx+80",
+     1198
+    ],
+    [
+     "S0.cx",
+     1198
+    ],
+    [
+     "S0.cx",
+     "S0.y0"
+    ]
+   ]
+  },
+  {
+   "id": "BAJ",
+   "de": "P9-A",
+   "a": "S1",
+   "estilo": "bajada",
+   "puntos": [
+    [
+     "P9-A.cx",
+     "P9-A.y1+2"
+    ],
+    [
+     "P9-A.cx",
+     940
+    ],
+    [
+     300,
+     940
+    ],
+    [
+     300,
+     1290
+    ],
+    [
+     "S1.cx",
+     1290
+    ],
+    [
+     "S1.cx",
+     "S1.y0"
+    ]
+   ],
+   "cruces": [
+    {
+     "p": [
+      "S0.cx",
+      1290
+     ],
+     "fondo": "cicloFondo"
+    }
+   ]
+  },
+  {
+   "id": "L-PER-2",
+   "de": "S2",
+   "a": "PER-2",
+   "estilo": "liga",
+   "puntos": [
+    [
+     "S2.cx",
+     "S2.y1"
+    ],
+    [
+     "S2.cx",
+     "PER-2.y0"
+    ]
+   ]
+  },
+  {
+   "id": "L-PER-4a",
+   "de": "BUILD",
+   "a": "PER-4a",
+   "estilo": "liga",
+   "puntos": [
+    [
+     "S4a.cx",
+     "BUILD.y1"
+    ],
+    [
+     "S4a.cx",
+     "PER-4a.y0"
+    ]
+   ]
+  },
+  {
+   "id": "L-PER-4d",
+   "de": "BUILD",
+   "a": "PER-4d",
+   "estilo": "liga",
+   "puntos": [
+    [
+     "S4d.cx",
+     "BUILD.y1"
+    ],
+    [
+     "S4d.cx",
+     "PER-4d.y0"
+    ]
+   ]
+  },
+  {
+   "id": "L-ASI-1",
+   "de": "S1",
+   "a": "ASI-1",
+   "estilo": "liga",
+   "puntos": [
+    [
+     "S1.cx",
+     "S1.y1"
+    ],
+    [
+     "S1.cx",
+     "ASI-1.y0"
+    ]
+   ]
+  },
+  {
+   "id": "P1>P2",
+   "de": "P1-A",
+   "a": "P2-N",
+   "estilo": "ejeprod",
+   "puntos": [
+    [
+     "P1-A.x1",
+     "P1-A.cy"
+    ],
+    [
+     "P2-N.x0",
+     "P1-A.cy"
+    ]
+   ]
+  },
+  {
+   "id": "P2>P3",
+   "de": "P2-A",
+   "a": "P3-N",
+   "estilo": "ejeprod",
+   "puntos": [
+    [
+     "P2-A.x1",
+     "P2-A.cy"
+    ],
+    [
+     "P3-N.x0",
+     "P2-A.cy"
+    ]
+   ]
+  },
+  {
+   "id": "P3>P4",
+   "de": "P3-A",
+   "a": "P4-N",
+   "estilo": "ejeprod",
+   "puntos": [
+    [
+     "P3-A.x1",
+     "P3-A.cy"
+    ],
+    [
+     "P4-N.x0",
+     "P3-A.cy"
+    ]
+   ]
+  },
+  {
+   "id": "P4>P5",
+   "de": "P4-A",
+   "a": "P5-N",
+   "estilo": "ejeprod",
+   "puntos": [
+    [
+     "P4-A.x1",
+     "P4-A.cy"
+    ],
+    [
+     "P5-N.x0",
+     "P4-A.cy"
+    ]
+   ]
+  },
+  {
+   "id": "P5>P6",
+   "de": "P5-A",
+   "a": "P6-N",
+   "estilo": "ejeprod",
+   "puntos": [
+    [
+     "P5-A.x1",
+     "P5-A.cy"
+    ],
+    [
+     "P6-N.x0",
+     "P5-A.cy"
+    ]
+   ]
+  },
+  {
+   "id": "P6>P9",
+   "de": "P6-A",
+   "a": "P9-N",
+   "estilo": "ejeprod",
+   "puntos": [
+    [
+     "P6-A.x1",
+     "P6-A.cy"
+    ],
+    [
+     "P9-N.x0",
+     "P6-A.cy"
+    ]
+   ]
+  },
+  {
+   "id": "S0-P>S0-A",
+   "de": "S0-P",
+   "a": "S0-A",
+   "estilo": "flecha",
+   "puntos": [
+    [
+     "S0-A.cx",
+     "S0-P.tb+18"
+    ],
+    [
+     "S0-A.cx",
+     "S0-A.y0"
+    ]
+   ]
+  },
+  {
+   "id": "S1-P>S1-A",
+   "de": "S1-P",
+   "a": "S1-A",
+   "estilo": "flecha",
+   "puntos": [
+    [
+     "S1-A.cx",
+     "S1-P.tb+18"
+    ],
+    [
+     "S1-A.cx",
+     "S1-A.y0"
+    ]
+   ]
+  },
+  {
+   "id": "S2-P>S2-A",
+   "de": "S2-P",
+   "a": "S2-A",
+   "estilo": "flecha",
+   "puntos": [
+    [
+     "S2-A.cx",
+     "S2-P.tb+18"
+    ],
+    [
+     "S2-A.cx",
+     "S2-A.y0"
+    ]
+   ]
+  },
+  {
+   "id": "S3-P>S3-A",
+   "de": "S3-P",
+   "a": "S3-A",
+   "estilo": "flecha",
+   "puntos": [
+    [
+     "S3-A.cx",
+     "S3-P.tb+18"
+    ],
+    [
+     "S3-A.cx",
+     "S3-A.y0"
+    ]
+   ]
+  },
+  {
+   "id": "S4a-P>S4a-A",
+   "de": "S4a-P",
+   "a": "S4a-A",
+   "estilo": "flecha",
+   "puntos": [
+    [
+     "S4a-A.cx",
+     "S4a-P.tb+18"
+    ],
+    [
+     "S4a-A.cx",
+     "S4a-A.y0"
+    ]
+   ]
+  },
+  {
+   "id": "S4b-P>S4b-A",
+   "de": "S4b-P",
+   "a": "S4b-A",
+   "estilo": "flecha",
+   "puntos": [
+    [
+     "S4b-A.cx",
+     "S4b-P.tb+18"
+    ],
+    [
+     "S4b-A.cx",
+     "S4b-A.y0"
+    ]
+   ]
+  },
+  {
+   "id": "S4c-P>S4c-A",
+   "de": "S4c-P",
+   "a": "S4c-A",
+   "estilo": "flecha",
+   "puntos": [
+    [
+     "S4c-A.cx",
+     "S4c-P.tb+18"
+    ],
+    [
+     "S4c-A.cx",
+     "S4c-A.y0"
+    ]
+   ]
+  },
+  {
+   "id": "S4d-P>S4d-A",
+   "de": "S4d-P",
+   "a": "S4d-A",
+   "estilo": "flecha",
+   "puntos": [
+    [
+     "S4d-A.cx",
+     "S4d-P.tb+18"
+    ],
+    [
+     "S4d-A.cx",
+     "S4d-A.y0"
+    ]
+   ]
+  }
+ ],
+ "cadenas": [
+  {
+   "estilo": "eje",
+   "dir": "h",
+   "ids": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4a",
+    "S4b",
+    "S4c",
+    "S4d"
+   ],
+   "y": "S4a-C.cy"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+orden: cd /vm/wt/pdc9/entrega; grep -niE 'password|contraseña|secret|token' TRASPASO.md | cut -c1-160
+hora: 2026-12-22 11:25:09
+86:| El archivo de variables (`viales.env` en `INSTALACION.md`, sección 8) | Fuera del repositorio, con permisos 600; las órdenes lo leen con `--env-file` | E
+95:- [x] `grep -niE 'password|contraseña|secret|token' TRASPASO.md` sólo muestra nombres de variables.
+salida: 0

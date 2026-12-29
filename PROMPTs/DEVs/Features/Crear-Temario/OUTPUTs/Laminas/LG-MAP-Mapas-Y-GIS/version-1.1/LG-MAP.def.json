@@ -1,0 +1,2473 @@
+{
+ "lamina": "LG-MAP",
+ "titulo": "Mapas y GIS: dónde está el tramo y quién lo ve",
+ "version": "1.1",
+ "fecha": "2026-12-08",
+ "estado": "borrador para la revisión de quien pidió",
+ "fuentes": [
+  "BR/Guias/Complemento-Mapas-Y-GIS/Trazado.md §6 (concepto de la lámina)",
+  "ART 2.1 §5.8.2 (N9) y §3.1 (ejemplo trabajado del tramo)",
+  "BR/Guias/Coordinacion-Trazados.md L4 (reuso de los rótulos de LG-01)",
+  "LC-00 1.1 (método, paleta, tipografía, tipos)"
+ ],
+ "lienzo": {
+  "ancho": 4961,
+  "alto": 3508,
+  "fondo": "fondo",
+  "ppp": 300,
+  "formato": "A3 apaisado",
+  "marco": 50,
+  "png_impresion": 4961,
+  "png_pantalla": 2400
+ },
+ "niveles": {
+  "T0": 130,
+  "T1": 83,
+  "T2": 67,
+  "T3": 58,
+  "T4": 50,
+  "T5": 46,
+  "TN": 120
+ },
+ "minimo_px": 46,
+ "paleta": {
+  "tinta": "#1F2328",
+  "secundario": "#3B4150",
+  "fondo": "#FAF7F0",
+  "blanco": "#FFFFFF",
+  "ciudad": "#EDEBE6",
+  "ciudadBorde": "#3A3A3A",
+  "barrioBorde": "#BDB8AE",
+  "zonaBorde": "#BDB8AE",
+  "preg": "#2D6A4F",
+  "poste": "#3B4150",
+  "etiqueta": "#FFF4C7",
+  "etiquetaBorde": "#C99700",
+  "amarillo": "#F2C230",
+  "rl1": "#B03A2E",
+  "rl2": "#E3A33B",
+  "rl3": "#4A8FD6",
+  "parador": "#1D3F6E",
+  "ia": "#009E73",
+  "iaFondo": "#E6F5EF",
+  "carrilB": "#8A5A12",
+  "carrilC": "#0072B2",
+  "asfalto": "#3A3A3A",
+  "senalE": "#9C3D26",
+  "capa1": "#3A3A3A",
+  "capa2": "#5F5F5F",
+  "capa3": "#A8A39A",
+  "capa4": "#D9D3C7",
+  "banquina": "#E4DED2",
+  "barra": "#E7E4DD",
+  "rl6": "#6A3D9A",
+  "manzana": "#EAE6DC",
+  "calle": "#FFFFFF",
+  "calleBorde": "#D3CDC0",
+  "tramo": "#B03A2E"
+ },
+ "tipos": {
+  "grupo": {
+   "pad": 0,
+   "gap": 12
+  },
+  "zona": {
+   "stroke": "zonaBorde",
+   "sw": 3,
+   "rx": 24,
+   "pad": 18,
+   "gap": 12
+  },
+  "texto": {
+   "pad": 0
+  },
+  "ciudad": {
+   "fill": "ciudad",
+   "stroke": "ciudadBorde",
+   "sw": 6,
+   "rx": 40,
+   "pad": 18,
+   "gap": 10
+  },
+  "cabecera": {
+   "pad": 0,
+   "sangria": 180,
+   "min_alto": 160,
+   "sep": 2,
+   "txt": {
+    "n": "T2",
+    "peso": "b"
+   }
+  },
+  "cartel": {
+   "fill": "preg",
+   "rx": 14,
+   "pad": 16,
+   "pie": 0,
+   "txt": {
+    "color": "blanco",
+    "fam": "cond"
+   }
+  },
+  "puerta": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 10,
+   "pad": 14,
+   "sangria": 92,
+   "txt": {
+    "fam": "cond"
+   },
+   "min_alto": 100,
+   "valign": "middle"
+  },
+  "barrio": {
+   "fill": "blanco",
+   "stroke": "barrioBorde",
+   "sw": 3,
+   "rx": 16,
+   "pad": 12,
+   "gap": 8,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "etiqueta21": {
+   "fill": "etiqueta",
+   "stroke": "etiquetaBorde",
+   "sw": 4,
+   "rx": 10,
+   "pad": 10,
+   "sangria": 142,
+   "min_alto": 104,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond"
+   },
+   "rombo_w": 140,
+   "rombo_h": 100,
+   "rombo_dx": 65
+  },
+  "tema": {
+   "pad": 0,
+   "sangria": 24,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "temas": {
+   "fill": "blanco",
+   "rx": 10,
+   "pad": 10,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "placa": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 12,
+   "pad": 12,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "monumento": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 12,
+   "pad": 14,
+   "sangria": 72,
+   "min_alto": 140,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond",
+    "peso": "b"
+   }
+  },
+  "parador": {
+   "fill": "parador",
+   "rx": 20,
+   "pad": 18,
+   "sep": 6,
+   "txt": {
+    "color": "blanco",
+    "fam": "cond"
+   }
+  },
+  "servicio": {
+   "fill": "parador",
+   "stroke": "blanco",
+   "sw": 4,
+   "rx": 8,
+   "pad": 6,
+   "valign": "middle",
+   "txt": {
+    "color": "blanco",
+    "peso": "b",
+    "align": "middle"
+   }
+  },
+  "placa_id": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 12,
+   "pad": 14,
+   "sangria": 130,
+   "valign": "middle",
+   "min_alto": 120,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "info": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 12,
+   "pad": 16,
+   "sangria": 100,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "senal": {
+   "fill": "blanco",
+   "stroke": "barrioBorde",
+   "sw": 3,
+   "rx": 12,
+   "pad": 12,
+   "sangria": 150,
+   "diametro": 130,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "peaje": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 10,
+   "pad": 10,
+   "cabeza": 96,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "mojon": {
+   "pad": 6,
+   "cabeza": 40,
+   "valign": "middle",
+   "txt": {
+    "n": "T4",
+    "peso": "b",
+    "align": "middle"
+   },
+   "pie": 14,
+   "franja": [
+    14,
+    5
+   ],
+   "franja_color": "secundario"
+  },
+  "calzada": {},
+  "arco": {
+   "pad": 0,
+   "cabeza": 34,
+   "valign": "middle",
+   "txt": {
+    "n": "T4",
+    "align": "middle"
+   }
+  },
+  "puente": {
+   "pad": 0,
+   "pie": 100,
+   "txt": {
+    "n": "T4",
+    "align": "middle"
+   }
+  },
+  "nodo": {
+   "fill": "rl1",
+   "stroke": "tinta"
+  },
+  "rotonda": {},
+  "num": {
+   "fill": "tinta",
+   "valign": "middle",
+   "txt": {
+    "color": "blanco",
+    "peso": "b",
+    "fam": "cond",
+    "align": "middle"
+   }
+  },
+  "pastilla": {
+   "fill": "tinta",
+   "rx": 26,
+   "pad": 8,
+   "min_alto": 110,
+   "valign": "middle",
+   "txt": {
+    "color": "blanco",
+    "peso": "b",
+    "fam": "cond",
+    "align": "middle"
+   }
+  },
+  "pregunta": {
+   "pad": 0,
+   "sangria_der": 24,
+   "valign": "middle",
+   "min_alto": 70,
+   "txt": {
+    "n": "T3",
+    "fam": "cond"
+   }
+  },
+  "capa": {
+   "rx": 6,
+   "pad": 12,
+   "gap": 6
+  },
+  "banquina": {
+   "fill": "banquina",
+   "stroke": "barrioBorde",
+   "sw": 3,
+   "rx": 10,
+   "pad": 14,
+   "gap": 10,
+   "txt": {
+    "fam": "cond",
+    "align": "middle"
+   }
+  },
+  "auxiliar": {
+   "stroke": "secundario",
+   "sw": 5,
+   "dash": "30 18",
+   "rx": 10,
+   "pad": 10,
+   "valign": "middle",
+   "txt": {
+    "align": "middle",
+    "fam": "cond"
+   }
+  },
+  "senal_ia": {
+   "fill": "iaFondo",
+   "stroke": "ia",
+   "sw": 8,
+   "rx": 14,
+   "pad": 14,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond",
+    "peso": "b"
+   }
+  },
+  "pestana": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "pad": 10,
+   "cabeza": 20,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "etapa": {
+   "fill": "blanco",
+   "stroke": "secundario",
+   "sw": 3,
+   "dash": "12 8",
+   "rx": 8,
+   "pad": 10,
+   "pie": 22,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "panel": {
+   "fill": "iaFondo",
+   "stroke": "ia",
+   "sw": 12,
+   "rx": 30,
+   "pad": 18,
+   "gap": 10
+  },
+  "marco": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 4,
+   "rx": 12,
+   "pad": 12,
+   "cabeza": 26,
+   "gap": 10
+  },
+  "menu": {
+   "fill": "secundario",
+   "rx": 6,
+   "pad": 12,
+   "txt": {
+    "color": "blanco",
+    "peso": "b",
+    "fam": "cond"
+   }
+  },
+  "barra": {
+   "fill": "barra",
+   "rx": 6,
+   "pad": 10,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "grilla": {
+   "fill": "blanco",
+   "stroke": "barrioBorde",
+   "sw": 3,
+   "rx": 6,
+   "pad": 10,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "bundle": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 10,
+   "pad": 10,
+   "sangria": 56,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "consola": {
+   "fill": "iaFondo",
+   "stroke": "ia",
+   "sw": 6,
+   "rx": 12,
+   "pad": 8,
+   "gap": 4
+  },
+  "pieza": {
+   "fill": "blanco",
+   "stroke": "ia",
+   "sw": 3,
+   "rx": 10,
+   "pad": 5,
+   "sangria": 10,
+   "txt": {
+    "peso": "b",
+    "fam": "cond"
+   }
+  },
+  "burbujas": {
+   "fill": "blanco",
+   "stroke": "ia",
+   "sw": 3,
+   "rx": 10,
+   "pad": 5,
+   "sangria": 10,
+   "sangria_der": 420,
+   "txt": {
+    "peso": "b",
+    "fam": "cond"
+   }
+  },
+  "pildoras": {
+   "fill": "blanco",
+   "stroke": "ia",
+   "sw": 3,
+   "rx": 10,
+   "pad": 5,
+   "sangria": 10,
+   "sangria_der": 420,
+   "txt": {
+    "peso": "b",
+    "fam": "cond"
+   }
+  },
+  "miniaturas": {
+   "pad": 0,
+   "sangria": 350,
+   "min_alto": 80,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "icono": {},
+  "item": {
+   "pad": 0,
+   "sangria": 84,
+   "min_alto": 55,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "vertical": {},
+  "placa_rl": {
+   "rx": 8,
+   "pad": 2,
+   "valign": "middle",
+   "txt": {
+    "peso": "b",
+    "fam": "cond",
+    "align": "middle"
+   }
+  },
+  "foco": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 44,
+   "pad": 12,
+   "sangria": 86,
+   "valign": "middle",
+   "txt": {
+    "n": "T3",
+    "peso": "b"
+   }
+  },
+  "rotulo": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "pad": 12,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "banda": {
+   "fill": "blanco",
+   "stroke": "barrioBorde",
+   "sw": 3,
+   "rx": 16,
+   "pad": 14,
+   "gap": 12
+  },
+  "cabeza_banda": {
+   "pad": 0,
+   "txt": {
+    "n": "T4",
+    "peso": "b",
+    "color": "secundario"
+   }
+  },
+  "numb": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 4,
+   "valign": "middle",
+   "txt": {
+    "color": "tinta",
+    "peso": "b",
+    "fam": "cond",
+    "align": "middle"
+   }
+  },
+  "apertura": {
+   "fill": "preg",
+   "rx": 14,
+   "pad": 22,
+   "valign": "middle",
+   "txt": {
+    "n": "T2",
+    "peso": "b",
+    "color": "blanco",
+    "fam": "cond"
+   }
+  },
+  "artefacto": {
+   "fill": "tinta",
+   "rx": 26,
+   "pad": 16,
+   "min_alto": 96,
+   "valign": "middle",
+   "txt": {
+    "n": "T3",
+    "color": "blanco",
+    "fam": "cond",
+    "align": "middle"
+   }
+  },
+  "artefacto_opc": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 5,
+   "dash": "20 12",
+   "rx": 26,
+   "pad": 16,
+   "min_alto": 96,
+   "valign": "middle",
+   "txt": {
+    "n": "T3",
+    "color": "tinta",
+    "fam": "cond",
+    "align": "middle"
+   }
+  },
+  "componente": {
+   "stroke": "secundario",
+   "sw": 6,
+   "dash": "30 18",
+   "rx": 24,
+   "pad": 18,
+   "gap": 14
+  },
+  "mapa": {
+   "stroke": "tinta",
+   "sw": 4,
+   "rx": 16,
+   "pad": 0
+  },
+  "tag": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 4,
+   "rx": 12,
+   "pad": 10,
+   "disp": "fila",
+   "gap": 12,
+   "igualar": false,
+   "centrar": true
+  },
+  "ancla": {
+   "pad": 0
+  },
+  "capatxt": {
+   "pad": 0,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond",
+    "color": "blanco"
+   }
+  },
+  "pie": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 12,
+   "pad": 16,
+   "valign": "middle",
+   "txt": {
+    "n": "T3",
+    "fam": "cond"
+   }
+  },
+  "muestra": {
+   "pad": 0
+  }
+ },
+ "trazos": {
+  "flecha": {
+   "color": "tinta",
+   "ancho": 8,
+   "flecha": true
+  },
+  "eje": {
+   "color": "tinta",
+   "ancho": 6,
+   "flecha": true
+  },
+  "eje_opc": {
+   "color": "tinta",
+   "ancho": 6,
+   "flecha": true,
+   "dash": "14 10"
+  },
+  "tramo": {
+   "color": "tramo",
+   "ancho": 22,
+   "cap": "round",
+   "vertices": true,
+   "vertice_r": 14,
+   "vertice_sw": 5,
+   "fondo_blanco": true
+  },
+  "guia": {
+   "color": "tinta",
+   "ancho": 5,
+   "flecha": true
+  }
+ },
+ "zonas": [
+  {
+   "id": "Z0",
+   "tipo": "grupo",
+   "rect": [
+    120,
+    110,
+    3720,
+    450
+   ],
+   "gap": 4,
+   "hijos": [
+    {
+     "id": "Z0-SUP",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "Guías de estudio · Activos viales · Complemento de Mapas y GIS (núcleo N9)",
+       "n": "T3",
+       "peso": "b",
+       "color": "secundario"
+      }
+     ]
+    },
+    {
+     "id": "E01",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "Mapas y GIS: dónde está el tramo y quién lo ve",
+       "n": "T0",
+       "peso": "b"
+      }
+     ]
+    },
+    {
+     "id": "Z0-SUB",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "5 unidades, U-N9.1 a U-N9.5 · la guía 3 toma U-N9.1 y U-N9.2; la 7, U-N9.5",
+       "n": "T3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Z0R",
+   "tipo": "placa",
+   "rect": [
+    3760,
+    140,
+    4841,
+    440
+   ],
+   "pad": 16,
+   "valign": "middle",
+   "texto": [
+    [
+     {
+      "t": "Se lee en el paso de cada ruta que lo usa: ",
+      "peso": "b"
+     },
+     "RL-1 y RL-2 · RL-4, la PPS · RL-5, por pregunta · RL-6, la extensión móvil (U-N9.5)"
+    ]
+   ]
+  },
+  {
+   "id": "Z1",
+   "tipo": "zona",
+   "rect": [
+    120,
+    480,
+    2990,
+    3210
+   ],
+   "pad": 18,
+   "gap": 14,
+   "hijos": [
+    {
+     "id": "Z1-CAB",
+     "tipo": "grupo",
+     "gap": 2,
+     "hijos": [
+      {
+       "id": "Z1-TIT",
+       "tipo": "texto",
+       "texto": [
+        {
+         "t": "El recorrido: cada pregunta deja su artefacto",
+         "n": "T1",
+         "peso": "b"
+        }
+       ]
+      },
+      {
+       "id": "Z1-SUB",
+       "tipo": "texto",
+       "texto": [
+        {
+         "t": "Pregunta a la izquierda, artefacto en el eje · → la pregunta deja su artefacto · ↓ la respuesta abre la siguiente",
+         "n": "T4",
+         "color": "secundario",
+         "fam": "cond"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "U1",
+     "tipo": "banda",
+     "hijos": [
+      {
+       "id": "U1-T",
+       "tipo": "cabeza_banda",
+       "texto": [
+        "U-N9.1 · Mapas, APIs de mapas y GIS"
+       ]
+      },
+      {
+       "id": "U1-R",
+       "tipo": "grupo",
+       "gap": 36,
+       "hijos": [
+        {
+         "id": "F1",
+         "tipo": "grupo",
+         "disp": "fila",
+         "gap": 14,
+         "igualar": false,
+         "centrar": true,
+         "hijos": [
+          {
+           "id": "N1",
+           "tipo": "num",
+           "ancho": 72,
+           "alto": 72,
+           "texto": [
+            "1"
+           ]
+          },
+          {
+           "id": "P1",
+           "tipo": "apertura",
+           "ancho": 1150,
+           "texto": [
+            "¿Sólo mostrar dónde está, o también gestionarlo por su ubicación?"
+           ]
+          },
+          {
+           "id": "H1",
+           "tipo": "grupo",
+           "ancho": 100
+          },
+          {
+           "id": "A1",
+           "tipo": "artefacto",
+           "ancho": 1430,
+           "texto": [
+            "**API de mapas:** muestra · **GIS:** gestiona y analiza"
+           ],
+           "txt": {
+            "n": "T3"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "U2",
+     "tipo": "banda",
+     "hijos": [
+      {
+       "id": "U2-T",
+       "tipo": "cabeza_banda",
+       "texto": [
+        "U-N9.2 · Geometría, progresiva, SRC, KML/KMZ"
+       ]
+      },
+      {
+       "id": "U2-R",
+       "tipo": "grupo",
+       "gap": 36,
+       "hijos": [
+        {
+         "id": "F2",
+         "tipo": "grupo",
+         "disp": "fila",
+         "gap": 14,
+         "igualar": false,
+         "centrar": true,
+         "hijos": [
+          {
+           "id": "N2",
+           "tipo": "num",
+           "ancho": 72,
+           "alto": 72,
+           "texto": [
+            "2"
+           ]
+          },
+          {
+           "id": "P2",
+           "tipo": "pregunta",
+           "ancho": 1150,
+           "texto": [
+            "¿Con qué se ubica un bache sin coordenada?"
+           ]
+          },
+          {
+           "id": "H2",
+           "tipo": "grupo",
+           "ancho": 100
+          },
+          {
+           "id": "A2",
+           "tipo": "artefacto",
+           "ancho": 1430,
+           "texto": [
+            "**Progresiva:** ruta + km, el dato de negocio"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "F3",
+         "tipo": "grupo",
+         "disp": "fila",
+         "gap": 14,
+         "igualar": false,
+         "centrar": true,
+         "hijos": [
+          {
+           "id": "N3",
+           "tipo": "num",
+           "ancho": 72,
+           "alto": 72,
+           "texto": [
+            "3"
+           ]
+          },
+          {
+           "id": "P3",
+           "tipo": "pregunta",
+           "ancho": 1150,
+           "texto": [
+            "¿Cómo le describo a la computadora la forma del tramo?"
+           ]
+          },
+          {
+           "id": "H3",
+           "tipo": "grupo",
+           "ancho": 100
+          },
+          {
+           "id": "A3",
+           "tipo": "artefacto",
+           "ancho": 1430,
+           "texto": [
+            "**Geometría:** una línea por tramo, un tipo por capa"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "F4",
+         "tipo": "grupo",
+         "disp": "fila",
+         "gap": 14,
+         "igualar": false,
+         "centrar": true,
+         "hijos": [
+          {
+           "id": "N4",
+           "tipo": "num",
+           "ancho": 72,
+           "alto": 72,
+           "texto": [
+            "4"
+           ]
+          },
+          {
+           "id": "P4",
+           "tipo": "pregunta",
+           "ancho": 1150,
+           "texto": [
+            "¿Cómo sé que el largo sale en metros?"
+           ]
+          },
+          {
+           "id": "H4",
+           "tipo": "grupo",
+           "ancho": 100
+          },
+          {
+           "id": "A4",
+           "tipo": "artefacto",
+           "ancho": 1430,
+           "texto": [
+            "**Un SRC para todo:** metros, no grados"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "F5",
+         "tipo": "grupo",
+         "disp": "fila",
+         "gap": 14,
+         "igualar": false,
+         "centrar": true,
+         "hijos": [
+          {
+           "id": "N5",
+           "tipo": "num",
+           "ancho": 72,
+           "alto": 72,
+           "texto": [
+            "5"
+           ]
+          },
+          {
+           "id": "P5",
+           "tipo": "pregunta",
+           "ancho": 1150,
+           "texto": [
+            "¿En qué archivo llega hoy la red?"
+           ]
+          },
+          {
+           "id": "H5",
+           "tipo": "grupo",
+           "ancho": 100
+          },
+          {
+           "id": "A5",
+           "tipo": "artefacto",
+           "ancho": 1430,
+           "texto": [
+            "**El KMZ** que exporta Google Earth"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "U3",
+     "tipo": "banda",
+     "hijos": [
+      {
+       "id": "U3-T",
+       "tipo": "cabeza_banda",
+       "texto": [
+        "U-N9.3 · PostGIS y QGIS por los datos"
+       ]
+      },
+      {
+       "id": "U3-R",
+       "tipo": "grupo",
+       "gap": 36,
+       "hijos": [
+        {
+         "id": "F6",
+         "tipo": "grupo",
+         "disp": "fila",
+         "gap": 14,
+         "igualar": false,
+         "centrar": true,
+         "hijos": [
+          {
+           "id": "N6",
+           "tipo": "num",
+           "ancho": 72,
+           "alto": 72,
+           "texto": [
+            "6"
+           ]
+          },
+          {
+           "id": "P6",
+           "tipo": "pregunta",
+           "ancho": 1150,
+           "texto": [
+            "¿Dónde se guarda para que la base la mida y la valide?"
+           ]
+          },
+          {
+           "id": "H6",
+           "tipo": "grupo",
+           "ancho": 100
+          },
+          {
+           "id": "A6",
+           "tipo": "artefacto",
+           "ancho": 1430,
+           "texto": [
+            "**PostGIS:** guarda, mide y frena lo que cae fuera de la provincia"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "F7",
+         "tipo": "grupo",
+         "disp": "fila",
+         "gap": 14,
+         "igualar": false,
+         "centrar": true,
+         "hijos": [
+          {
+           "id": "N7",
+           "tipo": "num",
+           "ancho": 72,
+           "alto": 72,
+           "texto": [
+            "7"
+           ]
+          },
+          {
+           "id": "P7",
+           "tipo": "pregunta",
+           "ancho": 1150,
+           "texto": [
+            "¿Cómo corrige un técnico sin perder quién lo hizo?"
+           ]
+          },
+          {
+           "id": "H7",
+           "tipo": "grupo",
+           "ancho": 100
+          },
+          {
+           "id": "A7",
+           "tipo": "artefacto",
+           "ancho": 1430,
+           "texto": [
+            "**QGIS con su cuenta:** queda fecha y autor"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "F8",
+         "tipo": "grupo",
+         "disp": "fila",
+         "gap": 14,
+         "igualar": false,
+         "centrar": true,
+         "hijos": [
+          {
+           "id": "N8",
+           "tipo": "num",
+           "ancho": 72,
+           "alto": 72,
+           "texto": [
+            "8"
+           ]
+          },
+          {
+           "id": "P8",
+           "tipo": "pregunta",
+           "ancho": 1150,
+           "texto": [
+            "¿Qué ve quien sólo consulta?"
+           ]
+          },
+          {
+           "id": "H8",
+           "tipo": "grupo",
+           "ancho": 100
+          },
+          {
+           "id": "A8",
+           "tipo": "artefacto",
+           "ancho": 1430,
+           "texto": [
+            "**Capa publicada:** sin bajas, con el código de ruta, el de tramo y la progresiva para cruzarla con otros datos"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "U4",
+     "tipo": "banda",
+     "hijos": [
+      {
+       "id": "U4-T",
+       "tipo": "cabeza_banda",
+       "texto": [
+        "U-N9.4 · Leaflet con OpenStreetMap en el panel"
+       ]
+      },
+      {
+       "id": "U4-R",
+       "tipo": "grupo",
+       "gap": 8,
+       "hijos": [
+        {
+         "id": "F9",
+         "tipo": "grupo",
+         "disp": "fila",
+         "gap": 14,
+         "igualar": false,
+         "centrar": true,
+         "hijos": [
+          {
+           "id": "N9",
+           "tipo": "num",
+           "ancho": 72,
+           "alto": 72,
+           "texto": [
+            "9"
+           ]
+          },
+          {
+           "id": "P9",
+           "tipo": "pregunta",
+           "ancho": 1150,
+           "texto": [
+            "¿Cómo lo ve el usuario del panel sin instalar nada?"
+           ]
+          },
+          {
+           "id": "H9",
+           "tipo": "grupo",
+           "ancho": 100
+          },
+          {
+           "id": "A9",
+           "tipo": "artefacto",
+           "ancho": 1430,
+           "texto": [
+            "**Leaflet + OpenStreetMap:** el componente de mapa"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "F9-14",
+         "tipo": "grupo",
+         "disp": "fila",
+         "gap": 0,
+         "igualar": false,
+         "hijos": [
+          {
+           "id": "F9-14V",
+           "tipo": "grupo",
+           "ancho": 86
+          },
+          {
+           "id": "E14",
+           "tipo": "texto",
+           "ancho": 1900,
+           "texto": [
+            {
+             "t": "Componente aislado: cambiar de librería sin tocar las páginas",
+             "n": "T4",
+             "peso": "b",
+             "fam": "cond",
+             "color": "secundario"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "U5",
+     "tipo": "banda",
+     "hijos": [
+      {
+       "id": "U5-T",
+       "tipo": "cabeza_banda",
+       "texto": [
+        "U-N9.5 · Mapa en el campo · opcional"
+       ]
+      },
+      {
+       "id": "U5-R",
+       "tipo": "grupo",
+       "gap": 36,
+       "hijos": [
+        {
+         "id": "F10",
+         "tipo": "grupo",
+         "disp": "fila",
+         "gap": 14,
+         "igualar": false,
+         "centrar": true,
+         "hijos": [
+          {
+           "id": "N10",
+           "tipo": "num",
+           "ancho": 72,
+           "alto": 72,
+           "texto": [
+            "10"
+           ]
+          },
+          {
+           "id": "P10",
+           "tipo": "pregunta",
+           "ancho": 1150,
+           "texto": [
+            "¿Y la cuadrilla, en el camino y sin señal? (opcional)"
+           ]
+          },
+          {
+           "id": "H10",
+           "tipo": "grupo",
+           "ancho": 100
+          },
+          {
+           "id": "A10",
+           "tipo": "artefacto_opc",
+           "ancho": 1430,
+           "texto": [
+            "**El mapa del tramo en el teléfono,** con teselas propias"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "dash": "20 12"
+    }
+   ]
+  },
+  {
+   "id": "Z2",
+   "tipo": "zona",
+   "rect": [
+    3070,
+    480,
+    4841,
+    1690
+   ],
+   "hijos": [
+    {
+     "id": "E12",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "El mismo tramo, dos datos: progresiva y geometría",
+       "n": "T3",
+       "peso": "b"
+      }
+     ]
+    },
+    {
+     "id": "MAPA",
+     "tipo": "mapa",
+     "estirar": true,
+     "calles_x": [
+      0.17,
+      0.41,
+      0.63,
+      0.86
+     ],
+     "calles_y": [
+      0.2,
+      0.47,
+      0.76
+     ],
+     "avenidas": [
+      [
+       0.0,
+       0.95,
+       0.55,
+       0.0
+      ]
+     ],
+     "hijos": [
+      {
+       "id": "COD",
+       "tipo": "placa",
+       "rel": {
+        "esquina": "si",
+        "dx": 60,
+        "dy": 230,
+        "w": 880,
+        "h": 80
+       },
+       "texto": [
+        "Tramo `RN99990020` · ILUSTRATIVO"
+       ]
+      },
+      {
+       "id": "V1",
+       "tipo": "ancla",
+       "rel": {
+        "esquina": "si",
+        "dx": 105,
+        "dy": 685,
+        "w": 30,
+        "h": 30
+       }
+      },
+      {
+       "id": "V2",
+       "tipo": "ancla",
+       "rel": {
+        "esquina": "si",
+        "dx": 505,
+        "dy": 515,
+        "w": 30,
+        "h": 30
+       }
+      },
+      {
+       "id": "V3",
+       "tipo": "ancla",
+       "rel": {
+        "esquina": "si",
+        "dx": 915,
+        "dy": 565,
+        "w": 30,
+        "h": 30
+       }
+      },
+      {
+       "id": "V4",
+       "tipo": "ancla",
+       "rel": {
+        "esquina": "si",
+        "dx": 1285,
+        "dy": 305,
+        "w": 30,
+        "h": 30
+       }
+      },
+      {
+       "id": "V5",
+       "tipo": "ancla",
+       "rel": {
+        "esquina": "si",
+        "dx": 1615,
+        "dy": 215,
+        "w": 30,
+        "h": 30
+       }
+      },
+      {
+       "id": "VG",
+       "tipo": "ancla",
+       "rel": {
+        "esquina": "si",
+        "dx": 1100,
+        "dy": 435,
+        "w": 30,
+        "h": 30
+       }
+      },
+      {
+       "id": "K1",
+       "tipo": "placa",
+       "rel": {
+        "esquina": "si",
+        "dx": 30,
+        "dy": 760,
+        "w": 96,
+        "h": 70
+       },
+       "pad": 6,
+       "texto": [
+        {
+         "t": "km",
+         "n": "T5",
+         "peso": "b",
+         "align": "middle"
+        }
+       ]
+      },
+      {
+       "id": "K2",
+       "tipo": "placa",
+       "rel": {
+        "esquina": "si",
+        "dx": 1625,
+        "dy": 330,
+        "w": 96,
+        "h": 70
+       },
+       "pad": 6,
+       "texto": [
+        {
+         "t": "km",
+         "n": "T5",
+         "peso": "b",
+         "align": "middle"
+        }
+       ]
+      },
+      {
+       "id": "TAG-P",
+       "tipo": "tag",
+       "rel": {
+        "esquina": "si",
+        "dx": 420,
+        "dy": 850,
+        "w": 480,
+        "h": 92
+       },
+       "hijos": [
+        {
+         "id": "TAG-PN",
+         "tipo": "num",
+         "ancho": 64,
+         "alto": 64,
+         "texto": [
+          "2"
+         ]
+        },
+        {
+         "id": "TAG-PT",
+         "tipo": "texto",
+         "valign": "middle",
+         "texto": [
+          {
+           "t": "progresiva",
+           "n": "T3",
+           "peso": "b"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "TAG-G",
+       "tipo": "tag",
+       "rel": {
+        "esquina": "si",
+        "dx": 800,
+        "dy": 720,
+        "w": 480,
+        "h": 92
+       },
+       "hijos": [
+        {
+         "id": "TAG-GN",
+         "tipo": "num",
+         "ancho": 64,
+         "alto": 64,
+         "texto": [
+          "3"
+         ]
+        },
+        {
+         "id": "TAG-GT",
+         "tipo": "texto",
+         "valign": "middle",
+         "texto": [
+          {
+           "t": "geometría",
+           "n": "T3",
+           "peso": "b"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "E13",
+       "tipo": "placa",
+       "rel": {
+        "esquina": "id",
+        "dx": -1290,
+        "dy": -100,
+        "w": 1270,
+        "h": 80
+       },
+       "texto": [
+        {
+         "t": "© OpenStreetMap a la vista: condición para usar el fondo",
+         "n": "T5"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Z3",
+   "tipo": "zona",
+   "rect": [
+    3070,
+    1720,
+    4841,
+    2490
+   ],
+   "pad": 18,
+   "gap": 12,
+   "hijos": [
+    {
+     "id": "Z3-TIT",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "Dónde vive cada pieza: el stack de la guía 1",
+       "n": "T2",
+       "peso": "b"
+      }
+     ]
+    },
+    {
+     "id": "Z3-F",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 10,
+     "hijos": [
+      {
+       "id": "Z3-C",
+       "tipo": "grupo",
+       "gap": 8,
+       "hijos": [
+        {
+         "id": "Z3-COL",
+         "tipo": "grupo",
+         "disp": "fila",
+         "gap": 8,
+         "hijos": [
+          {
+           "id": "CP1",
+           "tipo": "capa",
+           "fill": "capa1",
+           "pad": 16,
+           "gap": 4,
+           "hijos": [
+            {
+             "id": "CP1-T",
+             "tipo": "capatxt",
+             "texto": [
+              {
+               "t": "Panel ·",
+               "peso": "b",
+               "align": "middle"
+              }
+             ],
+             "txt": {
+              "color": "blanco"
+             }
+            },
+            {
+             "id": "CP1-U",
+             "tipo": "capatxt",
+             "texto": [
+              {
+               "t": "Blazor Interactive Server para el panel",
+               "align": "middle"
+              }
+             ],
+             "txt": {
+              "color": "blanco"
+             }
+            },
+            {
+             "id": "CP1-G",
+             "tipo": "grupo",
+             "alto": 14
+            },
+            {
+             "id": "CP1-F",
+             "tipo": "grupo",
+             "disp": "fila",
+             "gap": 10,
+             "igualar": false,
+             "hijos": [
+              {
+               "id": "CP1-9",
+               "tipo": "numb",
+               "ancho": 64,
+               "alto": 64,
+               "texto": [
+                "9"
+               ]
+              },
+              {
+               "id": "CP1-S",
+               "tipo": "capatxt",
+               "texto": [
+                "el componente de mapa, por bundle JS con Leaflet"
+               ],
+               "txt": {
+                "color": "blanco"
+               }
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "id": "CP2",
+           "tipo": "capa",
+           "fill": "capa2",
+           "pad": 16,
+           "gap": 4,
+           "hijos": [
+            {
+             "id": "CP2-T",
+             "tipo": "capatxt",
+             "texto": [
+              {
+               "t": "WebAPI ·",
+               "peso": "b",
+               "align": "middle"
+              }
+             ],
+             "txt": {
+              "color": "blanco"
+             }
+            },
+            {
+             "id": "CP2-U",
+             "tipo": "capatxt",
+             "texto": [
+              {
+               "t": "Web API REST con OpenAPI",
+               "align": "middle"
+              }
+             ],
+             "txt": {
+              "color": "blanco"
+             }
+            },
+            {
+             "id": "CP2-G",
+             "tipo": "grupo",
+             "alto": 14
+            },
+            {
+             "id": "CP2-F",
+             "tipo": "grupo",
+             "disp": "fila",
+             "gap": 10,
+             "igualar": false,
+             "hijos": [
+              {
+               "id": "CP2-S",
+               "tipo": "capatxt",
+               "texto": [
+                "entrega al mapa la capa del tramo"
+               ],
+               "txt": {
+                "color": "blanco"
+               }
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "id": "CP3",
+           "tipo": "capa",
+           "fill": "capa3",
+           "pad": 16,
+           "gap": 4,
+           "hijos": [
+            {
+             "id": "CP3-T",
+             "tipo": "capatxt",
+             "texto": [
+              {
+               "t": "Infrastructure ·",
+               "peso": "b",
+               "align": "middle"
+              }
+             ],
+             "txt": {
+              "color": "tinta"
+             }
+            },
+            {
+             "id": "CP3-U",
+             "tipo": "capatxt",
+             "texto": [
+              {
+               "t": "EF Core · PostgreSQL con PostGIS",
+               "align": "middle"
+              }
+             ],
+             "txt": {
+              "color": "tinta"
+             }
+            },
+            {
+             "id": "CP3-G",
+             "tipo": "grupo",
+             "alto": 14
+            },
+            {
+             "id": "CP3-F",
+             "tipo": "grupo",
+             "disp": "fila",
+             "gap": 10,
+             "igualar": false,
+             "hijos": [
+              {
+               "id": "CP3-6",
+               "tipo": "numb",
+               "ancho": 64,
+               "alto": 64,
+               "texto": [
+                "6"
+               ]
+              },
+              {
+               "id": "CP3-8",
+               "tipo": "numb",
+               "ancho": 64,
+               "alto": 64,
+               "texto": [
+                "8"
+               ]
+              },
+              {
+               "id": "CP3-S",
+               "tipo": "capatxt",
+               "texto": [
+                "la tabla con columna espacial y la capa publicada"
+               ],
+               "txt": {
+                "color": "tinta"
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "NUC",
+         "tipo": "barra",
+         "texto": [
+          [
+           {
+            "t": "núcleo · ",
+            "peso": "b"
+           },
+           "Application y Domain, como en la guía 1"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "id": "BQ-Q",
+       "tipo": "banquina",
+       "ancho": 400,
+       "gap": 18,
+       "hijos": [
+        {
+         "id": "BQ-Q5F",
+         "tipo": "grupo",
+         "disp": "fila",
+         "gap": 10,
+         "igualar": false,
+         "hijos": [
+          {
+           "id": "BQ-Q5",
+           "tipo": "numb",
+           "ancho": 64,
+           "alto": 64,
+           "texto": [
+            "5"
+           ]
+          },
+          {
+           "id": "BQ-Q5T",
+           "tipo": "texto",
+           "txt": {
+            "fam": "cond",
+            "align": "start"
+           },
+           "texto": [
+            "El KMZ de Google Earth entra por QGIS"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "BQ-Q7F",
+         "tipo": "grupo",
+         "disp": "fila",
+         "gap": 10,
+         "igualar": false,
+         "hijos": [
+          {
+           "id": "BQ-Q7",
+           "tipo": "numb",
+           "ancho": 64,
+           "alto": 64,
+           "texto": [
+            "7"
+           ]
+          },
+          {
+           "id": "BQ-Q7T",
+           "tipo": "texto",
+           "txt": {
+            "fam": "cond",
+            "align": "start"
+           },
+           "texto": [
+            "**QGIS:** conexión directa a PostGIS, sin programar"
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Z4",
+   "tipo": "zona",
+   "rect": [
+    3070,
+    2520,
+    4841,
+    3388
+   ],
+   "pad": 14,
+   "gap": 6,
+   "hijos": [
+    {
+     "id": "LEY-T",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "Leyenda",
+       "n": "T4",
+       "peso": "b"
+      }
+     ]
+    },
+    {
+     "id": "LEY-G",
+     "tipo": "grupo",
+     "disp": "grilla",
+     "cols": 3,
+     "gap": 6,
+     "hijos": [
+      {
+       "id": "LG1",
+       "tipo": "grupo",
+       "disp": "fila",
+       "gap": 12,
+       "igualar": false,
+       "centrar": true,
+       "hijos": [
+        {
+         "id": "LG1-M",
+         "tipo": "apertura",
+         "ancho": 80,
+         "alto": 50,
+         "pad": 0,
+         "min_alto": 0
+        },
+        {
+         "id": "LG1-T",
+         "tipo": "texto",
+         "valign": "middle",
+         "txt": {
+          "fam": "cond"
+         },
+         "texto": [
+          "la pregunta que abre"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "LG2",
+       "tipo": "grupo",
+       "disp": "fila",
+       "gap": 12,
+       "igualar": false,
+       "centrar": true,
+       "hijos": [
+        {
+         "id": "LG2-M",
+         "tipo": "artefacto",
+         "ancho": 80,
+         "alto": 50,
+         "pad": 0,
+         "min_alto": 0
+        },
+        {
+         "id": "LG2-T",
+         "tipo": "texto",
+         "valign": "middle",
+         "txt": {
+          "fam": "cond"
+         },
+         "texto": [
+          "artefacto"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "LG3",
+       "tipo": "grupo",
+       "disp": "fila",
+       "gap": 12,
+       "igualar": false,
+       "centrar": true,
+       "hijos": [
+        {
+         "id": "LG3-M",
+         "tipo": "artefacto_opc",
+         "ancho": 80,
+         "alto": 50,
+         "pad": 0,
+         "min_alto": 0
+        },
+        {
+         "id": "LG3-T",
+         "tipo": "texto",
+         "valign": "middle",
+         "txt": {
+          "fam": "cond"
+         },
+         "texto": [
+          "opcional (U-N9.5)"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "LG4",
+       "tipo": "grupo",
+       "disp": "fila",
+       "gap": 12,
+       "igualar": false,
+       "centrar": true,
+       "hijos": [
+        {
+         "id": "LG4-M",
+         "tipo": "num",
+         "ancho": 60,
+         "alto": 60,
+         "texto": [
+          "n"
+         ]
+        },
+        {
+         "id": "LG4-T",
+         "tipo": "texto",
+         "valign": "middle",
+         "txt": {
+          "fam": "cond"
+         },
+         "texto": [
+          "número de la pregunta"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "LG5",
+       "tipo": "grupo",
+       "disp": "fila",
+       "gap": 12,
+       "igualar": false,
+       "centrar": true,
+       "hijos": [
+        {
+         "id": "LG5-M",
+         "tipo": "placa",
+         "ancho": 96,
+         "alto": 70,
+         "pad": 6,
+         "texto": [
+          {
+           "t": "km",
+           "n": "T5",
+           "peso": "b",
+           "align": "middle"
+          }
+         ]
+        },
+        {
+         "id": "LG5-T",
+         "tipo": "texto",
+         "valign": "middle",
+         "txt": {
+          "fam": "cond"
+         },
+         "texto": [
+          "cartel km: progresiva de origen y de destino"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "LG6",
+       "tipo": "grupo",
+       "disp": "fila",
+       "gap": 12,
+       "igualar": false,
+       "centrar": true,
+       "hijos": [
+        {
+         "id": "LG6-M",
+         "tipo": "icono",
+         "icono": "tramo",
+         "ancho": 80,
+         "alto": 50
+        },
+        {
+         "id": "LG6-T",
+         "tipo": "texto",
+         "valign": "middle",
+         "txt": {
+          "fam": "cond"
+         },
+         "texto": [
+          "el tramo y sus vértices"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "LEY",
+     "tipo": "texto",
+     "texto": [
+      [
+       "Flechas: → la pregunta deja su artefacto · ↓ la respuesta abre la pregunta siguiente · el código del tramo es ILUSTRATIVO"
+      ],
+      [
+       {
+        "t": "Siglas: ",
+        "peso": "b"
+       },
+       "**API** interfaz de programación · **GIS** sistema de información geográfica · **SRC** sistema de referencia de coordenadas · **KML** y **KMZ** formato estándar para intercambiar geometrías; Google Earth exporta KMZ · **JS** JavaScript · **REST** estilo de API web · **RL** ruta de lectura · **PPS** práctica profesional supervisada · **U** unidad · **N** núcleo"
+      ]
+     ],
+     "txt": {
+      "fam": "cond",
+      "n": "T5"
+     }
+    },
+    {
+     "id": "ROTULO",
+     "tipo": "rotulo",
+     "texto": [
+      "**LG-MAP** · borrador para la revisión de quien pidió · 2026-12-08 · A3 apaisado · generada desde `LG-MAP.def.json`"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Z5",
+   "tipo": "pie",
+   "rect": [
+    120,
+    3240,
+    2990,
+    3388
+   ],
+   "texto": [
+    [
+     {
+      "t": "Cómo cruza el dato de C# al mapa: ",
+      "peso": "b"
+     },
+     "guía 1, U-N4.10. ",
+     {
+      "t": "Qué capa cruza: ",
+      "peso": "b"
+     },
+     "este complemento"
+    ]
+   ]
+  }
+ ],
+ "conexiones": [
+  {
+   "id": "R1",
+   "de": "P1",
+   "a": "A1",
+   "estilo": "flecha",
+   "puntos": [
+    [
+     "P1.x1",
+     "P1.cy"
+    ],
+    [
+     "A1.x0",
+     "A1.cy"
+    ]
+   ]
+  },
+  {
+   "id": "R2",
+   "de": "P2",
+   "a": "A2",
+   "estilo": "flecha",
+   "puntos": [
+    [
+     "P2.x1",
+     "P2.cy"
+    ],
+    [
+     "A2.x0",
+     "A2.cy"
+    ]
+   ]
+  },
+  {
+   "id": "R3",
+   "de": "P3",
+   "a": "A3",
+   "estilo": "flecha",
+   "puntos": [
+    [
+     "P3.x1",
+     "P3.cy"
+    ],
+    [
+     "A3.x0",
+     "A3.cy"
+    ]
+   ]
+  },
+  {
+   "id": "R4",
+   "de": "P4",
+   "a": "A4",
+   "estilo": "flecha",
+   "puntos": [
+    [
+     "P4.x1",
+     "P4.cy"
+    ],
+    [
+     "A4.x0",
+     "A4.cy"
+    ]
+   ]
+  },
+  {
+   "id": "R5",
+   "de": "P5",
+   "a": "A5",
+   "estilo": "flecha",
+   "puntos": [
+    [
+     "P5.x1",
+     "P5.cy"
+    ],
+    [
+     "A5.x0",
+     "A5.cy"
+    ]
+   ]
+  },
+  {
+   "id": "R6",
+   "de": "P6",
+   "a": "A6",
+   "estilo": "flecha",
+   "puntos": [
+    [
+     "P6.x1",
+     "P6.cy"
+    ],
+    [
+     "A6.x0",
+     "A6.cy"
+    ]
+   ]
+  },
+  {
+   "id": "R7",
+   "de": "P7",
+   "a": "A7",
+   "estilo": "flecha",
+   "puntos": [
+    [
+     "P7.x1",
+     "P7.cy"
+    ],
+    [
+     "A7.x0",
+     "A7.cy"
+    ]
+   ]
+  },
+  {
+   "id": "R8",
+   "de": "P8",
+   "a": "A8",
+   "estilo": "flecha",
+   "puntos": [
+    [
+     "P8.x1",
+     "P8.cy"
+    ],
+    [
+     "A8.x0",
+     "A8.cy"
+    ]
+   ]
+  },
+  {
+   "id": "R9",
+   "de": "P9",
+   "a": "A9",
+   "estilo": "flecha",
+   "puntos": [
+    [
+     "P9.x1",
+     "P9.cy"
+    ],
+    [
+     "A9.x0",
+     "A9.cy"
+    ]
+   ]
+  },
+  {
+   "id": "R10",
+   "de": "P10",
+   "a": "A10",
+   "estilo": "flecha",
+   "puntos": [
+    [
+     "P10.x1",
+     "P10.cy"
+    ],
+    [
+     "A10.x0",
+     "A10.cy"
+    ]
+   ]
+  },
+  {
+   "id": "TRAMO",
+   "de": "V1",
+   "a": "V5",
+   "estilo": "tramo",
+   "puntos": [
+    [
+     "V1.cx",
+     "V1.cy"
+    ],
+    [
+     "V2.cx",
+     "V2.cy"
+    ],
+    [
+     "V3.cx",
+     "V3.cy"
+    ],
+    [
+     "V4.cx",
+     "V4.cy"
+    ],
+    [
+     "V5.cx",
+     "V5.cy"
+    ]
+   ]
+  },
+  {
+   "id": "G-P1",
+   "de": "TAG-P",
+   "a": "K1",
+   "estilo": "guia",
+   "puntos": [
+    [
+     "TAG-P.x0",
+     "TAG-P.cy"
+    ],
+    [
+     "K1.cx",
+     "TAG-P.cy"
+    ],
+    [
+     "K1.cx",
+     "K1.y1"
+    ]
+   ]
+  },
+  {
+   "id": "G-P2",
+   "de": "TAG-P",
+   "a": "K2",
+   "estilo": "guia",
+   "puntos": [
+    [
+     "TAG-P.x1",
+     "TAG-P.cy"
+    ],
+    [
+     "K2.cx",
+     "TAG-P.cy"
+    ],
+    [
+     "K2.cx",
+     "K2.y1"
+    ]
+   ]
+  },
+  {
+   "id": "G-G",
+   "de": "TAG-G",
+   "a": "VG",
+   "estilo": "guia",
+   "puntos": [
+    [
+     "VG.cx",
+     "TAG-G.y0"
+    ],
+    [
+     "VG.cx",
+     "VG.y1"
+    ]
+   ]
+  }
+ ],
+ "cadenas": [
+  {
+   "estilo": "eje",
+   "ids": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9"
+   ]
+  },
+  {
+   "estilo": "eje_opc",
+   "ids": [
+    "A9",
+    "A10"
+   ]
+  }
+ ]
+}

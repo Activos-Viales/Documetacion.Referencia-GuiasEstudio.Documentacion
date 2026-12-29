@@ -1,0 +1,36 @@
+| Campo | Valor |
+| --- | --- |
+| Tipo | refutación a ciegas (carta 012, §3.2) |
+| Fecha | 2026-12-08 |
+| Pieza | G2 · Guía 2 · Pruebas |
+| Leído | `TR` = `BR/Guias/02-Pruebas/Trazado.md` entero; `ART` 2.1 §2, §4.3, §5.2.1 (L899-L972), §6 (fila N5), §10 (P-ENM-A.3); `PLAN` §4.1, §5, §6.3; `MR` §10; N5 §5 (L251-L301) |
+
+**Comprobaciones.** Cobertura [E1: `grep -o` de `U-N5.k`, `T-N5.k.j` y `EJ-N5.k` sobre `ART` L899-L972 y §6, y sobre `TR` L45-L63 y L83-L100, con `sort | comm -3`]: 8 unidades, 24 temas y 14 ejemplos; ninguna diferencia, ningún id repetido en el índice, nada inventado. Rutas de EJ-N5.1, 5.2, 5.4, 5.5 y 5.14 verificadas en `LE` (`59399ba` y `git ls-tree 1f02f40`). Largo: 29.943 caracteres (`wc -m`), dentro del tope. Sumas de §3 y §7 cuadran (156.000 + 4.000).
+
+## Hallazgos
+
+**H-1 · P1 · Lámina: la sonda tiene dos medidas que se contradicen.** Ancla: `TR:L157`, boceto `TR:L190-L194`. «Entra desde afuera hasta la capa más adentro que puede responder» y «el largo de la sonda es cuánto de lo real participa» no pueden valer a la vez: la unitaria llega a la capa más adentro (dominio) y por lo tanto es la más larga, pero participa lo mínimo; el boceto la dibuja como la más corta y la pone en `[Domain]`. Impacto: quien dibuje la lámina elige una de las dos y la otra queda falsa; el lector aprende al revés la regla de T-N5.1.4. Dirección: una sola variable visual por sonda (profundidad = capa alcanzada) y lo real que participa con otra (grosor o cantidad de capas encendidas), dicho en la leyenda.
+
+**H-2 · P1 · Lámina: las preguntas no están en la lámina.** Ancla: `TR:L161-L180` frente a `TR:L143-L155`; carta 012 §3.1.6 y §3.2 («si se entiende con sus preguntas»). De los 19 elementos, sólo el cartel de apertura lleva una pregunta; las 11 de la cadena no figuran con su texto, y los rótulos de sondas y escalones son respuestas. Impacto: la lámina no se recorre «como el mapa-simple» (`PLAN` §5.2) y la fase 1139 no tiene el texto exacto de las preguntas. Dirección: que cada sonda y cada escalón lleve su pregunta literal (en chico) y el artefacto; si se pasa de 20 elementos, fundir 10, 11 y 18 en la leyenda.
+
+**H-3 · P2 · La cadena de la lámina está incompleta y fuera del orden que declara.** Ancla: `TR:L141` («en el orden de §2») y `TR:L154`; `ART:L922`, `L941`. Faltan dos de las 14 preguntas identificadoras: la de T-N5.2.2 («¿Qué pongo en lugar de un colaborador…?») y la de T-N5.5.4 («¿Por qué esta prueba pasa una vez y falla otra…?»). La n.º 10 (T-N5.6.4) va después de U-N5.7, y en §2 va antes. Impacto: la lámina no cubre el índice y contradice su propia regla. Dirección: sumar las dos y ordenar como §2, o declarar el orden de la lámina como distinto con su motivo.
+
+**H-4 · P1 · Orden: capítulos que usan ejemplos con sede en capítulos posteriores.** Ancla: `TR:L43` («Ningún capítulo pide uno posterior»), `TR:L87`, `L91`, `L93`, `L96`, `L269-L270`. T-N5.1.1 (U-N5.1) usa EJ-N5.1 y EJ-N5.7, con sede en T-N5.2.1; T-N5.2.2 (U-N5.2, esencial) usa EJ-N5.5, con sede en T-N5.5.3, de U-N5.5, **opcional**; T-N5.6.4 (U-N5.6, ola A) usa EJ-N5.10, con sede en T-N5.7.2 (U-N5.7, ola B). Impacto: el lector que sigue la ruta esencial (RL-4) llega a T-N5.2.2 sin haber visto EJ-N5.5, y el escritor de U-N5.6 no tiene el informe que cita. Dirección: mover la sede al primer capítulo que lo usa (EJ-N5.1 y 5.7 a U-N5.1 o que U-N5.1 sólo los anuncie; EJ-N5.5 presentado en T-N5.2.2), y que T-N5.6.4 nombre el informe y remita a T-N5.7.2, o pasar U-N5.6 a la ola B.
+
+**H-5 · P2 · Orden de escritura: EJ-N5.12 depende de la guía 5 y el trazado no lo dice.** Ancla: `TR:L98` («comparte la matriz con EJ-N8.9»), `TR:L265`, `L271`; N5 L286 (EJ-N5.12, clase «integración»); `PLAN` §6.3 (la 5 espera la 3 y la 4). La ola C sólo espera EJ-N5.8. Impacto: EJ-N5.12 no se puede construir completo en la etapa de la guía 2. Dirección: partir EJ-N5.12 como U-N5.8 (K-I.4): la parte de CI en la ola C; la de la matriz de la spec, con EJ-N8.9 en la guía 5, y declararlo en §8 y en T-2/T-5.
+
+**H-6 · P2 · Lo privado: el trazado delega lo que le toca decidir.** Ancla: `TR:L282`; `MR:L265` («el trazado decide cuáles se conservan»); `PLAN` §5.7. La tabla de §3 (`TR:L74-L81`) manda citar `PA`, `PC`, `FPT` y `PG` por línea, y la visibilidad del Plan de Trabajo no está medida. Impacto: la etapa 2 puede publicar en `RG/` (público) citas por línea de un documento institucional; el coordinador no tiene más datos que el trazador. Dirección: decidir ya, por defecto prudente: en el texto de la guía, «el Plan de Trabajo de la PPS» con la sección de `ART` que lo recoge, sin ruta ni línea, hasta que se mida su visibilidad; las citas por línea quedan como notas de trazado.
+
+**H-7 · P2 · Novato: títulos del índice opacos que V-NOV no marcó.** Ancla: `TR:L54`, `L56`, `L58`, `L66`. «Casos **del Plan** por alcance» (¿el Plan de Trabajo o el plan de pruebas de T-N5.7.1?); «Aceptación **del compromiso**» (término de la PPS); «Móvil **(C2)**» (código de contexto); «Pirámide y trofeo» (metáforas sin referente); «historia» en la pregunta de U-N5.6. Impacto: el índice, la puerta de la guía, no se entiende sin `ART` §2 y §7. Dirección: los títulos de `ART` no cambian; la línea «Responde:» o la primera frase de la sección glosa cada término (Plan de Trabajo de la PPS; compromiso = primer incremento; C2 = cliente móvil).
+
+**H-8 · P2 · Dueños: T-N5.5.3 (móvil) y la guía 7 sin frontera.** Ancla: `TR:L39` («No toca E5 ni E6»), `TR:L126`; `ART:L175` (C2: «esta rama es la de la guía 7»), `ART:L930`, `ART:L1244`. T-N5.5.3 enseña pruebas de un cliente MAUI (EJ-N5.5, `MovilidadUrbana.MAUI.Tests`) y U-N13.7 prueba la app de campo; las remisiones sólo atan U-N13.7 a U-N5.2 y T-N5.1.4. Impacto: riesgo de explicar dos veces la prueba del cliente móvil, o de que la guía 7 no sepa que T-N5.5.3 existe. Dirección: una fila en §4: T-N5.5.3 es dueña de la prueba genérica del cliente MAUI (ViewModel con dobles, Appium); la guía 7 la aplica a UICascaron y remite.
+
+**H-9 · P3 · Dueños: T-N5.2.1 y T-N1.5.3 responden la misma pregunta.** Ancla: `ART:L667` («¿Cómo sé que la regla vale sin levantar base ni pantalla?») y `ART:L921`; `TR:L109`, `L147`. El trazado separa T-N1.5.3 de T-N5.2.2 (dobles), no de T-N5.2.1. Impacto: dos secciones con la misma pregunta en `Preguntas-De-Consulta.md`. Dirección: decir en §4 qué agrega T-N5.2.1 (la clasificación por nivel y la falla vista) y llevar la coincidencia al expediente como errata posible.
+
+**H-10 · P3 · Antes de la guía 2: condiciones de más.** Ancla: `TR:L34`, `L244`, `L246`; `PLAN` §6.3 (U-N6.4 y U-N6.5, «antes de U-N5.4»). El trazado pide U-N6.1 a U-N6.5 y P-ENM-A.3 decidida antes de toda la guía. Impacto: frena la ola A (U-N5.1, U-N5.2, U-N5.6), que no los usa. Dirección: pasar esas condiciones a la ola B (U-N5.4) y P-ENM-A.3 a U-N5.3 y U-N5.5.
+
+**H-11 · P3 · Texto exacto alterado y rótulo en inglés.** Ancla: `TR:L171` frente a `ART:L920` («no la única» pasa a «no puede ser la única»); `TR:L194` (`[Domain]`). Dirección: el texto de `ART` literal; el rótulo, el de la lámina de la guía 1 (`TR:L164`).
+
+**H-12 · P3 · Frontmatter: `related` sin las guías que toman de la 2.** Ancla: `TR:L227` frente a `TR:L124-L126`. Faltan la 6 y la 7. Dirección: sumarlas.
+
+Sigue: aplicación · aplicador G2

@@ -1,0 +1,130 @@
+--- U-N2.4.md (antes, fase 1236)
++++ U-N2.4.md (después, fase 1236)
+@@ -5,7 +5,7 @@
+ 
+ **Qué es.** Hasta [U-N2.3](#u-n2-3), una base nueva nacía con tablas vacías: para cargar un tramo había que cargar antes, a mano, la zona y la ruta, y nada impedía guardar un bacheo con un estado que el catálogo del caso no tiene. Esta unidad resuelve las dos cosas con la misma herramienta: los valores que toda base necesita desde el primer día (el catálogo v1 y una red mínima) viajan **dentro de una migración**, así que cualquier base que reciba las migraciones queda igual, y aplicarlas otra vez no duplica nada. La base, además, rechaza un valor fuera del catálogo aunque llegue por fuera de la aplicación.
+ 
+-**Para quién.** El practicante que construye la porción del bacheo con catálogo (escenario E2) y el que tiene que levantar el sistema desde cero en otra computadora (E4). El contexto que más pesa es C5, el estado de carga del dato: el catálogo del caso está incompleto a propósito (la naturaleza de dos tipos de activo no se conoce) y la red real todavía no llegó, y eso no tiene que frenar la función.
++**Para quién.** El practicante que construye la porción del bacheo con catálogo (escenario E2) y el que tiene que levantar el sistema desde cero en otra computadora (E4). El contexto que más pesa es C5, el estado de carga del dato: el catálogo del caso está incompleto a propósito (la naturaleza de dos tipos de activo no se conoce) y la red real todavía no llegó, y eso no tiene que frenar la función. Los escenarios (E1 a E7) y los contextos (C1 a C5) son los del marco de referencia: [escenarios](#mr-escenarios)<!-- etapa 6 --> y [contextos](#mr-contextos)<!-- etapa 6 -->.
+ 
+ **Qué deja.** Sembrar el catálogo v1 y la red mínima del caso dentro de una migración, leer el SQL que esa migración manda, aplicarla dos veces (con `dotnet ef`, con `MigrateAsync` desde código y con el script) sin que se duplique una fila, y mostrar que la base rechaza un estado del bacheo que no está en el catálogo. Se comprueba con la evaluación de la unidad en el temario, «aplicar dos veces no duplica», reproduciendo los pasos 6, 7, 9 y 13 de EJ-N2.9 contra su `SALIDA.md`, y con el criterio de la porción B del Plan de Trabajo de la PPS: «Bacheo con valores de catálogo, modificación; rechazo de datos inválidos según el diccionario» (anexos, L206).
+ 
+@@ -191,15 +191,70 @@
+ - **Desde código** (`MigrateAsync`; aquí lo llama una prueba, no el arranque de la aplicación). La prueba `Aplicar_dos_veces_no_duplica_el_catalogo_ni_la_red` migra una base vacía, cuenta las filas, migra otra vez y vuelve a contar (paso 9). Las dos veces: «Superficies 2, EstadosDeBacheo 2, TiposDeActivo 6, Zonas 2, Rutas 3, Tramos 2, Bacheos 0»; el registro del SQL de la segunda vez muestra sólo órdenes sobre el historial (`CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory"`, `LOCK TABLE …` y `SELECT "MigrationId" …`): ningún `INSERT` ni tabla del caso.
+ - **Script idempotente** ([T-N2.3.2](#t-n2-3-2)). `dotnet ef migrations script --idempotent --output idempotente.sql` produce 20 `INSERT INTO`: 17 son de la semilla, uno por fila, y 3 son del historial, uno por migración (paso 8). Cada bloque pregunta por su propia migración en el historial; los de la semilla, por `CatalogoYSemilla`: `IF NOT EXISTS(SELECT 1 FROM "__EFMigrationsHistory" WHERE "MigrationId" = '20261209095214_CatalogoYSemilla')`. Aplicado dos veces con `psql` sobre una base nueva, deja los mismos conteos (2, 2, 6, 2, 3, 2 y 3 migraciones); la segunda vez sólo responde `NOTICE:  relation "__EFMigrationsHistory" already exists, skipping` (paso 13).
+ 
++**Cómo se corre** (los pasos 6, 7, 9 y 13 que pide «Qué deja», con las órdenes de `SALIDA.md`: «Qué se corrió» y la línea `$` de cada paso). Los tres contenedores, desde la raíz del repositorio de guías; la base deja los datos en memoria (se borran al pararla), y el usuario y la clave son ILUSTRATIVOS:
++
++```bash
++# la base: sin puertos publicados y con los datos en memoria (se borran al pararla)
++docker run -d --rm --name ej-n2-9-pg -e POSTGRES_PASSWORD=guias \
++  --tmpfs /var/lib/postgresql postgis/postgis:18-3.7
++
++# el SDK, en la red de la base: la ve en localhost:5432
++docker run --rm -it --network container:ej-n2-9-pg -v "$PWD":/repo \
++  -w /repo/Ejemplos/01-Clean/EJ-N2.9-Catalogo-Y-Semilla \
++  --user "$(id -u):$(id -g)" -e HOME=/tmp -e DOTNET_NOLOGO=1 -e DOTNET_CLI_TELEMETRY_OPTOUT=1 \
++  -e "ConnectionStrings__Tramos=Host=localhost;Port=5432;Database=tramos;Username=postgres;Password=guias" \
++  -e "ConnectionStrings__TramosPruebas=Host=localhost;Port=5432;Database=tramos_pruebas;Username=postgres;Password=guias" \
++  mcr.microsoft.com/dotnet/sdk:10.0.403 bash
++
++# psql, con la misma imagen de la base, en su red (paso 13)
++docker run --rm -it --network container:ej-n2-9-pg -v "$PWD":/repo \
++  -w /repo/Ejemplos/01-Clean/EJ-N2.9-Catalogo-Y-Semilla \
++  --user "$(id -u):$(id -g)" -e HOME=/tmp -e PGPASSWORD=guias postgis/postgis:18-3.7 bash
++
++# al terminar
++docker stop ej-n2-9-pg
++```
++
++En el contenedor del SDK, en la carpeta del ejemplo:
++
++```bash
++dotnet tool restore
++dotnet build EJ-N2.9-Catalogo-Y-Semilla.slnx
++# pasos 6 y 7: la misma orden, dos veces
++dotnet ef database update --project src/EJ-N2.9.Tramos.Infrastructure --startup-project src/EJ-N2.9.Tramos.WebAPI --no-build
++dotnet ef database update --project src/EJ-N2.9.Tramos.Infrastructure --startup-project src/EJ-N2.9.Tramos.WebAPI --no-build
++# paso 8: el script que aplica el paso 13
++dotnet ef migrations script --idempotent --output idempotente.sql --project src/EJ-N2.9.Tramos.Infrastructure \
++  --startup-project src/EJ-N2.9.Tramos.WebAPI --no-build
++# paso 9: las pruebas con base, con su salida
++dotnet test tests/EJ-N2.9.Tramos.Infrastructure.Tests/EJ-N2.9.Tramos.Infrastructure.Tests.csproj --no-build \
++  --filter "Category=Base" --logger "console;verbosity=detailed"
++```
++
++En el contenedor de `psql` (paso 13): una base nueva, el script dos veces y el conteo después de cada una:
++
++```bash
++psql -h localhost -U postgres -c "CREATE DATABASE tramos_script"
++psql -h localhost -U postgres -d tramos_script -v ON_ERROR_STOP=1 -q -f idempotente.sql
++psql -h localhost -U postgres -d tramos_script -c 'SELECT (SELECT count(*) FROM "Superficies") AS superficies, (SELECT count(*) FROM "EstadosDeBacheo") AS estados, (SELECT count(*) FROM "TiposDeActivo") AS tipos, (SELECT count(*) FROM "Zonas") AS zonas, (SELECT count(*) FROM "Rutas") AS rutas, (SELECT count(*) FROM "Tramos") AS tramos, (SELECT count(*) FROM "__EFMigrationsHistory") AS migraciones'
++psql -h localhost -U postgres -d tramos_script -v ON_ERROR_STOP=1 -q -f idempotente.sql
++psql -h localhost -U postgres -d tramos_script -c 'SELECT (SELECT count(*) FROM "Superficies") AS superficies, (SELECT count(*) FROM "EstadosDeBacheo") AS estados, (SELECT count(*) FROM "TiposDeActivo") AS tipos, (SELECT count(*) FROM "Zonas") AS zonas, (SELECT count(*) FROM "Rutas") AS rutas, (SELECT count(*) FROM "Tramos") AS tramos, (SELECT count(*) FROM "__EFMigrationsHistory") AS migraciones'
++```
++
+ El ejemplo no usa `UseSeeding` ni `UseAsyncSeeding`, y no midió qué hacen con el script: lo que se afirma de ellos sale de la documentación de Microsoft, no de una corrida.
+ 
+ #### 5. Preguntas guía
+ 
+ - ¿Qué pasa si aplico dos veces las migraciones con la semilla? Nada la segunda vez: el historial dice que ya están (pasos 7, 9 y 13). ¿Y si alguien borra la fila de `CatalogoYSemilla` del historial y vuelve a aplicar? (No se corrió; razoná con el `CREATE TABLE` de la misma migración.)
++  - *Pista:* «Aplicar dos veces, por las tres vías», en [T-N2.4.1, parte 4](#t-n2-4-1), y el segundo bloque de la parte 2 (quién decide qué se aplica). Lo de la fila borrada del historial no se corrió: se razona con el SQL de «Leer antes de aplicar».
+ - ¿Por qué la semilla no va en `UseSeeding` si aplico con script? Porque el script no corre código de C#: la tabla de Microsoft dice «None» para la herramienta externa.
++  - *Pista:* «Criterio de esta guía, y una diferencia con Microsoft», en [T-N2.4.1, parte 2](#t-n2-4-1), y el script idempotente de la parte 4.
+ - En una revisión llega una migración con un `InsertData` de 5.000 filas de tramos reales. ¿Qué límite de los datos administrados por el modelo pesa, y dónde quedan esas filas además de la migración? (Microsoft: «seeding data gets captured in migration snapshots».)
++  - *Pista:* el límite de Microsoft que cierra el segundo bloque de [T-N2.4.1, parte 2](#t-n2-4-1); qué guarda la instantánea, en [T-N2.3.1](#t-n2-3-1).
+ - Corregiste a mano, en la base, la descripción de un valor sembrado. ¿Qué hace la próxima migración con esa fila? (Microsoft: «any changes to the data performed outside of migrations might be lost or cause an error».)
++  - *Pista:* el mismo límite de [T-N2.4.1, parte 2](#t-n2-4-1), y «Contraste: cambiar la descripción» en [T-N2.4.2, parte 4](#t-n2-4-2) (paso 11).
+ - ¿Cuándo no aplica? Cuando los datos dependen de la base o los genera ella, cambian fuera de las migraciones o son de prueba. Tampoco para usuarios y roles: Microsoft pone «ASP.NET Core Identity roles and users creation» entre los casos de `UseSeeding`. Para salir de los límites de `HasData`, Microsoft da dos caminos: `UseSeeding`, o agregar a mano las operaciones de datos a la migración («Manual migration customization»), que son «appropriate when the values and keys are fixed when the migration is written». El sistema de identidad se trata en [T-N3.3.3](#t-n3-3-3)<!-- etapa 6 -->; cómo se crea el primer administrador no lo resuelve esta unidad.
++  - *Pista:* «Criterio de esta guía, y una diferencia con Microsoft», en [T-N2.4.1, parte 2](#t-n2-4-1).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -586,10 +641,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué valor del bacheo rechaza la base, y dónde está escrito? En `FK_Bacheos_EstadosDeBacheo_Estado`, que nace de `BacheoConfiguration` y llega con la migración `CatalogoYSemilla`.
++  - *Pista:* «Falla provocada 1», en [T-N2.4.2, parte 4](#t-n2-4-2) (paso 9), y el primer bloque de la parte 2.
+ - ¿Qué pasa con los datos si cambio el código de un valor? EF borra la fila vieja e inserta otra; las filas que la usaban no cambian, y con `RESTRICT` la base frena la migración (23001). Si de verdad hay que cambiar un código, ¿qué tendría que hacer la migración antes del `DeleteData`, y quién da la correspondencia entre códigos?
++  - *Pista:* el segundo bloque de [T-N2.4.2, parte 2](#t-n2-4-2) y «Falla provocada 2» en la parte 4 (paso 10). La migración que traduce códigos no está en la guía: se razona con esa falla.
+ - El organismo pide llamar «Bacheado» a «Reparado». ¿Qué archivo cambiás, qué operación sale en la migración y cuántas filas de `Bacheos` se tocan? (Mirá de dónde sale `Nombre`: el `enum` del dominio, y con él la palabra del contrato de la API. La operación, un `UpdateData` del nombre, se midió en el paso 15.)
++  - *Pista:* el párrafo del `enum` en [T-N2.4.2, parte 2](#t-n2-4-2) y los puntos clave de la parte 6 (pasos 11 y 15).
+ - Un compañero propone guardar el estado como texto para que QGIS lo muestre sin unir tablas. ¿Qué gana, qué pierde y qué fila del anexo lo muestra?
++  - *Pista:* «El contraste: guardar el texto en vez del código», en [T-N2.4.2, parte 2](#t-n2-4-2), y EJ-N2.15 en la parte 4.
+ - ¿Cuándo no aplica? Cuando la lista no es cerrada (un dato libre, como las observaciones) o cuando cambia sin que cambie el programa: un catálogo que el organismo edita en caliente no es un dato fijo, y sembrarlo en la migración lo ataría a una versión del código.
++  - *Pista:* el primer bloque de [T-N2.4.2, parte 2](#t-n2-4-2) y el límite de Microsoft en [T-N2.4.1, parte 2](#t-n2-4-1).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -631,7 +691,7 @@
+ - [ ] Ningún valor inventado: lo que el organismo no dio queda nulo o ILUSTRATIVO, con la marca.
+ 
+ **Fuentes.**
+-- Microsoft Learn, [*Data Seeding - EF Core*](https://learn.microsoft.com/en-us/ef/core/modeling/data-seeding) (`updated_at` 2026-08-11), «Limitations of model managed data», consultada el 2026-12-09.
++- Microsoft Learn, [*Data Seeding - EF Core*](https://learn.microsoft.com/en-us/ef/core/modeling/data-seeding), «Limitations of model managed data».
+ - PostgreSQL 18, [*Constraints*](https://www.postgresql.org/docs/18/ddl-constraints.html) («Foreign Keys») y [*PostgreSQL Error Codes*](https://www.postgresql.org/docs/18/errcodes-appendix.html) (clase 23), consultadas el 2026-12-09.
+ - Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.9-Catalogo-Y-Semilla/` (`SALIDA.md`, 2026-12-09; revisión `aa7a889`); `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/` (revisión `8c59f17`); `01-Marco-De-Referencia/Caso-De-Estudio.md` (versión 0.2.0, §4.4, §5).
+ 
+@@ -775,10 +835,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿De dónde sale la primera ruta? En el organismo, de la exportación de su sistema actual (Plan de Trabajo de la PPS, cuerpo, L343); en la guía, de `Caso-De-Estudio.md` §3.1, sintética.
++  - *Pista:* el primer bloque de [T-N2.4.3, parte 2](#t-n2-4-3).
+ - ¿Qué dato sintético reemplaza al real en la guía, y qué tiene que conservar del real para que el código no cambie cuando llegue? (Los formatos del diccionario v1, que `Caso-De-Estudio.md` declara congelados.)
++  - *Pista:* el segundo bloque de [T-N2.4.3, parte 2](#t-n2-4-3) y lo que la parte 3 dice de C5.
+ - Llega la exportación real: 40 rutas y 900 tramos. ¿Sigue siendo `HasData` el lugar? Pensalo con los límites de Microsoft («Data that is large», «seeding data gets captured in migration snapshots») y con la vía de aplicación por script ([T-N2.4.1](#t-n2-4-1)). Es una pregunta abierta del temario, no tiene respuesta medida.
++  - *Pista:* no tiene respuesta medida en la guía: se razona con el límite y el «Criterio» de [T-N2.4.1, parte 2](#t-n2-4-1), y con el script de [T-N2.3.2](#t-n2-3-2).
+ - Una prueba nueva carga la zona 1 y falla con una clave repetida. ¿Qué cambió en la base de pruebas desde que existe la semilla?
++  - *Pista:* «La semilla choca con los datos de prueba», en [T-N2.4.3, parte 4](#t-n2-4-3), y la tabla de la parte 6.
+ - ¿Cuándo no aplica? Cuando la red ya existe: en una base que recibió la exportación real, la red sintética sobra, y sembrarla en la misma migración la mezclaría con la real. Cómo separarlas en ese momento no lo resuelve esta guía.
++  - *Pista:* lo que [T-N2.4.3, parte 3](#t-n2-4-3) dice de C5, y el primer bloque de la parte 2.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -820,5 +885,5 @@
+ - [ ] Los datos son sintéticos y llevan la marca ILUSTRATIVO.
+ 
+ **Fuentes.**
+-- Microsoft Learn, [*Data Seeding - EF Core*](https://learn.microsoft.com/en-us/ef/core/modeling/data-seeding) (`updated_at` 2026-08-11), consultada el 2026-12-09.
++- Microsoft Learn, [*Data Seeding - EF Core*](https://learn.microsoft.com/en-us/ef/core/modeling/data-seeding).
+ - Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.9-Catalogo-Y-Semilla/` (`SALIDA.md`, 2026-12-09; revisión `aa7a889`) y `01-Marco-De-Referencia/Caso-De-Estudio.md` (versión 0.2.0, §3.1, §8).

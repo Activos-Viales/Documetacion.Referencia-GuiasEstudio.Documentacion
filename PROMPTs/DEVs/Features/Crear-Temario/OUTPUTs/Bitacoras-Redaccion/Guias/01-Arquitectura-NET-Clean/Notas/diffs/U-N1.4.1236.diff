@@ -1,0 +1,153 @@
+--- a/U-N1.4.md
++++ b/U-N1.4.md
+@@ -1,13 +1,13 @@
+ <a id="u-n1-4"></a>
+ ## U-N1.4 Domain: lo que es verdad del tramo
+ 
+-Marca PPS: esencial (Plan de Trabajo de la PPS, cuerpo, `01_PLAN-CUERPO.md:L178`: el compromiso incluye el «tramo con superficie»); la variante que rechaza devolviendo un resultado, opcional
++Marca PPS: esencial (Plan de Trabajo de la PPS, cuerpo<!-- etapa 6: 01_PLAN-CUERPO.md:L178 -->: el compromiso incluye el «tramo con superficie»); la variante que rechaza devolviendo un resultado, opcional
+ 
+ **Qué es.** Un tramo del caso de estudio puede llegar por el panel, por la API o, en los Bloques 1 y 2, escrito directo en la base desde QGIS. Esta unidad decide qué tiene que ser cierto de un tramo llegue por donde llegue, lo escribe una sola vez en el proyecto `Domain`, la clase `Tramo`, con las reglas del diccionario de datos v1, y separa lo que esa clase puede garantizar de lo que sólo puede garantizar la base.
+ 
+ **Para quién.** El practicante que escribe el centro del alta del tramo (E1) y deja la fila que usa el alta del bacheo (E2). Los contextos que cambian algo aquí son dos: C4, la superficie, porque el tramo no existe sin ella, y C5, el tramo incompleto, que existe sin código ([T-N1.4.3](#t-n1-4-3)).
+ 
+-**Qué deja.** Escribir la entidad `Tramo` y el código de tramo con las reglas del diccionario v1, ver en verde sus pruebas sin base y ver fallar al compilar el atajo que las saltearía; y decir, para cada regla del tramo, si es invariante, si es del caso de uso o si la sostiene la base. Se comprueba con el punto 2 de la definición de terminado del Plan de Trabajo de la PPS, «regla en la capa de aplicación con pruebas unitarias» (anexos, `02_PLAN-ANEXOS.md:L239`): aquí se cumple para las reglas del dominio, porque `Domain` es la parte de esa capa que no depende de nada, y [U-N1.5](#u-n1-5) lo completa con la del caso de uso. Y con la pregunta de identificación: dada una regla del diccionario, decir dónde vive y por qué.
++**Qué deja.** Escribir la entidad `Tramo` y el código de tramo con las reglas del diccionario v1, ver en verde sus pruebas sin base y ver fallar al compilar el atajo que las saltearía; y decir, para cada regla del tramo, si es invariante, si es del caso de uso o si la sostiene la base. Se comprueba con el punto 2 de la definición de terminado del Plan de Trabajo de la PPS, «regla en la capa de aplicación con pruebas unitarias» (anexos<!-- etapa 6: 02_PLAN-ANEXOS.md:L239 -->): aquí se cumple para las reglas del dominio, porque `Domain` es la parte de esa capa que no depende de nada, y [U-N1.5](#u-n1-5) lo completa con la del caso de uso. Y con la pregunta de identificación: dada una regla del diccionario, decir dónde vive y por qué.
+ 
+ **Qué hay que saber antes.**
+ - [U-N1.2](#u-n1-2) (guía 1, «Regla de dependencia y Clean»): `Domain` está en el centro y no referencia a nadie.
+@@ -94,6 +94,8 @@
+ 
+ #### 3. Aplicación por escenario
+ 
++Los escenarios E1 a E7 y los contextos C1 a C5 de estas tablas son los del marco de referencia ([escenarios](#mr-escenarios) y [contextos](#mr-contextos)): E1, el alta del tramo; E2, el alta del bacheo; E3, la edición desde QGIS; E4, la demostración en otra computadora; E5, el relevamiento sin señal; E6, la revisión en oficina; E7, del problema a las tareas. C1 es el método, tradicional (B) o SDD (C) ([las tres líneas](#mr-lineas)); C2, el cliente; C3, el alcance; C4, la superficie del tramo; C5, el estado de carga del dato.
++
+ | Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
+ | --- | --- | --- |
+ | E1 | `Tramo.Crear` es lo que hace verdadero el alta: un tramo con superficie y progresivas en orden, o ninguno | C4: la superficie es obligatoria; sin elegirla, `Crear` rechaza |
+@@ -343,9 +345,13 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué línea de `Tramo` tendrías que cambiar para que otro proyecto pudiera crear un tramo con el destino antes del origen, y qué error del compilador dejaría de aparecer?
++  - *Pista:* [T-N1.4.1, parte 4](#t-n1-4-1): el `Tramo` de EJ-N1.12 y «La falla provocada», con los dos errores del compilador.
+ - Te pasan una clase con todas sus propiedades `{ get; set; }` y las validaciones en el formulario: ¿qué entrada al sistema las saltea, y qué le cambiarías primero?
++  - *Pista:* [T-N1.4.1, parte 2](#t-n1-4-1), el bloque «¿Qué es verdad de un tramo en cualquier pantalla y en cualquier vía?», y la primera fila de la parte 6.
+ - ¿Por qué `CodigoDeTramo` es un `record` y `Tramo` no?
++  - *Pista:* [T-N1.4.1, parte 2](#t-n1-4-1): los bloques de la entidad y del objeto de valor, y cómo se compara cada uno.
+ - ¿Cuándo no aplica? Cuando la clase no tiene ninguna regla que proteger: un catálogo de valores con código y nombre. Ahí no hay invariante, y una clase con propiedades públicas es honesta (`ARQ` §3.5).
++  - *Pista:* [T-N1.4.1, parte 2](#t-n1-4-1), el bloque de la invariante y sus tres condiciones.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -405,7 +411,7 @@
+ 
+ **Qué se necesita.** [T-N1.4.1](#t-n1-4-1) y la tabla del tramo del diccionario (`Caso-De-Estudio.md` §4.3).
+ 
+-Las reglas del tramo no se inventan en el código: salen del diccionario, que el Plan de Trabajo de la PPS pide como entregable («diccionario v1», cuerpo, `01_PLAN-CUERPO.md:L339`) y contra el cual se rechazan los datos («rechazo de datos inválidos según el diccionario», anexos, `02_PLAN-ANEXOS.md:L206`, en la fila del bacheo, que vale igual para el tramo). En el caso de estudio el diccionario v1 está dado. Su última columna dice dónde valida cada regla el código de la guía 1, y esta sección recorre esa columna para el tramo: el formato del código, el orden y la precisión de las progresivas, y la superficie.
++Las reglas del tramo no se inventan en el código: salen del diccionario, que el Plan de Trabajo de la PPS pide como entregable («diccionario v1», cuerpo<!-- etapa 6: 01_PLAN-CUERPO.md:L339 -->) y contra el cual se rechazan los datos («rechazo de datos inválidos según el diccionario», anexos<!-- etapa 6: 02_PLAN-ANEXOS.md:L206 -->, en la fila del bacheo, que vale igual para el tramo). En el caso de estudio el diccionario v1 está dado. Su última columna dice dónde valida cada regla el código de la guía 1, y esta sección recorre esa columna para el tramo: el formato del código, el orden y la precisión de las progresivas, y la superficie.
+ 
+ #### 2. Definición
+ 
+@@ -415,7 +421,7 @@
+ 
+ Resuelve el paso del documento al código: cada regla con un dueño. **Qué no es:** el formato que usa el sistema de referencia del dominio. Que un sistema existente codifique sus tramos de cierta forma es comportamiento de ese sistema, no un requisito del caso; los prefijos `RH` y `RI` se tomaron de allí, sin otro sentido (`Caso-De-Estudio.md` §8). Tampoco es la validación de la forma del pedido en la API: que falte un campo o que la superficie no sea una palabra del catálogo lo rechaza el contrato, con 400, y no llega al dominio ([T-N3.1.3](#t-n3-1-3)<!-- etapa 6 -->).
+ 
+-Un término de apoyo, para el glosario común: **precisión 9,3**, un número de hasta 9 dígitos, 3 de ellos decimales; en kilómetros, hasta 999.999,999 km con resolución de un metro (`Caso-De-Estudio.md` §4, «Precisiones»). Las dos mitades tienen dueños distintos. Los tres decimales son del negocio: la progresiva se mide al metro, y eso pasa la prueba del papel. El tope de 999.999,999 km sale del tipo de la columna, una razón técnica que [T-N1.4.1](#t-n1-4-1) deja fuera de `Domain`; el caso lo repite en el dominio para que la API responda 422 con el motivo y no 500 (el 422 de `1000000` está corrido en EJ-N3.3, `SALIDA.md`, paso 6). **Criterio de esta guía**, declarado como la excepción a lo que dice la parte 5 sobre las restricciones técnicas. Por eso las progresivas son `decimal` y no `double`: Microsoft recomienda `decimal` cuando la precisión «is determined by the number of digits to the right of the decimal point», y avisa que 0.1 se representa exacto en `decimal` y en ningún `double` ([Microsoft Learn, *Floating-point numeric types*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/floating-point-numeric-types), consultado el 2026-12-09).
++Un término de apoyo, para el glosario común: **precisión 9,3**, un número de hasta 9 dígitos, 3 de ellos decimales; en kilómetros, hasta 999.999,999 km con resolución de un metro (`Caso-De-Estudio.md` §4, «Precisiones»). Las dos mitades tienen dueños distintos. Los tres decimales son del negocio: la progresiva se mide al metro, y eso pasa la prueba del papel. El tope de 999.999,999 km sale del tipo de la columna, una razón técnica que [T-N1.4.1](#t-n1-4-1) deja fuera de `Domain`; el caso lo repite en el dominio para que la API responda 422 con el motivo y no 500 (el 422 de `1000000` está corrido en EJ-N3.3, `SALIDA.md`, paso 6). **Criterio de esta guía**, declarado como la excepción a lo que dice la parte 5 sobre las restricciones técnicas. Por eso las progresivas son `decimal` y no `double`: Microsoft recomienda `decimal` cuando la precisión «is determined by the number of digits to the right of the decimal point», y avisa que 0.1 se representa exacto en `decimal` y en ningún `double` ([Microsoft Learn, *Floating-point numeric types*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/floating-point-numeric-types)).
+ 
+ **Del diccionario al código, fila por fila** (tramo, `Caso-De-Estudio.md` §4.3):
+ 
+@@ -480,9 +486,13 @@
+ #### 5. Preguntas guía
+ 
+ - Tomá la fila «Progresiva de destino» del diccionario: ¿qué línea de `Tramo.Crear` la cumple, y qué prueba la vería fallar si la borrás?
++  - *Pista:* la tabla «Del diccionario al código», en [T-N1.4.2, parte 2](#t-n1-4-2), y la salida del paso 3 en la parte 4.
+ - Un compañero valida el formato del código en el controlador: ¿qué vía de entrada queda sin la regla, y dónde la moverías?
++  - *Pista:* el primer bloque de [T-N1.4.1, parte 2](#t-n1-4-1) (las vías que pasan por la aplicación) y el «Qué no es» de [T-N1.4.2, parte 2](#t-n1-4-2).
+ - ¿Por qué `rn99990020` se acepta y se guarda `RN99990020`, pero la superficie no se pasa a mayúsculas? (`Caso-De-Estudio.md` §4; el 400 de `pavimentada` está corrido en EJ-N3.3, `SALIDA.md`, paso 6)
++  - *Pista:* las filas «Código» y «Superficie» de la tabla de [T-N1.4.2, parte 2](#t-n1-4-2): qué hace cada una con lo que llega y quién rechaza.
+ - ¿Cuándo no aplica? Cuando el dato no tiene regla de negocio, sólo una restricción técnica (el largo de una columna): esa va en la configuración de la base, no en `Domain` ([T-N2.1.4](#t-n2-1-4)<!-- etapa 6 -->). La excepción declarada es el tope de las progresivas, que el caso repite en el dominio para responder 422 (parte 2).
++  - *Pista:* el bloque de la regla de negocio («prueba del papel») de [T-N1.4.1, parte 2](#t-n1-4-1), y la precisión 9,3 de [T-N1.4.2, parte 2](#t-n1-4-2).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -531,7 +541,7 @@
+ 
+ **Qué se necesita.** [T-N1.4.1](#t-n1-4-1) y [T-N1.4.2](#t-n1-4-2).
+ 
+-En el proyecto, la aplicación no es la única que escribe tramos. El Plan de Trabajo de la PPS da al técnico una cuenta propia de la base con la que, desde QGIS, «da de alta tramos y cambia la geometría y, en tramos, ruta y código» (glosario, `05_GLOSARIO-Y-REFERENCIAS.md:L81`), y define el «tramo incompleto»: el «dado de alta desde QGIS sin ruta o sin código; la base lo marca así hasta que se completa» (`L83`). En el caso, la ruta sale del código (`Caso-De-Estudio.md` §4.3): por eso `EstaIncompleto` mira sólo el código. Una fila de QGIS con código y sin ruta, o con una ruta que no es la de su código, es un límite de la v1 (`Caso-De-Estudio.md` §8), y en la v1 la base no marca nada: la marca es de los Bloques 1 y 2 ([T-N9.3.4](#t-n9-3-4)<!-- etapa 6 -->). Por eso el mismo Plan pide pruebas contra la base real, «porque parte de las reglas viven en la base» (cuerpo, `01_PLAN-CUERPO.md:L237`). Esta sección saca dos consecuencias: el código no es invariante del tramo, y una regla del dominio no protege lo que entra por otra puerta.
++En el proyecto, la aplicación no es la única que escribe tramos. El Plan de Trabajo de la PPS da al técnico una cuenta propia de la base con la que, desde QGIS, «da de alta tramos y cambia la geometría y, en tramos, ruta y código» (glosario<!-- etapa 6: 05_GLOSARIO-Y-REFERENCIAS.md:L81 -->), y define el «tramo incompleto»: el «dado de alta desde QGIS sin ruta o sin código; la base lo marca así hasta que se completa»<!-- etapa 6: 05_GLOSARIO-Y-REFERENCIAS.md:L83 -->. En el caso, la ruta sale del código (`Caso-De-Estudio.md` §4.3): por eso `EstaIncompleto` mira sólo el código. Una fila de QGIS con código y sin ruta, o con una ruta que no es la de su código, es un límite de la v1 (`Caso-De-Estudio.md` §8), y en la v1 la base no marca nada: la marca es de los Bloques 1 y 2 ([T-N9.3.4](#t-n9-3-4)<!-- etapa 6 -->). Por eso el mismo Plan pide pruebas contra la base real, «porque parte de las reglas viven en la base» (cuerpo<!-- etapa 6: 01_PLAN-CUERPO.md:L237 -->). Esta sección saca dos consecuencias: el código no es invariante del tramo, y una regla del dominio no protege lo que entra por otra puerta.
+ 
+ #### 2. Definición
+ 
+@@ -559,7 +569,7 @@
+ 
+ Las dos vías llegan a la base; sólo la de arriba pasa por el dominio.
+ 
+-Un dato de la base que conviene conocer: la columna de una progresiva es `numeric(9,3)`. Según la documentación de PostgreSQL, si un valor trae más decimales que la columna, «the system will round the value to the specified number of fractional digits», y si los dígitos enteros pasan de la precisión menos la escala, «an error is raised» ([PostgreSQL 18, *Numeric Types*](https://www.postgresql.org/docs/18/datatype-numeric.html), consultado el 2026-12-09). Esto no es lo que pone la precisión en el dominio: los tres decimales están allí porque el diccionario mide al metro, y el tope, porque el caso quiere responder 422 y no 500 ([T-N1.4.2](#t-n1-4-2), criterio de esta guía). Lo que muestra es que, para una fila escrita por QGIS, la base redondea los decimales de más sin avisar y rechaza los enteros de más; el comportamiento sale de la documentación (`Caso-De-Estudio.md` §8), y la sonda de `EJ-N1.12-Entidad-Tramo/SALIDA.md` lo confirma: `12.3456` vuelve como `12.346`, y `1000000` da el error `22003` (paso S5).
++Un dato de la base que conviene conocer: la columna de una progresiva es `numeric(9,3)`. Según la documentación de PostgreSQL, si un valor trae más decimales que la columna, «the system will round the value to the specified number of fractional digits», y si los dígitos enteros pasan de la precisión menos la escala, «an error is raised» ([PostgreSQL 18, *Numeric Types*](https://www.postgresql.org/docs/18/datatype-numeric.html)). Esto no es lo que pone la precisión en el dominio: los tres decimales están allí porque el diccionario mide al metro, y el tope, porque el caso quiere responder 422 y no 500 ([T-N1.4.2](#t-n1-4-2), criterio de esta guía). Lo que muestra es que, para una fila escrita por QGIS, la base redondea los decimales de más sin avisar y rechaza los enteros de más; el comportamiento sale de la documentación (`Caso-De-Estudio.md` §8), y la sonda de `EJ-N1.12-Entidad-Tramo/SALIDA.md` lo confirma: `12.3456` vuelve como `12.346`, y `1000000` da el error `22003` (paso S5).
+ 
+ El artefacto que deja la sección, la tabla de reglas por vía (parte 7), es el que usa la pregunta siguiente: cuando el dominio rechaza, ¿cómo se lo dice a quien lo llamó? ([T-N1.4.4](#t-n1-4-4)).
+ 
+@@ -574,8 +584,6 @@
+ | E5, E6 · No aplica | Fuera del compromiso | — |
+ | E7 | Antes de codificar, decidir qué regla lleva la base, porque QGIS la necesita | — |
+ 
+-En C1 no hay diferencia: con B o con C, la base tiene las mismas restricciones.
+-
+ #### 4. Ejemplos concretos
+ 
+ **EJ-N1.12 (ver [T-N1.4.1](#t-n1-4-1)).** Usa de él dos líneas de `Tramo`, `CodigoDeTramo? Codigo` y `EstaIncompleto => Codigo is null`, y la prueba `Crear_sin_codigo_da_un_tramo_incompleto`, que crea un tramo con `Tramo.Crear(null, Superficie.NoPavimentada, 0m, 3m)` y comprueba que queda incompleto. Está entre las 21 pruebas en verde de `Domain` (`SALIDA.md`, paso 2).
+@@ -609,9 +617,13 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué regla del tramo frenaría la base si el técnico escribe desde QGIS un tramo con superficie 9? ¿Y uno con el destino antes del origen?
++  - *Pista:* [T-N1.4.3, parte 4](#t-n1-4-3): el SQL de EJ-N2.7 y su falla provocada; y la tabla de reglas por vía de la parte 7.
+ - Te proponen exigir el código en `Tramo.Crear` «para que nunca falte»: ¿qué vía deja de poder cargar un tramo, y qué dice el Plan de Trabajo de ese tramo?
++  - *Pista:* la apertura de [T-N1.4.3](#t-n1-4-3), con el tramo incompleto del Plan, y el primer bloque de su parte 2.
+ - ¿Qué tendría que cambiar en la migración para que la base también sostenga el orden de las progresivas, y qué capítulo lo decide?
++  - *Pista:* [T-N1.4.3, parte 2](#t-n1-4-3): los términos de apoyo (`CHECK`, migración) y el final del bloque «¿Quién frena una fila que entra a la tabla sin pasar por la aplicación?».
+ - ¿Cuándo no aplica? Cuando sólo la aplicación escribe en la base: entonces la base no es una segunda puerta, y sus restricciones son un respaldo, no la única defensa.
++  - *Pista:* [T-N1.4.3, parte 2](#t-n1-4-3), el bloque «¿Quién frena una fila…?» y el diagrama de las dos vías.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -645,7 +657,7 @@
+ 
+ **Fuentes.**
+ - PostgreSQL, [*Numeric Types*](https://www.postgresql.org/docs/18/datatype-numeric.html), versión 18, consultado el 2026-12-09.
+-- Lab-Documentos (repositorio público, https://github.com/hdcm-dev/Lab-Documentos), revisión `19fa5b9`: [`ARQ`](https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md) §3.7.
++- Lab-Documentos, revisión `19fa5b9`: [`ARQ`](https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md) §3.7.
+ - Repositorio de guías: `01-Marco-De-Referencia/Caso-De-Estudio.md` §4.3 y §8; `Ejemplos/01-Clean/EJ-N1.12-Entidad-Tramo/SALIDA.md` y `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md` (2026-12-09).
+ 
+ <a id="t-n1-4-4"></a>
+@@ -714,16 +726,20 @@
+    un millón de altas VÁLIDAS:      764.2 ms contra      848.1 ms
+ ```
+ 
+-Cómo leerla: el resultado es mucho más barato cuando se rechaza en masa, y cuesta del mismo orden cuando todo es válido. La guía de arquitectura saca la consecuencia para una API: «en una API con un rechazo por petición, 4,6 µs no deciden nada y la elección es de diseño» (`ARQ`, `L904`). La misma captura muestra el costo del otro lado: «El resultado se puede ignorar; la excepción no». Una línea que descarta el resultado compila sin avisos, y el rechazo por excepción sin `try`/`catch` corta el programa. Dónde: `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/Variantes/FabricaYResultado/` y `Variantes/capturas/V06-rechazos.txt`, repositorio público Lab-Documentos (https://github.com/hdcm-dev/Lab-Documentos), revisión `19fa5b9` (corrida el 2026-09-21, SDK 10.0.400).
++Cómo leerla: el resultado es mucho más barato cuando se rechaza en masa, y cuesta del mismo orden cuando todo es válido. La guía de arquitectura saca la consecuencia para una API: «en una API con un rechazo por petición, 4,6 µs no deciden nada y la elección es de diseño» (`ARQ`, `L904`). La misma captura muestra el costo del otro lado: «El resultado se puede ignorar; la excepción no». Una línea que descarta el resultado compila sin avisos, y el rechazo por excepción sin `try`/`catch` corta el programa. Dónde: `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/Variantes/FabricaYResultado/` y `Variantes/capturas/V06-rechazos.txt`, repositorio público Lab-Documentos, revisión `19fa5b9` (corrida el 2026-09-21, SDK 10.0.400).
+ 
+ El artefacto que deja la sección, la decisión escrita con las cuatro respuestas, es el que usa la pregunta siguiente: ¿quién llama a `Tramo.Crear` en el alta, y qué pide antes de llamarlo? ([U-N1.5](#u-n1-5)).
+ 
+ #### 5. Preguntas guía
+ 
+ - Si el panel tuviera que mostrar a la vez «código mal formado» y «destino antes del origen», ¿qué cambiarías en `Tramo.Crear`, y por qué un resultado con un solo código no alcanza?
++  - *Pista:* [T-N1.4.4, parte 2](#t-n1-4-4): la pregunta 2 de la tabla y el «Criterio de esta guía» que la sigue.
+ - Leé un `catch (Exception)` que devuelve 500 para todo: ¿qué rechazo del dominio queda disfrazado de error del servidor?
++  - *Pista:* [T-N1.4.4, parte 4](#t-n1-4-4): EJ-N3.3, adónde llega la excepción y qué responde el controlador; y el «Qué no es» de la parte 2.
+ - ¿Qué pasa con un resultado de rechazo que nadie lee, y con una excepción que nadie captura?
++  - *Pista:* [T-N1.4.4, parte 4](#t-n1-4-4), el «Cómo leerla» de la variante que devuelve un resultado.
+ - ¿Cuándo no aplica? Cuando la entrada ya llega validada y un rechazo sería un error de programación: ahí se lanza sin discutir (`ARQ` §3.8).
++  - *Pista:* [T-N1.4.4, parte 2](#t-n1-4-4): la cita de Fowler y su salvedad.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -759,6 +775,6 @@
+ - [ ] El borde traduce el rechazo a HTTP; el dominio no conoce códigos HTTP.
+ 
+ **Fuentes.**
+-- Lab-Documentos (repositorio público, https://github.com/hdcm-dev/Lab-Documentos), revisión `19fa5b9`: [`ARQ`](https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md) §3.8 y `Examples/Dot-NET-Arquitectura-Lab/Variantes/capturas/V06-rechazos.txt`.
++- Lab-Documentos, revisión `19fa5b9`: [`ARQ`](https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md) §3.8 y `Examples/Dot-NET-Arquitectura-Lab/Variantes/capturas/V06-rechazos.txt`.
+ - Fowler, M. (2014). [*Replacing Throwing Exceptions with Notification in Validations*](https://martinfowler.com/articles/replaceThrowWithNotification.html), citado en `ARQ` §3.8.
+ - Repositorio de guías: `Ejemplos/01-Clean/EJ-N1.12-Entidad-Tramo/SALIDA.md` y `Ejemplos/01-Clean/EJ-N3.3-Endpoints-Tramo/SALIDA.md` (2026-12-09).

@@ -1,0 +1,29 @@
+$ bash -c ./rutaB.sh downv; echo "contenedores guias-pdc9: $(docker ps -aq --filter label=com.docker.compose.project=guias-pdc9 | wc -l)"; echo "volumenes guias-pdc9: $(docker volume ls -q --filter name=guias-pdc9 | wc -l)"; echo "turno-2660: $(docker ps -aq --filter label=infra.tarea=turno-2660 | wc -l)"; docker image ls --format "{{.Repository}}:{{.Tag}}" | grep -E "^tramos-(api|panel):pdc9$"; ls -d /vm/wt/pdc9/cero 2>&1
+inicio: 2026-12-22 13:01:14 -0300
+fin: 2026-12-22 13:01:17 -0300
+--- últimas 40 líneas ---
+ Container guias-pdc9-panel-1 Stopping 
+ Container guias-pdc9-panel-1 Stopped 
+ Container guias-pdc9-panel-1 Removing 
+ Container guias-pdc9-panel-1 Removed 
+ Container guias-pdc9-api-1 Stopping 
+ Container guias-pdc9-api-1 Stopped 
+ Container guias-pdc9-api-1 Removing 
+ Container guias-pdc9-api-1 Removed 
+ Container guias-pdc9-db-1 Stopping 
+ Container guias-pdc9-db-1 Stopped 
+ Container guias-pdc9-db-1 Removing 
+ Container guias-pdc9-db-1 Removed 
+ Volume guias-pdc9_claves Removing 
+ Volume guias-pdc9_datos Removing 
+ Network guias-pdc9_default Removing 
+ Volume guias-pdc9_claves Removed 
+ Volume guias-pdc9_datos Removed 
+ Network guias-pdc9_default Removed 
+contenedores guias-pdc9: 0
+volumenes guias-pdc9: 0
+turno-2660: 0
+tramos-api:pdc9
+tramos-panel:pdc9
+/vm/wt/pdc9/cero
+rc=0

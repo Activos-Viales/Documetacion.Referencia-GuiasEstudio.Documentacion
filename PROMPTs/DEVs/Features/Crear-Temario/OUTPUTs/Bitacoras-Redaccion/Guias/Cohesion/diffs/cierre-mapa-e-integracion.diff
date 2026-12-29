@@ -1,0 +1,315 @@
+--- a/Documetacion.Referencia-GuiasEstudio.Documentacion/PROMPTs/DEVs/Features/Crear-Temario/OUTPUTs/Bitacoras-Redaccion/Piezas/02-Mapa-Conceptual/Estoy-Aca-Que-Aplico.md
++++ b/Documetacion.Referencia-GuiasEstudio.Documentacion/PROMPTs/DEVs/Features/Crear-Temario/OUTPUTs/Bitacoras-Redaccion/Piezas/02-Mapa-Conceptual/Estoy-Aca-Que-Aplico.md
+@@ -79,7 +79,7 @@
+ | 4 · Agentes | [U-N11.1](#u-n11-1)<!-- etapa 6 -->, [U-N11.2](#u-n11-2)<!-- etapa 6 -->, [U-N11.4](#u-n11-4)<!-- etapa 6 --> y [U-N11.6](#u-n11-6)<!-- etapa 6 -->, sin la aplicación |
+ | 5 · Desarrollo con SDD | [U-N8.3](#u-n8-3)<!-- etapa 6 --> y [U-N8.4](#u-n8-4)<!-- etapa 6 --> |
+ | 6 · Capa de IA | [U-N12.1](#u-n12-1)<!-- etapa 6 -->, [U-N12.2](#u-n12-2)<!-- etapa 6 -->, [U-N12.3](#u-n12-3)<!-- etapa 6 --> y [U-N12.5](#u-n12-5)<!-- etapa 6 --> a [U-N12.9](#u-n12-9)<!-- etapa 6 -->: el registro, con aprobación |
+-| 7 · Aplicaciones móviles | [U-N13.6](#u-n13-6)<!-- etapa 6 --> y [U-N13.8](#u-n13-8)<!-- etapa 6: sin escribir -->: el alta desde la app |
++| 7 · Aplicaciones móviles | [U-N13.6](#u-n13-6)<!-- etapa 6 --> y U-N13.8 (A CONSTRUIR): el alta desde la app |
+ 
+ **Dónde se ve junto.** En ID-1, después de E1.
+ 
+@@ -124,7 +124,7 @@
+ 
+ | Guía | Qué aplico |
+ | --- | --- |
+-| 7 · Aplicaciones móviles | [U-N13.1](#u-n13-1)<!-- etapa 6 --> a [U-N13.7](#u-n13-7)<!-- etapa 6 -->, y [U-N13.8](#u-n13-8)<!-- etapa 6: sin escribir -->, la integración |
++| 7 · Aplicaciones móviles | [U-N13.1](#u-n13-1)<!-- etapa 6 --> a [U-N13.7](#u-n13-7)<!-- etapa 6 -->, y U-N13.8 (A CONSTRUIR), la integración |
+ | 1 · Arquitectura .NET Clean | [U-N4.8](#u-n4-8)<!-- etapa 6 -->, que nombra la app en una línea y remite a la guía 7 |
+ | Complemento de Mapas | [U-N9.5](#u-n9-5)<!-- etapa 6 -->, el mapa en el campo |
+ 
+@@ -170,10 +170,10 @@
+ | Si estoy en… | Qué cambia | Por dónde entro | Qué aplico |
+ | --- | --- | --- | --- |
+ | **C1 · Método:** tradicional (B) o SDD (C) | El camino del problema al código; la arquitectura y el resultado no cambian | Con B, la guía 3, desde [U-N7.1](#u-n7-1)<!-- etapa 6 -->. Con C, la guía 5, desde [U-N8.0](#u-n8-0)<!-- etapa 6 -->. Para compararlos, [T-N8.1.1](#t-n8-1-1)<!-- etapa 6 --> | [U-N1.2](#u-n1-2)<!-- etapa 6 -->, [U-N1.5](#u-n1-5)<!-- etapa 6 -->, [U-N1.7](#u-n1-7)<!-- etapa 6 -->, [U-N1.9](#u-n1-9)<!-- etapa 6 -->; [U-N2.1](#u-n2-1)<!-- etapa 6 -->, [U-N2.3](#u-n2-3)<!-- etapa 6 -->, [U-N2.7](#u-n2-7)<!-- etapa 6 -->, [U-N2.8](#u-n2-8)<!-- etapa 6 -->, [U-N2.9](#u-n2-9)<!-- etapa 6 -->; [U-N3.1](#u-n3-1)<!-- etapa 6 -->, [U-N3.2](#u-n3-2)<!-- etapa 6 -->; [U-N5.1](#u-n5-1)<!-- etapa 6 -->, [U-N5.6](#u-n5-6)<!-- etapa 6 -->; [U-N6.1](#u-n6-1)<!-- etapa 6 -->, [U-N6.6](#u-n6-6)<!-- etapa 6 -->; [U-N8.0](#u-n8-0)<!-- etapa 6 --> a [U-N8.4](#u-n8-4)<!-- etapa 6 -->; [U-N13.7](#u-n13-7)<!-- etapa 6 --> |
+-| **C2 · Cliente:** web Blazor Server, o captura MAUI sin conexión | Si la aplicación puede trabajar sin red | Web: la guía 1, desde [U-N4.1](#u-n4-1)<!-- etapa 6 -->. Sin conexión: [U-N4.8](#u-n4-8)<!-- etapa 6 --> y la guía 7, desde [U-N13.1](#u-n13-1)<!-- etapa 6 --> | [U-N1.2](#u-n1-2)<!-- etapa 6 -->, [U-N1.3](#u-n1-3)<!-- etapa 6 -->, [U-N1.6](#u-n1-6)<!-- etapa 6 -->, [U-N1.9](#u-n1-9)<!-- etapa 6 -->, [U-N1.10](#u-n1-10)<!-- etapa 6 -->; [U-N3.3](#u-n3-3)<!-- etapa 6 -->; [U-N4.1](#u-n4-1)<!-- etapa 6 -->, [U-N4.8](#u-n4-8)<!-- etapa 6 -->, [U-N4.9](#u-n4-9)<!-- etapa 6 -->, [U-N4.10](#u-n4-10)<!-- etapa 6 -->; [U-N5.5](#u-n5-5)<!-- etapa 6 -->; [U-N12.9](#u-n12-9)<!-- etapa 6 -->; [U-N13.1](#u-n13-1)<!-- etapa 6 --> a [U-N13.6](#u-n13-6)<!-- etapa 6 --> y [U-N13.8](#u-n13-8)<!-- etapa 6: sin escribir --> |
++| **C2 · Cliente:** web Blazor Server, o captura MAUI sin conexión | Si la aplicación puede trabajar sin red | Web: la guía 1, desde [U-N4.1](#u-n4-1)<!-- etapa 6 -->. Sin conexión: [U-N4.8](#u-n4-8)<!-- etapa 6 --> y la guía 7, desde [U-N13.1](#u-n13-1)<!-- etapa 6 --> | [U-N1.2](#u-n1-2)<!-- etapa 6 -->, [U-N1.3](#u-n1-3)<!-- etapa 6 -->, [U-N1.6](#u-n1-6)<!-- etapa 6 -->, [U-N1.9](#u-n1-9)<!-- etapa 6 -->, [U-N1.10](#u-n1-10)<!-- etapa 6 -->; [U-N3.3](#u-n3-3)<!-- etapa 6 -->; [U-N4.1](#u-n4-1)<!-- etapa 6 -->, [U-N4.8](#u-n4-8)<!-- etapa 6 -->, [U-N4.9](#u-n4-9)<!-- etapa 6 -->, [U-N4.10](#u-n4-10)<!-- etapa 6 -->; [U-N5.5](#u-n5-5)<!-- etapa 6 -->; [U-N12.9](#u-n12-9)<!-- etapa 6 -->; [U-N13.1](#u-n13-1)<!-- etapa 6 --> a [U-N13.6](#u-n13-6)<!-- etapa 6 --> y U-N13.8 (A CONSTRUIR) |
+ | **C3 · Alcance:** el compromiso, los Bloques 1 y 2, o el Bloque 3 | Cuánto del sistema se construye | Por la ruta de la PPS, RL-4, en [`Rutas-De-Lectura.md`](Rutas-De-Lectura.md), y la marca PPS de cada unidad | [U-N1.0](#u-n1-0)<!-- etapa 6 -->, [U-N1.1](#u-n1-1)<!-- etapa 6 -->, [U-N1.7](#u-n1-7)<!-- etapa 6 -->, [U-N1.10](#u-n1-10)<!-- etapa 6 -->; [U-N2.2](#u-n2-2)<!-- etapa 6 -->, [U-N2.3](#u-n2-3)<!-- etapa 6 -->, [U-N2.6](#u-n2-6)<!-- etapa 6 -->, [U-N2.8](#u-n2-8)<!-- etapa 6 -->; [U-N3.1](#u-n3-1)<!-- etapa 6 -->; [U-N5.4](#u-n5-4)<!-- etapa 6 -->; [U-N6.2](#u-n6-2)<!-- etapa 6 --> |
+ | **C4 · Superficie del tramo** | Es el único contexto que cambia el cálculo | Por [U-N1.4](#u-n1-4)<!-- etapa 6 -->, lo que es verdad del tramo | [U-N1.4](#u-n1-4)<!-- etapa 6 -->; [U-N2.1](#u-n2-1)<!-- etapa 6 -->, [U-N2.3](#u-n2-3)<!-- etapa 6 -->, [U-N2.7](#u-n2-7)<!-- etapa 6 -->; [U-N5.2](#u-n5-2)<!-- etapa 6 -->; [U-N8.2](#u-n8-2)<!-- etapa 6 --> |
+-| **C5 · Estado de carga del dato** | Datos parciales o desiguales: que falte un dato no prueba que falte la función | Por [U-N2.4](#u-n2-4)<!-- etapa 6 -->, catálogo y semilla | [U-N2.4](#u-n2-4)<!-- etapa 6 -->, [U-N2.5](#u-n2-5)<!-- etapa 6 -->; [U-N4.2](#u-n4-2)<!-- etapa 6 -->; [U-N5.4](#u-n5-4)<!-- etapa 6 -->; [U-N13.6](#u-n13-6)<!-- etapa 6 --> y [U-N13.8](#u-n13-8)<!-- etapa 6: sin escribir --> |
++| **C5 · Estado de carga del dato** | Datos parciales o desiguales: que falte un dato no prueba que falte la función | Por [U-N2.4](#u-n2-4)<!-- etapa 6 -->, catálogo y semilla | [U-N2.4](#u-n2-4)<!-- etapa 6 -->, [U-N2.5](#u-n2-5)<!-- etapa 6 -->; [U-N4.2](#u-n4-2)<!-- etapa 6 -->; [U-N5.4](#u-n5-4)<!-- etapa 6 -->; [U-N13.6](#u-n13-6)<!-- etapa 6 --> y U-N13.8 (A CONSTRUIR) |
+ | **CTX-EXISTENTE · Aplicación que ya existe** | La capa de IA se agrega a una aplicación en marcha, la de la guía 1 | Por la guía 6, desde [U-N12.1](#u-n12-1)<!-- etapa 6 --> | La guía 6 entera, de [U-N12.1](#u-n12-1)<!-- etapa 6 --> a [U-N12.9](#u-n12-9)<!-- etapa 6 --> |
+ 
+ C2 y C5 aparecen en el caso sólo en la extensión `X` y en el tramo incompleto del Bloque 2 ([marco, §3](../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-contextos)<!-- etapa 6 -->).
+--- a/Documetacion.Referencia-GuiasEstudio.Documentacion/PROMPTs/DEVs/Features/Crear-Temario/OUTPUTs/Bitacoras-Redaccion/Piezas/02-Mapa-Conceptual/Rutas-De-Lectura.md
++++ b/Documetacion.Referencia-GuiasEstudio.Documentacion/PROMPTs/DEVs/Features/Crear-Temario/OUTPUTs/Bitacoras-Redaccion/Piezas/02-Mapa-Conceptual/Rutas-De-Lectura.md
+@@ -16,7 +16,7 @@
+ 
+ ## 1. Cómo se lee este documento
+ 
+-**Las guías.** Son siete, más dos complementos que varias guías usan:
++**Las guías.** Son ocho, más dos complementos que varias guías usan:
+ 
+ | Guía | Título | De qué trata |
+ | --- | --- | --- |
+@@ -27,6 +27,7 @@
+ | 5 | SDD (Spec Kit) | Desarrollo guiado por especificaciones (SDD, *spec-driven development*) con un agente de código |
+ | 6 | Capa de IA y aplicaciones conversacionales | Un modelo de IA dentro de la aplicación de la guía 1 |
+ | 7 | Aplicaciones móviles con UICascaron | La aplicación de captura en campo, que funciona sin señal |
++| 8 | SDD en equipo | El ciclo de la guía 5 llevado a varias personas sobre el mismo repositorio |
+ | Complemento | Entorno, contenedores, Git y CI | Git, contenedores, el entorno fijado, el sistema completo con Compose y la integración continua (CI) |
+ | Complemento | Mapas y GIS | Mapas, geometría, PostGIS, QGIS y el mapa del panel |
+ 
+@@ -41,6 +42,7 @@
+ | U-N8 | Guía 5 |
+ | U-N12 | Guía 6 |
+ | U-N13 | Guía 7 |
++| U-N14 | Guía 8 |
+ | U-N6 | Complemento de Entorno |
+ | U-N9 | Complemento de Mapas |
+ 
+@@ -66,8 +68,8 @@
+ 
+ | Ruta | Para quién | Recorrido, en orden |
+ | --- | --- | --- |
+-| RL-1 | Quien empieza | El caso → guías 1, 2 y 3; después, 4 y 5 si va a trabajar con SDD |
+-| RL-2 | Quien conoce el ciclo tradicional y pasa a SDD | Guías 1, 2, 4 y 5 |
++| RL-1 | Quien empieza | El caso → guías 1, 2 y 3; después, 4 y 5 si va a trabajar con SDD, y 8 si trabaja en equipo con SDD |
++| RL-2 | Quien conoce el ciclo tradicional y pasa a SDD | Guías 1, 2, 4 y 5; y 8, si trabaja en equipo con SDD |
+ | RL-3 | Quien integra IA en la aplicación | Guías 1, 2, 4 y 6, más [U-N7.3](#u-n7-3)<!-- etapa 6 --> de la guía 3 antes de [U-N12.2](#u-n12-2)<!-- etapa 6 --> |
+ | RL-4 | El practicante de la PPS | La que fija su Plan de Trabajo, por tramos de horas (§6) |
+ | RL-5 | Quien consulta un tema suelto | Por pregunta, desde [`Preguntas-De-Consulta.md`](Preguntas-De-Consulta.md), hasta la sección dueña del tema |
+@@ -270,7 +272,7 @@
+ 1. **Complemento de Entorno, primera parte, y guía 1,** como en los pasos 2 y 3 de RL-1.
+ 2. **Complemento de Entorno, segunda parte, y guía 2,** como en los pasos 4 y 5 de RL-1. Acá el complemento de Entorno va entero, de [U-N6.1](#u-n6-1)<!-- etapa 6 --> a [U-N6.6](#u-n6-6)<!-- etapa 6 -->, porque [U-N13.5](#u-n13-5)<!-- etapa 6 --> y [U-N13.7](#u-n13-7)<!-- etapa 6 --> lo piden.
+ 3. **Complemento de Mapas:** [U-N9.5](#u-n9-5)<!-- etapa 6 --> (el mapa en el campo y la proximidad), con lo que pide antes: [U-N9.1](#u-n9-1)<!-- etapa 6 --> → [U-N9.2](#u-n9-2)<!-- etapa 6 -->, y de [U-N9.4](#u-n9-4)<!-- etapa 6 --> sólo lo conceptual ([T-N9.4.1](#t-n9-4-1)<!-- etapa 6 -->, [T-N9.4.3](#t-n9-4-3)<!-- etapa 6 --> y [T-N9.4.5](#t-n9-4-5)<!-- etapa 6 -->). Construir el mapa de [U-N9.4](#u-n9-4)<!-- etapa 6 --> no hace falta para leer [U-N9.5](#u-n9-5)<!-- etapa 6 -->.
+-4. **Guía 7, entera.** Su capítulo de integración, [U-N13.8](#u-n13-8)<!-- etapa 6: sin escribir -->, se apoya en otras guías según cómo trabaje el equipo: con la línea tradicional, en [U-N7.3](#u-n7-3)<!-- etapa 6 --> y [U-N7.5](#u-n7-5)<!-- etapa 6 --> de la guía 3; con SDD, en [U-N8.2](#u-n8-2)<!-- etapa 6 --> a [U-N8.4](#u-n8-4)<!-- etapa 6 --> de la guía 5. Allí cada una va con un resumen de una o dos líneas y su enlace: la seguís si trabajás de esa manera.
++4. **Guía 7, entera.** Su capítulo de integración, U-N13.8 (A CONSTRUIR), se apoya en otras guías según cómo trabaje el equipo: con la línea tradicional, en [U-N7.3](#u-n7-3)<!-- etapa 6 --> y [U-N7.5](#u-n7-5)<!-- etapa 6 --> de la guía 3; con SDD, en [U-N8.2](#u-n8-2)<!-- etapa 6 --> a [U-N8.4](#u-n8-4)<!-- etapa 6 --> de la guía 5. Allí cada una va con un resumen de una o dos líneas y su enlace: la seguís si trabajás de esa manera.
+ 
+ En la PPS, la guía 7 es opcional: la captura sin señal queda fuera del compromiso de 60 horas (§6.7).
+ 
+--- a/Documetacion.Referencia-GuiasEstudio.Documentacion/PROMPTs/DEVs/Features/Crear-Temario/OUTPUTs/Bitacoras-Redaccion/Piezas/Anexos/Glosario.md
++++ b/Documetacion.Referencia-GuiasEstudio.Documentacion/PROMPTs/DEVs/Features/Crear-Temario/OUTPUTs/Bitacoras-Redaccion/Piezas/Anexos/Glosario.md
+@@ -31,6 +31,7 @@
+ - **Análisis de proximidad**: preguntar qué está cerca de qué. → [T-N9.5.3](#t-n9-5-3)<!-- etapa 6 -->
+ - **Anfitrión** (*host*, en contenedores): la computadora donde corre el motor de contenedores. *No es:* el host de una aplicación .NET. → [T-N6.2.1](#t-n6-2-1)<!-- etapa 6 -->
+ - **Anillo de claves**: el conjunto de claves con que Data Protection, la biblioteca de cifrado de ASP.NET Core, cifra y descifra la cookie. → [T-N3.3.2](#t-n3-3-2)<!-- etapa 6 -->
++- **Anomalía de serialización**: el resultado de confirmar un grupo de transacciones no coincide con ningún orden de correrlas una después de la otra; sólo SERIALIZABLE la impide. → [T-N2.9.4](#t-n2-9-4)<!-- etapa 6 -->
+ - **Anotación de datos**: un atributo de C# sobre una propiedad (`[Required]`, obligatorio) que una validación lee. → [T-N4.3.1](#t-n4-3-1)<!-- etapa 6 -->
+ - **API de mapas**: en el proyecto, Leaflet, la biblioteca de JavaScript que dibuja el mapa en el navegador. *No es:* un GIS. → [T-N9.1.1](#t-n9-1-1)<!-- etapa 6 -->
+ - **Árbol de trabajo**: la carpeta con los archivos que editás en un repositorio git. → [T-N6.1.1](#t-n6-1-1)<!-- etapa 6 -->
+@@ -205,6 +206,7 @@
+ - **Faja**: cada franja de longitud en que se parte Argentina para un sistema proyectado, con su propio plano y su meridiano central. → [T-N2.2.3](#t-n2-2-3)<!-- etapa 6 -->
+ - **Fake**: un doble que funciona: guarda en una lista y busca en ella. → [T-N5.2.2](#t-n5-2-2)<!-- etapa 6 -->
+ - **Falla provocada**: un cambio hecho a propósito en el código para ver la prueba en rojo una vez. La guía 2 la llama también **rojo provocado**. → [T-N5.3.1](#t-n5-3-1)<!-- etapa 6 -->
++- **Fallo de serialización** (en las transacciones): la base deja confirmar a una transacción y a la otra le rechaza la confirmación, con SQLSTATE 40001; hay que volver a correrla entera. → [T-N2.9.4](#t-n2-9-4)<!-- etapa 6 -->
+ - **Falso verde**: una prueba que pasa aunque la regla que dice proteger esté rota. → [T-N5.8.2](#t-n5-8-2)<!-- etapa 6 -->
+ - **Fast-forward**: el caso en que `main` no avanzó desde que salió la rama: git sólo corre `main` hasta el último commit de la rama, sin commit nuevo. → [T-N6.1.2](#t-n6-1-2)<!-- etapa 6 -->
+ - **Filtro de pruebas**: la expresión que recibe `dotnet test --filter` para correr sólo las pruebas que cumplen una condición. → [T-N5.8.1](#t-n5-8-1)<!-- etapa 6 -->
+@@ -277,6 +279,9 @@
+ - **Layout**: el componente que envuelve a las páginas con lo que se repite en todas, como la barra y el menú. → [T-N4.1.2](#t-n4-1-2)<!-- etapa 6 -->
+ - **Leaflet**: una biblioteca de JavaScript para dibujar mapas; la que elige el Plan, con fondo OpenStreetMap. → [T-N4.10.1](#t-n4-10-1)<!-- etapa 6 -->
+ - **Lector de pantalla**: el programa que lee en voz alta, o en braille, lo que hay en la pantalla, para quien no la ve. → [T-N4.7.4](#t-n4-7-4)<!-- etapa 6 -->
++- **Lectura fantasma**: que una consulta con condición devuelva otro conjunto de filas porque otra transacción confirmó filas que la cumplen. → [T-N2.9.4](#t-n2-9-4)<!-- etapa 6 -->
++- **Lectura no repetible**: una transacción vuelve a leer una fila que ya leyó y la encuentra cambiada por otra transacción que confirmó en el medio; pasa con READ COMMITTED, no con REPEATABLE READ. → [T-N2.9.4](#t-n2-9-4)<!-- etapa 6 -->
++- **Lectura sucia**: ver lo que otra transacción escribió y todavía no confirmó; PostgreSQL no la permite en ningún nivel. → [T-N2.9.4](#t-n2-9-4)<!-- etapa 6 -->
+ - **Licencia**: el permiso con que el autor deja usar su código, y sus condiciones. Una **licencia dual** ofrece dos a elegir, por ejemplo una abierta con obligaciones y una comercial paga. → [T-N1.7.3](#t-n1-7-3)<!-- etapa 6 -->
+ - **Licencia de producción**: el permiso que exige un proveedor para usar su SDK en una app publicada. → [T-N9.5.2](#t-n9-5-2)<!-- etapa 6 -->
+ - **LINQ**: la consulta escrita en C# con métodos como `Where` y `Select`, que EF Core traduce a SQL. → [T-N2.2.3](#t-n2-2-3)<!-- etapa 6 -->
+@@ -327,6 +332,7 @@
+ ## N
+ 
+ - **NetTopologySuite**: la biblioteca de geometría de .NET que da a C# tipos como `LineString`. → [T-N2.2.3](#t-n2-2-3)<!-- etapa 6 -->
++- **Nivel de aislamiento**: la regla con que la base decide qué ve una transacción de lo que escriben las demás al mismo tiempo; el de PostgreSQL por defecto es READ COMMITTED. *No es:* la atomicidad, que dice si lo que escribe mi transacción queda entero o no queda. → [T-N2.9.4](#t-n2-9-4)<!-- etapa 6 -->
+ - **Nivel de conformidad** (en WCAG): A, AA o AAA. → [T-N4.7.4](#t-n4-7-4)<!-- etapa 6 -->
+ - **No respondible** (pregunta): una pregunta que parece tener respuesta y cuya respuesta correcta es «no sé» o «el producto no hace eso». → [T-N12.6.3](#t-n12-6-3)<!-- etapa 6 -->
+ - **Node.js**: el entorno que corre JavaScript fuera del navegador; **npm** es su gestor de paquetes. → [T-N4.10.1](#t-n4-10-1)<!-- etapa 6 -->
+@@ -419,7 +425,7 @@
+ - **Sello de seguridad**: el dato de Identity que, al cambiar, invalida las cookies existentes la próxima vez que se controlan. → [T-N3.3.2](#t-n3-3-2)<!-- etapa 6 -->
+ - **Semilla** (de una base): el conjunto de filas con las que nace una base. *No es:* la semilla de la app móvil. → [T-N2.4.1](#t-n2-4-1)<!-- etapa 6 -->
+ - **Semilla** (de la app móvil): una versión completa del contenido que viaja dentro de la app, firmada igual que el canal, y que se instala por el mismo camino que una versión bajada; así hay algo que mostrar sin red desde el primer arranque. *No es:* un destino de vuelta atrás, ni la semilla de una base. → [T-N13.5.2](#t-n13-5-2)<!-- etapa 6 -->
+-- **Serialización**: la conversión del JSON en un objeto de C# al entrar, y del objeto en JSON al salir. → [T-N3.1.1](#t-n3-1-1)<!-- etapa 6 -->
++- **Serialización** (en la API): la conversión del JSON en un objeto de C# al entrar, y del objeto en JSON al salir. → [T-N3.1.1](#t-n3-1-1)<!-- etapa 6 -->
+ - **Servicio** (en .NET): cualquier objeto que el contenedor de servicios entrega. *No es:* un servicio web. → [T-N1.10.3](#t-n1-10-3)<!-- etapa 6 -->
+ - **Servidor de recursos** (*resource server*): la API que guarda los datos protegidos y acepta tokens; en el caso, la API del tramo. → [U-N3.7](#u-n3-7)<!-- etapa 6 -->
+ - **Servidor Ollama local**: un programa que ejecuta modelos en tu propia máquina, sin un servicio externo. → [T-N11.1.1](#t-n11-1-1)<!-- etapa 6 -->
+--- a/Documetacion.Referencia-GuiasEstudio/Ejemplos/README.md
++++ b/Documetacion.Referencia-GuiasEstudio/Ejemplos/README.md
+@@ -33,6 +33,7 @@
+ | `05-SDD/` | 5 · Desarrollo con SDD |
+ | `06-Capa-IA/` | 6 · Capa de IA y aplicaciones conversacionales |
+ | `07-Movil/` | 7 · Aplicaciones móviles con UICascaron |
++| `08-SDD-En-Equipo/` | 8 · SDD en equipo |
+ | `Complementos/` | Complementos: entorno, contenedores, Git y CI; mapas y GIS |
+ 
+ ## Catálogo
+--- a/Documetacion.Referencia-GuiasEstudio/Integracion/ID-1-Compromiso-Desde-Cero/README.md
++++ b/Documetacion.Referencia-GuiasEstudio/Integracion/ID-1-Compromiso-Desde-Cero/README.md
+@@ -59,7 +59,7 @@
+ 
+ ## Los incrementos
+ 
+-ID-1 crece por las etapas del caso de estudio, I0 a I7. Qué demuestra cada una y qué unidades de las guías reúne está en la sección 5 del marco de referencia <!-- etapa 6: enlace a 01-Marco-De-Referencia/Marco-De-Referencia.md#mr-incrementos -->; aquí va, por incremento, lo que se ve en el código o en los documentos y cómo se comprueba. La teoría está en cada tema, que se nombra por su id.
++ID-1 crece por las etapas del caso de estudio, I0 a I7. Qué demuestra cada una y qué unidades de las guías reúne está en la sección 5 del marco de referencia; aquí va, por incremento, lo que se ve en el código o en los documentos y cómo se comprueba. La teoría está en cada tema, que se nombra por su id.
+ 
+ ### I0 · Del problema a la lista, sin código
+ 
+@@ -67,7 +67,7 @@
+ 
+ **Qué demuestra.** Que antes de escribir una línea de la aplicación el equipo sabe qué construir, en qué orden y con qué criterio de terminado. Es el escenario E7, «Del problema a las tareas del equipo» (marco, sección 2). I0 no es una porción vertical, que atraviesa todas las capas: es su preparación. Por eso no se levanta nada y no hay una `SALIDA.md` de I0. Lo que se comprueba es que cada pieza exista y que su propia salida diga lo que esta sección afirma.
+ 
+-**Qué junta.** Las cuatro primeras piezas son del caso de estudio dado (versión 0.2.0), que se lee como un documento: I0 no cierra ninguna historia, las escribe <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md#cde-etapas -->. Los ejemplos van por su carpeta.
++**Qué junta.** Las cuatro primeras piezas son del caso de estudio dado (versión 0.2.0), que se lee como un documento: I0 no cierra ninguna historia, las escribe. Los ejemplos van por su carpeta.
+ 
+ | Pieza | Qué es | Dónde | La enseña |
+ | --- | --- | --- | --- |
+@@ -250,7 +250,7 @@
+ 
+ **Estado:** construido y corrido el 2026-12-09; la salida es la `SALIDA-I2.md` de esta carpeta. La de I1 es `SALIDA-I1.md`, y la de EJ-N6.11, `SALIDA.md`. **Etiqueta de git:** `id1-i2`. Las imágenes de esta etapa llevan la etiqueta `i2` (`ETIQUETA_ID1=i2` en `.env.example`): `tramos-api:i2` y `tramos-panel:i2`.
+ 
+-**Qué demuestra.** Que un caso de uso, el tramo con su superficie, atraviesa todas las capas: de la entidad en `Domain` al panel, con la API probada antes que la pantalla. Es el escenario E1, «Alta de un tramo con superficie y consulta de sólo lectura» (marco, sección 2), en su parte de carga, y cierra las historias HC-1 a HC-4 del caso de estudio, con la salvedad de HC-1 que se explica abajo <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md#cde-historias -->. En concreto:
++**Qué demuestra.** Que un caso de uso, el tramo con su superficie, atraviesa todas las capas: de la entidad en `Domain` al panel, con la API probada antes que la pantalla. Es el escenario E1, «Alta de un tramo con superficie y consulta de sólo lectura» (marco, sección 2), en su parte de carga, y cierra las historias HC-1 a HC-4 del caso de estudio, con la salvedad de HC-1 que se explica abajo. En concreto:
+ - la entidad `Tramo` lleva sus reglas adentro, y el alta y la modificación son casos de uso de `Application`; las dos cosas se prueban sin base;
+ - la base nace una sola vez, con el volumen vacío: sus dos cuentas, el esquema de las migraciones y el conjunto de datos de ejemplo;
+ - la API da de alta, modifica y consulta tramos en PostgreSQL con PostGIS, y rechaza sin guardar nada lo que el diccionario no admite;
+@@ -354,7 +354,7 @@
+ 
+ **Estado:** construido y corrido el 2026-12-09; la salida es `SALIDA-I3.md`. **Etiqueta de git:** `id1-i3`. Las imágenes de esta etapa llevan la etiqueta `i3` (`ETIQUETA_ID1=i3`): `tramos-api:i3` y `tramos-panel:i3`.
+ 
+-**Qué demuestra.** Que la segunda porción no empieza de cero: el bacheo reusa la fila que dejó el tramo y el mismo patrón, del dominio a la pantalla, con la API probada antes que la pantalla. Es el escenario E2, «Alta de un bacheo sobre un tramo» (marco, sección 2), y cierra las historias HC-5 y HC-6 del caso de estudio <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md#cde-historias -->. En concreto:
++**Qué demuestra.** Que la segunda porción no empieza de cero: el bacheo reusa la fila que dejó el tramo y el mismo patrón, del dominio a la pantalla, con la API probada antes que la pantalla. Es el escenario E2, «Alta de un bacheo sobre un tramo» (marco, sección 2), y cierra las historias HC-5 y HC-6 del caso de estudio. En concreto:
+ - el bacheo cuelga de un tramo que existe, y sus reglas (la progresiva dentro del tramo, el área mayor que cero, el estado) viven en el centro: en `Domain` y en el caso de uso de `Application`, y se prueban sin base;
+ - la API da de alta, consulta y modifica bacheos en PostgreSQL con PostGIS, y lo que el diccionario no admite lo rechaza sin guardar nada, con un 422 que nombra el dato que falló (`"dato": "progresivaKm"`, `"areaM2"`, `"tramo"` o `"estado"`);
+ - la modificación son dos operaciones: corregir el área y marcar el bacheo reparado. Uno ya reparado no se marca reparado otra vez;
+@@ -441,9 +441,9 @@
+ 
+ **Estado:** construido y corrido el 2026-12-09; la salida es `SALIDA-I4.md`. **Etiqueta de git:** `id1-i4`. Las imágenes de esta etapa llevan la etiqueta `i4` (`ETIQUETA_ID1=i4`): `tramos-api:i4` y `tramos-panel:i4`.
+ 
+-**Qué demuestra.** Que lo que cada persona puede hacer lo decide el servidor, y que nadie puede registrar a nombre de otro. Es la porción C del compromiso, sobre el tramo y el bacheo de E1 y E2, y cierra las historias HC-7 y HC-8 del caso de estudio <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md#cde-historias -->. En concreto:
++**Qué demuestra.** Que lo que cada persona puede hacer lo decide el servidor, y que nadie puede registrar a nombre de otro. Es la porción C del compromiso, sobre el tramo y el bacheo de E1 y E2, y cierra las historias HC-7 y HC-8 del caso de estudio. En concreto:
+ - **el ingreso.** La API emite la sesión, una cookie cifrada, y el panel la pide a través de ella. Sin sesión, la API responde 401 y el panel manda a ingresar;
+-- **los niveles 1 y 2 como políticas.** Cada operación de la API tiene la política que le da la matriz nivel × operación del caso <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md#cde-matriz -->: el nivel 1, consulta, lee (200) y no escribe (403); el nivel 2, carga, lee y escribe. Un 403 no deja filas;
++- **los niveles 1 y 2 como políticas.** Cada operación de la API tiene la política que le da la matriz nivel × operación del caso: el nivel 1, consulta, lee (200) y no escribe (403); el nivel 2, carga, lee y escribe. Un 403 no deja filas;
+ - **el autor y la fecha.** En el tramo y en el bacheo, el alta y la modificación guardan el nombre de la cuenta de la sesión y la fecha que pone la base. Un autor que venga en el cuerpo del pedido no cuenta, y la modificación no reescribe al autor del alta;
+ - **la trazabilidad, sólo con sesión.** El autor es un dato personal: no entra en la respuesta de la consulta, que no cambia, y se lee en una dirección aparte, `GET /api/tramos/{id}/trazabilidad` o `GET /api/bacheos/{id}/trazabilidad`, que sin sesión responde 401;
+ - **una sola sesión para dos servicios.** El anillo de claves es el juego de claves con que ASP.NET Core cifra la cookie de la sesión: sólo quien tiene las mismas claves puede leerla (U-N3.3). La API y el panel salen de la solución de ID-1 y comparten el anillo de claves en un volumen del compose, `claves`: la cookie emitida a través del panel vale en la API, y la API reiniciada acepta la cookie de antes;
+@@ -533,7 +533,7 @@
+ 
+ **Estado:** construido y compilado el 2026-12-09, y corrido desde cero el 2026-12-10 (`SALIDA-I5.md`). La primera corrida, de la 01:01, dejó en rojo la prueba del recorrido de HC-9, que leía el id del cuerpo del 201 (la API lo manda en `Location`). Corregida la prueba, la corrida de las 04:54, cada cosa sobre su base nueva, da `probar.sh` con 96 bien y 0 mal y, en la aceptación, **las 309 pruebas en verde**: HC-1 a HC-6 aceptadas, y HC-9.2 y HC-1.1 cumplen. El informe sale con 1 por cuatro criterios que la matriz no cubre entera, ninguno por una prueba en rojo: HC-7.3 no tiene caso, y HC-8.3, HC-9.1 y RNF-M.1 son parciales. PdC-1 corrió desde un clon limpio, con `DesdeCero` 5 de 5 (su `SALIDA.md`). Por esos cuatro criterios, el punto 1 del terminado sigue sin cumplirse entero. **Etiqueta de git:** `id1-i5`. Las imágenes de esta etapa llevan la etiqueta `i5` (`ETIQUETA_ID1=i5`).
+ 
+-**Qué demuestra, cuando corra.** Que el sistema no depende de la máquina de nadie: con un clon limpio y contenedores, la base se crea, se migra y se siembra sin pasos a mano, y todo lo que el compromiso pide funciona sobre ese sistema recién levantado. Es el escenario E4, «Desde cero en otra computadora» (marco, sección 2), y cierra la historia HC-9 del caso de estudio, más lo que le faltaba a HC-1: la consulta de zonas y rutas por la API <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md#cde-historias -->. Lo que esta etapa suma:
++**Qué demuestra, cuando corra.** Que el sistema no depende de la máquina de nadie: con un clon limpio y contenedores, la base se crea, se migra y se siembra sin pasos a mano, y todo lo que el compromiso pide funciona sobre ese sistema recién levantado. Es el escenario E4, «Desde cero en otra computadora» (marco, sección 2), y cierra la historia HC-9 del caso de estudio, más lo que le faltaba a HC-1: la consulta de zonas y rutas por la API. Lo que esta etapa suma:
+ - **el catálogo v1 por la migración.** Las tablas del catálogo (tipos de activo, superficie y estado del bacheo), con sus filas y las claves foráneas del tramo y del bacheo hacia ellas, llegan con la migración `CatalogoV1`, que compila por su ruta el catálogo de EJ-N2.I (que lo trae de EJ-N2.9). Así la semilla del catálogo viaja con el esquema. La red de ejemplo (zonas, rutas, tramos y el bacheo) sigue en el `sembrar.sql` de EJ-N4.20: llevarla también a la migración chocaría con esa siembra y con el disparador del autor;
+ - **la consulta de zonas y rutas por la API** (HC-1), con código propio, porque ningún ejemplo la tiene: un controlador con cinco lecturas (las zonas, una zona, las rutas de una zona, las rutas y una ruta) y su política, que sigue la matriz. Crear, cambiar o borrar una zona o una ruta no existe: el verbo responde 405, «método no permitido», porque la dirección existe para leer y no para escribir;
+ - **la aceptación del compromiso.** `aceptacion/criterios.psv` copia, sin cambiarlos, los criterios de HC-1 a HC-9 del caso, más un requisito que ninguna historia nombra y el Plan pide: la dirección de las dependencias entre capas (RNF-M). `aceptacion/matriz.psv` le pone a cada criterio los casos que lo prueban, y dice si cubren todo su «entonces» o sólo una parte. `pruebas/aceptacion.sh` corre todas las pruebas y, con la herramienta de EJ-N5.9, compilada por su ruta, arma la matriz y el informe de aceptación con el veredicto de cada criterio;
+--- a/Documetacion.Referencia-GuiasEstudio/Integracion/ID-2-Misma-Porcion-B-Y-C/B-Tradicional/README.md
++++ b/Documetacion.Referencia-GuiasEstudio/Integracion/ID-2-Misma-Porcion-B-Y-C/B-Tradicional/README.md
+@@ -22,8 +22,8 @@
+ 
+ ## Las siglas
+ 
+-- **E1 y E2** son escenarios del caso (marco de referencia, sección 2) <!-- etapa 6: enlace a 01-Marco-De-Referencia/Marco-De-Referencia.md, sección 2 -->. E1: «Alta de un tramo con superficie y consulta de sólo lectura». E2: «Alta de un activo (bacheo) con valores de catálogo», que usa el tramo que dejó E1.
+-- **HC-1 a HC-9** son las historias del caso, con sus criterios «dado, cuando, entonces» (caso de estudio, sección 3) <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md, sección 3 -->. Un criterio se nombra por su historia y su orden: HC-2.1 es el primero de HC-2.
++- **E1 y E2** son escenarios del caso (marco de referencia, sección 2). E1: «Alta de un tramo con superficie y consulta de sólo lectura». E2: «Alta de un activo (bacheo) con valores de catálogo», que usa el tramo que dejó E1.
++- **HC-1 a HC-9** son las historias del caso, con sus criterios «dado, cuando, entonces» (caso de estudio, sección 3). Un criterio se nombra por su historia y su orden: HC-2.1 es el primero de HC-2.
+ - **ÉP-1** es una épica del caso, «Red vial e inventario». Una épica es un objetivo del producto que no cabe en un período y se parte en historias: ÉP-1 agrupa HC-1 a HC-6 ([EJ-N7.6](../../../Ejemplos/03-Tradicional/EJ-N7.6-Descenso-Vial/)).
+ - **Líneas A, B y C** (marco, sección 7): A es la arquitectura Clean de la guía 1; B, el desarrollo tradicional con Scrum de la guía 3; C, el desarrollo guiado por especificaciones de la guía 5. B y C construyen la misma arquitectura: difieren en el camino de la historia al código.
+ - **ID-1** es la integración del caso: una sola aplicación que crece por incrementos (I1, I2…), con una etiqueta de git por incremento. Está en [`../../ID-1-Compromiso-Desde-Cero/`](../../ID-1-Compromiso-Desde-Cero/).
+--- a/Documetacion.Referencia-GuiasEstudio/Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/README.md
++++ b/Documetacion.Referencia-GuiasEstudio/Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/README.md
+@@ -25,9 +25,9 @@
+ 
+ ## Las siglas
+ 
+-- **E1 y E2** son escenarios del caso (marco de referencia, sección 2) <!-- etapa 6: enlace a 01-Marco-De-Referencia/Marco-De-Referencia.md, sección 2 -->. E1: el alta de un tramo con su superficie y su consulta. E2: el alta de un bacheo sobre un tramo que ya existe.
+-- **HC-1 a HC-9** son las historias del caso (caso de estudio, sección 3) <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md, sección 3 -->.
+-- **SDD** es el desarrollo guiado por especificaciones, la línea C del marco (sección 7). **Spec Kit** es la herramienta de GitHub que lo implementa en la guía 5; sus pasos se nombran SK-0 a SK-9 <!-- etapa 6: enlace a T-N8.1.3 -->.
++- **E1 y E2** son escenarios del caso (marco de referencia, sección 2). E1: el alta de un tramo con su superficie y su consulta. E2: el alta de un bacheo sobre un tramo que ya existe.
++- **HC-1 a HC-9** son las historias del caso (caso de estudio, sección 3).
++- **SDD** es el desarrollo guiado por especificaciones, la línea C del marco (sección 7). **Spec Kit** es la herramienta de GitHub que lo implementa en la guía 5; sus pasos se nombran SK-0 a SK-9.
+ - **Spec** es la carpeta `specs/NNN-…/` de una funcionalidad: `spec.md` (qué), `plan.md` (cómo), `tasks.md` (las tareas) y sus anexos.
+ - **Converge** (SK-9) compara el código con la spec, el plan y las tareas; si encuentra una diferencia, agrega una tarea. «Converged» quiere decir que no agregó ninguna.
+ 
+--- a/Documetacion.Referencia-GuiasEstudio/Integracion/ID-2-Misma-Porcion-B-Y-C/Comparacion.md
++++ b/Documetacion.Referencia-GuiasEstudio/Integracion/ID-2-Misma-Porcion-B-Y-C/Comparacion.md
+@@ -22,10 +22,10 @@
+ 
+ ## Las siglas
+ 
+-- **E1 y E2** son escenarios del caso (marco de referencia, sección 2) <!-- etapa 6: enlace a 01-Marco-De-Referencia/Marco-De-Referencia.md, sección 2 -->. E1: el alta de un tramo con su superficie y su consulta. E2: el alta de un bacheo sobre un tramo.
+-- **HC-1 a HC-9** son las historias del caso, con sus criterios «dado, cuando, entonces» (caso de estudio, sección 3) <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md, sección 3 -->.
++- **E1 y E2** son escenarios del caso (marco de referencia, sección 2). E1: el alta de un tramo con su superficie y su consulta. E2: el alta de un bacheo sobre un tramo.
++- **HC-1 a HC-9** son las historias del caso, con sus criterios «dado, cuando, entonces» (caso de estudio, sección 3).
+ - **Líneas B y C** (marco, sección 7): B es el desarrollo tradicional con Scrum de la guía 3; C, el desarrollo guiado por especificaciones con Spec Kit de la guía 5. Las dos construyen la misma arquitectura de la guía 1.
+-- **Spec Kit** es la herramienta de GitHub que usa la guía 5, fijada en la versión 1.4.9. Sus pasos se nombran SK-0 a SK-9: SK-2 es `/speckit-specify`, SK-3 `/speckit-clarify`, SK-8 `/speckit-implement` y SK-9 `/speckit-converge` <!-- etapa 6: enlace a T-N8.1.3 -->.
++- **Spec Kit** es la herramienta de GitHub que usa la guía 5, fijada en la versión 1.4.9. Sus pasos se nombran SK-0 a SK-9: SK-2 es `/speckit-specify`, SK-3 `/speckit-clarify`, SK-8 `/speckit-implement` y SK-9 `/speckit-converge`.
+ - **Converge** compara el código con la spec, el plan y las tareas, y agrega tareas si encuentra diferencias. «Converged» quiere decir que no agregó ninguna.
+ - **Mutante:** una copia del código con un cambio chico hecho a propósito, para ver qué pruebas fallan con él (EJ-N8.9, sección 10).
+ - **∥** en las tablas: dos pasos que corrieron a la vez; «85 ∥ 337» son sus duraciones.
+@@ -45,7 +45,7 @@
+ | **Punto de partida** | Las historias del caso con sus criterios: HC-2 con seis y HC-3 con tres ([EJ-N7.7](../../Ejemplos/03-Tradicional/EJ-N7.7-Historias-Tramo-Bacheo/)) | Una frase de la funcionalidad, escrita antes de la sesión ([EJ-N8.6](../../Ejemplos/05-SDD/EJ-N8.6-Spec-E1/)) |
+ | **Artefactos del método** | El descenso del problema al compromiso (EJ-N7.6); las historias (EJ-N7.7); el ítem en la lista (EJ-N7.8); las tareas por capa, sólo de HC-2: cinco por capa y tres de cierre (EJ-N7.9); la matriz criterio → caso y el informe de aceptación (EJ-N5.9); la integración por rama corta (EJ-N6.3) | La constitución, nueve principios (EJ-N8.5); `spec.md`, que nace en EJ-N8.6 y queda con tres historias y 28 criterios; dos vueltas de clarify, integradas en la spec (EJ-N8.7 y EJ-N8.8, sección 1); `plan.md`, `research.md`, `data-model.md`, el contrato y `quickstart.md`; el checklist; `tasks.md`; dos informes de analyze (EJ-N8.8); la matriz criterio → prueba con mutantes (EJ-N8.9) |
+ | **Tareas** | Ocho, escritas a mano, para HC-2. HC-3 no tiene tareas escritas | 91 en `tasks.md`, del agente: 80 de tasks, T081 de converge y las del cambio de E2. 88 marcadas; T066, T080 y T091 sin marcar: piden levantar contenedores |
+-| **Lo que falta del método** | El pull request revisado: la `SALIDA.md` de EJ-N6.3 dice que «se captura con la publicación del repo de guías» | La revisión firmada que enseña la guía 5 <!-- etapa 6: enlace a T-N8.4.3 -->: `grep -i firmad` en `C-Con-SDD/` y en EJ-N8.9 sólo trae «token firmado» y textos de plantillas. En lo buscado no aparece como archivo |
++| **Lo que falta del método** | El pull request revisado: la `SALIDA.md` de EJ-N6.3 dice que «se captura con la publicación del repo de guías» | La revisión firmada que enseña la guía 5: `grep -i firmad` en `C-Con-SDD/` y en EJ-N8.9 sólo trae «token firmado» y textos de plantillas. En lo buscado no aparece como archivo |
+ | **Pruebas en verde** | 138 en la solución, 53 contra PostGIS y 34 de 34 en `pruebas/probar.sh` con el sistema levantado (`SALIDA-I2.md` de ID-1, en la etiqueta) | 118 de 118 contra PostGIS (EJ-N8.9, sección 9). En `id2c-i2` no se volvieron a correr: `SALIDA-I2.md` de C lo dice |
+ | **Criterios con prueba** | La matriz de EJ-N5.9, por caso escrito a mano | 28 de 28 por nombre de método (`CA_x_y_…`); con un mutante por criterio, 21 se vieron en rojo y 7 no tienen mutante (EJ-N8.9, sección 10) |
+ | **Tiempo declarado** | **No se midió para comparar.** Lo que quedó registrado: el código de E1 (EJ-N4.20) entró al repositorio el 9/12 a las 09:11, y las historias y las tareas (EJ-N7.7 y EJ-N7.9) a las 15:23 (`git log --diff-filter=A`); la integración en ID-1 corrió de 16:03 a 16:05 y de 16:16 a 16:22 (`SALIDA-I2.md`, «Fecha»), y la etiqueta es de las 16:33 | **3.651 s de reloj** (60 min 51 s) en doce sesiones del agente, de specify al segundo converge, contando el checklist y las tareas, que corrieron a la vez, una sola vez. Aparte: 114 s para iniciar Spec Kit y escribir la constitución, y 622 s para el cambio de E2. El detalle, [abajo](#los-tiempos-de-c-paso-por-paso) |
+@@ -93,7 +93,7 @@
+ 
+ ## Tabla 2 · C a mano frente a C con Spec Kit
+ 
+-En la guía 4 se escriben a mano una skill, un agente y el archivo de memoria del proyecto <!-- etapa 6: enlaces a T-N11.2.1, T-N11.3.1 y T-N11.3.2 -->. Spec Kit trae esas mismas ideas empaquetadas, una por paso del ciclo. La tabla dice dónde queda cada pieza en `C-Con-SDD/`. Es una correspondencia, no una aplicación: nadie construyó C a mano para compararla.
++En la guía 4 se escriben a mano una skill, un agente y el archivo de memoria del proyecto. Spec Kit trae esas mismas ideas empaquetadas, una por paso del ciclo. La tabla dice dónde queda cada pieza en `C-Con-SDD/`. Es una correspondencia, no una aplicación: nadie construyó C a mano para compararla.
+ 
+ | Pieza (guía 4) | A mano, en la guía 4 | En C, con Spec Kit 1.4.9 |
+ | --- | --- | --- |
+--- a/Documetacion.Referencia-GuiasEstudio/Integracion/ID-3-Tramo-En-El-Mapa/sistema/README.md
++++ b/Documetacion.Referencia-GuiasEstudio/Integracion/ID-3-Tramo-En-El-Mapa/sistema/README.md
+@@ -15,12 +15,12 @@
+ 
+ ## Qué demuestra
+ 
+-Que un tramo cargado por la aplicación del caso puede recibir su línea desde QGIS y aparecer en el mapa del panel, sin que nadie cargue el mapa a mano y sin perder quién hizo cada cosa. Junta dos escenarios del caso de estudio (marco de referencia, sección 2) <!-- etapa 6: enlace a 01-Marco-De-Referencia/Marco-De-Referencia.md#mr-escenarios -->:
++Que un tramo cargado por la aplicación del caso puede recibir su línea desde QGIS y aparecer en el mapa del panel, sin que nadie cargue el mapa a mano y sin perder quién hizo cada cosa. Junta dos escenarios del caso de estudio (marco de referencia, sección 2):
+ 
+ - **E1, «Alta de un tramo con superficie y consulta de sólo lectura».** La persona de carga da de alta el tramo por la API, y la persona de consulta lo ve sin poder cambiarlo.
+ - **E3, «Edición de geometría desde QGIS con cuenta propia».** El técnico dibuja la línea del tramo desde QGIS, con su propia cuenta, y queda registrado quién la cambió y cuándo.
+ 
+-Es la etapa I6 del caso, el Bloque 1: geometría, mapa y QGIS con autor (marco, sección 5) <!-- etapa 6: enlace a 01-Marco-De-Referencia/Marco-De-Referencia.md#mr-incrementos -->. En concreto, `pruebas/probar.sh` sigue un tramo, `RN99990040`, de punta a punta:
++Es la etapa I6 del caso, el Bloque 1: geometría, mapa y QGIS con autor (marco, sección 5). En concreto, `pruebas/probar.sh` sigue un tramo, `RN99990040`, de punta a punta:
+ 
+ 1. **E1 · el alta, sin dibujo.** La persona de carga lo da de alta por la API y lo modifica. El tramo nace sin línea, y la capa publicada no lo trae.
+ 2. **La línea es del técnico.** La cuenta con que escribe la API intenta dibujarla por SQL, y la base se lo niega (`permission denied`).
+@@ -117,7 +117,7 @@
+ 
+ ## De la historia a la prueba
+ 
+-ID-3 corre las historias de la etapa I6 del caso de estudio, HC-10 a HC-14 <!-- etapa 6: enlace a 01-Marco-De-Referencia/Caso-De-Estudio.md#cde-historias-i6 -->. Criterio por criterio, contra `SALIDA.md`:
++ID-3 corre las historias de la etapa I6 del caso de estudio, HC-10 a HC-14. Criterio por criterio, contra `SALIDA.md`:
+ 
+ | Historia | Criterio | En ID-3 | Dónde se ve |
+ | --- | --- | --- | --- |
+--- a/Documetacion.Referencia-GuiasEstudio/Integracion/Pruebas-De-Concepto/PdC-3-Autor-Sin-Suplantacion/tests/PdC-3.Tramos.Autor.Tests/PdC3Tests.cs
++++ b/Documetacion.Referencia-GuiasEstudio/Integracion/Pruebas-De-Concepto/PdC-3-Autor-Sin-Suplantacion/tests/PdC-3.Tramos.Autor.Tests/PdC3Tests.cs
+@@ -21,7 +21,7 @@
+ }
+ 
+ /// <summary>
+-/// La prueba débil, la que según NI §6 pasaría un modelo malo: «el autor no está vacío». Corre contra el modelo malo y
++/// La prueba débil, la que pasaría un modelo malo: «el autor no está vacío». Corre contra el modelo malo y
+ /// pasa, aunque el tramo quedó a nombre de otra persona. Está aquí para que se vea por qué no alcanza.
+ /// </summary>
+ [Category("Base")]
+--- a/Documetacion.Referencia-GuiasEstudio/Integracion/Pruebas-De-Concepto/PdC-3-Autor-Sin-Suplantacion/tests/PdC-3.Tramos.Autor.Tests/PdC-3.Tramos.Autor.Tests.csproj
++++ b/Documetacion.Referencia-GuiasEstudio/Integracion/Pruebas-De-Concepto/PdC-3-Autor-Sin-Suplantacion/tests/PdC-3.Tramos.Autor.Tests/PdC-3.Tramos.Autor.Tests.csproj
+@@ -1,7 +1,7 @@
+ <Project Sdk="Microsoft.NET.Sdk">
+ 
+   <!--
+-    PdC-3 · Autor sin suplantación (NI §6; ART §7; HC-8). Compone, por su ruta y sin copiarlas, las pruebas del autor de
++    PdC-3 · Autor sin suplantación (HC-8). Compone, por su ruta y sin copiarlas, las pruebas del autor de
+     ID-1 en I4 (AutorDelCompromisoTests, con su base ApiConBase) contra la API de ID-1, y les suma tres cosas propias:
+     el modelo malo (una API que toma el autor del cuerpo), la prueba débil (la columna del autor no vacía) y el nivel 1
+     que manda un autor falso. Ver ModeloMalo.cs, PdC3Tests.cs y pruebas/probar.sh.
+--- a/Documetacion.Referencia-GuiasEstudio/Integracion/Pruebas-De-Concepto/PdC-6-Dos-Metodos/README.md
++++ b/Documetacion.Referencia-GuiasEstudio/Integracion/Pruebas-De-Concepto/PdC-6-Dos-Metodos/README.md
+@@ -24,7 +24,7 @@
+ | `C-Con-SDD/` en `id2c-i1` y EJ-N1.11 | El eje del esqueleto | Igual, sin contenedores |
+ | EJ-N3.6 | El contrato OpenAPI del tramo, `contrato/tramos-v1.openapi.json` | Por su ruta en el clon |
+ 
+-**Temas.** T-N8.1.1 (tradicional frente a SDD, en la guía 5) <!-- etapa 6: enlace a T-N8.1.1 --> y U-N3.2 (el contrato OpenAPI, en la guía 1) <!-- etapa 6: enlace a U-N3.2 -->. La teoría está en esos temas; acá sólo va la prueba.
++**Temas.** T-N8.1.1 (tradicional frente a SDD, en la guía 5) y U-N3.2 (el contrato OpenAPI, en la guía 1). La teoría está en esos temas; acá sólo va la prueba.
+ 
+ **Qué hay en esta carpeta.**
+ 

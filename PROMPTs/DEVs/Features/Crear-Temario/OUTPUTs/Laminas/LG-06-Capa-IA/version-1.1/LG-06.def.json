@@ -1,0 +1,2106 @@
+{
+ "lamina": "LG-06",
+ "titulo": "La IA dentro de la aplicación vial — lámina de la guía 6",
+ "version": "1.1",
+ "fecha": "2026-12-08",
+ "estado": "borrador para la revisión de quien pidió",
+ "fuentes": [
+  "BR/Guias/06-Capa-IA/Trazado.md §6 (concepto de la lámina)",
+  "LD-01: Lab-Documentos, Guides/IA/Dot-Net-Integration-AI-Layer-Guide/Laminas/ (zonas y turno)",
+  "ART 2.1 §5.6.1 (unidades U-N12.1 a U-N12.9)",
+  "LC-00 1.1: método, paleta, tipografía y tipos"
+ ],
+ "lienzo": {
+  "ancho": 4961,
+  "alto": 3508,
+  "fondo": "fondo",
+  "ppp": 300,
+  "formato": "A3 apaisado",
+  "marco": 50,
+  "png_impresion": 4961,
+  "png_pantalla": 2400
+ },
+ "niveles": {
+  "T0": 120,
+  "T1": 75,
+  "T2": 62,
+  "T3": 54,
+  "T4": 50,
+  "T5": 46,
+  "TN": 120
+ },
+ "minimo_px": 46,
+ "paleta": {
+  "tinta": "#1F2328",
+  "secundario": "#3B4150",
+  "fondo": "#FAF7F0",
+  "blanco": "#FFFFFF",
+  "ciudad": "#EDEBE6",
+  "ciudadBorde": "#3A3A3A",
+  "barrioBorde": "#BDB8AE",
+  "zonaBorde": "#BDB8AE",
+  "preg": "#2D6A4F",
+  "poste": "#3B4150",
+  "etiqueta": "#FFF4C7",
+  "etiquetaBorde": "#C99700",
+  "amarillo": "#F2C230",
+  "rl1": "#B03A2E",
+  "rl2": "#E3A33B",
+  "rl3": "#4A8FD6",
+  "parador": "#1D3F6E",
+  "ia": "#009E73",
+  "iaFondo": "#E6F5EF",
+  "carrilB": "#8A5A12",
+  "carrilC": "#0072B2",
+  "asfalto": "#3A3A3A",
+  "senalE": "#9C3D26",
+  "capa1": "#3A3A3A",
+  "capa2": "#5F5F5F",
+  "capa3": "#A8A39A",
+  "capa4": "#D9D3C7",
+  "banquina": "#E4DED2",
+  "barra": "#E7E4DD",
+  "rl6": "#6A3D9A",
+  "zonaLD": "#ECEAE4"
+ },
+ "tipos": {
+  "grupo": {
+   "pad": 0,
+   "gap": 12
+  },
+  "zona": {
+   "stroke": "zonaBorde",
+   "sw": 3,
+   "rx": 24,
+   "pad": 18,
+   "gap": 12
+  },
+  "texto": {
+   "pad": 0
+  },
+  "ciudad": {
+   "fill": "ciudad",
+   "stroke": "ciudadBorde",
+   "sw": 6,
+   "rx": 40,
+   "pad": 18,
+   "gap": 10
+  },
+  "cabecera": {
+   "pad": 0,
+   "sangria": 180,
+   "min_alto": 160,
+   "sep": 2,
+   "txt": {
+    "n": "T2",
+    "peso": "b"
+   }
+  },
+  "cartel": {
+   "fill": "preg",
+   "rx": 14,
+   "pad": 16,
+   "pie": 0,
+   "txt": {
+    "color": "blanco",
+    "fam": "cond"
+   }
+  },
+  "puerta": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 10,
+   "pad": 14,
+   "sangria": 92,
+   "txt": {
+    "fam": "cond"
+   },
+   "min_alto": 100,
+   "valign": "middle"
+  },
+  "barrio": {
+   "fill": "blanco",
+   "stroke": "barrioBorde",
+   "sw": 3,
+   "rx": 16,
+   "pad": 12,
+   "gap": 8,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "etiqueta21": {
+   "fill": "etiqueta",
+   "stroke": "etiquetaBorde",
+   "sw": 4,
+   "rx": 10,
+   "pad": 10,
+   "sangria": 142,
+   "min_alto": 104,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond"
+   },
+   "rombo_w": 140,
+   "rombo_h": 100,
+   "rombo_dx": 65
+  },
+  "tema": {
+   "pad": 0,
+   "sangria": 24,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "temas": {
+   "fill": "blanco",
+   "rx": 10,
+   "pad": 10,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "placa": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 12,
+   "pad": 14,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "monumento": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 12,
+   "pad": 14,
+   "sangria": 72,
+   "min_alto": 140,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond",
+    "peso": "b"
+   }
+  },
+  "parador": {
+   "fill": "parador",
+   "rx": 20,
+   "pad": 18,
+   "sep": 6,
+   "txt": {
+    "color": "blanco",
+    "fam": "cond"
+   }
+  },
+  "servicio": {
+   "fill": "parador",
+   "stroke": "blanco",
+   "sw": 4,
+   "rx": 8,
+   "pad": 6,
+   "valign": "middle",
+   "txt": {
+    "color": "blanco",
+    "peso": "b",
+    "align": "middle"
+   }
+  },
+  "placa_id": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 12,
+   "pad": 14,
+   "sangria": 130,
+   "valign": "middle",
+   "min_alto": 120,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "info": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 12,
+   "pad": 16,
+   "sangria": 100,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "senal": {
+   "fill": "blanco",
+   "stroke": "barrioBorde",
+   "sw": 3,
+   "rx": 12,
+   "pad": 12,
+   "sangria": 150,
+   "diametro": 130,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "peaje": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 10,
+   "pad": 10,
+   "cabeza": 96,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "mojon": {
+   "pad": 6,
+   "cabeza": 40,
+   "valign": "middle",
+   "txt": {
+    "n": "T4",
+    "peso": "b",
+    "align": "middle"
+   },
+   "pie": 14,
+   "franja": [
+    14,
+    5
+   ],
+   "franja_color": "secundario"
+  },
+  "calzada": {},
+  "arco": {
+   "pad": 0,
+   "cabeza": 34,
+   "valign": "middle",
+   "txt": {
+    "n": "T4",
+    "align": "middle"
+   }
+  },
+  "puente": {
+   "pad": 0,
+   "pie": 100,
+   "txt": {
+    "n": "T4",
+    "align": "middle"
+   }
+  },
+  "nodo": {
+   "fill": "rl1",
+   "stroke": "tinta"
+  },
+  "rotonda": {},
+  "num": {
+   "fill": "tinta",
+   "valign": "middle",
+   "txt": {
+    "color": "blanco",
+    "peso": "b",
+    "align": "middle",
+    "n": "T4"
+   }
+  },
+  "pastilla": {
+   "fill": "tinta",
+   "rx": 26,
+   "pad": 8,
+   "min_alto": 110,
+   "valign": "middle",
+   "txt": {
+    "color": "blanco",
+    "peso": "b",
+    "fam": "cond",
+    "align": "middle"
+   }
+  },
+  "pregunta": {
+   "pad": 0,
+   "valign": "middle",
+   "min_alto": 56,
+   "txt": {
+    "n": "T4",
+    "fam": "cond"
+   }
+  },
+  "capa": {
+   "rx": 6,
+   "pad": 10,
+   "valign": "middle",
+   "txt": {
+    "align": "middle",
+    "peso": "b"
+   }
+  },
+  "banquina": {
+   "fill": "banquina",
+   "stroke": "barrioBorde",
+   "sw": 3,
+   "rx": 10,
+   "pad": 12,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond",
+    "align": "middle"
+   }
+  },
+  "auxiliar": {
+   "stroke": "secundario",
+   "sw": 5,
+   "dash": "30 18",
+   "rx": 10,
+   "pad": 10,
+   "valign": "middle",
+   "txt": {
+    "align": "middle",
+    "fam": "cond"
+   }
+  },
+  "senal_ia": {
+   "fill": "iaFondo",
+   "stroke": "ia",
+   "sw": 8,
+   "rx": 14,
+   "pad": 14,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond",
+    "peso": "b"
+   }
+  },
+  "pestana": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "pad": 10,
+   "cabeza": 20,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "etapa": {
+   "fill": "blanco",
+   "stroke": "secundario",
+   "sw": 3,
+   "dash": "12 8",
+   "rx": 8,
+   "pad": 10,
+   "pie": 22,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "panel": {
+   "fill": "iaFondo",
+   "stroke": "ia",
+   "sw": 12,
+   "rx": 30,
+   "pad": 18,
+   "gap": 10
+  },
+  "marco": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 4,
+   "rx": 12,
+   "pad": 12,
+   "cabeza": 26,
+   "gap": 10
+  },
+  "menu": {
+   "fill": "secundario",
+   "rx": 6,
+   "pad": 12,
+   "txt": {
+    "color": "blanco",
+    "peso": "b",
+    "fam": "cond"
+   }
+  },
+  "barra": {
+   "fill": "barra",
+   "rx": 6,
+   "pad": 10,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "grilla": {
+   "fill": "blanco",
+   "stroke": "barrioBorde",
+   "sw": 3,
+   "rx": 6,
+   "pad": 10,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "bundle": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 10,
+   "pad": 10,
+   "sangria": 56,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "consola": {
+   "fill": "iaFondo",
+   "stroke": "ia",
+   "sw": 6,
+   "rx": 12,
+   "pad": 8,
+   "gap": 4
+  },
+  "pieza": {
+   "fill": "blanco",
+   "stroke": "ia",
+   "sw": 3,
+   "rx": 10,
+   "pad": 5,
+   "sangria": 10,
+   "txt": {
+    "peso": "b",
+    "fam": "cond"
+   }
+  },
+  "burbujas": {
+   "fill": "blanco",
+   "stroke": "ia",
+   "sw": 3,
+   "rx": 10,
+   "pad": 5,
+   "sangria": 10,
+   "sangria_der": 420,
+   "txt": {
+    "peso": "b",
+    "fam": "cond"
+   }
+  },
+  "pildoras": {
+   "fill": "blanco",
+   "stroke": "ia",
+   "sw": 3,
+   "rx": 10,
+   "pad": 5,
+   "sangria": 10,
+   "sangria_der": 420,
+   "txt": {
+    "peso": "b",
+    "fam": "cond"
+   }
+  },
+  "miniaturas": {
+   "pad": 0,
+   "sangria": 350,
+   "min_alto": 80,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "icono": {},
+  "item": {
+   "pad": 0,
+   "sangria": 84,
+   "min_alto": 55,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "vertical": {},
+  "placa_rl": {
+   "rx": 8,
+   "pad": 2,
+   "valign": "middle",
+   "txt": {
+    "peso": "b",
+    "fam": "cond",
+    "align": "middle"
+   }
+  },
+  "foco": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 44,
+   "pad": 12,
+   "sangria": 86,
+   "valign": "middle",
+   "txt": {
+    "n": "T3",
+    "peso": "b"
+   }
+  },
+  "rotulo": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "pad": 12,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "zonald": {
+   "fill": "zonaLD",
+   "stroke": "zonaBorde",
+   "sw": 3,
+   "rx": 18,
+   "pad": 14,
+   "gap": 10
+  },
+  "tag": {
+   "pad": 0,
+   "txt": {
+    "n": "T4",
+    "peso": "b",
+    "fam": "cond",
+    "color": "secundario"
+   }
+  },
+  "parte": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 12,
+   "pad": 14,
+   "sangria": 98,
+   "min_alto": 108,
+   "radio": 42,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "puerto": {
+   "fill": "preg",
+   "stroke": "tinta",
+   "sw": 4,
+   "rx": 18,
+   "pad": 22,
+   "sangria": 110,
+   "radio": 44,
+   "valign": "middle",
+   "txt": {
+    "color": "blanco",
+    "fam": "cond"
+   }
+  },
+  "capa_col": {
+   "fill": "ciudad",
+   "stroke": "ciudadBorde",
+   "sw": 4,
+   "rx": 20,
+   "pad": 16
+  },
+  "app_col": {
+   "fill": "iaFondo",
+   "stroke": "ia",
+   "sw": 10,
+   "rx": 22,
+   "pad": 16
+  },
+  "marco_capas": {
+   "fill": "blanco",
+   "stroke": "ciudadBorde",
+   "sw": 6,
+   "rx": 30,
+   "pad": 18
+  },
+  "paso": {
+   "fill": "blanco",
+   "stroke": "barrioBorde",
+   "sw": 3,
+   "rx": 12,
+   "pad": 12,
+   "sep": 4,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "rama": {
+   "fill": "blanco",
+   "stroke": "secundario",
+   "sw": 4,
+   "dash": "16 10",
+   "rx": 12,
+   "pad": 12,
+   "sep": 4,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "origen": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 10,
+   "pad": 10,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond",
+    "peso": "b",
+    "align": "middle"
+   }
+  },
+  "origen_ia": {
+   "fill": "iaFondo",
+   "stroke": "ia",
+   "sw": 5,
+   "rx": 10,
+   "pad": 10,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond",
+    "peso": "b",
+    "align": "middle"
+   }
+  }
+ },
+ "trazos": {
+  "turno": {
+   "color": "tinta",
+   "ancho": 8,
+   "flecha": true
+  },
+  "dep": {
+   "color": "secundario",
+   "ancho": 16,
+   "flecha": true
+  },
+  "consulta": {
+   "color": "secundario",
+   "ancho": 6,
+   "dash": "18 12",
+   "flecha": true
+  }
+ },
+ "zonas": [
+  {
+   "id": "Z0",
+   "tipo": "grupo",
+   "rect": [
+    110,
+    100,
+    4851,
+    470
+   ],
+   "hijos": [
+    {
+     "id": "Z0-SUP",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "Guías de estudio · Activos viales · la lámina de la guía 6",
+       "n": "T2",
+       "peso": "b",
+       "color": "secundario"
+      }
+     ],
+     "rect": [
+      110,
+      100,
+      3480,
+      180
+     ]
+    },
+    {
+     "id": "Z0-TIT",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "Guía 6 · La IA dentro de la aplicación vial",
+       "n": "T0",
+       "peso": "b"
+      }
+     ],
+     "rect": [
+      110,
+      180,
+      3480,
+      340
+     ]
+    },
+    {
+     "id": "Z0-SUB",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "Parte de la LD-01, la arquitectura conversacional de referencia, con sus ocho zonas y su turno, y le suma tres cosas de la guía 6: el puerto en Application, los casos de uso de la guía 1 como herramientas y los anillos. Nombra los tres proveedores de la guía.",
+       "fam": "cond"
+      }
+     ],
+     "rect": [
+      110,
+      345,
+      3480,
+      470
+     ]
+    },
+    {
+     "id": "Z0-LEE",
+     "tipo": "info",
+     "rect": [
+      3580,
+      110,
+      4851,
+      465
+     ],
+     "texto": [
+      "**Cómo se lee**",
+      "Bajá por las diez preguntas. El número en círculo marca, en el dibujo, dónde vive cada respuesta (de la 2 a la 10; la 1 decide si hay capa). El turno da la vuelta: del inspector a la respuesta."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ZR",
+   "tipo": "zona",
+   "rect": [
+    110,
+    500,
+    1700,
+    3230
+   ],
+   "pad": 18,
+   "gap": 34,
+   "hijos": [
+    {
+     "id": "ZR-TIT",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "El recorrido: diez preguntas",
+       "n": "T1",
+       "peso": "b"
+      }
+     ]
+    },
+    {
+     "id": "ZR-SUB",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "Cada respuesta deja un artefacto, que lleva a la pregunta siguiente.",
+       "fam": "cond",
+       "color": "secundario"
+      }
+     ]
+    },
+    {
+     "id": "P1",
+     "tipo": "grupo",
+     "gap": 8,
+     "hijos": [
+      {
+       "id": "P1-F",
+       "tipo": "grupo",
+       "disp": "fila",
+       "gap": 14,
+       "hijos": [
+        {
+         "id": "P1-N",
+         "tipo": "num",
+         "texto": [
+          "1"
+         ],
+         "ancho": 84
+        },
+        {
+         "id": "P1-Q",
+         "tipo": "cartel",
+         "texto": [
+          [
+           {
+            "t": "¿Hace falta un modelo?",
+            "n": "T2",
+            "peso": "b",
+            "fam": "sans"
+           },
+           " → la decisión, con el error tolerable"
+          ],
+          {
+           "t": "U-N12.1 · la pregunta que abre el recorrido"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "P1-R",
+       "tipo": "grupo",
+       "disp": "fila",
+       "gap": 14,
+       "hijos": [
+        {
+         "id": "P1-SP",
+         "tipo": "grupo",
+         "ancho": 84
+        },
+        {
+         "id": "P1-NO",
+         "tipo": "rama",
+         "texto": [
+          "**No:** una pantalla o una función sin modelo",
+          {
+           "t": "Sí: sigue la 2",
+           "color": "secundario"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "P2",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "hijos": [
+      {
+       "id": "P2-N",
+       "tipo": "num",
+       "texto": [
+        "2"
+       ],
+       "ancho": 92
+      },
+      {
+       "id": "P2-Q",
+       "tipo": "paso",
+       "texto": [
+        [
+         {
+          "t": "¿Dónde vive la llamada?",
+          "n": "T4",
+          "peso": "b",
+          "fam": "sans"
+         },
+         " → puerto propio en Application"
+        ],
+        {
+         "t": "U-N12.1",
+         "color": "secundario"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "P3",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "hijos": [
+      {
+       "id": "P3-N",
+       "tipo": "num",
+       "texto": [
+        "3"
+       ],
+       "ancho": 92
+      },
+      {
+       "id": "P3-Q",
+       "tipo": "paso",
+       "texto": [
+        [
+         {
+          "t": "¿Qué pregunta el inspector, con qué palabras?",
+          "n": "T4",
+          "peso": "b",
+          "fam": "sans"
+         },
+         " → mapa conversacional: anillos (contesta · deriva · rechaza) y palabras → pantallas"
+        ],
+        {
+         "t": "U-N12.2",
+         "color": "secundario"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "P4",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "hijos": [
+      {
+       "id": "P4-N",
+       "tipo": "num",
+       "texto": [
+        "4"
+       ],
+       "ancho": 92
+      },
+      {
+       "id": "P4-Q",
+       "tipo": "paso",
+       "texto": [
+        [
+         {
+          "t": "¿Qué ve en el panel en cada estado?",
+          "n": "T4",
+          "peso": "b",
+          "fam": "sans"
+         },
+         " → tabla de estados de la consola V2"
+        ],
+        {
+         "t": "U-N12.9",
+         "color": "secundario"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "P5",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "hijos": [
+      {
+       "id": "P5-N",
+       "tipo": "num",
+       "texto": [
+        "5"
+       ],
+       "ancho": 92
+      },
+      {
+       "id": "P5-Q",
+       "tipo": "paso",
+       "texto": [
+        [
+         {
+          "t": "¿Cómo hablo con el modelo, y cómo lo cambio?",
+          "n": "T4",
+          "peso": "b",
+          "fam": "sans"
+         },
+         " → IChatClient: un contrato, tres adaptadores"
+        ],
+        {
+         "t": "U-N12.3",
+         "color": "secundario"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "P6",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "hijos": [
+      {
+       "id": "P6-N",
+       "tipo": "num",
+       "texto": [
+        "6"
+       ],
+       "ancho": 92
+      },
+      {
+       "id": "P6-Q",
+       "tipo": "paso",
+       "texto": [
+        [
+         {
+          "t": "¿Qué sabe?",
+          "n": "T4",
+          "peso": "b",
+          "fam": "sans"
+         },
+         " → dato consultado, contexto fijo, prefijo o RAG con citas"
+        ],
+        {
+         "t": "U-N12.4",
+         "color": "secundario"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "P7",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "hijos": [
+      {
+       "id": "P7-N",
+       "tipo": "num",
+       "texto": [
+        "7"
+       ],
+       "ancho": 92
+      },
+      {
+       "id": "P7-Q",
+       "tipo": "paso",
+       "texto": [
+        [
+         {
+          "t": "¿Qué puede hacer?",
+          "n": "T4",
+          "peso": "b",
+          "fam": "sans"
+         },
+         " → caso de uso como herramienta; escribir pide aprobación"
+        ],
+        {
+         "t": "U-N12.5",
+         "color": "secundario"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "P8",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "hijos": [
+      {
+       "id": "P8-N",
+       "tipo": "num",
+       "texto": [
+        "8"
+       ],
+       "ancho": 92
+      },
+      {
+       "id": "P8-Q",
+       "tipo": "paso",
+       "texto": [
+        [
+         {
+          "t": "¿Garantía o conducta?",
+          "n": "T4",
+          "peso": "b",
+          "fam": "sans"
+         },
+         " → batería firmada: prueba sin modelo en cada build · k de M, con su rótulo"
+        ],
+        {
+         "t": "U-N12.6",
+         "color": "secundario"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "P9",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "hijos": [
+      {
+       "id": "P9-N",
+       "tipo": "num",
+       "texto": [
+        "9"
+       ],
+       "ancho": 92
+      },
+      {
+       "id": "P9-Q",
+       "tipo": "paso",
+       "texto": [
+        [
+         {
+          "t": "¿Qué puede romperlo y qué decido?",
+          "n": "T4",
+          "peso": "b",
+          "fam": "sans"
+         },
+         " → ficha de riesgo (inyección, agencia excesiva) y ADR"
+        ],
+        {
+         "t": "U-N12.7",
+         "color": "secundario"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "P10",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 14,
+     "hijos": [
+      {
+       "id": "P10-N",
+       "tipo": "num",
+       "texto": [
+        "10"
+       ],
+       "ancho": 92
+      },
+      {
+       "id": "P10-Q",
+       "tipo": "paso",
+       "texto": [
+        [
+         {
+          "t": "¿Qué cambió en la aplicación?",
+          "n": "T4",
+          "peso": "b",
+          "fam": "sans"
+         },
+         " → tabla de delta del asistente de inspección"
+        ],
+        {
+         "t": "U-N12.8",
+         "color": "secundario"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ZU",
+   "tipo": "zonald",
+   "rect": [
+    1840,
+    500,
+    2380,
+    880
+   ],
+   "hijos": [
+    {
+     "id": "ZU-T",
+     "tipo": "tag",
+     "texto": [
+      "Z1 Usuario"
+     ],
+     "rect": [
+      1856,
+      510,
+      2364,
+      574
+     ]
+    },
+    {
+     "id": "INSP",
+     "tipo": "placa",
+     "rect": [
+      1866,
+      590,
+      2354,
+      862
+     ],
+     "texto": [
+      "**Inspector** (consulta o carga)"
+     ],
+     "valign": "middle"
+    }
+   ]
+  },
+  {
+   "id": "ZI",
+   "tipo": "zonald",
+   "rect": [
+    2470,
+    500,
+    3330,
+    880
+   ],
+   "hijos": [
+    {
+     "id": "ZI-T",
+     "tipo": "tag",
+     "texto": [
+      "Z2 Interfaz conversacional"
+     ],
+     "rect": [
+      2486,
+      510,
+      3314,
+      574
+     ]
+    },
+    {
+     "id": "CONS",
+     "tipo": "parte",
+     "rect": [
+      2496,
+      590,
+      3304,
+      862
+     ],
+     "texto": [
+      "**Consola del panel V2** (Presentation)",
+      "tabla de estados"
+     ],
+     "numero": 4
+    }
+   ]
+  },
+  {
+   "id": "ZO",
+   "tipo": "zonald",
+   "rect": [
+    3420,
+    500,
+    4851,
+    880
+   ],
+   "hijos": [
+    {
+     "id": "ZO-T",
+     "tipo": "tag",
+     "texto": [
+      "Z3 Orquestador del turno"
+     ],
+     "rect": [
+      3436,
+      510,
+      4835,
+      574
+     ]
+    },
+    {
+     "id": "ANIL",
+     "tipo": "parte",
+     "rect": [
+      3446,
+      590,
+      4825,
+      740
+     ],
+     "texto": [
+      "**Anillos:** contesta · deriva · rechaza · palabras → pantallas"
+     ],
+     "numero": 3
+    },
+    {
+     "id": "COD",
+     "tipo": "cartel",
+     "rect": [
+      3446,
+      752,
+      4825,
+      864
+     ],
+     "texto": [
+      {
+       "t": "El código elige; el modelo redacta",
+       "peso": "b"
+      }
+     ],
+     "valign": "middle"
+    }
+   ]
+  },
+  {
+   "id": "CAP",
+   "tipo": "marco_capas",
+   "rect": [
+    1840,
+    940,
+    4851,
+    2190
+   ],
+   "hijos": [
+    {
+     "id": "CAP-T",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "La aplicación de la guía 1, en capas",
+       "n": "T3",
+       "peso": "b"
+      }
+     ],
+     "rect": [
+      1870,
+      955,
+      3400,
+      1025
+     ]
+    },
+    {
+     "id": "DOM",
+     "tipo": "capa_col",
+     "rect": [
+      1870,
+      1040,
+      2350,
+      2160
+     ],
+     "texto": [
+      {
+       "t": "Domain",
+       "n": "T3",
+       "peso": "b"
+      },
+      {
+       "t": "lo que es verdad del tramo",
+       "fam": "cond"
+      }
+     ]
+    },
+    {
+     "id": "APP",
+     "tipo": "app_col",
+     "rect": [
+      2490,
+      1040,
+      3780,
+      2160
+     ],
+     "texto": [
+      {
+       "t": "Application",
+       "n": "T3",
+       "peso": "b"
+      }
+     ],
+     "hijos": [
+      {
+       "id": "MEC",
+       "tipo": "zonald",
+       "rect": [
+        2510,
+        1130,
+        3760,
+        1680
+       ],
+       "hijos": [
+        {
+         "id": "MEC-T",
+         "tipo": "tag",
+         "texto": [
+          "Z4 Mecanismos: caso de uso o redacción"
+         ],
+         "rect": [
+          2526,
+          1140,
+          3740,
+          1204
+         ]
+        },
+        {
+         "id": "HERR",
+         "tipo": "parte",
+         "rect": [
+          2536,
+          1215,
+          3734,
+          1365
+         ],
+         "texto": [
+          "**Caso de uso de la guía 1 como herramienta;** escribir pide aprobación"
+         ],
+         "numero": 7
+        },
+        {
+         "id": "AUTOR",
+         "tipo": "placa",
+         "rect": [
+          2536,
+          1378,
+          3734,
+          1480
+         ],
+         "texto": [
+          "El autor sale de la identidad, nunca del modelo"
+         ],
+         "valign": "middle"
+        },
+        {
+         "id": "REDAC",
+         "tipo": "placa",
+         "rect": [
+          2536,
+          1493,
+          3734,
+          1662
+         ],
+         "texto": [
+          "**Redacción:** el modelo redacta sobre lo que eligió el código, por el puerto"
+         ],
+         "valign": "middle"
+        }
+       ]
+      },
+      {
+       "id": "PUERTO",
+       "tipo": "puerto",
+       "rect": [
+        2880,
+        1780,
+        3760,
+        2140
+       ],
+       "texto": [
+        {
+         "t": "Puerto propio en Application",
+         "n": "T2",
+         "peso": "b"
+        },
+        "la llamada al modelo vive detrás de él"
+       ],
+       "numero": 2,
+       "circulo": "tinta"
+      }
+     ]
+    },
+    {
+     "id": "INF",
+     "tipo": "capa_col",
+     "rect": [
+      3920,
+      1040,
+      4821,
+      2160
+     ],
+     "texto": [
+      {
+       "t": "Infrastructure / AI",
+       "n": "T3",
+       "peso": "b"
+      }
+     ],
+     "hijos": [
+      {
+       "id": "PRV",
+       "tipo": "zonald",
+       "rect": [
+        3936,
+        1130,
+        4805,
+        2140
+       ],
+       "gap": 10,
+       "hijos": [
+        {
+         "id": "PRV-T",
+         "tipo": "tag",
+         "texto": [
+          "Z7 Proveedores de IA"
+         ]
+        },
+        {
+         "id": "ICHAT",
+         "tipo": "parte",
+         "texto": [
+          "**IChatClient:** un contrato, tres adaptadores"
+         ],
+         "numero": 5
+        },
+        {
+         "id": "ADP-1",
+         "tipo": "placa",
+         "texto": [
+          "Servidor Ollama local"
+         ],
+         "valign": "middle",
+         "min_alto": 96
+        },
+        {
+         "id": "ADP-2",
+         "tipo": "placa",
+         "texto": [
+          "Gemini (nivel gratuito)"
+         ],
+         "valign": "middle",
+         "min_alto": 96
+        },
+        {
+         "id": "ADP-3",
+         "tipo": "placa",
+         "texto": [
+          "Claude (API)"
+         ],
+         "valign": "middle",
+         "min_alto": 96
+        },
+        {
+         "id": "ADP-CONF",
+         "tipo": "texto",
+         "texto": [
+          {
+           "t": "por configuración",
+           "peso": "b",
+           "fam": "cond"
+          }
+         ]
+        },
+        {
+         "id": "LLAM",
+         "tipo": "texto",
+         "rect": [
+          3956,
+          1790,
+          4791,
+          1930
+         ],
+         "texto": [
+          {
+           "t": "en ejecución, la llamada sale del puerto por el adaptador",
+           "fam": "cond",
+           "color": "secundario"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ZRES",
+   "tipo": "zonald",
+   "rect": [
+    1840,
+    2240,
+    2700,
+    2600
+   ],
+   "hijos": [
+    {
+     "id": "ZRES-T",
+     "tipo": "tag",
+     "texto": [
+      "Z6 Respuesta"
+     ],
+     "rect": [
+      1856,
+      2250,
+      2500,
+      2314
+     ]
+    },
+    {
+     "id": "ORIG",
+     "tipo": "grupo",
+     "disp": "pila",
+     "gap": 10,
+     "rect": [
+      1866,
+      2326,
+      2674,
+      2530
+     ],
+     "hijos": [
+      {
+       "id": "ORIG-F",
+       "tipo": "origen",
+       "texto": [
+        "Respuesta fija"
+       ]
+      },
+      {
+       "id": "ORIG-IA",
+       "tipo": "origen_ia",
+       "texto": [
+        "Redactado con IA: verificá"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ORIG-PIE",
+     "tipo": "texto",
+     "texto": [
+      {
+       "t": "rótulo de origen en cada respuesta",
+       "fam": "cond",
+       "color": "secundario"
+      }
+     ],
+     "rect": [
+      1866,
+      2536,
+      2674,
+      2592
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ZDAT",
+   "tipo": "zonald",
+   "rect": [
+    2760,
+    2240,
+    4851,
+    2600
+   ],
+   "hijos": [
+    {
+     "id": "ZDAT-T",
+     "tipo": "tag",
+     "texto": [
+      "Z5 Datos y conocimiento"
+     ],
+     "rect": [
+      2776,
+      2250,
+      3900,
+      2314
+     ]
+    },
+    {
+     "id": "SABE",
+     "tipo": "parte",
+     "rect": [
+      2786,
+      2330,
+      4825,
+      2580
+     ],
+     "texto": [
+      "**¿Qué sabe el modelo?** dato consultado · contexto fijo · prefijo · RAG con citas",
+      "Una cifra va por un caso de uso, nunca por parecido."
+     ],
+     "numero": 6
+    }
+   ]
+  },
+  {
+   "id": "ZGOB",
+   "tipo": "zonald",
+   "rect": [
+    1840,
+    2660,
+    4851,
+    2990
+   ],
+   "hijos": [
+    {
+     "id": "ZGOB-T",
+     "tipo": "tag",
+     "texto": [
+      "Z8 Gobierno transversal"
+     ],
+     "rect": [
+      1856,
+      2670,
+      3000,
+      2734
+     ]
+    },
+    {
+     "id": "GOB",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 16,
+     "rect": [
+      1866,
+      2745,
+      4825,
+      2970
+     ],
+     "hijos": [
+      {
+       "id": "BAT",
+       "tipo": "parte",
+       "texto": [
+        "**Batería firmada:** prueba sin modelo en cada build · k de M, con su rótulo"
+       ],
+       "numero": 8,
+       "peso": 1.2
+      },
+      {
+       "id": "RIES",
+       "tipo": "parte",
+       "texto": [
+        "**Ficha de riesgo** (inyección, agencia excesiva) **y ADR**"
+       ],
+       "numero": 9
+      },
+      {
+       "id": "TELE",
+       "tipo": "placa",
+       "texto": [
+        "Telemetría sin el texto de la persona"
+       ],
+       "valign": "middle",
+       "peso": 0.8
+      },
+      {
+       "id": "DELTA",
+       "tipo": "parte",
+       "texto": [
+        "**Tabla de delta:** el asistente de inspección, dentro de la aplicación"
+       ],
+       "numero": 10,
+       "radio": 46,
+       "sangria": 108
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "PIE",
+   "tipo": "senal_ia",
+   "rect": [
+    110,
+    3270,
+    1700,
+    3420
+   ],
+   "texto": [
+    {
+     "t": "Datos inventados · todo corre también sin modelo",
+     "n": "T3",
+     "peso": "b"
+    }
+   ]
+  },
+  {
+   "id": "LEY",
+   "tipo": "grupo",
+   "rect": [
+    1840,
+    3020,
+    4060,
+    3420
+   ],
+   "gap": 6,
+   "hijos": [
+    {
+     "id": "LEY-1",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 12,
+     "alto": 64,
+     "hijos": [
+      {
+       "id": "LEY-T",
+       "tipo": "texto",
+       "texto": [
+        {
+         "t": "Leyenda",
+         "n": "T4",
+         "peso": "b"
+        }
+       ],
+       "ancho": 270
+      },
+      {
+       "id": "LEY-I1",
+       "tipo": "icono",
+       "icono": "zonald",
+       "ancho": 70
+      },
+      {
+       "id": "LEY-1T",
+       "tipo": "texto",
+       "texto": [
+        {
+         "t": "Z1 a Z8: las zonas de la LD-01",
+         "fam": "cond"
+        }
+       ],
+       "peso": 1.1
+      },
+      {
+       "id": "LEY-I2",
+       "tipo": "num",
+       "texto": [
+        "n"
+       ],
+       "ancho": 60
+      },
+      {
+       "id": "LEY-2T",
+       "tipo": "texto",
+       "texto": [
+        {
+         "t": "la pregunta n del recorrido",
+         "fam": "cond"
+        }
+       ],
+       "peso": 1
+      }
+     ]
+    },
+    {
+     "id": "LEY-2",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 12,
+     "alto": 64,
+     "hijos": [
+      {
+       "id": "LEY-I3",
+       "tipo": "icono",
+       "icono": "turno",
+       "ancho": 90
+      },
+      {
+       "id": "LEY-3T",
+       "tipo": "texto",
+       "texto": [
+        {
+         "t": "el turno, en ejecución",
+         "fam": "cond"
+        }
+       ],
+       "ancho": 480
+      },
+      {
+       "id": "LEY-I4",
+       "tipo": "icono",
+       "icono": "dep",
+       "ancho": 150
+      },
+      {
+       "id": "LEY-4T",
+       "tipo": "texto",
+       "texto": [
+        {
+         "t": "dependencia al compilar, hacia adentro",
+         "fam": "cond"
+        }
+       ],
+       "peso": 0.64
+      },
+      {
+       "id": "LEY-I5",
+       "tipo": "icono",
+       "icono": "consulta",
+       "ancho": 90
+      },
+      {
+       "id": "LEY-5T",
+       "tipo": "texto",
+       "texto": [
+        {
+         "t": "lo que sabe el modelo",
+         "fam": "cond"
+        }
+       ],
+       "peso": 0.36
+      }
+     ]
+    },
+    {
+     "id": "SIG",
+     "tipo": "texto",
+     "texto": [
+      [
+       {
+        "t": "Siglas: ",
+        "peso": "b"
+       },
+       "**IA** inteligencia artificial · **API** interfaz de programación · **ADR** registro de decisión de arquitectura · **RAG** recuperación con citas · **V2** versión 2 del sistema de diseño · **U** unidad · **LD-01** la lámina de la arquitectura conversacional de referencia · **k de M** la conducta se informa como k de M (por ejemplo, 27 de 30), con el rótulo de la corrida: modelo, servidor, fecha"
+      ]
+     ],
+     "txt": {
+      "fam": "cond"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ROT",
+   "tipo": "rotulo",
+   "rect": [
+    4120,
+    3020,
+    4851,
+    3420
+   ],
+   "texto": [
+    "**LG-06** · borrador para la revisión de quien pidió · 2026-12-08",
+    "A3 apaisado · desde `LG-06.def.json`"
+   ],
+   "valign": "middle"
+  }
+ ],
+ "conexiones": [
+  {
+   "id": "TA1",
+   "de": "INSP",
+   "a": "CONS",
+   "estilo": "turno",
+   "puntos": [
+    [
+     "INSP.x1",
+     "INSP.cy"
+    ],
+    [
+     "CONS.x0",
+     "INSP.cy"
+    ]
+   ]
+  },
+  {
+   "id": "TA2",
+   "de": "CONS",
+   "a": "ANIL",
+   "estilo": "turno",
+   "puntos": [
+    [
+     "CONS.x1",
+     "ANIL.cy"
+    ],
+    [
+     "ANIL.x0",
+     "ANIL.cy"
+    ]
+   ]
+  },
+  {
+   "id": "TA3",
+   "de": "COD",
+   "a": "MEC",
+   "estilo": "turno",
+   "puntos": [
+    [
+     "COD.x0+40",
+     "COD.y1"
+    ],
+    [
+     "COD.x0+40",
+     "MEC.y0"
+    ]
+   ]
+  },
+  {
+   "id": "TA4",
+   "de": "MEC",
+   "a": "ZRES",
+   "estilo": "turno",
+   "puntos": [
+    [
+     "MEC.x0+50",
+     "MEC.y1"
+    ],
+    [
+     "MEC.x0+50",
+     "ZRES.y0"
+    ]
+   ]
+  },
+  {
+   "id": "TA5",
+   "de": "ZRES",
+   "a": "INSP",
+   "estilo": "turno",
+   "puntos": [
+    [
+     "ZRES.x0",
+     "ZRES.cy"
+    ],
+    [
+     1775,
+     "ZRES.cy"
+    ],
+    [
+     1775,
+     "INSP.cy"
+    ],
+    [
+     "INSP.x0",
+     "INSP.cy"
+    ]
+   ]
+  },
+  {
+   "id": "TR",
+   "de": "MEC",
+   "a": "PUERTO",
+   "estilo": "turno",
+   "puntos": [
+    [
+     "PUERTO.cx",
+     "MEC.y1"
+    ],
+    [
+     "PUERTO.cx",
+     "PUERTO.y0"
+    ]
+   ]
+  },
+  {
+   "id": "TL",
+   "de": "PUERTO",
+   "a": "PRV",
+   "estilo": "turno",
+   "puntos": [
+    [
+     "PUERTO.x1",
+     "PUERTO.y0+70"
+    ],
+    [
+     "PRV.x0",
+     "PUERTO.y0+70"
+    ]
+   ]
+  },
+  {
+   "id": "D1",
+   "de": "INF",
+   "a": "PUERTO",
+   "estilo": "dep",
+   "puntos": [
+    [
+     "INF.x0",
+     "PUERTO.cy"
+    ],
+    [
+     "PUERTO.x1",
+     "PUERTO.cy"
+    ]
+   ]
+  },
+  {
+   "id": "D2",
+   "de": "APP",
+   "a": "DOM",
+   "estilo": "dep",
+   "puntos": [
+    [
+     "APP.x0",
+     "PUERTO.cy"
+    ],
+    [
+     "DOM.x1",
+     "PUERTO.cy"
+    ]
+   ]
+  },
+  {
+   "id": "K1",
+   "de": "ZDAT",
+   "a": "MEC",
+   "estilo": "consulta",
+   "puntos": [
+    [
+     "ZDAT.x0+40",
+     "ZDAT.y0"
+    ],
+    [
+     "ZDAT.x0+40",
+     "MEC.y1"
+    ]
+   ]
+  }
+ ],
+ "cadenas": []
+}

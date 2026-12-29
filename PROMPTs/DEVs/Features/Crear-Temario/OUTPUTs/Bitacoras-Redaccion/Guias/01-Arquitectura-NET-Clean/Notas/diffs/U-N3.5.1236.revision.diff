@@ -1,0 +1,24 @@
+--- a/U-N3.5.md
++++ b/U-N3.5.md
+@@ -237,7 +237,7 @@
+ Sesion__DirectorioDeClaves=~/claves-tramos dotnet run --project src/EJ-N3.14.Tramos.WebAPI --launch-profile http
+ ```
+ 
+-La base corre en un contenedor con la misma contraseña (`-e POSTGRES_PASSWORD="$CLAVE_BASE"`), como en EJ-N3.9, y el SDK en otro, en la misma red y abierto en la carpeta del ejemplo. Las dos órdenes, desde la raíz del repositorio de guías, copiadas de «Qué se corrió» de `SALIDA.md` (la `CLAVE_BASE` es la misma de arriba; donde va `'…'`, la clave del administrador):
++La base corre en un contenedor con la misma contraseña (`-e POSTGRES_PASSWORD="$CLAVE_BASE"`), como en EJ-N3.9, y el SDK en otro, en la misma red y abierto en la carpeta del ejemplo. Las dos órdenes, desde la raíz del repositorio de guías, copiadas de «Qué se corrió» de `SALIDA.md` (la `CLAVE_BASE` es la misma de arriba):
+ 
+ ```bash
+ CLAVE_BASE=$(openssl rand -base64 18)     # fuera del repositorio
+@@ -252,9 +252,10 @@
+ 
+ docker stop ej-n3-14-pg   # al terminar
+ ```
+- La contraseña del administrador se escribe donde va `'…'`: la elige quien corre el ejemplo.
+ 
+-En las capturas de los pasos 1 a 7.1, las líneas que empiezan con `$` muestran cada orden sin sus comillas, como las registra `SALIDA.md`; para correrlas, las órdenes con comillas son las del bloque anterior. Los pasos 7.3 a 7.5 se volvieron a tomar con las órdenes escritas tal como se corren, con sus comillas (`SALIDA.md`, corrida 2).
++La contraseña del administrador se escribe donde va `'…'`: la elige quien corre el ejemplo.
++
++En las capturas de los pasos 1 a 7.1, las líneas que empiezan con `$` muestran cada orden sin sus comillas, como las registra `SALIDA.md`; para correrlas, las órdenes con comillas son las del bloque del `README.md`, el primero de esta parte. Los pasos 7.3 a 7.5 se volvieron a tomar con las órdenes escritas tal como se corren, con sus comillas (`SALIDA.md`, corrida 2).
+ 
+ *Paso 1: `dotnet user-secrets init`.* Una sola vez por proyecto. Lo que cambió en el `.csproj` de la API (la herramienta escribe la línea; no se copia a mano):
+ 

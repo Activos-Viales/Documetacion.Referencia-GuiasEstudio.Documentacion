@@ -1,0 +1,1953 @@
+{
+ "lamina": "LG-01",
+ "titulo": "Guía 1 · Arquitectura .NET Clean",
+ "version": "1.1",
+ "fecha": "2026-12-08",
+ "estado": "borrador para la revisión de quien pidió",
+ "fuentes": [
+  "BR/Guias/01-Arquitectura-NET-Clean/Trazado.md §6 (concepto de la lámina)",
+  "LC-00 1.1: paleta, tipografía, tipos y rótulos de capa de su §3.8",
+  "carta 014 (fase 1139) §2 y §3.1",
+  "Revision.md (revisión 1.0, H1 a H6) y Aplicacion.md (fase 1139, §3.3)"
+ ],
+ "lienzo": {
+  "ancho": 4961,
+  "alto": 3508,
+  "fondo": "fondo",
+  "ppp": 300,
+  "formato": "A3 apaisado",
+  "marco": 60,
+  "png_impresion": 4961,
+  "png_pantalla": 2400
+ },
+ "niveles": {
+  "T0": 200,
+  "T1": 83,
+  "T2": 67,
+  "T3": 58,
+  "T4": 50,
+  "T5": 46,
+  "TN": 167
+ },
+ "minimo_px": 46,
+ "paleta": {
+  "tinta": "#1F2328",
+  "secundario": "#3B4150",
+  "fondo": "#FAF7F0",
+  "blanco": "#FFFFFF",
+  "ciudad": "#EDEBE6",
+  "ciudadBorde": "#3A3A3A",
+  "barrioBorde": "#BDB8AE",
+  "zonaBorde": "#BDB8AE",
+  "preg": "#2D6A4F",
+  "poste": "#3B4150",
+  "etiqueta": "#FFF4C7",
+  "etiquetaBorde": "#C99700",
+  "amarillo": "#F2C230",
+  "rl1": "#B03A2E",
+  "rl2": "#E3A33B",
+  "rl3": "#4A8FD6",
+  "parador": "#1D3F6E",
+  "ia": "#009E73",
+  "iaFondo": "#E6F5EF",
+  "carrilB": "#8A5A12",
+  "carrilC": "#0072B2",
+  "asfalto": "#3A3A3A",
+  "senalE": "#9C3D26",
+  "capa1": "#3A3A3A",
+  "capa2": "#5F5F5F",
+  "capa3": "#A8A39A",
+  "capa4": "#D9D3C7",
+  "banquina": "#E4DED2",
+  "barra": "#E7E4DD",
+  "rl6": "#6A3D9A"
+ },
+ "tipos": {
+  "grupo": {
+   "pad": 0,
+   "gap": 12
+  },
+  "zona": {
+   "stroke": "zonaBorde",
+   "sw": 3,
+   "rx": 24,
+   "pad": 18,
+   "gap": 12
+  },
+  "texto": {
+   "pad": 0
+  },
+  "ciudad": {
+   "fill": "ciudad",
+   "stroke": "ciudadBorde",
+   "sw": 6,
+   "rx": 40,
+   "pad": 18,
+   "gap": 10
+  },
+  "cabecera": {
+   "pad": 0,
+   "sangria": 180,
+   "min_alto": 160,
+   "sep": 2,
+   "txt": {
+    "n": "T2",
+    "peso": "b"
+   }
+  },
+  "cartel": {
+   "fill": "preg",
+   "rx": 14,
+   "pad": 16,
+   "pie": 0,
+   "txt": {
+    "color": "blanco",
+    "fam": "cond"
+   }
+  },
+  "puerta": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 10,
+   "pad": 14,
+   "sangria": 92,
+   "txt": {
+    "fam": "cond"
+   },
+   "min_alto": 100,
+   "valign": "middle"
+  },
+  "barrio": {
+   "fill": "blanco",
+   "stroke": "barrioBorde",
+   "sw": 3,
+   "rx": 16,
+   "pad": 12,
+   "gap": 8,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "etiqueta21": {
+   "fill": "etiqueta",
+   "stroke": "etiquetaBorde",
+   "sw": 4,
+   "rx": 10,
+   "pad": 10,
+   "sangria": 142,
+   "min_alto": 104,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond"
+   },
+   "rombo_w": 140,
+   "rombo_h": 100,
+   "rombo_dx": 65
+  },
+  "tema": {
+   "pad": 0,
+   "sangria": 24,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "temas": {
+   "fill": "blanco",
+   "rx": 10,
+   "pad": 10,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "placa": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 12,
+   "pad": 14,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "monumento": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 12,
+   "pad": 14,
+   "sangria": 72,
+   "min_alto": 140,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond",
+    "peso": "b"
+   }
+  },
+  "parador": {
+   "fill": "parador",
+   "rx": 20,
+   "pad": 18,
+   "sep": 6,
+   "txt": {
+    "color": "blanco",
+    "fam": "cond"
+   }
+  },
+  "servicio": {
+   "fill": "parador",
+   "stroke": "blanco",
+   "sw": 4,
+   "rx": 8,
+   "pad": 6,
+   "valign": "middle",
+   "txt": {
+    "color": "blanco",
+    "peso": "b",
+    "align": "middle"
+   }
+  },
+  "placa_id": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 12,
+   "pad": 14,
+   "sangria": 130,
+   "valign": "middle",
+   "min_alto": 120,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "info": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 12,
+   "pad": 16,
+   "sangria": 100,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "senal": {
+   "fill": "blanco",
+   "stroke": "barrioBorde",
+   "sw": 3,
+   "rx": 12,
+   "pad": 12,
+   "sangria": 150,
+   "diametro": 130,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "peaje": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 10,
+   "pad": 10,
+   "cabeza": 96,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "mojon": {
+   "pad": 6,
+   "cabeza": 40,
+   "valign": "middle",
+   "txt": {
+    "n": "T4",
+    "peso": "b",
+    "align": "middle"
+   },
+   "pie": 14,
+   "franja": [
+    14,
+    5
+   ],
+   "franja_color": "secundario"
+  },
+  "calzada": {},
+  "arco": {
+   "pad": 0,
+   "cabeza": 34,
+   "valign": "middle",
+   "txt": {
+    "n": "T4",
+    "align": "middle"
+   }
+  },
+  "puente": {
+   "pad": 0,
+   "pie": 100,
+   "txt": {
+    "n": "T4",
+    "align": "middle"
+   }
+  },
+  "nodo": {
+   "fill": "rl1",
+   "stroke": "tinta"
+  },
+  "rotonda": {},
+  "num": {
+   "fill": "tinta",
+   "valign": "middle",
+   "txt": {
+    "color": "blanco",
+    "peso": "b",
+    "align": "middle"
+   }
+  },
+  "pastilla": {
+   "fill": "tinta",
+   "rx": 26,
+   "pad": 8,
+   "min_alto": 110,
+   "valign": "middle",
+   "txt": {
+    "color": "blanco",
+    "peso": "b",
+    "fam": "cond",
+    "align": "middle"
+   }
+  },
+  "pregunta": {
+   "pad": 0,
+   "valign": "middle",
+   "min_alto": 56,
+   "txt": {
+    "n": "T4",
+    "fam": "cond"
+   }
+  },
+  "capa": {
+   "rx": 6,
+   "pad": 10,
+   "valign": "middle",
+   "txt": {
+    "align": "middle",
+    "peso": "b"
+   }
+  },
+  "banquina": {
+   "fill": "banquina",
+   "stroke": "barrioBorde",
+   "sw": 3,
+   "rx": 10,
+   "pad": 12,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond",
+    "align": "middle"
+   }
+  },
+  "auxiliar": {
+   "stroke": "secundario",
+   "sw": 5,
+   "dash": "30 18",
+   "rx": 10,
+   "pad": 10,
+   "valign": "middle",
+   "txt": {
+    "align": "middle",
+    "fam": "cond"
+   }
+  },
+  "senal_ia": {
+   "fill": "iaFondo",
+   "stroke": "ia",
+   "sw": 8,
+   "rx": 14,
+   "pad": 14,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond",
+    "peso": "b"
+   }
+  },
+  "pestana": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "pad": 10,
+   "cabeza": 20,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "etapa": {
+   "fill": "blanco",
+   "stroke": "secundario",
+   "sw": 3,
+   "dash": "12 8",
+   "rx": 8,
+   "pad": 10,
+   "pie": 22,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "panel": {
+   "fill": "iaFondo",
+   "stroke": "ia",
+   "sw": 12,
+   "rx": 30,
+   "pad": 18,
+   "gap": 10
+  },
+  "marco": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 4,
+   "rx": 12,
+   "pad": 12,
+   "cabeza": 26,
+   "gap": 10
+  },
+  "menu": {
+   "fill": "secundario",
+   "rx": 6,
+   "pad": 12,
+   "txt": {
+    "color": "blanco",
+    "peso": "b",
+    "fam": "cond"
+   }
+  },
+  "barra": {
+   "fill": "barra",
+   "rx": 6,
+   "pad": 10,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "grilla": {
+   "fill": "blanco",
+   "stroke": "barrioBorde",
+   "sw": 3,
+   "rx": 6,
+   "pad": 10,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "bundle": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 10,
+   "pad": 10,
+   "sangria": 56,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "consola": {
+   "fill": "iaFondo",
+   "stroke": "ia",
+   "sw": 6,
+   "rx": 12,
+   "pad": 8,
+   "gap": 4
+  },
+  "pieza": {
+   "fill": "blanco",
+   "stroke": "ia",
+   "sw": 3,
+   "rx": 10,
+   "pad": 5,
+   "sangria": 10,
+   "txt": {
+    "peso": "b",
+    "fam": "cond"
+   }
+  },
+  "burbujas": {
+   "fill": "blanco",
+   "stroke": "ia",
+   "sw": 3,
+   "rx": 10,
+   "pad": 5,
+   "sangria": 10,
+   "sangria_der": 420,
+   "txt": {
+    "peso": "b",
+    "fam": "cond"
+   }
+  },
+  "pildoras": {
+   "fill": "blanco",
+   "stroke": "ia",
+   "sw": 3,
+   "rx": 10,
+   "pad": 5,
+   "sangria": 10,
+   "sangria_der": 420,
+   "txt": {
+    "peso": "b",
+    "fam": "cond"
+   }
+  },
+  "miniaturas": {
+   "pad": 0,
+   "sangria": 350,
+   "min_alto": 80,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "icono": {},
+  "item": {
+   "pad": 0,
+   "sangria": 84,
+   "min_alto": 55,
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "vertical": {},
+  "placa_rl": {
+   "rx": 8,
+   "pad": 2,
+   "valign": "middle",
+   "txt": {
+    "peso": "b",
+    "fam": "cond",
+    "align": "middle"
+   }
+  },
+  "foco": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "rx": 44,
+   "pad": 12,
+   "sangria": 86,
+   "valign": "middle",
+   "txt": {
+    "n": "T3",
+    "peso": "b"
+   }
+  },
+  "rotulo": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 3,
+   "pad": 12,
+   "valign": "middle",
+   "txt": {
+    "fam": "cond"
+   }
+  },
+  "capa_ext": {
+   "rx": 8,
+   "pad": 10,
+   "sangria": 100,
+   "sangria_der": 100,
+   "valign": "middle",
+   "txt": {
+    "align": "middle",
+    "peso": "b",
+    "color": "blanco"
+   }
+  },
+  "nucleo": {
+   "fill": "ciudad",
+   "stroke": "ciudadBorde",
+   "sw": 6,
+   "rx": 30,
+   "pad": 0
+  },
+  "capa_nuc": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 5,
+   "rx": 14,
+   "pad": 14,
+   "sangria": 100,
+   "sangria_der": 100,
+   "valign": "middle",
+   "txt": {
+    "align": "middle",
+    "peso": "b"
+   }
+  },
+  "marca": {
+   "fill": "blanco",
+   "stroke": "tinta",
+   "sw": 4,
+   "valign": "middle",
+   "txt": {
+    "n": "T4",
+    "peso": "b",
+    "align": "middle"
+   }
+  },
+  "tarjeta": {
+   "fill": "blanco",
+   "stroke": "barrioBorde",
+   "sw": 3,
+   "rx": 16,
+   "pad": 12,
+   "gap": 8,
+   "txt": {
+    "fam": "cond"
+   }
+  }
+ },
+ "trazos": {
+  "flecha": {
+   "color": "tinta",
+   "ancho": 8,
+   "flecha": true
+  },
+  "dep": {
+   "color": "tinta",
+   "ancho": 14,
+   "flecha": "punta"
+  },
+  "sigue": {
+   "color": "preg",
+   "ancho": 6,
+   "flecha": "verde"
+  },
+  "enlace": {
+   "color": "secundario",
+   "ancho": 4,
+   "dash": "14 10"
+  }
+ },
+ "zonas": [
+  {
+   "id": "Z0",
+   "tipo": "grupo",
+   "rect": [
+    120,
+    120,
+    4841,
+    610
+   ],
+   "hijos": [
+    {
+     "id": "E01",
+     "tipo": "cabecera",
+     "numero": 1,
+     "rect": [
+      120,
+      120,
+      4841,
+      464
+     ],
+     "texto": [
+      {
+       "t": "Guías de estudio · Activos viales",
+       "n": "T1",
+       "peso": "b",
+       "color": "secundario"
+      },
+      {
+       "t": "Guía 1 · Arquitectura .NET Clean",
+       "n": "T0",
+       "peso": "b"
+      }
+     ]
+    },
+    {
+     "id": "E02",
+     "tipo": "cartel",
+     "rect": [
+      120,
+      480,
+      4841,
+      610
+     ],
+     "valign": "middle",
+     "texto": [
+      {
+       "t": "¿Dónde va cada pieza del alta de un tramo, y quién puede depender de quién?",
+       "n": "T2",
+       "peso": "b",
+       "fam": "sans"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Z1",
+   "tipo": "grupo",
+   "rect": [
+    120,
+    640,
+    4841,
+    1910
+   ],
+   "hijos": [
+    {
+     "id": "E18",
+     "tipo": "banquina",
+     "pad": 8,
+     "rect": [
+      120,
+      640,
+      480,
+      1910
+     ],
+     "txt": {
+      "n": "T4"
+     },
+     "texto": [
+      "Contenedores, Git y CI: complemento de Entorno"
+     ]
+    },
+    {
+     "id": "CALZ",
+     "tipo": "calzada",
+     "rect": [
+      500,
+      640,
+      4461,
+      700
+     ]
+    },
+    {
+     "id": "E16",
+     "tipo": "capa_ext",
+     "rect": [
+      500,
+      720,
+      1804,
+      980
+     ],
+     "fill": "capa1",
+     "txt": {
+      "color": "blanco"
+     },
+     "texto": [
+      [
+       {
+        "t": "Panel ·",
+        "n": "T2"
+       },
+       {
+        "t": "\nBlazor Interactive Server\npara el panel",
+        "n": "T3",
+        "peso": "r"
+       }
+      ]
+     ],
+     "hijos": [
+      {
+       "id": "E16-M",
+       "tipo": "num",
+       "fill": "tinta",
+       "stroke": "blanco",
+       "sw": 4,
+       "txt": {
+        "n": "T4",
+        "color": "blanco"
+       },
+       "texto": [
+        "8"
+       ],
+       "rel": {
+        "esquina": "si",
+        "dx": 16,
+        "dy": 94.0,
+        "w": 72,
+        "h": 72
+       }
+      }
+     ]
+    },
+    {
+     "id": "E15",
+     "tipo": "capa_ext",
+     "rect": [
+      1828,
+      720,
+      3132,
+      980
+     ],
+     "fill": "capa2",
+     "txt": {
+      "color": "blanco"
+     },
+     "texto": [
+      [
+       {
+        "t": "WebAPI ·",
+        "n": "T2"
+       },
+       {
+        "t": "\nWeb API REST con OpenAPI",
+        "n": "T3",
+        "peso": "r"
+       }
+      ]
+     ],
+     "hijos": [
+      {
+       "id": "E15-M",
+       "tipo": "num",
+       "fill": "tinta",
+       "stroke": "blanco",
+       "sw": 4,
+       "txt": {
+        "n": "T4",
+        "color": "blanco"
+       },
+       "texto": [
+        "7"
+       ],
+       "rel": {
+        "esquina": "si",
+        "dx": 16,
+        "dy": 94.0,
+        "w": 72,
+        "h": 72
+       }
+      }
+     ]
+    },
+    {
+     "id": "E14",
+     "tipo": "capa_ext",
+     "rect": [
+      3156,
+      720,
+      4461,
+      980
+     ],
+     "fill": "capa3",
+     "txt": {
+      "color": "tinta"
+     },
+     "texto": [
+      [
+       {
+        "t": "Infrastructure ·",
+        "n": "T2"
+       },
+       {
+        "t": "\nEF Core · PostgreSQL con PostGIS",
+        "n": "T3",
+        "peso": "r"
+       }
+      ]
+     ],
+     "hijos": [
+      {
+       "id": "E14-M",
+       "tipo": "num",
+       "fill": "tinta",
+       "stroke": "blanco",
+       "sw": 4,
+       "txt": {
+        "n": "T4",
+        "color": "blanco"
+       },
+       "texto": [
+        "6"
+       ],
+       "rel": {
+        "esquina": "si",
+        "dx": 16,
+        "dy": 94.0,
+        "w": 72,
+        "h": 72
+       }
+      }
+     ]
+    },
+    {
+     "id": "NUC",
+     "tipo": "nucleo",
+     "rect": [
+      500,
+      1080,
+      4461,
+      1780
+     ],
+     "hijos": [
+      {
+       "id": "NUC-T",
+       "tipo": "texto",
+       "rect": [
+        530,
+        1092,
+        1100,
+        1170
+       ],
+       "texto": [
+        {
+         "t": "núcleo",
+         "n": "T3",
+         "peso": "b"
+        }
+       ]
+      },
+      {
+       "id": "E13",
+       "tipo": "capa_nuc",
+       "rect": [
+        540,
+        1180,
+        4421,
+        1400
+       ],
+       "texto": [
+        [
+         {
+          "t": "Application ·",
+          "n": "T2"
+         },
+         {
+          "t": "\nlo que quiere hacer el usuario",
+          "n": "T3",
+          "peso": "r"
+         }
+        ]
+       ],
+       "hijos": [
+        {
+         "id": "E13-M",
+         "tipo": "num",
+         "fill": "tinta",
+         "stroke": "blanco",
+         "sw": 4,
+         "txt": {
+          "n": "T4",
+          "color": "blanco"
+         },
+         "texto": [
+          "4"
+         ],
+         "rel": {
+          "esquina": "si",
+          "dx": 16,
+          "dy": 74.0,
+          "w": 72,
+          "h": 72
+         }
+        }
+       ]
+      },
+      {
+       "id": "E12",
+       "tipo": "capa_nuc",
+       "rect": [
+        1240,
+        1520,
+        3721,
+        1740
+       ],
+       "sw": 10,
+       "texto": [
+        [
+         {
+          "t": "Domain ·",
+          "n": "T2"
+         },
+         {
+          "t": "\nlo que es verdad del tramo",
+          "n": "T3",
+          "peso": "r"
+         }
+        ]
+       ],
+       "hijos": [
+        {
+         "id": "E12-M",
+         "tipo": "num",
+         "fill": "tinta",
+         "stroke": "blanco",
+         "sw": 4,
+         "txt": {
+          "n": "T4",
+          "color": "blanco"
+         },
+         "texto": [
+          "3"
+         ],
+         "rel": {
+          "esquina": "si",
+          "dx": 16,
+          "dy": 74.0,
+          "w": 72,
+          "h": 72
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "E17",
+     "tipo": "capa",
+     "rect": [
+      500,
+      1800,
+      4461,
+      1910
+     ],
+     "fill": "capa4",
+     "txt": {
+      "n": "T3"
+     },
+     "texto": [
+      "Las dependencias apuntan hacia adentro · todo sobre .NET 10 y C#"
+     ]
+    },
+    {
+     "id": "E19",
+     "tipo": "banquina",
+     "pad": 8,
+     "rect": [
+      4481,
+      640,
+      4841,
+      1910
+     ],
+     "txt": {
+      "n": "T4"
+     },
+     "texto": [
+      "Mapa: bundle JS con Leaflet; sigue en el complemento de Mapas"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Z2",
+   "tipo": "grupo",
+   "rect": [
+    120,
+    1950,
+    4841,
+    3050
+   ],
+   "hijos": [
+    {
+     "id": "REC-ROT",
+     "tipo": "rotonda",
+     "rect": [
+      120,
+      1955,
+      220,
+      2055
+     ]
+    },
+    {
+     "id": "REC-T",
+     "tipo": "texto",
+     "rect": [
+      250,
+      1950,
+      4841,
+      2060
+     ],
+     "valign": "middle",
+     "texto": [
+      {
+       "t": "Las preguntas en orden, con su artefacto",
+       "n": "T1",
+       "peso": "b"
+      }
+     ]
+    },
+    {
+     "id": "REC",
+     "tipo": "grupo",
+     "disp": "fila",
+     "gap": 50,
+     "rect": [
+      120,
+      2080,
+      4841,
+      2810
+     ],
+     "hijos": [
+      {
+       "id": "K0",
+       "tipo": "tarjeta",
+       "elemento": "E03",
+       "hijos": [
+        {
+         "id": "K0-N",
+         "tipo": "num",
+         "alto": 72,
+         "txt": {
+          "n": "T4"
+         },
+         "texto": [
+          "0"
+         ]
+        },
+        {
+         "id": "K0-P",
+         "tipo": "pregunta",
+         "alto": 250,
+         "valign": "top",
+         "texto": [
+          "¿Qué duele del esquema que ya conozco?"
+         ]
+        },
+        {
+         "id": "K0-S",
+         "tipo": "grupo",
+         "alto": 40
+        },
+        {
+         "id": "K0-A",
+         "tipo": "pastilla",
+         "texto": [
+          "el alta clásica anotada (EJ-N1.17)"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "K1",
+       "tipo": "tarjeta",
+       "elemento": "E04",
+       "hijos": [
+        {
+         "id": "K1-N",
+         "tipo": "num",
+         "alto": 72,
+         "txt": {
+          "n": "T4"
+         },
+         "texto": [
+          "1"
+         ]
+        },
+        {
+         "id": "K1-P",
+         "tipo": "pregunta",
+         "alto": 250,
+         "valign": "top",
+         "texto": [
+          "¿Hacia dónde apuntan las flechas?"
+         ]
+        },
+        {
+         "id": "K1-S",
+         "tipo": "grupo",
+         "alto": 40
+        },
+        {
+         "id": "K1-A",
+         "tipo": "pastilla",
+         "texto": [
+          "el mapa de referencias (EJ-N1.11)"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "K2",
+       "tipo": "tarjeta",
+       "elemento": "E05",
+       "hijos": [
+        {
+         "id": "K2-N",
+         "tipo": "num",
+         "alto": 72,
+         "txt": {
+          "n": "T4"
+         },
+         "texto": [
+          "2"
+         ]
+        },
+        {
+         "id": "K2-P",
+         "tipo": "pregunta",
+         "alto": 250,
+         "valign": "top",
+         "texto": [
+          "¿Quién arma la aplicación antes del primer pedido?"
+         ]
+        },
+        {
+         "id": "K2-S",
+         "tipo": "grupo",
+         "alto": 40
+        },
+        {
+         "id": "K2-A",
+         "tipo": "pastilla",
+         "texto": [
+          "el arranque en sus versiones (EJ-N1.21, cap. 4; el `Program.cs` comentado, EJ-N1.20, llega al cerrar la API)"
+         ]
+        }
+       ],
+       "peso": 1.3
+      },
+      {
+       "id": "K3",
+       "tipo": "tarjeta",
+       "elemento": "E06",
+       "hijos": [
+        {
+         "id": "K3-N",
+         "tipo": "num",
+         "alto": 72,
+         "txt": {
+          "n": "T4"
+         },
+         "texto": [
+          "3"
+         ]
+        },
+        {
+         "id": "K3-P",
+         "tipo": "pregunta",
+         "alto": 250,
+         "valign": "top",
+         "texto": [
+          "¿Qué es verdad del tramo, se guarde como se guarde?"
+         ]
+        },
+        {
+         "id": "K3-S",
+         "tipo": "grupo",
+         "alto": 40
+        },
+        {
+         "id": "K3-A",
+         "tipo": "pastilla",
+         "texto": [
+          "la entidad `Tramo` (EJ-N1.12)"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "K4",
+       "tipo": "tarjeta",
+       "elemento": "E07",
+       "hijos": [
+        {
+         "id": "K4-N",
+         "tipo": "num",
+         "alto": 72,
+         "txt": {
+          "n": "T4"
+         },
+         "texto": [
+          "4"
+         ]
+        },
+        {
+         "id": "K4-P",
+         "tipo": "pregunta",
+         "alto": 250,
+         "valign": "top",
+         "texto": [
+          "¿Qué quiere hacer el usuario?"
+         ]
+        },
+        {
+         "id": "K4-S",
+         "tipo": "grupo",
+         "alto": 40
+        },
+        {
+         "id": "K4-A",
+         "tipo": "pastilla",
+         "texto": [
+          "el caso de uso con su prueba sin base (EJ-N1.13)"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "K5",
+       "tipo": "tarjeta",
+       "elemento": "E08",
+       "hijos": [
+        {
+         "id": "K5-N",
+         "tipo": "num",
+         "alto": 72,
+         "txt": {
+          "n": "T4"
+         },
+         "texto": [
+          "5"
+         ]
+        },
+        {
+         "id": "K5-P",
+         "tipo": "pregunta",
+         "alto": 250,
+         "valign": "top",
+         "texto": [
+          "¿Cómo decido y dejo constancia?"
+         ]
+        },
+        {
+         "id": "K5-S",
+         "tipo": "grupo",
+         "alto": 40
+        },
+        {
+         "id": "K5-A",
+         "tipo": "pastilla",
+         "texto": [
+          "el ADR (EJ-N1.15, cap. 12, antes de la persistencia)"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "K6",
+       "tipo": "tarjeta",
+       "elemento": "E09",
+       "hijos": [
+        {
+         "id": "K6-N",
+         "tipo": "num",
+         "alto": 72,
+         "txt": {
+          "n": "T4"
+         },
+         "texto": [
+          "6"
+         ]
+        },
+        {
+         "id": "K6-P",
+         "tipo": "pregunta",
+         "alto": 250,
+         "valign": "top",
+         "texto": [
+          "¿Cómo se vuelve fila y cómo cambia la tabla sin perder la cuenta?"
+         ]
+        },
+        {
+         "id": "K6-S",
+         "tipo": "grupo",
+         "alto": 40
+        },
+        {
+         "id": "K6-A",
+         "tipo": "pastilla",
+         "texto": [
+          "la migración (EJ-N2.7, EJ-N2.8)"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "K7",
+       "tipo": "tarjeta",
+       "elemento": "E10",
+       "hijos": [
+        {
+         "id": "K7-N",
+         "tipo": "num",
+         "alto": 72,
+         "txt": {
+          "n": "T4"
+         },
+         "texto": [
+          "7"
+         ]
+        },
+        {
+         "id": "K7-P",
+         "tipo": "pregunta",
+         "alto": 250,
+         "valign": "top",
+         "texto": [
+          "¿Qué publica la API y quién puede llamarla?"
+         ]
+        },
+        {
+         "id": "K7-S",
+         "tipo": "grupo",
+         "alto": 40
+        },
+        {
+         "id": "K7-A",
+         "tipo": "pastilla",
+         "texto": [
+          "el contrato y la matriz nivel × operación (EJ-N3.6, EJ-N3.11)"
+         ]
+        }
+       ]
+      },
+      {
+       "id": "K8",
+       "tipo": "tarjeta",
+       "elemento": "E11",
+       "hijos": [
+        {
+         "id": "K8-N",
+         "tipo": "num",
+         "alto": 72,
+         "txt": {
+          "n": "T4"
+         },
+         "texto": [
+          "8"
+         ]
+        },
+        {
+         "id": "K8-P",
+         "tipo": "pregunta",
+         "alto": 250,
+         "valign": "top",
+         "texto": [
+          "¿Qué ve la persona y por dónde navega?"
+         ]
+        },
+        {
+         "id": "K8-S",
+         "tipo": "grupo",
+         "alto": 40
+        },
+        {
+         "id": "K8-A",
+         "tipo": "pastilla",
+         "texto": [
+          "el flujo del alta y el panel (EJ-N4.10, EJ-N4.20)"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "E20",
+     "tipo": "placa",
+     "rect": [
+      "K4.cx-520",
+      2885,
+      "K4.cx+520",
+      3045
+     ],
+     "valign": "middle",
+     "txt": {
+      "n": "T4",
+      "fam": "cond",
+      "align": "middle"
+     },
+     "texto": [
+      "Las historias llegan dadas del caso:\nse aprenden a producir en la guía 3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Z3",
+   "tipo": "grupo",
+   "rect": [
+    120,
+    3070,
+    4841,
+    3388
+   ],
+   "hijos": [
+    {
+     "id": "LEY",
+     "tipo": "grupo",
+     "disp": "pila",
+     "gap": 16,
+     "rect": [
+      120,
+      3070,
+      2580,
+      3388
+     ],
+     "hijos": [
+      {
+       "id": "LEY-T",
+       "tipo": "texto",
+       "texto": [
+        {
+         "t": "Leyenda",
+         "n": "T3",
+         "peso": "b"
+        }
+       ],
+       "alto": 70
+      },
+      {
+       "id": "LEY-G",
+       "tipo": "grupo",
+       "disp": "grilla",
+       "cols": 2,
+       "gap": 16,
+       "hijos": [
+        {
+         "id": "LEY-1",
+         "tipo": "item",
+         "texto": [
+          "flecha gruesa = depende de"
+         ],
+         "hijos": [
+          {
+           "id": "LEY-1-I",
+           "tipo": "icono",
+           "icono": "dep",
+           "rel": {
+            "esquina": "si",
+            "dx": 0,
+            "dy": 0,
+            "w": 72,
+            "h": 55
+           }
+          }
+         ]
+        },
+        {
+         "id": "LEY-4",
+         "tipo": "item",
+         "texto": [
+          "flecha fina = lo que sigue en el recorrido"
+         ],
+         "hijos": [
+          {
+           "id": "LEY-4-I",
+           "tipo": "icono",
+           "icono": "sigue",
+           "rel": {
+            "esquina": "si",
+            "dx": 0,
+            "dy": 0,
+            "w": 72,
+            "h": 55
+           }
+          }
+         ]
+        },
+        {
+         "id": "LEY-2",
+         "tipo": "item",
+         "texto": [
+          "círculo = paso del recorrido"
+         ],
+         "hijos": [
+          {
+           "id": "LEY-2-I",
+           "tipo": "icono",
+           "icono": "paso",
+           "rel": {
+            "esquina": "si",
+            "dx": 0,
+            "dy": 0,
+            "w": 72,
+            "h": 55
+           }
+          }
+         ]
+        },
+        {
+         "id": "LEY-3",
+         "tipo": "item",
+         "texto": [
+          "banquina = complemento"
+         ],
+         "hijos": [
+          {
+           "id": "LEY-3-I",
+           "tipo": "icono",
+           "icono": "banquina",
+           "rel": {
+            "esquina": "si",
+            "dx": 0,
+            "dy": 0,
+            "w": 72,
+            "h": 55
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "SIG",
+     "tipo": "texto",
+     "rect": [
+      2620,
+      3070,
+      4841,
+      3236
+     ],
+     "txt": {
+      "fam": "cond"
+     },
+     "texto": [
+      [
+       {
+        "t": "Siglas: ",
+        "n": "T3",
+        "peso": "b"
+       },
+       {
+        "t": "ADR",
+        "peso": "b"
+       },
+       {
+        "t": " registro de decisión de arquitectura · "
+       },
+       {
+        "t": "API",
+        "peso": "b"
+       },
+       {
+        "t": " interfaz de programación · "
+       },
+       {
+        "t": "REST",
+        "peso": "b"
+       },
+       {
+        "t": " estilo de API web · "
+       },
+       {
+        "t": "CI",
+        "peso": "b"
+       },
+       {
+        "t": " integración continua · "
+       },
+       {
+        "t": "JS",
+        "peso": "b"
+       },
+       {
+        "t": " JavaScript · "
+       },
+       {
+        "t": "EJ",
+        "peso": "b"
+       },
+       {
+        "t": " ejemplo · "
+       },
+       {
+        "t": "N",
+        "peso": "b"
+       },
+       {
+        "t": " núcleo · "
+       },
+       {
+        "t": "cap.",
+        "peso": "b"
+       },
+       {
+        "t": " capítulo"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "ROTULO",
+     "tipo": "rotulo",
+     "rect": [
+      2620,
+      3250,
+      4841,
+      3388
+     ],
+     "texto": [
+      "LG-01 · borrador para la revisión de quien pidió · 2026-12-08",
+      "A3 apaisado · generada desde `LG-01.def.json`"
+     ],
+     "sep": 0
+    }
+   ]
+  }
+ ],
+ "conexiones": [
+  {
+   "id": "D-PAN",
+   "de": "E16",
+   "a": "E13",
+   "estilo": "dep",
+   "puntos": [
+    [
+     "E16.cx",
+     "E16.y1"
+    ],
+    [
+     "E16.cx",
+     "E13.y0"
+    ]
+   ]
+  },
+  {
+   "id": "D-API",
+   "de": "E15",
+   "a": "E13",
+   "estilo": "dep",
+   "puntos": [
+    [
+     "E15.cx",
+     "E15.y1"
+    ],
+    [
+     "E15.cx",
+     "E13.y0"
+    ]
+   ]
+  },
+  {
+   "id": "D-INF",
+   "de": "E14",
+   "a": "E13",
+   "estilo": "dep",
+   "puntos": [
+    [
+     "E14.cx",
+     "E14.y1"
+    ],
+    [
+     "E14.cx",
+     "E13.y0"
+    ]
+   ]
+  },
+  {
+   "id": "D-APP",
+   "de": "E13",
+   "a": "E12",
+   "estilo": "dep",
+   "puntos": [
+    [
+     "E12.cx",
+     "E13.y1"
+    ],
+    [
+     "E12.cx",
+     "E12.y0"
+    ]
+   ]
+  },
+  {
+   "id": "R0",
+   "de": "K0",
+   "a": "K1",
+   "estilo": "sigue",
+   "puntos": [
+    [
+     "K0.x1",
+     "K0-N.cy"
+    ],
+    [
+     "K1.x0",
+     "K0-N.cy"
+    ]
+   ]
+  },
+  {
+   "id": "R1",
+   "de": "K1",
+   "a": "K2",
+   "estilo": "sigue",
+   "puntos": [
+    [
+     "K1.x1",
+     "K1-N.cy"
+    ],
+    [
+     "K2.x0",
+     "K1-N.cy"
+    ]
+   ]
+  },
+  {
+   "id": "R2",
+   "de": "K2",
+   "a": "K3",
+   "estilo": "sigue",
+   "puntos": [
+    [
+     "K2.x1",
+     "K2-N.cy"
+    ],
+    [
+     "K3.x0",
+     "K2-N.cy"
+    ]
+   ]
+  },
+  {
+   "id": "R3",
+   "de": "K3",
+   "a": "K4",
+   "estilo": "sigue",
+   "puntos": [
+    [
+     "K3.x1",
+     "K3-N.cy"
+    ],
+    [
+     "K4.x0",
+     "K3-N.cy"
+    ]
+   ]
+  },
+  {
+   "id": "R4",
+   "de": "K4",
+   "a": "K5",
+   "estilo": "sigue",
+   "puntos": [
+    [
+     "K4.x1",
+     "K4-N.cy"
+    ],
+    [
+     "K5.x0",
+     "K4-N.cy"
+    ]
+   ]
+  },
+  {
+   "id": "R5",
+   "de": "K5",
+   "a": "K6",
+   "estilo": "sigue",
+   "puntos": [
+    [
+     "K5.x1",
+     "K5-N.cy"
+    ],
+    [
+     "K6.x0",
+     "K5-N.cy"
+    ]
+   ]
+  },
+  {
+   "id": "R6",
+   "de": "K6",
+   "a": "K7",
+   "estilo": "sigue",
+   "puntos": [
+    [
+     "K6.x1",
+     "K6-N.cy"
+    ],
+    [
+     "K7.x0",
+     "K6-N.cy"
+    ]
+   ]
+  },
+  {
+   "id": "R7",
+   "de": "K7",
+   "a": "K8",
+   "estilo": "sigue",
+   "puntos": [
+    [
+     "K7.x1",
+     "K7-N.cy"
+    ],
+    [
+     "K8.x0",
+     "K7-N.cy"
+    ]
+   ]
+  },
+  {
+   "id": "H-K4",
+   "de": "E20",
+   "a": "K4",
+   "estilo": "enlace",
+   "puntos": [
+    [
+     "K4.cx",
+     "E20.y0"
+    ],
+    [
+     "K4.cx",
+     "K4.y1"
+    ]
+   ]
+  }
+ ],
+ "cadenas": [
+  {
+   "estilo": "sigue",
+   "ids": [
+    "K0-P",
+    "K0-A"
+   ]
+  },
+  {
+   "estilo": "sigue",
+   "ids": [
+    "K1-P",
+    "K1-A"
+   ]
+  },
+  {
+   "estilo": "sigue",
+   "ids": [
+    "K2-P",
+    "K2-A"
+   ]
+  },
+  {
+   "estilo": "sigue",
+   "ids": [
+    "K3-P",
+    "K3-A"
+   ]
+  },
+  {
+   "estilo": "sigue",
+   "ids": [
+    "K4-P",
+    "K4-A"
+   ]
+  },
+  {
+   "estilo": "sigue",
+   "ids": [
+    "K5-P",
+    "K5-A"
+   ]
+  },
+  {
+   "estilo": "sigue",
+   "ids": [
+    "K6-P",
+    "K6-A"
+   ]
+  },
+  {
+   "estilo": "sigue",
+   "ids": [
+    "K7-P",
+    "K7-A"
+   ]
+  },
+  {
+   "estilo": "sigue",
+   "ids": [
+    "K8-P",
+    "K8-A"
+   ]
+  }
+ ]
+}

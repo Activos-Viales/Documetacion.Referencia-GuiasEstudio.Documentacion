@@ -1,0 +1,249 @@
+--- a/U-N2.1.md
++++ b/U-N2.1.md
+@@ -5,9 +5,9 @@
+ 
+ **Qué es.** Hasta acá el tramo vive en memoria: `Tramo.Crear` hace cumplir sus reglas, pero cuando el programa termina, el tramo desaparece. Esta unidad lleva el diccionario de datos del caso a tablas de una base, guarda el tramo como una fila sin que la clase `Tramo` se entere, y separa tres trabajos que se suelen mezclar: preparar una escritura, confirmarla y leer sin preparar nada. Qué es el contexto de EF Core y cómo sigue los cambios se enseña en la apertura de [U-N2.7](#u-n2-7), que se lee entre las dos partes de este capítulo.
+ 
+-**Para quién.** El practicante que construye la porción del tramo (E1) y después la del bacheo (E2), con el método tradicional o con SDD (C1), y que tiene que respetar la superficie del catálogo (C4). Es el perfil A del Plan de Trabajo (red, mapa y respaldo), pero lo necesitan los tres: el bacheo cuelga de la fila del tramo.
++**Para quién.** El practicante que construye la porción del tramo (E1) y después la del bacheo (E2), con el método tradicional o con SDD (C1), y que tiene que respetar la superficie del catálogo (C4). Es el perfil A del Plan de Trabajo (red, mapa y respaldo), pero lo necesitan los tres: el bacheo cuelga de la fila del tramo. Los ids de escenario (E1 a E7) y de contexto (C1 a C5) son los del marco de referencia ([escenarios](#mr-escenarios)<!-- etapa 6 --> y [contextos](#mr-contextos)<!-- etapa 6 -->).
+ 
+-**Qué deja.** Traducir el diccionario v1 a tablas, claves, relaciones y restricciones; escribir el repositorio del tramo y la consulta de sólo lectura de las rutas de una zona; y demostrar, con la huella del ensamblado, que Domain no se recompila al sumar EF Core. Se comprueba con el punto 3 de la definición de terminado del Plan de Trabajo de la PPS, «expuesta en la API y, si escribe, integración contra PostGIS antes de construir la pantalla» (`PA:L239`), en la parte que toca a la base, con el «rechazo de datos inválidos según el diccionario» (`PA:L206`), y con dos preguntas de identificación: repositorio frente a unidad de trabajo, y consulta sin seguimiento frente a consulta con seguimiento (`ART` §5.1.3, ficha de U-N2.1).
++**Qué deja.** Traducir el diccionario v1 a tablas, claves, relaciones y restricciones; escribir el repositorio del tramo y la consulta de sólo lectura de las rutas de una zona; y demostrar, con la huella del ensamblado, que Domain no se recompila al sumar EF Core. Se comprueba con el punto 3 de la definición de terminado del Plan de Trabajo de la PPS, «expuesta en la API y, si escribe, integración contra PostGIS antes de construir la pantalla»<!-- etapa 6: PA:L239 -->, en la parte que toca a la base, con el «rechazo de datos inválidos según el diccionario»<!-- etapa 6: PA:L206 -->, y con dos preguntas de identificación: repositorio frente a unidad de trabajo, y consulta sin seguimiento frente a consulta con seguimiento (`ART` §5.1.3, ficha de U-N2.1; `ART` es el temario de las guías, en el [marco de referencia](#mr-fuentes)<!-- etapa 6 -->).
+ 
+ **Qué hay que saber antes.**
+ - [U-N1.3](#u-n1-3)<!-- etapa 6 --> (guía 1, el contenedor de dependencias y `Program.cs`): quién arma los objetos.
+@@ -51,19 +51,19 @@
+ 
+ #### 2. Definición
+ 
+-Un ORM (*object-relational mapper*) es la biblioteca que traduce entre objetos de C# y filas de una base relacional; EF Core es el ORM de .NET que usan los ejemplos de esta guía, en la versión 10.0.12 (`Directory.Packages.props` de la raíz del repo de guías, medido en nuget.org el 2026-12-08). SQL es el lenguaje con que se le habla a la base.
++Un ORM (*object-relational mapper*) es la biblioteca que traduce entre objetos de C# y filas de una base relacional; EF Core es el ORM de .NET que usan los ejemplos de esta guía, en la versión 10.0.12 (`Directory.Packages.props` de la raíz del repo de guías). SQL es el lenguaje con que se le habla a la base.
+ 
+ **¿Qué hay que decirle a la base para que guarde zonas, rutas y tramos y sepa cuál pertenece a cuál?**
+ 
+ **Respuesta: un esquema relacional: una tabla por entidad del diccionario, con su clave primaria, sus claves foráneas hacia la tabla de la que cuelga y las columnas con su tipo y su largo.**
+ 
+-Resuelve que cada fila se pueda identificar y que no quede una ruta sin zona. La **clave primaria** es la columna que identifica una fila: no se repite y no falta. La **clave foránea** es una columna que guarda la clave primaria de otra tabla; la base no acepta un valor que no exista allí. El Plan de Trabajo de la PPS pide un modelo con «Tramo al centro (ruta → zona; elementos cuelgan del tramo)» y «relaciones declaradas» (`PA:L260`). **Qué no es:** escribir el diccionario. El diccionario está dado y es el dato de entrada; el esquema es su traducción (`Caso-De-Estudio.md` §7). Tampoco es la entidad de Domain: `Tramo` dice qué es verdad de un tramo; el esquema, cómo se guarda (`ART` T-N1.4.1, «no es la fila de la tabla»).
++Resuelve que cada fila se pueda identificar y que no quede una ruta sin zona. La **clave primaria** es la columna que identifica una fila: no se repite y no falta. La **clave foránea** es una columna que guarda la clave primaria de otra tabla; la base no acepta un valor que no exista allí. El Plan de Trabajo de la PPS pide un modelo con «Tramo al centro (ruta → zona; elementos cuelgan del tramo)» y «relaciones declaradas»<!-- etapa 6: PA:L260 -->. **Qué no es:** escribir el diccionario. El diccionario está dado y es el dato de entrada; el esquema es su traducción (`Caso-De-Estudio.md` §7). Tampoco es la entidad de Domain: `Tramo` dice qué es verdad de un tramo; el esquema, cómo se guarda (`ART` T-N1.4.1, «no es la fila de la tabla»).
+ 
+ **¿Qué valor inválido rechaza la base aunque nadie pase por la aplicación?**
+ 
+ **Respuesta: el que viola lo que la tabla declara: una clave repetida, una foránea que no existe, un `NOT NULL` vacío, un índice único, una restricción `CHECK`, o el tipo y el largo de la columna (`character varying(10)`, `integer`).**
+ 
+-Resuelve el «rechazo de datos inválidos según el diccionario» (`PA:L206`) para la vía que no pasa por `Tramo.Crear`. Un **índice único** impide dos filas con el mismo valor en una columna: «Attempting to insert more than one entity with the same values for the index's column set will cause an exception to be thrown» ([Microsoft Learn, *Indexes*](https://learn.microsoft.com/en-us/ef/core/modeling/indexes), consultado el 2026-12-09). Una **restricción `CHECK`** es una condición que toda fila tiene que cumplir: «any attempt to insert or modify data that violates the constraint will fail» (la misma página). **Qué no es:** la regla del dominio. En la v1 la base no comprueba el formato del código del tramo, que la ruta del tramo sean los seis primeros caracteres de su código ni las progresivas: esas viven sólo en el código (`Caso-De-Estudio.md` §8). Cuál regla va a la base, y por qué el código no es un invariante del tramo, se decide en [T-N1.4.3](#t-n1-4-3)<!-- etapa 6 -->.
++Resuelve el «rechazo de datos inválidos según el diccionario» que pide el Plan de Trabajo de la PPS<!-- etapa 6: PA:L206 --> para la vía que no pasa por `Tramo.Crear`. Un **índice único** impide dos filas con el mismo valor en una columna: «Attempting to insert more than one entity with the same values for the index's column set will cause an exception to be thrown» ([Microsoft Learn, *Indexes*](https://learn.microsoft.com/en-us/ef/core/modeling/indexes)). Una **restricción `CHECK`** es una condición que toda fila tiene que cumplir: «any attempt to insert or modify data that violates the constraint will fail» (la misma página). **Qué no es:** la regla del dominio. En la v1 la base no comprueba el formato del código del tramo, que la ruta del tramo sean los seis primeros caracteres de su código ni las progresivas: esas viven sólo en el código (`Caso-De-Estudio.md` §8). Cuál regla va a la base, y por qué el código no es un invariante del tramo, se decide en [T-N1.4.3](#t-n1-4-3)<!-- etapa 6 -->.
+ 
+ **Del diccionario a la tabla.** Cada fila del diccionario da una columna; cada «Regla» y cada «Dónde se valida» dicen si la base tiene algo que hacer. La última columna copia, del diccionario, dónde más se valida cada dato:
+ 
+@@ -260,7 +260,7 @@
+ CREATE INDEX "IX_Tramos_RutaCodigo" ON "Tramos" ("RutaCodigo");
+ ```
+ 
+-Las tablas `Zonas` y `Rutas` y los otros dos índices, `IX_Rutas_ZonaId` y el único `IX_Zonas_Nombre`, salen igual (mismo paso): cuatro índices en total. Dos no los pidió la configuración: `IX_Tramos_RutaCodigo` e `IX_Rutas_ZonaId` son los que EF Core crea sobre cada clave foránea, «By convention, an index is created in each property (or set of properties) that are used as a foreign key» ([Microsoft Learn, *Indexes*](https://learn.microsoft.com/en-us/ef/core/modeling/indexes), 2026-12-09); no son únicos. La base rechaza sola, en el paso 17: una fila escrita por SQL, sin pasar por `Tramo.Crear` (como desde QGIS), con superficie 9 da `SqlState 23514`, restricción `CK_Tramos_Superficie`; la misma fila con superficie 2 entra. `23514` es el código de PostgreSQL para una restricción `CHECK` violada.
++Las tablas `Zonas` y `Rutas` y los otros dos índices, `IX_Rutas_ZonaId` y el único `IX_Zonas_Nombre`, salen igual (mismo paso): cuatro índices en total. Dos no los pidió la configuración: `IX_Tramos_RutaCodigo` e `IX_Rutas_ZonaId` son los que EF Core crea sobre cada clave foránea, «By convention, an index is created in each property (or set of properties) that are used as a foreign key» ([*Indexes*](https://learn.microsoft.com/en-us/ef/core/modeling/indexes)); no son únicos. La base rechaza sola, en el paso 17: una fila escrita por SQL, sin pasar por `Tramo.Crear` (como desde QGIS), con superficie 9 da `SqlState 23514`, restricción `CK_Tramos_Superficie`; la misma fila con superficie 2 entra. `23514` es el código de PostgreSQL para una restricción `CHECK` violada.
+ 
+ **Lo que la base no rechaza.** Ninguna corrida de EJ-N2.7 escribió por SQL un código mal formado ni una ruta que no coincide con el código. Según el diccionario, la base no los comprueba: una fila con código `RN99990050` y ruta `RH0001` entra (`Caso-De-Estudio.md` §8, deducido de leer el esquema; no hay corrida que lo muestre).
+ 
+@@ -269,10 +269,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿De qué tabla cuelga el tramo y de cuál la ruta, y qué impide borrar una zona que tiene rutas?
++  - *Pista:* la clave foránea, en [T-N2.1.4, parte 2](#t-n2-1-4) («Del diccionario a la tabla»), y el SQL del paso 12, en la parte 4.
+ - ¿Qué restricción impide una superficie fuera del catálogo, y qué vía la necesita si la aplicación ya la valida?
++  - *Pista:* el segundo concepto de [T-N2.1.4, parte 2](#t-n2-1-4) («¿Qué valor inválido rechaza la base…?») y la fila E3 de la parte 3.
+ - Te dan una fila nueva del diccionario, «Fecha de alta» del tramo (`Caso-De-Estudio.md` §4.5): ¿qué columna, qué tipo y qué restricción pedís, y quién la llena?
++  - *Pista:* la plantilla de la traducción, en [T-N2.1.4, parte 7](#t-n2-1-4), campo por campo; quién llena una columna que la clase no tiene, en la propiedad en la sombra de la parte 2.
+ - ¿Por qué `RutaCodigo` no es una propiedad de `Tramo`, y qué pieza tiene que llenarla?
++  - *Pista:* la propiedad en la sombra, en [T-N2.1.4, parte 2](#t-n2-1-4), y el adaptador escrito a mano de [T-N2.1.2, parte 4](#t-n2-1-2).
+ - ¿Cuándo no aplica? Cuando el dato no se guarda en una base relacional, o cuando la tabla es de otro sistema y no la decide este proyecto: entonces el diccionario se compara con el esquema existente en lugar de generarlo (el modelo de persistencia aparte de [T-N2.1.1](#t-n2-1-1)).
++  - *Pista:* la pregunta «¿Cuándo no aplica?» de [T-N2.1.1, parte 5](#t-n2-1-1), con el modelo de persistencia aparte.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -333,7 +338,7 @@
+ 
+ **Respuesta: con un mapeo declarado afuera: una configuración de EF Core, en Infrastructure, que dice qué tabla, qué columnas, qué clave y qué restricciones corresponden a la clase.**
+ 
+-Resuelve que Domain siga sin depender de la base: «EF Core guarda la Entity; pero el mapeo se declara afuera, y la Entity no se entera» (`ARQ:L1731`). `ARQ` es la guía de arquitectura .NET del repositorio público [hdcm-dev/Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos), `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` (versión 2.5.0, revisión `19fa5b9`, consultado el 2026-12-09); `ARQ:L1731` es su línea 1731, y `LAB/` es la carpeta de su laboratorio, `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/`. En EF Core se escribe con la API fluida (*Fluent API*), una cadena de llamadas como `builder.Property(t => t.Codigo).HasMaxLength(10)`, dentro de una clase que implementa `IEntityTypeConfiguration<T>`. **Qué no es:** un modelo de persistencia aparte, una segunda clase `TramoFila` con una propiedad por columna que se copia de y hacia `Tramo`. Ese modelo «casi nunca hace falta» y se justifica cuando una base heredada tiene nombres o estructuras que no conviene arrastrar al dominio (`ARQ:L2238`–`L2240`). Tampoco es el repositorio, que usa el mapeo pero no lo declara ([T-N2.1.2](#t-n2-1-2)).
++Resuelve que Domain siga sin depender de la base: «EF Core guarda la Entity; pero el mapeo se declara afuera, y la Entity no se entera» (`ARQ:L1731`). `ARQ` es la guía de arquitectura .NET del repositorio público [hdcm-dev/Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos), `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` (versión 2.5.0, revisión `19fa5b9`); `ARQ:L1731` es su línea 1731, y `LAB/` es la carpeta de su laboratorio, `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/`. En EF Core se escribe con la API fluida (*Fluent API*), una cadena de llamadas como `builder.Property(t => t.Codigo).HasMaxLength(10)`, dentro de una clase que implementa `IEntityTypeConfiguration<T>`. **Qué no es:** un modelo de persistencia aparte, una segunda clase `TramoFila` con una propiedad por columna que se copia de y hacia `Tramo`. Ese modelo «casi nunca hace falta» y se justifica cuando una base heredada tiene nombres o estructuras que no conviene arrastrar al dominio (`ARQ:L2238`–`L2240`). Tampoco es el repositorio, que usa el mapeo pero no lo declara ([T-N2.1.2](#t-n2-1-2)).
+ 
+ **¿Qué objeto reúne las configuraciones y sabe qué entidades guarda?**
+ 
+@@ -345,7 +350,7 @@
+ 
+ **Respuesta: con un conversor de valor, dos funciones que convierten al escribir y al leer.**
+ 
+-`CodigoDeTramo` es un objeto de valor ([U-N1.4](#u-n1-4)<!-- etapa 6 -->); la columna es un texto de 10. «Value converters allow property values to be converted when reading from or writing to the database» ([Microsoft Learn, *Value Conversions*](https://learn.microsoft.com/en-us/ef/core/modeling/value-conversions), consultado el 2026-12-09). Un nulo no pasa por el conversor: «A `null` value will never be passed to a value converter» (la misma página); por eso un tramo incompleto queda con la columna vacía. **Qué no es:** una validación de entrada. El conversor de este ejemplo llama a `CodigoDeTramo.Crear` al leer, y eso tiene un límite (parte 4).
++`CodigoDeTramo` es un objeto de valor ([U-N1.4](#u-n1-4)<!-- etapa 6 -->); la columna es un texto de 10. «Value converters allow property values to be converted when reading from or writing to the database» ([Microsoft Learn, *Value Conversions*](https://learn.microsoft.com/en-us/ef/core/modeling/value-conversions)). Un nulo no pasa por el conversor: «A `null` value will never be passed to a value converter» (la misma página); por eso un tramo incompleto queda con la columna vacía. **Qué no es:** una validación de entrada. El conversor de este ejemplo llama a `CodigoDeTramo.Crear` al leer, y eso tiene un límite (parte 4).
+ 
+ #### 3. Aplicación por escenario
+ 
+@@ -523,7 +528,7 @@
+ 
+ Resultado esperado (paso 5): las 11 pruebas de Infrastructure en verde. El modelo impreso tiene las tres entidades con sus claves, la foránea en la sombra y los dos índices únicos ([T-N2.1.4](#t-n2-1-4)), y el contexto real, sin proveedor, responde «No database provider has been configured for this DbContext». La prueba `Zona_ruta_y_tramo_estan_en_Domain_y_Domain_no_referencia_EF_Core` imprime lo único que referencia Domain: `System.Runtime, System.Memory, System.Linq, System.Collections`.
+ 
+-**La falla provocada: el mapeo dentro de la entidad** (paso 6). Se agrega a `Tramo` el atributo de EF Core que declara el índice único (es la forma con *Data Annotations*, atributos sobre la clase, que la documentación muestra junto a la fluida: `[Index(nameof(Url), IsUnique = true)]`, [Microsoft Learn, *Indexes*](https://learn.microsoft.com/en-us/ef/core/modeling/indexes), 2026-12-09):
++**La falla provocada: el mapeo dentro de la entidad** (paso 6). Se agrega a `Tramo` el atributo de EF Core que declara el índice único (es la forma con *Data Annotations*, atributos sobre la clase, que la documentación muestra junto a la fluida: `[Index(nameof(Url), IsUnique = true)]`, [*Indexes*](https://learn.microsoft.com/en-us/ef/core/modeling/indexes)):
+ 
+ ```csharp
+ [Microsoft.EntityFrameworkCore.Index(nameof(Codigo), IsUnique = true)]
+@@ -552,10 +557,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Dónde se escribe el mapeo del tramo, y qué clase lo lee para armar el modelo?
++  - *Pista:* los dos primeros conceptos de [T-N2.1.1, parte 2](#t-n2-1-1) y los cuatro archivos de EJ-N2.7 en la parte 4.
+ - Si mañana la columna `Codigo` se llama `cod_tramo`, ¿qué archivo cambia y cuál no?
++  - *Pista:* el primer concepto de [T-N2.1.1, parte 2](#t-n2-1-1) y la configuración del tramo en la parte 4.
+ - ¿Qué pasaría con la regla de dependencia si `Tramo` llevara un atributo de EF Core, y cómo lo ves en la salida?
++  - *Pista:* [T-N2.1.1, parte 4](#t-n2-1-1), «La falla provocada: el mapeo dentro de la entidad» (paso 6).
+ - Una consulta de tramos falla por el formato del código (el límite de la parte 4): ¿por dónde pudo entrar esa fila, y por qué la base la aceptó?
++  - *Pista:* [T-N2.1.1, parte 4](#t-n2-1-1), «Un límite del conversor», y «Lo que la base no rechaza», al final de [T-N2.1.4, parte 4](#t-n2-1-4).
+ - ¿Cuándo no aplica? Cuando la base es de otro sistema, con nombres y estructuras que no conviene llevar al dominio: ahí un modelo de persistencia aparte se justifica (`ARQ:L2238`–`L2240`).
++  - *Pista:* las «Fuentes» de [T-N2.1.1, parte 7](#t-n2-1-1), donde está `ARQ`.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -604,7 +614,7 @@
+ - [ ] Las constantes de largo salen del dominio.
+ - [ ] El build de Domain con un atributo de EF Core falla con `CS0234`.
+ 
+-**Fuentes.** `ARQ:L1731` y `ARQ:L2238`–`L2240`, en [hdcm-dev/Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos), `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` (versión 2.5.0, revisión `19fa5b9`, consultado el 2026-12-09); `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, pasos 5 y 6, revisión `aa7a889`; [Microsoft Learn, *Value Conversions*](https://learn.microsoft.com/en-us/ef/core/modeling/value-conversions) y [*Indexes*](https://learn.microsoft.com/en-us/ef/core/modeling/indexes), consultados el 2026-12-09; `Caso-De-Estudio.md` §8.
++**Fuentes.** `ARQ:L1731` y `ARQ:L2238`–`L2240`, en [hdcm-dev/Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos), `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` (versión 2.5.0, revisión `19fa5b9`, consultado el 2026-12-09); `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, pasos 5 y 6, revisión `aa7a889`; [Microsoft Learn, *Value Conversions*](https://learn.microsoft.com/en-us/ef/core/modeling/value-conversions), consultado el 2026-12-09; [*Indexes*](https://learn.microsoft.com/en-us/ef/core/modeling/indexes); `Caso-De-Estudio.md` §8.
+ 
+ <a id="t-n2-1-2"></a>
+ ### T-N2.1.2 Repositorio como adaptador
+@@ -644,7 +654,7 @@
+ | E7 | La decisión de tener repositorio (o no) se registra como ADR ([U-N1.7](#u-n1-7)<!-- etapa 6 -->) | — |
+ | E5, E6 · No aplica | E5 guarda en el teléfono con su propio acceso a datos ([T-N13.6.1](#t-n13-6-1)<!-- etapa 6 -->); E6 es de la extensión `X` | — |
+ 
+-En C1, con B, el repositorio sale del diccionario y del puerto; con C, la tarea trae como verificación que la huella de Domain no cambie (criterio de esta guía; en el laboratorio, «`Domain.dll` es el mismo archivo, byte por byte, antes y después de cambiar la base de datos», `ARQ:L1727`). **Equivalencia con Spring.** Quien viene de Spring Data JPA (4.2.0) reconoce el puerto: allí «The central interface in the Spring Data repository abstraction is `Repository`. It takes the domain class to manage as well as the identifier type of the domain class as type arguments» ([Spring Data JPA, *Core concepts*](https://docs.spring.io/spring-data/jpa/reference/repositories/core-concepts.html), consultado el 2026-12-09). Aquí el puerto lo escribe el dominio, sin heredar de una interfaz de la biblioteca, y el adaptador se escribe a mano en Infrastructure.
++En C1, con B, el repositorio sale del diccionario y del puerto; con C, la tarea trae como verificación que la huella de Domain no cambie (criterio de esta guía; en el laboratorio, «`Domain.dll` es el mismo archivo, byte por byte, antes y después de cambiar la base de datos», `ARQ:L1727`). **Equivalencia con Spring.** Quien viene de Spring Data JPA (4.2.0) reconoce el puerto: allí «The central interface in the Spring Data repository abstraction is `Repository`. It takes the domain class to manage as well as the identifier type of the domain class as type arguments» ([Spring Data JPA, *Core concepts*](https://docs.spring.io/spring-data/jpa/reference/repositories/core-concepts.html)). Aquí el puerto lo escribe el dominio, sin heredar de una interfaz de la biblioteca, y el adaptador se escribe a mano en Infrastructure.
+ 
+ #### 4. Ejemplos concretos
+ 
+@@ -709,10 +719,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué regla no puede vivir en el repositorio del tramo, y dónde vive?
++  - *Pista:* el «Qué no es» del primer concepto de [T-N2.1.2, parte 2](#t-n2-1-2) y el comentario del adaptador en la parte 4; las reglas del tramo, en [U-N1.4](#u-n1-4)<!-- etapa 6 --> y [U-N1.5](#u-n1-5)<!-- etapa 6 -->.
+ - Te piden guardar los tramos en otro motor: ¿qué archivos tocás, qué archivos no, y cómo lo demostrás?
++  - *Pista:* los dos conceptos de [T-N2.1.2, parte 2](#t-n2-1-2) y, en la parte 4, EJ-N2.1 y las órdenes de la huella de EJ-N2.7.
+ - ¿Por qué la huella de tu corrida no coincide con la de esta guía, y por qué eso no prueba nada?
++  - *Pista:* el «Qué no es» del segundo concepto de [T-N2.1.2, parte 2](#t-n2-1-2) y el párrafo que sigue a las órdenes de la parte 4.
+ - ¿Quién llena `RutaCodigo`, y qué pasaría si nadie lo hiciera?
++  - *Pista:* el adaptador de [T-N2.1.2, parte 4](#t-n2-1-2); qué pasa si falta, en la clave foránea de [T-N2.1.4, parte 2](#t-n2-1-4).
+ - ¿Cuándo no aplica? Cuando no hay reglas que proteger ni pruebas sin base que escribir: el repositorio «es opcional y se justifica por las pruebas y por aislar el dominio» (`ARQ:L1799`); una consulta de sólo lectura puede ir directo al contexto ([T-N2.1.5](#t-n2-1-5)).
++  - *Pista:* la consulta que va directo al contexto, en [T-N2.1.5, parte 4](#t-n2-1-5).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -749,7 +764,7 @@
+ - [ ] La huella de Domain es la misma antes y después de sumar el adaptador.
+ - [ ] Las pruebas del alta siguen en verde con el repositorio falso.
+ 
+-**Fuentes.** `ARQ:L1178`, `L1715`, `L1717`, `L1727`, `L1799` y §5.3, en [hdcm-dev/Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos), `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` (versión 2.5.0, revisión `19fa5b9`, consultado el 2026-12-09), con las capturas `L16-compilar-con-efcore.txt` y `L17-mismo-contrato.txt` de `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/capturas/` (revisión `203ebd7`); `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, pasos 1 a 3, revisión `aa7a889`; [Spring Data JPA, *Core concepts*](https://docs.spring.io/spring-data/jpa/reference/repositories/core-concepts.html), consultado el 2026-12-09.
++**Fuentes.** `ARQ:L1178`, `L1715`, `L1717`, `L1727`, `L1799` y §5.3, en [`ARQ`](https://github.com/hdcm-dev/Lab-Documentos) (revisión `19fa5b9`), con las capturas `L16-compilar-con-efcore.txt` y `L17-mismo-contrato.txt` de `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/capturas/` (revisión `203ebd7`); `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, pasos 1 a 3, revisión `aa7a889`; [Spring Data JPA, *Core concepts*](https://docs.spring.io/spring-data/jpa/reference/repositories/core-concepts.html), consultado el 2026-12-09.
+ 
+ <a id="u-n2-1-continuacion"></a>
+ ## U-N2.1 (continuación) Modelo relacional, mapeo, confirmación, repositorio y consulta
+@@ -775,7 +790,7 @@
+ 
+ **Respuesta: cuando alguien llama a `SaveChangesAsync`: el contexto traduce a SQL todo lo que tiene anotado y lo manda junto.**
+ 
+-Resuelve el error de creer que `Add` guarda: «`Add` solo marca la Entity para insertar, y nada confirmó el cambio» (`ARQ` §5.5); «la escritura se confirma con `SaveChangesAsync`» (`ARQ:L1799`). Por omisión, todo lo de una llamada va en una transacción: «all changes in a single call to `SaveChanges` are applied in a transaction. If any of the changes fail, then the transaction is rolled back and none of the changes are applied to the database» ([Microsoft Learn, *Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions), consultado el 2026-12-09). Una **transacción** es un grupo de operaciones que la base aplica entero o no aplica. **Qué no es:** el repositorio, que prepara pero no confirma; ni el seguimiento de cambios, que anota pero no escribe ([T-N2.7.2](#t-n2-7-2)).
++Resuelve el error de creer que `Add` guarda: «`Add` solo marca la Entity para insertar, y nada confirmó el cambio» (`ARQ` §5.5); «la escritura se confirma con `SaveChangesAsync`» (`ARQ:L1799`). Por omisión, todo lo de una llamada va en una transacción: «all changes in a single call to `SaveChanges` are applied in a transaction. If any of the changes fail, then the transaction is rolled back and none of the changes are applied to the database» ([Microsoft Learn, *Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions)). Una **transacción** es un grupo de operaciones que la base aplica entero o no aplica. **Qué no es:** el repositorio, que prepara pero no confirma; ni el seguimiento de cambios, que anota pero no escribe ([T-N2.7.2](#t-n2-7-2)).
+ 
+ **¿Quién decide confirmar, si un alta puede escribir más de una cosa?**
+ 
+@@ -884,17 +899,29 @@
+ 
+ `RutaCodigo` lo completó el adaptador; después de confirmar, el tramo queda `Unchanged`, porque la base ya tiene lo mismo que la memoria. Con la ruta `RN1234`, que no existe, sale sólo la primera consulta y `DomainException: La ruta RN1234 no existe.`, sin `INSERT` (mismo paso). Cómo responde la API a esa excepción (422) es de la guía 1, N3 (`Caso-De-Estudio.md`, HC-2).
+ 
+-**Transacción explícita (opcional).** Cuando dos confirmaciones tienen que quedar juntas, la documentación oficial muestra `await using var transaction = await context.Database.BeginTransactionAsync();` con `await transaction.CommitAsync();` al final, y advierte: «For most applications, this default behavior is sufficient. You should only manually control transactions if your application requirements deem it necessary» ([Microsoft Learn, *Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions), 2026-12-09). Ningún ejemplo de esta guía la corre: el alta del tramo confirma una vez y no la necesita.
++**Transacción explícita (opcional).** Cuando dos confirmaciones tienen que quedar juntas, la documentación oficial muestra `await using var transaction = await context.Database.BeginTransactionAsync();` con `await transaction.CommitAsync();` al final, y advierte: «For most applications, this default behavior is sufficient. You should only manually control transactions if your application requirements deem it necessary» ([*Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions)). Ningún ejemplo de esta guía la corre: el alta del tramo confirma una vez y no la necesita.
++
++Cómo se reproduce el paso 17, cuando ya están el proveedor ([T-N2.2.1](#t-n2-2-1)) y la migración ([T-N2.3.1](#t-n2-3-1)): desde la carpeta del ejemplo, adentro del contenedor del SDK (cómo se abren la base y el SDK está en `SALIDA.md`, «Segunda parte · Qué se corrió»):
++
++```bash
++dotnet build EJ-N2.7-Esquema-Desde-Diccionario.slnx
++dotnet test tests/EJ-N2.7.Tramos.Infrastructure.Tests/EJ-N2.7.Tramos.Infrastructure.Tests.csproj --no-build --filter "Category=Base" --logger "console;verbosity=detailed"
++```
+ 
+ Dónde: EJ-N2.7, `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/`, `SALIDA.md`, pasos 4 y 17, revisión `aa7a889`.
+ 
+ #### 5. Preguntas guía
+ 
+ - ¿Qué pasa si nadie confirma, y por qué la API igual responde `201`?
++  - *Pista:* EJ-N2.2, en [T-N2.1.3, parte 4](#t-n2-1-3), y el primer concepto de la parte 2.
+ - ¿Cuándo la confirmación sube del repositorio al caso de uso, y cómo lo sabés mirando la historia?
++  - *Pista:* el segundo concepto de [T-N2.1.3, parte 2](#t-n2-1-3) y EJ-N2.3 en la parte 4.
+ - El alta del bacheo guarda el bacheo y cambia el estado del tramo, y la segunda escritura falla: ¿qué queda en la base si se confirmó una vez al final, y qué si se confirmó en cada repositorio?
++  - *Pista:* el segundo concepto de [T-N2.1.3, parte 2](#t-n2-1-3); en la parte 4, EJ-N2.3 y «Transacción explícita (opcional)».
+ - ¿Por qué el repositorio y la unidad de trabajo tienen que recibir el mismo contexto?
++  - *Pista:* el párrafo que sigue a `UnidadDeTrabajo`, en [T-N2.1.3, parte 4](#t-n2-1-3), y el primer concepto de [T-N2.7.1, parte 2](#t-n2-7-1).
+ - ¿Cuándo no aplica? Cuando el caso de uso hace una sola escritura y nadie más la compone: el repositorio puede confirmar, como en el laboratorio (`ARQ:L1530`). Y una lectura no confirma nada ([T-N2.1.5](#t-n2-1-5)).
++  - *Pista:* EJ-N2.2, en [T-N2.1.3, parte 4](#t-n2-1-3): el repositorio que confirma en cada `AddAsync`.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -931,7 +958,7 @@
+ - [ ] Cada rechazo de las pruebas termina sin confirmar.
+ - [ ] El repositorio y la unidad de trabajo comparten el contexto.
+ 
+-**Fuentes.** `ARQ:L1530`, `L1799`, §4.10, §4.11 y §5.5, en [hdcm-dev/Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos), `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` (versión 2.5.0, revisión `19fa5b9`, consultado el 2026-12-09), con las capturas `capturas/L18-sin-savechanges.txt`, `capturas/L18-corregido-con-savechanges.txt` y `Variantes/capturas/V02-registrar-pedido.txt` de `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/` (revisión `203ebd7`); `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, pasos 4 y 17, revisión `aa7a889`; [Microsoft Learn, *Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions), consultado el 2026-12-09; `Caso-De-Estudio.md`, HC-2.
++**Fuentes.** `ARQ:L1530`, `L1799`, §4.10, §4.11 y §5.5, en [`ARQ`](https://github.com/hdcm-dev/Lab-Documentos) (revisión `19fa5b9`), con las capturas `capturas/L18-sin-savechanges.txt`, `capturas/L18-corregido-con-savechanges.txt` y `Variantes/capturas/V02-registrar-pedido.txt` de `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/` (revisión `203ebd7`); `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, pasos 4 y 17, revisión `aa7a889`; [Microsoft Learn, *Transactions*](https://learn.microsoft.com/en-us/ef/core/saving/transactions), consultado el 2026-12-09; `Caso-De-Estudio.md`, HC-2.
+ 
+ <a id="t-n2-1-5"></a>
+ ### T-N2.1.5 Consulta de sólo lectura
+@@ -944,7 +971,7 @@
+ 
+ **Qué se necesita.** El seguimiento de cambios de [T-N2.7.2](#t-n2-7-2) y la confirmación de [T-N2.1.3](#t-n2-1-3). La salida con PostgreSQL se lee aquí y se reproduce después de [T-N2.2.1](#t-n2-2-1) y [T-N2.3.1](#t-n2-3-1), que instalan el proveedor y crean la base.
+ 
+-La primera historia del caso es de consulta: «cuando pido las rutas de la zona 1, entonces veo `RN9999` y `RN9998`, y no veo `RH0001`» (`Caso-De-Estudio.md`, HC-1). Quien consulta no va a cambiar nada, y el Plan de Trabajo de la PPS incluye en el compromiso la «consulta de zonas y rutas iniciales» (`PC:L178`). Leer con seguimiento haría que el contexto guarde una copia de cada ruta para comparar después. Esta sección escribe la lectura sin seguimiento, la pone al lado de la lectura con seguimiento y muestra la falla: un cambio sobre lo leído así no se guarda, y nadie avisa.
++La primera historia del caso es de consulta: «cuando pido las rutas de la zona 1, entonces veo `RN9999` y `RN9998`, y no veo `RH0001`» (`Caso-De-Estudio.md`, HC-1). Quien consulta no va a cambiar nada, y el Plan de Trabajo de la PPS incluye en el compromiso la «consulta de zonas y rutas iniciales»<!-- etapa 6: PC:L178 -->. Leer con seguimiento haría que el contexto guarde una copia de cada ruta para comparar después. Esta sección escribe la lectura sin seguimiento, la pone al lado de la lectura con seguimiento y muestra la falla: un cambio sobre lo leído así no se guarda, y nadie avisa.
+ 
+ #### 2. Definición
+ 
+@@ -952,7 +979,7 @@
+ 
+ **Respuesta: con una consulta sin seguimiento, `AsNoTracking()`: el contexto entrega las entidades y no las anota.**
+ 
+-Resuelve la lectura para mostrar: «No-tracking queries are useful when the results are used in a read-only scenario. They're generally quicker to execute because there's no need to set up the change tracking information» ([Microsoft Learn, *Tracking vs. No-Tracking Queries*](https://learn.microsoft.com/en-us/ef/core/querying/tracking), consultado el 2026-12-09). **Qué no es:** la consulta con seguimiento, que es la que EF Core hace por omisión: «A tracking query means any changes to entity instances are persisted by `SaveChanges`» (la misma página). Tampoco es el endpoint que publica la consulta, que es de la guía 1, N3.
++Resuelve la lectura para mostrar: «No-tracking queries are useful when the results are used in a read-only scenario. They're generally quicker to execute because there's no need to set up the change tracking information» ([Microsoft Learn, *Tracking vs. No-Tracking Queries*](https://learn.microsoft.com/en-us/ef/core/querying/tracking)). **Qué no es:** la consulta con seguimiento, que es la que EF Core hace por omisión: «A tracking query means any changes to entity instances are persisted by `SaveChanges`» (la misma página). Tampoco es el endpoint que publica la consulta, que es de la guía 1, N3.
+ 
+ **¿Qué ve una lectura sin seguimiento de lo que agregué en memoria y todavía no confirmé?**
+ 
+@@ -1043,15 +1070,27 @@
+ 
+ Las pruebas con base corren contra PostgreSQL, con el proveedor de [T-N2.2.1](#t-n2-2-1) y la migración de [T-N2.3.1](#t-n2-3-1); cómo se levanta la base está en `SALIDA.md`, «Segunda parte · Qué se corrió».
+ 
++La orden del paso 17, la misma de [T-N2.1.3](#t-n2-1-3), desde la carpeta del ejemplo:
++
++```bash
++dotnet build EJ-N2.7-Esquema-Desde-Diccionario.slnx
++dotnet test tests/EJ-N2.7.Tramos.Infrastructure.Tests/EJ-N2.7.Tramos.Infrastructure.Tests.csproj --no-build --filter "Category=Base" --logger "console;verbosity=detailed"
++```
++
+ Dónde: `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/`, `SALIDA.md`, paso 17, revisión `aa7a889`. El filtro de los tramos dados de baja se apoya en esta consulta y se enseña en [T-N2.5.2](#t-n2-5-2).
+ 
+ #### 5. Preguntas guía
+ 
+ - ¿Qué método del repositorio sólo lee, y cuál lee para cambiar? ¿Cuál lleva `AsNoTracking`?
++  - *Pista:* la regla de esta guía, al final de [T-N2.1.5, parte 4](#t-n2-1-5), y `TramoRepository` en [T-N2.1.2, parte 4](#t-n2-1-2).
+ - ¿Qué devuelve la lectura si en la misma unidad agregué un tramo sin confirmar?
++  - *Pista:* el segundo concepto de [T-N2.1.5, parte 2](#t-n2-1-5).
+ - Un usuario dice que corrigió el nombre de una ruta y «no se guardó, y no dio error»: ¿qué buscás primero en el código?
++  - *Pista:* [T-N2.1.5, parte 4](#t-n2-1-5), «La falla provocada» y «El contraste».
+ - ¿Por qué dos lecturas sin seguimiento de la misma ruta dan dos objetos distintos, y cuándo te importa?
++  - *Pista:* la línea «¿La misma ruta, leída dos veces, es el mismo objeto?» de la salida de [T-N2.1.5, parte 4](#t-n2-1-5) y la respuesta del primer concepto de la parte 2; cuándo importa, pensalo con la falla provocada de la parte 4.
+ - ¿Cuándo no aplica? Cuando lo leído se va a cambiar y confirmar en el mismo caso de uso: ahí se lee con seguimiento. Y cuando la consulta no devuelve entidades (un `AnyAsync`, una proyección a un DTO, [T-N2.7.5](#t-n2-7-5)): no hay nada que seguir.
++  - *Pista:* la regla de esta guía, al final de [T-N2.1.5, parte 4](#t-n2-1-5), y la proyección de [T-N2.7.5, parte 2](#t-n2-7-5).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -1088,4 +1127,4 @@
+ - [ ] La prueba de la consulta usa el conjunto de ejemplo y comprueba lo que no tiene que aparecer.
+ - [ ] Una prueba muestra que un cambio sobre lo leído sin seguimiento no se escribe.
+ 
+-**Fuentes.** [Microsoft Learn, *Tracking vs. No-Tracking Queries*](https://learn.microsoft.com/en-us/ef/core/querying/tracking), consultado el 2026-12-09; `ARQ` §5.5, en [hdcm-dev/Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos), `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` (versión 2.5.0, revisión `19fa5b9`, consultado el 2026-12-09), con la captura `Variantes/capturas/V02-registrar-pedido.txt` de `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/` (revisión `203ebd7`); `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, paso 17 y «Segunda parte · Lo que sirve a quien escribe», revisión `aa7a889`; `Caso-De-Estudio.md`, HC-1 y §3.1.
++**Fuentes.** [Microsoft Learn, *Tracking vs. No-Tracking Queries*](https://learn.microsoft.com/en-us/ef/core/querying/tracking), consultado el 2026-12-09; [`ARQ`](https://github.com/hdcm-dev/Lab-Documentos) §5.5 (revisión `19fa5b9`), con la captura `Variantes/capturas/V02-registrar-pedido.txt` de `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/` (revisión `203ebd7`); `Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario/SALIDA.md`, paso 17 y «Segunda parte · Lo que sirve a quien escribe», revisión `aa7a889`; `Caso-De-Estudio.md`, HC-1 y §3.1.

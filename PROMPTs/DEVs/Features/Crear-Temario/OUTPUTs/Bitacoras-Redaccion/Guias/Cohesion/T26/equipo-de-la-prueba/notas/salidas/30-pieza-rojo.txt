@@ -1,0 +1,28 @@
+$ bash rutaP.sh pieza
+inicio: 2026-12-22 13:04:17 -0300
+fin: 2026-12-22 13:05:17 -0300
+--- últimas 40 líneas ---
+ Volume guias-pdc9_datos Creating 
+ Network guias-pdc9_default Creating 
+ Volume guias-pdc9_datos Created 
+ Network guias-pdc9_default Created 
+ Container guias-pdc9-db-1 Creating 
+ Container guias-pdc9-db-1 Created 
+ Container guias-pdc9-db-1 Starting 
+ Container guias-pdc9-db-1 Started 
+ Container guias-pdc9-db-1 Waiting 
+ Container guias-pdc9-db-1 Healthy 
+ Container guias-pdc9-integracion-run-04d7ee3bd96c Creating 
+ Container guias-pdc9-integracion-run-04d7ee3bd96c Created 
+$ dotnet test tests/ID-1.Tramos.WebAPI.Tests --filter FullyQualifiedName~CapaDelCompromiso
+> GET /api/capa
+  Failed El_tramo_recien_dado_de_alta_no_va_en_la_capa_y_la_capa_avisa_que_le_falta_el_dibujo [2 s]
+     Assert.That(estado, Is.EqualTo(HttpStatusCode.OK))
+  Expected: OK
+  But was:  NotFound
+     at Tramos.WebAPI.Tests.Api.CapaDelCompromisoTests.El_tramo_recien_dado_de_alta_no_va_en_la_capa_y_la_capa_avisa_que_le_falta_el_dibujo() in /tmp/repo/Integracion/ID-1-Compromiso-Desde-Cero/tests/ID-1.Tramos.WebAPI.Tests/Api/CapaDelCompromisoTests.cs:line 27
+1)    at Tramos.WebAPI.Tests.Api.CapaDelCompromisoTests.El_tramo_recien_dado_de_alta_no_va_en_la_capa_y_la_capa_avisa_que_le_falta_el_dibujo() in /tmp/repo/Integracion/ID-1-Compromiso-Desde-Cero/tests/ID-1.Tramos.WebAPI.Tests/Api/CapaDelCompromisoTests.cs:line 27
+ > GET /api/capa
+Total tests: 1
+ Total time: 3.0404 Seconds
+rc=1

@@ -1,0 +1,213 @@
+--- a/U-N1.1.md
++++ b/U-N1.1.md
+@@ -5,9 +5,9 @@
+ 
+ **Qué es.** El caso de estudio va a repartir su código en varios proyectos, y lo van a compilar varias personas en varias computadoras. Esta unidad enseña lo mínimo para que uno de esos proyectos use lo que escribió otro, con qué versión de .NET compila todo el equipo, y qué C# aparece en cuanto el código se reparte. El paquete NuGet se nombra aquí, como vecino de la referencia, y se evalúa en [T-N1.7.3](#t-n1-7-3).
+ 
+-**Para quién.** El practicante que va a armar el esqueleto del caso (E1, alcance C3), con C# básico y sin experiencia previa en soluciones de varios proyectos.
++**Para quién.** El practicante que va a armar el esqueleto del caso (escenario E1, contexto C3; los escenarios E1 a E7 y los contextos C1 a C5 están en el [marco de referencia](#mr-escenarios)<!-- etapa 6 -->), con C# básico y sin experiencia previa en soluciones de varios proyectos.
+ 
+-**Qué deja.** Fijar el SDK del repositorio con `global.json`, crear una solución con dos proyectos, unirlos con una referencia y explicar, con la salida del compilador, por qué el `using` solo no alcanza. Se comprueba reproduciendo EJ-N1.1 (su `SALIDA.md`, con la falla provocada) y respondiendo la pregunta de identificación de [T-N1.1.2](#t-n1-1-2) (`ART` §5.1.2).
++**Qué deja.** Fijar el SDK del repositorio con `global.json`, crear una solución con dos proyectos, unirlos con una referencia y explicar, con la salida del compilador, por qué el `using` solo no alcanza. Se comprueba reproduciendo EJ-N1.1 (su `SALIDA.md`, con la falla provocada) y respondiendo la pregunta de identificación de [T-N1.1.2](#t-n1-1-2) (temario de las guías, `ART` §5.1.2).
+ 
+ **Qué hay que saber antes.** [U-N1.0](#u-n1-0) (guía 1, «El C# que el proyecto exige»): clase, método y propiedad. Además, abrir una terminal y correr una orden: se da por sabido, porque ninguna unidad del temario lo enseña. Viene de la apertura de [U-N1.9](#u-n1-9), que mostró por qué conviene separar el código; esta unidad muestra con qué se separa.
+ 
+@@ -22,25 +22,25 @@
+ 
+ **Qué se aprende.** A elegir la versión de .NET del proyecto por su soporte, y a fijar en un archivo la herramienta con la que compila todo el equipo.
+ 
+-**Qué se necesita.** Una terminal, y el SDK de .NET instalado o la imagen de contenedor del SDK (la orden `docker run` está en la `SALIDA.md` de EJ-N1.1).
++**Qué se necesita.** Una terminal, y el SDK de .NET instalado o la imagen de contenedor del SDK (la orden `docker run` está en [T-N1.1.2, parte 4](#t-n1-1-2)).
+ 
+ El caso lo van a construir varias personas en varias computadoras, y al final alguien lo va a levantar en una que nunca lo tuvo (E4). Si cada uno compila con la versión que tiene instalada, el mismo código puede comportarse distinto y nadie sabe por qué. Dos decisiones lo evitan: qué versión de la plataforma usa el proyecto, elegida por cuánto tiempo recibe parches, y un archivo, `global.json`, que hace que todos compilen con la misma versión del SDK. Esta sección enseña las dos; la siguiente, [T-N1.1.2](#t-n1-1-2), arranca con ese archivo en la carpeta.
+ 
+ #### 2. Definición
+ 
+-El SDK (*software development kit*) es el conjunto de herramientas que crea, compila, prueba y ejecuta código .NET; se usa con una sola orden, `dotnet`, desde la terminal (`ARQ` §1.1). El *runtime* es lo que ejecuta el programa ya compilado: «La línea `Version` del SDK es la de la herramienta que compila; la del `Host` es la del runtime que ejecuta» (`ARQ` §0.6). Un número de versión del SDK tiene la forma `x.y.znn`: «`x` is the major version. `y` is the minor version. `z` is the feature band. `nn` is the patch version» ([Microsoft Learn, *global.json overview*](https://learn.microsoft.com/en-us/dotnet/core/tools/global-json), consultado el 2026-12-09). En `10.0.403`, la versión mayor es 10, la menor 0, la banda de funciones (*feature band*) 4 y el parche 03.
++El SDK (*software development kit*) es el conjunto de herramientas que crea, compila, prueba y ejecuta código .NET; se usa con una sola orden, `dotnet`, desde la terminal (la guía de arquitectura .NET de Lab-Documentos, `ARQ`, §1.1). El *runtime* es lo que ejecuta el programa ya compilado: «La línea `Version` del SDK es la de la herramienta que compila; la del `Host` es la del runtime que ejecuta» (`ARQ` §0.6). Un número de versión del SDK tiene la forma `x.y.znn`: «`x` is the major version. `y` is the minor version. `z` is the feature band. `nn` is the patch version» ([Microsoft Learn, *global.json overview*](https://learn.microsoft.com/en-us/dotnet/core/tools/global-json)). En `10.0.403`, la versión mayor es 10, la menor 0, la banda de funciones (*feature band*) 4 y el parche 03.
+ 
+ **¿Qué versión de la plataforma conviene para un sistema que tiene que seguir recibiendo parches cuando la práctica termine, y hasta cuándo los recibe?**
+ 
+ **Respuesta: .NET 10, una versión LTS (soporte de largo plazo), con parches hasta el 14 de noviembre de 2028.**
+ 
+-Resuelve elegir por el soporte y no por el número. Microsoft publica dos tipos de versión: «LTS releases get free support and patches for three years. STS releases get free support and patches for two years», y «Even numbered releases are LTS releases». Su tabla dice de .NET 10: «November 11, 2025 | … | LTS | Active | November 14, 2028» ([.NET and .NET Core Support Policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core), consultada el 2026-12-09). El Plan de Trabajo de la PPS fija lo mismo: «C# sobre .NET 10, versión de soporte extendido (seguridad hasta el 14/11/2028), de código abierto; migrar a la siguiente es mantenimiento» (Plan de Trabajo de la PPS, cuerpo, fila «Lenguaje y plataforma»). **Qué no es:** «la última versión». La última es .NET 11, y la misma tabla la da así: «.NET 11 | November 10, 2026 | 11.0.1 | December 8, 2026 | STS | Active | November 14, 2028». Termina el mismo día que .NET 10, así que la fecha sola no decide entre las dos. Desempatan tres cosas: .NET 10 es LTS y .NET 11 es STS; el Plan fija la 10 y trata el paso a la siguiente como mantenimiento; y todas las salidas de esta guía se capturaron con el SDK 10.0.403. Una versión posterior conviene cuando su soporte llega más lejos, y eso se mira en esa página, con la fecha de consulta (criterio de esta guía). .NET 8 y .NET 9 figuran en la misma página entre las versiones sin soporte, con fin el 10 de noviembre de 2026. Tampoco es el número de parche: la página da como último parche de .NET 10 el «10.0.16 | December 8, 2026», y los parches llegan dentro de la misma versión, sin cambiar de plataforma.
++Resuelve elegir por el soporte y no por el número. Microsoft publica dos tipos de versión: «LTS releases get free support and patches for three years. STS releases get free support and patches for two years», y «Even numbered releases are LTS releases». Su tabla dice de .NET 10: «November 11, 2025 | … | LTS | Active | November 14, 2028» ([.NET and .NET Core Support Policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core)). El Plan de Trabajo de la PPS fija lo mismo: «C# sobre .NET 10, versión de soporte extendido (seguridad hasta el 14/11/2028), de código abierto; migrar a la siguiente es mantenimiento» (Plan de Trabajo de la PPS, cuerpo, fila «Lenguaje y plataforma»). **Qué no es:** «la última versión». La última es .NET 11, y la misma tabla la da así: «.NET 11 | November 10, 2026 | 11.0.1 | December 8, 2026 | STS | Active | November 14, 2028». Termina el mismo día que .NET 10, así que la fecha sola no decide entre las dos. Desempatan tres cosas: .NET 10 es LTS y .NET 11 es STS; el Plan fija la 10 y trata el paso a la siguiente como mantenimiento; y todas las salidas de esta guía se capturaron con el SDK 10.0.403. Una versión posterior conviene cuando su soporte llega más lejos, y eso se mira en esa página, con la fecha de consulta (criterio de esta guía). .NET 8 y .NET 9 figuran en la misma página entre las versiones sin soporte, con fin el 10 de noviembre de 2026. Tampoco es el número de parche: la página da como último parche de .NET 10 el «10.0.16 | December 8, 2026», y los parches llegan dentro de la misma versión, sin cambiar de plataforma.
+ 
+ **¿Cómo se consigue que cada integrante compile con la misma herramienta, aunque tenga otras instaladas?**
+ 
+ **Respuesta: con un archivo `global.json` en la raíz del repositorio, que fija la versión del SDK.**
+ 
+-Resuelve que el resultado no dependa de la computadora: «The *global.json* file allows you to define which .NET SDK version is used when you run .NET CLI commands». La orden `dotnet` lo busca empezando por «the current working directory», y «searches up through ancestor directories» (Microsoft Learn, *global.json overview*, 2026-12-09): vale para todo lo que se corra dentro de la carpeta del repositorio o debajo de ella. **Qué no es:** la versión para la que se compila el programa. Eso lo dice el `.csproj` de cada proyecto, con `<TargetFramework>net10.0</TargetFramework>` (salida de EJ-N1.1, paso 1.10b), y Microsoft separa las dos cosas: «Selecting the .NET SDK version is independent from specifying the runtime version a project targets» (misma página). Tampoco es una instalación: si el SDK pedido no está, `global.json` no lo descarga, y la orden falla (parte 4).
++Resuelve que el resultado no dependa de la computadora: «The *global.json* file allows you to define which .NET SDK version is used when you run .NET CLI commands». La orden `dotnet` lo busca empezando por «the current working directory», y «searches up through ancestor directories» (*global.json overview*): vale para todo lo que se corra dentro de la carpeta del repositorio o debajo de ella. **Qué no es:** la versión para la que se compila el programa. Eso lo dice el `.csproj` de cada proyecto, con `<TargetFramework>net10.0</TargetFramework>` (salida de EJ-N1.1, paso 1.10b), y Microsoft separa las dos cosas: «Selecting the .NET SDK version is independent from specifying the runtime version a project targets» (misma página). Tampoco es una instalación: si el SDK pedido no está, `global.json` no lo descarga, y la orden falla (parte 4).
+ 
+ El artefacto que deja esta sección es un `global.json` en la raíz, con una versión de un SDK de .NET 10. Es el primer archivo de la carpeta de EJ-N1.1, y con él empieza la pregunta siguiente: ¿qué conjunto de archivos compila ese SDK de una vez? ([T-N1.1.2](#t-n1-1-2)).
+ 
+@@ -74,7 +74,7 @@
+ 
+ - `version` lleva el número completo: el campo «Requires the full version number, such as 10.0.100» y «Doesn't support version numbers like 10, 10.0, or 10.0.x».
+ - `rollForward` dice qué se acepta si esa versión no está. Con `latestPatch`: «Uses the latest installed patch level that matches the requested major, minor, and feature band with a patch level that's greater than or equal to the specified value. If not found, fails». Es decir, 10.0.403 o un parche posterior de la banda 4, y nada más.
+-- `allowPrerelease` dice si se aceptan versiones preliminares: «Indicates whether the SDK resolver should consider prerelease versions». Si no se escribe, fuera de Visual Studio las acepta: «If you're **not** in Visual Studio, the default value is `true`»; por eso el archivo lo fija en `false` (las cuatro citas, Microsoft Learn, *global.json overview*, 2026-12-09).
++- `allowPrerelease` dice si se aceptan versiones preliminares: «Indicates whether the SDK resolver should consider prerelease versions». Si no se escribe, fuera de Visual Studio las acepta: «If you're **not** in Visual Studio, the default value is `true`»; por eso el archivo lo fija en `false` (las cuatro citas, *global.json overview*).
+ 
+ Resultado esperado, tal como salió en el contenedor (EJ-N1.1, corrida 2, pasos 0 y 1.2, 2026-12-09):
+ 
+@@ -112,9 +112,13 @@
+ #### 5. Preguntas guía
+ 
+ - Un compañero dice «a mí me compila» y a vos no: ¿qué dos órdenes le pedís que corra en la raíz del repositorio, y qué tienen que mostrar?
++  - *Pista:* el resultado esperado de [T-N1.1.1, parte 4](#t-n1-1-1) y el párrafo que lo sigue.
+ - Te pasan un repositorio con `"rollForward": "latestMajor"`: ¿qué SDK va a usar cada integrante, y qué queda fijo?
++  - *Pista:* el campo `rollForward` en [T-N1.1.1, parte 4](#t-n1-1-1) y los antipatrones de la parte 6.
+ - ¿Qué página y qué fecha mirás antes de proponer pasar a otra versión de .NET?
+-- ¿Cuándo no aplica? En un guion de una sola persona, que se corre una vez: «If you always want to use the latest SDK version that is installed on your machine, no *global.json* file is needed». En cuanto hay un segundo integrante o una integración continua, aplica: «In CI (continuous integration) scenarios, however, you typically want to specify an acceptable range for the SDK version» (Microsoft Learn, *global.json overview*, 2026-12-09).
++  - *Pista:* la primera pregunta de [T-N1.1.1, parte 2](#t-n1-1-1) y su «Qué no es».
++- ¿Cuándo no aplica? En un guion de una sola persona, que se corre una vez: «If you always want to use the latest SDK version that is installed on your machine, no *global.json* file is needed». En cuanto hay un segundo integrante o una integración continua, aplica: «In CI (continuous integration) scenarios, however, you typically want to specify an acceptable range for the SDK version» (*global.json overview*).
++  - *Pista:* la fila E4 de [T-N1.1.1, parte 3](#t-n1-1-1).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -135,7 +139,7 @@
+ 
+ #### 7. Anexo
+ 
+-Plantilla comentada de `global.json` (el archivo admite comentarios: «Comments in *global.json* files are supported using JavaScript or C# style comments», Microsoft Learn, *global.json overview*, 2026-12-09):
++Plantilla comentada de `global.json` (el archivo admite comentarios: «Comments in *global.json* files are supported using JavaScript or C# style comments», *global.json overview*):
+ 
+ ```jsonc
+ {
+@@ -155,7 +159,7 @@
+ | `version` | ¿Con qué SDK se capturaron las salidas que el repositorio promete? |
+ | `rollForward` | ¿Qué diferencia de versión aguanta el equipo sin volver a capturar? |
+ | `allowPrerelease` | ¿Alguien necesita probar una versión preliminar en este repositorio? |
+-| `errorMessage` (optativo, desde el SDK 10) | ¿Qué tiene que leer quien no tiene el SDK pedido? «Specifies a custom error message displayed when the SDK resolver can't find a compatible .NET SDK» (Microsoft Learn, *global.json overview*, 2026-12-09). El repositorio de guías no lo usa |
++| `errorMessage` (optativo, desde el SDK 10) | ¿Qué tiene que leer quien no tiene el SDK pedido? «Specifies a custom error message displayed when the SDK resolver can't find a compatible .NET SDK» (*global.json overview*). El repositorio de guías no lo usa |
+ | Dónde va el archivo | ¿Desde qué carpeta se corren las órdenes? En ésa o en una de arriba |
+ 
+ **Lista de verificación.**
+@@ -197,7 +201,7 @@
+ 
+ **Respuesta: una referencia de proyecto, la línea `<ProjectReference>` de su `.csproj`, que apunta en una sola dirección.**
+ 
+-Resuelve quién puede conocer a quién: el compilador deja usar los tipos públicos (las clases declaradas `public`, por ejemplo) del proyecto referenciado, «y nunca al revés» (`ARQ` §1.3, L166-L168). **Qué no es:** el `using`. El espacio de nombres (`namespace Viales.Dominio;`) es sólo un nombre que agrupa clases y no crea ninguna dependencia (`ARQ` §1.1). Un `using` «enables you to use types defined in a namespace without specifying the fully qualified namespace» ([Microsoft Learn, *The using directive*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/using-directive), consultado el 2026-12-08): acorta nombres que el proyecto ya ve, pero no agrega nada que no vea (`ARQ` §1.4). Tampoco es un paquete NuGet (`<PackageReference>`), que trae código de afuera de la solución y se evalúa en [T-N1.7.3](#t-n1-7-3).
++Resuelve quién puede conocer a quién: el compilador deja usar los tipos públicos (las clases declaradas `public`, por ejemplo) del proyecto referenciado, «y nunca al revés» (`ARQ` §1.3, L166-L168). **Qué no es:** el `using`. El espacio de nombres (`namespace Viales.Dominio;`) es sólo un nombre que agrupa clases y no crea ninguna dependencia (`ARQ` §1.1). Un `using` «enables you to use types defined in a namespace without specifying the fully qualified namespace» ([Microsoft Learn, *The using directive*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/using-directive)): acorta nombres que el proyecto ya ve, pero no agrega nada que no vea (`ARQ` §1.4). Tampoco es un paquete NuGet (`<PackageReference>`), que trae código de afuera de la solución y se evalúa en [T-N1.7.3](#t-n1-7-3).
+ 
+ ```mermaid
+ flowchart LR
+@@ -224,6 +228,17 @@
+ 
+ **EJ-N1.1 (E).** Demuestra que una consola usa una clase de una biblioteca sólo si tiene la referencia, y que sin ella el `using` no compila. Precondiciones: el SDK de `global.json` (10.0.403) y una carpeta vacía con ese `global.json`; sin instalar el SDK, las mismas órdenes corren dentro de la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`, con el `docker run` que trae la `SALIDA.md` del ejemplo. Los nombres `Viales.Dominio`, `Viales.Consola` y el tramo `RN-0001-A` de 12,5 km son ILUSTRATIVO: inventados para el ejemplo. El código `RN-0001-A` no sigue el formato del diccionario del caso (`Caso-De-Estudio.md` §4.3, por ejemplo `RN99990020`): este ejemplo es anterior al caso y sólo muestra la referencia; desde EJ-N1.11, el código de la guía usa el formato del diccionario.
+ 
++Sin el SDK instalado, la corrida entera se reproduce con la orden de la `SALIDA.md`, desde la raíz del repositorio de guías, con el guion de la corrida 2 guardado como `ej-n1-1.sh` (está en la misma `SALIDA.md`, «El guion de la corrida 2»); el repositorio se monta sólo para leer:
++
++```bash
++docker run --rm -v "$PWD":/src:ro -w /tmp \
++  --user "$(id -u):$(id -g)" -e HOME=/tmp \
++  mcr.microsoft.com/dotnet/sdk:10.0.403 \
++  bash -c "$(cat ej-n1-1.sh)"
++```
++
++Paso a paso, con el SDK instalado:
++
+ ```bash
+ dotnet --version                       # 10.0.403
+ dotnet new sln -n Viales               # crea Viales.slnx
+@@ -261,7 +276,7 @@
+ Console.WriteLine(tramo.Describir());
+ ```
+ 
+-`Program.cs` no tiene clase ni método `Main`: las plantillas de consola usan instrucciones de nivel superior, y `Console` se usa sin `using System;` porque el SDK agrega `using` globales implícitos ([Microsoft Learn, *The using directive*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/using-directive), 2026-12-08).
++`Program.cs` no tiene clase ni método `Main`: las plantillas de consola usan instrucciones de nivel superior, y `Console` se usa sin `using System;` porque el SDK agrega `using` globales implícitos ([*The using directive*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/using-directive)).
+ 
+ Con los dos archivos escritos, se suman los proyectos a la solución, se agrega la referencia y se compila:
+ 
+@@ -274,7 +289,7 @@
+ 
+ `dotnet add … reference` tiene un alias con el sustantivo primero, `dotnet reference add`, que Microsoft recomienda para guiones y documentación (`ARQ` §1.2, L164).
+ 
+-Resultado esperado: `dotnet add … reference` escribe `<ProjectReference Include="..\Viales.Dominio\Viales.Dominio.csproj" />` en el `.csproj` de la consola; el build da `Build succeeded.` con 0 errores, `Viales.Dominio` se compila antes que `Viales.Consola`, y la corrida escribe `Tramo RN-0001-A: 12.5 km`. El separador decimal depende de la configuración regional: «By default, an interpolated string uses the current culture» ([Microsoft Learn, *String interpolation*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/tokens/interpolated), 2026-12-08), así que en una computadora en español puede verse `12,5`.
++Resultado esperado: `dotnet add … reference` escribe `<ProjectReference Include="..\Viales.Dominio\Viales.Dominio.csproj" />` en el `.csproj` de la consola; el build da `Build succeeded.` con 0 errores, `Viales.Dominio` se compila antes que `Viales.Consola`, y la corrida escribe `Tramo RN-0001-A: 12.5 km`. El separador decimal depende de la configuración regional: «By default, an interpolated string uses the current culture» ([Microsoft Learn, *String interpolation*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/tokens/interpolated)), así que en una computadora en español puede verse `12,5`.
+ 
+ **La falla provocada.** Si se quita la referencia y el `using` queda, el build falla con un error `CS` y código de salida 1 (el número que devuelve cada orden al terminar: 0 dice que terminó bien; los códigos `CS` son del compilador de C#). En la captura L03, con dos bibliotecas, salieron `CS0234` (el espacio de nombres «does not exist», porque `MyProject` existía en el proyecto que fallaba) y `CS0246` (el tipo «could not be found»); con el SDK 10.0.403 y los nombres de este ejemplo, el error es uno solo: `Program.cs(1,7): error CS0246: The type or namespace name 'Viales' could not be found (are you missing a using directive or an assembly reference?)` (salida capturada, EJ-N1.1, corrida 2, paso 1.10b). El número entre paréntesis del mensaje es (línea, columna): la línea 1 es el `using`, y lo que el compilador no encuentra es el espacio de nombres entero. La pista está al final: *assembly reference* (`ARQ` §1.4). Para quitarla, la orden lleva la ruta del `.csproj`:
+ 
+@@ -290,9 +305,13 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Qué proyecto se compila primero, y cómo lo ves en la salida de `dotnet build`?
++  - *Pista:* el resultado esperado de [T-N1.1.2, parte 4](#t-n1-1-2).
+ - Te pasan una solución que no compila con `CS0246` en una línea que usa un tipo de otro proyecto: ¿qué archivo abrís primero, y qué buscás en él?
++  - *Pista:* «La falla provocada» de [T-N1.1.2, parte 4](#t-n1-1-2) y la tercera pregunta de la parte 2.
+ - ¿Por qué una orden que terminó con código 0 puede no haber hecho lo que pediste?
++  - *Pista:* la «Trampa» de [T-N1.1.2, parte 4](#t-n1-1-2).
+ - ¿Cuándo no aplica? Cuando nada del código necesita estar protegido de otra parte: un prototipo o un guion con pocas reglas. Un segundo proyecto sólo impide lo que su referencia no permite; si no hay nada que impedir, no aporta (`ARQ` §1.6).
++  - *Pista:* la fila E7 de [T-N1.1.2, parte 3](#t-n1-1-2).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -333,7 +352,7 @@
+ - [ ] `dotnet build` da 0 errores y compila primero el proyecto referenciado.
+ - [ ] Sin la referencia (quitada con la ruta del `.csproj`), el mismo `using` no compila: el build sale con 1 y un error `CS`.
+ 
+-**Fuentes.** `ARQ` §1.1 a §1.6, en [hdcm-dev/Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos), `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` (versión 2.5.0, revisión `19fa5b9`), con las capturas `L03`, `L04` y `L05` de `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/capturas/` (revisión `203ebd7`); [Microsoft Learn, *The using directive*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/using-directive) (2026-12-08); [Microsoft Learn, *String interpolation*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/tokens/interpolated) (2026-12-08); `Ejemplos/01-Clean/EJ-N1.1-Solucion-Dos-Proyectos/SALIDA.md` del repositorio de guías.
++**Fuentes.** `ARQ` §1.1 a §1.6 ([hdcm-dev/Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos), revisión `19fa5b9`), con las capturas `L03`, `L04` y `L05` de `Guides/Dot-NET-Arquitectura-Guide/Examples/Dot-NET-Arquitectura-Lab/capturas/` (revisión `203ebd7`); [Microsoft Learn, *The using directive*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/using-directive) (2026-12-08); [Microsoft Learn, *String interpolation*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/tokens/interpolated) (2026-12-08); `Ejemplos/01-Clean/EJ-N1.1-Solucion-Dos-Proyectos/SALIDA.md` del repositorio de guías.
+ 
+ <a id="t-n1-1-3"></a>
+ ### T-N1.1.3 El C# de la arquitectura
+@@ -356,25 +375,25 @@
+ 
+ **Respuesta: una interfaz declara qué tiene que saber hacer un tipo, sin decir cómo; la clase que la implementa pone el cómo.**
+ 
+-Resuelve que una parte del código pida algo sin depender de quién lo hace: «An interface defines a contract. Any `class`, `record`, or `struct` that implements that contract must provide an implementation of the members defined in the interface» ([Microsoft Learn, *interface keyword*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/interface), consultado el 2026-12-09). `ARQ` la define como «Tipo de C# que declara métodos sin implementarlos» (`ARQ`, Anexo D, L2782). **Qué no es:** una clase con código. C# permite que una interfaz traiga un cuerpo («An interface can define a default implementation for a member», misma página), pero en esta guía ninguna lo usa. Tampoco es la «interfaz de usuario», la pantalla: comparten la palabra y nada más.
++Resuelve que una parte del código pida algo sin depender de quién lo hace: «An interface defines a contract. Any `class`, `record`, or `struct` that implements that contract must provide an implementation of the members defined in the interface» ([Microsoft Learn, *interface keyword*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/interface)). `ARQ` la define como «Tipo de C# que declara métodos sin implementarlos» (`ARQ`, Anexo D, L2782). **Qué no es:** una clase con código. C# permite que una interfaz traiga un cuerpo («An interface can define a default implementation for a member», misma página), pero en esta guía ninguna lo usa. Tampoco es la «interfaz de usuario», la pantalla: comparten la palabra y nada más.
+ 
+ **¿Qué tipo hace que dos objetos con los mismos datos cuenten como iguales, sin escribir la comparación?**
+ 
+ **Respuesta: un `record` es un tipo cuyos objetos son iguales cuando guardan los mismos datos.**
+ 
+-Resuelve comparar valores por lo que dicen y no por dónde están en memoria. Microsoft lo contrapone a la clase: en una clase, «two objects are equal if they refer to the same object in memory»; en un `record`, «two objects are equal if they are of the same type and store the same values» ([Microsoft Learn, *Records*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record), consultado el 2026-12-09). **Qué no es:** una entidad, el objeto que tiene identidad propia aunque cambien sus datos (`ARQ` §3.1). Dos tramos con los mismos datos siguen siendo dos tramos, y la misma página lo advierte: «records and record structs aren't appropriate for use as entity types in Entity Framework Core». Tampoco es sinónimo de «no se puede cambiar»: «While records can be mutable, they're primarily intended for supporting immutable data models» (misma página).
++Resuelve comparar valores por lo que dicen y no por dónde están en memoria. Microsoft lo contrapone a la clase: en una clase, «two objects are equal if they refer to the same object in memory»; en un `record`, «two objects are equal if they are of the same type and store the same values» ([Microsoft Learn, *Records*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record)). **Qué no es:** una entidad, el objeto que tiene identidad propia aunque cambien sus datos (`ARQ` §3.1). Dos tramos con los mismos datos siguen siendo dos tramos, y la misma página lo advierte: «records and record structs aren't appropriate for use as entity types in Entity Framework Core». Tampoco es sinónimo de «no se puede cambiar»: «While records can be mutable, they're primarily intended for supporting immutable data models» (misma página).
+ 
+ **¿Cómo se impide crear un objeto con `new` sin pasar por el método que comprueba sus reglas?**
+ 
+ **Respuesta: un constructor `private` deja crear el objeto sólo desde adentro de su clase; desde afuera hay que pasar por un método `static` que lo crea.**
+ 
+-Resuelve que no haya un `new` que se saltee las reglas: «If a class has one or more private constructors and no public constructors, other classes (except nested classes) cannot create instances of this class», y se usa «when a method is called to obtain an instance of a class» ([Microsoft Learn, *Private Constructors*](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/private-constructors), consultado el 2026-12-09). **Qué no es:** el *setter* privado, `{ get; private set; }`, que deja leer la propiedad desde cualquier lugar y cambiarla sólo desde adentro (`ARQ` §3.1, L550): uno cierra la creación y el otro la modificación. Tampoco es la regla: el constructor privado sólo cierra la puerta; la regla está en el método que crea, y es tema de [U-N1.4](#u-n1-4).
++Resuelve que no haya un `new` que se saltee las reglas: «If a class has one or more private constructors and no public constructors, other classes (except nested classes) cannot create instances of this class», y se usa «when a method is called to obtain an instance of a class» ([Microsoft Learn, *Private Constructors*](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/private-constructors)). **Qué no es:** el *setter* privado, `{ get; private set; }`, que deja leer la propiedad desde cualquier lugar y cambiarla sólo desde adentro (`ARQ` §3.1, L550): uno cierra la creación y el otro la modificación. Tampoco es la regla: el constructor privado sólo cierra la puerta; la regla está en el método que crea, y es tema de [U-N1.4](#u-n1-4).
+ 
+ **¿Cómo espera un método una respuesta que tarda, como la de la base, sin dejar bloqueado el hilo que lo corre?**
+ 
+ **Respuesta: con `await` sobre una tarea (`Task`), dentro de un método marcado `async`.**
+ 
+-Resuelve que un servidor no se quede quieto mientras la base contesta. Microsoft lo dice así: cuando escribís programas de servidor, «you don't want to block threads that might be serving other requests». Una `Task` es un objeto «that represents the ongoing work»; `await` «provides a nonblocking way to start a task, then continue execution when the task completes»; y el modificador `async` en la firma «signals to the compiler that the method contains an `await` expression and contains asynchronous operations» ([Microsoft Learn, *Asynchronous programming*](https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/), consultado el 2026-12-09). `ARQ` lo define como «Forma de escribir operaciones que esperan sin bloquear el hilo» (Anexo D, L2739). **Qué no es:** hacer varias cosas a la vez. La misma página separa lo asincrónico de lo paralelo: preparar un desayuno «is a good example of asynchronous work that isn't parallel». En el código de la guía, cada `await` espera a que termine su tarea antes de seguir con la línea siguiente.
++Resuelve que un servidor no se quede quieto mientras la base contesta. Microsoft lo dice así: cuando escribís programas de servidor, «you don't want to block threads that might be serving other requests». Una `Task` es un objeto «that represents the ongoing work»; `await` «provides a nonblocking way to start a task, then continue execution when the task completes»; y el modificador `async` en la firma «signals to the compiler that the method contains an `await` expression and contains asynchronous operations» ([Microsoft Learn, *Asynchronous programming*](https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/)). `ARQ` lo define como «Forma de escribir operaciones que esperan sin bloquear el hilo» (Anexo D, L2739). **Qué no es:** hacer varias cosas a la vez. La misma página separa lo asincrónico de lo paralelo: preparar un desayuno «is a good example of asynchronous work that isn't parallel». En el código de la guía, cada `await` espera a que termine su tarea antes de seguir con la línea siguiente.
+ 
+ Las tres construcciones y la espera con `await` dejan el código del dominio del tramo listo para leer. La interfaz es la que usa la pregunta de [T-N1.3.1](#t-n1-3-1): ¿cómo guarda el dominio un tramo si no puede nombrar la base?
+ 
+@@ -489,7 +508,7 @@
+ }
+ ```
+ 
+-`Tramo` es una clase, no un `record`: lo identifica su `Id`. Su salida registra lo que pasa si otro proyecto intenta `new Tramo()`: `error CS1729: 'Tramo' does not contain a constructor that takes 0 arguments` (EJ-N1.12, paso 4, SDK 10.0.403). El mensaje no dice «privado»: desde otro ensamblado, el compilador informa que no hay un constructor sin argumentos que pueda usar.
++`Tramo` es una clase, no un `record`: lo identifica su `Id`. Su salida registra lo que pasa si otro proyecto intenta `new Tramo()`: `error CS1729: 'Tramo' does not contain a constructor that takes 0 arguments` (EJ-N1.12, paso 4). El mensaje no dice «privado»: desde otro ensamblado, el compilador informa que no hay un constructor sin argumentos que pueda usar.
+ 
+ **EJ-N1.13 (cadena, ver [U-N1.5](#u-n1-5)).** El caso de uso del alta, que se construye y se explica en U-N1.5, usa la interfaz con `await`. Esta sección sólo lee su método (extracto de `AltaDeTramoHandler.cs`, líneas 22 a 40, sin los comentarios):
+ 
+@@ -518,9 +537,13 @@
+ #### 5. Preguntas guía
+ 
+ - En un archivo nuevo del dominio ves `public interface IBacheoRepository` con tres métodos sin cuerpo: ¿dónde buscás el código que de verdad guarda un bacheo?
++  - *Pista:* el comentario de `ITramoRepository` en [T-N1.1.3, parte 4](#t-n1-1-3) y la interfaz de la parte 2.
+ - Dos objetos con el mismo `Valor` dan `true` al compararlos con `==`: ¿qué te dice eso de cómo está declarado su tipo?
++  - *Pista:* el segundo bloque de [T-N1.1.3, parte 2](#t-n1-1-3) y la prueba de `CodigoDeTramo` en la parte 4.
+ - Te piden revisar un cambio que agrega `public Tramo() { }`: ¿qué camino abre, y qué regla deja de estar garantizada?
++  - *Pista:* el tercer bloque de [T-N1.1.3, parte 2](#t-n1-1-3); las reglas de `Crear`, en [U-N1.4](#u-n1-4).
+ - ¿Cuándo no aplica? Cuando no hay nada que proteger ni nada que comparar por valor: una clase que sólo lleva datos de un lado a otro dentro de un mismo método no necesita constructor privado ni interfaz; se escribe como clase o `record` simple (criterio de esta guía).
++  - *Pista:* las preguntas de la plantilla de [T-N1.1.3, parte 7](#t-n1-1-3).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -581,4 +604,4 @@
+ - [ ] Toda clase con reglas de creación tiene constructor privado y un `Crear`.
+ - [ ] Un `new` desde otro proyecto sobre una clase con constructor privado no compila.
+ 
+-**Fuentes.** [Microsoft Learn, *interface keyword*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/interface) (2026-12-09); [Microsoft Learn, *Records*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record) (2026-12-09); [Microsoft Learn, *Private Constructors*](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/private-constructors) (2026-12-09); [Microsoft Learn, *Asynchronous programming*](https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/) (2026-12-09); `ARQ` §3.1 y Anexo D, en [hdcm-dev/Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos), `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` (versión 2.5.0, revisión `19fa5b9`); `Ejemplos/01-Clean/EJ-N1.12-Entidad-Tramo/` y `Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/`, con sus `SALIDA.md`, del repositorio de guías (revisión `aa7a889`).
++**Fuentes.** [Microsoft Learn, *interface keyword*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/interface) (2026-12-09); [Microsoft Learn, *Records*](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record) (2026-12-09); [Microsoft Learn, *Private Constructors*](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/private-constructors) (2026-12-09); [Microsoft Learn, *Asynchronous programming*](https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/) (2026-12-09); `ARQ` §3.1 y Anexo D ([hdcm-dev/Lab-Documentos](https://github.com/hdcm-dev/Lab-Documentos), revisión `19fa5b9`); `Ejemplos/01-Clean/EJ-N1.12-Entidad-Tramo/` y `Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo/`, con sus `SALIDA.md`, del repositorio de guías (revisión `aa7a889`).

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><pattern id="rayas" patternUnits="userSpaceOnUse" width="20" height="20" patternTransform="rotate(45)"><rect width="20" height="20" fill="#FFFFFF"/><rect width="9" height="20" fill="#E3A33B"/></pattern></defs>
+<rect x="0" y="0" width="1920" height="1080" fill="#FAF8F3"/>
+<rect x="80" y="230" width="660" height="170" rx="10" fill="#3B4150"/>
+<rect x="118" y="212" width="44" height="20" rx="4" fill="#3B4150"/>
+<rect x="126" y="196" width="6" height="18" rx="0" fill="#3B4150"/>
+<rect x="148" y="196" width="6" height="18" rx="0" fill="#3B4150"/>
+<rect x="1180" y="230" width="660" height="170" rx="10" fill="#3B4150"/>
+<rect x="1218" y="212" width="44" height="20" rx="4" fill="#3B4150"/>
+<rect x="1226" y="196" width="6" height="18" rx="0" fill="#3B4150"/>
+<rect x="1248" y="196" width="6" height="18" rx="0" fill="#3B4150"/>
+<rect x="80" y="690" width="1760" height="235" rx="6" fill="#FFFFFF" stroke="#1F2328" stroke-width="4"/>
+<rect x="110" y="782" width="1615.5" height="60" rx="8" fill="#E4E6EA"/>
+<polyline points="760,578.6 787.3,605.9" fill="none" stroke="#5A6170" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="760,605.9 787.3,578.6" fill="none" stroke="#5A6170" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="300,400 300,690" fill="none" stroke="#1F2328" stroke-width="4" stroke-linejoin="round"/>
+<text x="80" y="152" font-family="DejaVu Sans" font-size="72" fill="#1F2328" font-weight="bold">Dos modelos</text>
+<text x="80" y="988" font-family="DejaVu Sans" font-size="40" fill="#5A6170">LG-06E · hoja 1 de 6 · 2026-12-15 · datos ILUSTRATIVOS</text>
+<text x="108" y="302" font-family="DejaVu Sans" font-size="44" fill="#FFFFFF" font-weight="bold">Modelo de embeddings</text>
+<text x="108" y="359.2" font-family="DejaVu Sans" font-size="44" fill="#FFFFFF">da los vectores</text>
+<text x="1208" y="302" font-family="DejaVu Sans" font-size="44" fill="#FFFFFF" font-weight="bold">Modelo de chat</text>
+<text x="1208" y="359.2" font-family="DejaVu Sans" font-size="44" fill="#FFFFFF">redacta</text>
+<text x="760" y="469" font-family="DejaVu Sans" font-size="44" fill="#1F2328" font-weight="bold">un modelo por función</text>
+<text x="760" y="529" font-family="DejaVu Sans" font-size="44" fill="#1F2328">pueden ser de dos proveedores</text>
+<text x="805.3" y="609" font-family="DejaVu Sans" font-size="44" fill="#5A6170">No es: pedirle los vectores al modelo de chat</text>
+<text x="110" y="756" font-family="DejaVu Sans" font-size="44" fill="#1F2328" font-style="italic">Anthropic does not offer its own embedding model.</text>
+<text x="124" y="826" font-family="DejaVu Sans Mono" font-size="40" fill="#1F2328">https://platform.claude.com/docs/en/build-with-claude/embeddings</text>
+<text x="110" y="894" font-family="DejaVu Sans Condensed" font-size="40" fill="#1F2328">consultada el 2026-12-14</text>
+</svg>

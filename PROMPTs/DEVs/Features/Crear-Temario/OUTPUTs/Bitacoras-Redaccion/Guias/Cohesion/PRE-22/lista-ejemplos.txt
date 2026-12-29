@@ -1,0 +1,9 @@
+Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/SALIDA.md
+Ejemplos/06-Capa-IA/EJ-N12.27-Almacen-Y-Busqueda-Hibrida/README.md
+Ejemplos/07-Movil/EJ-N13.1-Compilar/README.md
+Ejemplos/07-Movil/EJ-N13.1-Compilar/SALIDA.md
+Ejemplos/07-Movil/EJ-N13.10-Compuerta/README.md
+Ejemplos/07-Movil/EJ-N13.10-Compuerta/SALIDA.md
+Ejemplos/07-Movil/EJ-N13.14-Envio-A-La-API/README.md
+Ejemplos/Ejemplos.sln
+Ejemplos/README.md

@@ -1,0 +1,169 @@
+--- a/U-N4.5.md
++++ b/U-N4.5.md
+@@ -1,13 +1,13 @@
+ <a id="u-n4-5"></a>
+ ## U-N4.5 Ingreso y vista por nivel
+ 
+-Marca PPS: esencial (los niveles 1 y 2 del compromiso, `PC:L178`)
++Marca PPS: esencial (los niveles 1 y 2 del compromiso)<!-- etapa 6: PC:L178 -->
+ 
+-**Qué es.** Al terminar [U-N3.4](#u-n3-4)<!-- etapa 6 -->, la API del tramo ya decide qué puede hacer cada nivel: el nivel 1 (Consulta) lee y, si intenta un alta, recibe 403. El panel, en cambio, todavía le muestra a todos lo mismo: el mismo botón «Nuevo tramo» y las mismas páginas, aunque después la API diga que no. El caso de estudio pide que quien consulta «ve todo y no modifica, ni por panel ni por API» (`PA:L207`; `Caso-De-Estudio.md` §3, HC-7). Esta unidad enseña dos cosas del lado de la pantalla: qué ve quien llega a una página protegida, sin sesión o sin el nivel, y cómo el panel muestra a cada nivel sólo lo que la API le va a permitir. Y mide la pregunta del título: con la pantalla perfecta y la API sin su regla, el nivel 1 da de alta igual. Ocultar un botón no protege nada.
++**Qué es.** Al terminar [U-N3.4](#u-n3-4)<!-- etapa 6 -->, la API del tramo ya decide qué puede hacer cada nivel: el nivel 1 (Consulta) lee y, si intenta un alta, recibe 403. El panel, en cambio, todavía le muestra a todos lo mismo: el mismo botón «Nuevo tramo» y las mismas páginas, aunque después la API diga que no. El caso de estudio pide que quien consulta «ve todo y no modifica, ni por panel ni por API» (`Caso-De-Estudio.md` §3, HC-7)<!-- etapa 6: PA:L207 -->. Esta unidad enseña dos cosas del lado de la pantalla: qué ve quien llega a una página protegida, sin sesión o sin el nivel, y cómo el panel muestra a cada nivel sólo lo que la API le va a permitir. Y mide la pregunta del título: con la pantalla perfecta y la API sin su regla, el nivel 1 da de alta igual. Ocultar un botón no protege nada.
+ 
+-**Para quién.** El practicante de cualquier perfil, y sobre todo el del perfil C (acceso y trazabilidad), que tiene a su cargo los niveles 1 y 2. Toca el alta y la consulta del tramo (E1). Los usuarios son los del marco de referencia (`Marco-De-Referencia.md`, sección 4, «Actores»): consulta (nivel 1), carga (nivel 2) y el administrador del primer arranque (nivel 4).
++**Para quién.** El practicante de cualquier perfil, y sobre todo el del perfil C (acceso y trazabilidad), que tiene a su cargo los niveles 1 y 2. Toca el alta y la consulta del tramo (E1). Los usuarios son los del marco de referencia (`Marco-De-Referencia.md`, sección 4, «Actores»): consulta (nivel 1), carga (nivel 2) y el administrador del primer arranque (nivel 4). Las siglas del caso son las del marco de referencia (`MR`): los escenarios E1 a E7 ([§2](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-escenarios)), los contextos C1 a C5 ([§3](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-contextos)), donde C1 es el método, tradicional (B) o SDD (C), y los incrementos I0 a I7 ([§5](../../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-incrementos)).
+ 
+-**Qué deja.** Un panel que muestra u oculta cada acción según el nivel con las políticas de la API (el mismo nombre y los mismos roles, leídos de `Contracts`), un estado «sin permiso» que dice qué puede hacer la persona y a quién pedir más, y la explicación, medida, de por qué eso no reemplaza la autorización del servidor. Se comprueba con el punto 1 de la definición de terminado del Plan de Trabajo de la PPS, «criterios de aceptación demostrados ante un compañero» (`PA:L239`), con el criterio de `PA:L207`: aquí, el criterio 3 de HC-7 («Dado un usuario de nivel 1 en el panel, cuando intenta la misma operación, entonces recibe la misma negativa, porque el panel pasa por la API»), que [U-N3.4](#u-n3-4)<!-- etapa 6 --> dejó para esta unidad, más el 4 visto desde el panel. Los pasos 10 a 12 de la `SALIDA.md` de EJ-N4.12, repetidos ante otra persona, lo muestran en la parte del tramo. La del bacheo todavía no: el alta del bacheo está en EJ-N4.11 ([U-N4.3](#u-n4-3)), sin niveles, y su vista por nivel llega cuando las dos ramas de la cadena se unan.
++**Qué deja.** Un panel que muestra u oculta cada acción según el nivel con las políticas de la API (el mismo nombre y los mismos roles, leídos de `Contracts`), un estado «sin permiso» que dice qué puede hacer la persona y a quién pedir más, y la explicación, medida, de por qué eso no reemplaza la autorización del servidor. Se comprueba con el punto 1 de la definición de terminado del Plan de Trabajo de la PPS, «criterios de aceptación demostrados ante un compañero»<!-- etapa 6: PA:L239 -->, con el criterio de consulta que pide el caso<!-- etapa 6: PA:L207 -->: aquí, el criterio 3 de HC-7 («Dado un usuario de nivel 1 en el panel, cuando intenta la misma operación, entonces recibe la misma negativa, porque el panel pasa por la API»), que [U-N3.4](#u-n3-4)<!-- etapa 6 --> dejó para esta unidad, más el 4 visto desde el panel. Los pasos 10 a 12 de la `SALIDA.md` de EJ-N4.12, repetidos ante otra persona, lo muestran en la parte del tramo. La del bacheo todavía no: el alta del bacheo está en EJ-N4.11 ([U-N4.3](#u-n4-3)), sin niveles, y su vista por nivel llega cuando las dos ramas de la cadena se unan.
+ 
+ **Qué hay que saber antes.**
+ - [U-N3.3](#u-n3-3)<!-- etapa 6 --> (guía 1, la autenticación): la cookie de sesión que emite la API y el panel reenvía, la página de ingreso del panel, `LoginPath` y la vuelta a una dirección local después de ingresar.
+@@ -313,7 +313,15 @@
+ 
+ Las líneas que empiezan con `tramos/nuevo` son de bUnit: el enrutador decide. Las que empiezan con `GET` piden la página al panel de verdad, dentro de la prueba: responde el servidor, con un 302, antes de que el enrutador dibuje nada (para el nivel 1, la prueba comprueba además que el cuerpo llega vacío).
+ 
+-**Falla provocada: la página del alta sin su política** (paso 6). Se borra la línea `@attribute [Authorize(Policy = Politicas.AltaYModificacion)]` de `AltaDeTramo.razor`. Compila sin avisos, y cuatro pruebas se ponen en rojo. Extracto de la salida, con las líneas en el orden de la corrida (la salida completa, en el paso 6 de `SALIDA.md`):
++**Falla provocada: la página del alta sin su política** (paso 6). Se borra la línea `@attribute [Authorize(Policy = Politicas.AltaYModificacion)]` de `AltaDeTramo.razor`. Las órdenes, dentro del contenedor del SDK (`SALIDA.md`, paso 6):
++
++```bash
++sed -i '/@attribute \[Authorize(Policy = Politicas.AltaYModificacion)\]/d' src/EJ-N4.12.Tramos.Panel/Components/Pages/AltaDeTramo.razor
++dotnet build tests/EJ-N4.12.Tramos.Panel.Tests -v q -nologo 2>&1 | grep -E 'Warning\(s\)|Error\(s\)'
++dotnet test tests/EJ-N4.12.Tramos.Panel.Tests --no-build --filter 'FullyQualifiedName~VistaPorNivelTests|FullyQualifiedName~RutaProtegidaTests' --logger 'console;verbosity=normal' 2>&1 | grep -E 'GET |tramos/nuevo|Failed |Passed!|Failed!|Expected|But was|Error Message' | grep -v 'https port'
++```
++
++Compila sin avisos, y cuatro pruebas se ponen en rojo. Extracto de la salida, con las líneas en el orden de la corrida (la salida completa, en el paso 6 de `SALIDA.md`):
+ 
+ ```text
+ GET /tramos/nuevo · Consulta -> 200 
+@@ -356,10 +364,15 @@
+ #### 5. Preguntas guía
+ 
+ - En tu panel, ¿qué pieza responde a quien pide una página protegida sin sesión: el servidor o el enrutador? ¿En qué modo se dibuja esa página?
++  *Pista:* las dos piezas y los dos modos del primer bloque de [T-N4.5.1, parte 2](#t-n4-5-1).
+ - ¿Las dos capas mandan al mismo lugar, con la dirección pedida? Si no, ¿qué ve la persona en cada modo?
++  *Pista:* el primer bloque de [T-N4.5.1, parte 2](#t-n4-5-1) y `IrAlIngreso.razor` en la parte 4; EJ-N4.8, al final de la parte 4, es un caso en que no coinciden.
+ - Con sesión y sin el nivel, ¿la persona ve «sin permiso», la página de ingreso o una página de error? ¿Qué prueba lo afirma?
++  *Pista:* el segundo bloque de [T-N4.5.1, parte 2](#t-n4-5-1) y lo que imprimieron las pruebas en la parte 4.
+ - ¿Qué prueba se pone en rojo si alguien borra el `[Authorize]` de una página que escribe?
++  *Pista:* la falla provocada del paso 6, en [T-N4.5.1, parte 4](#t-n4-5-1).
+ - ¿Cuándo no aplica? En una página pública a propósito (la de ingreso, las hojas de estilo), que se marca con `AllowAnonymous` y queda fuera de la política de respaldo.
++  *Pista:* los comentarios del `Program.cs` del panel en [T-N4.5.1, parte 4](#t-n4-5-1), y la política de respaldo en [U-N3.4](#u-n3-4)<!-- etapa 6 -->.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -431,7 +444,7 @@
+ 
+ **Qué se necesita.** [T-N4.5.1](#t-n4-5-1), [T-N4.2.2](#t-n4-2-2) (el inventario de estados) y las políticas de [T-N3.4.3](#t-n3-4-3)<!-- etapa 6 -->.
+ 
+-Una pantalla que muestra un botón que después da 403 confunde a la persona: le ofrece algo que no puede hacer. Una pantalla que lo oculta es más clara, y eso es todo lo que hace: sirve a la persona, no a la seguridad. El Plan de Trabajo de la PPS lo pide con todas las letras, «Autorización siempre en el servidor» (`PA:L255`), y en la misma línea anota el defecto del sistema de referencia que motiva la regla: muestra acciones deshabilitadas que igual se ejecutan. EJ-N4.12 mide las dos mitades: la pantalla que refleja bien y la API que decide.
++Una pantalla que muestra un botón que después da 403 confunde a la persona: le ofrece algo que no puede hacer. Una pantalla que lo oculta es más clara, y eso es todo lo que hace: sirve a la persona, no a la seguridad. El Plan de Trabajo de la PPS lo pide con todas las letras, «Autorización siempre en el servidor»<!-- etapa 6: PA:L255 -->, y en la misma línea anota el defecto del sistema de referencia que motiva la regla: muestra acciones deshabilitadas que igual se ejecutan. EJ-N4.12 mide las dos mitades: la pantalla que refleja bien y la API que decide.
+ 
+ #### 2. Definición
+ 
+@@ -439,7 +452,7 @@
+ 
+ **Respuesta: dibujando cada acción sólo para quien cumple la política que la API exige para esa operación, con el mismo nombre y los mismos roles, y mostrando a los demás que la pantalla es de sólo consulta.**
+ 
+-Resuelve que nadie vea una acción que va a ser rechazada. En Blazor, el componente `AuthorizeView` «selectively displays UI content depending on whether the user is authorized» (Microsoft Learn, «`AuthorizeView` component»), y acepta una política: `<AuthorizeView Policy="…">`, con un bloque `Authorized` para quien la cumple y otro `NotAuthorized` para quien no. La clave está en **cuál** política: la que la API pide para la operación. En EJ-N4.12 el botón «Nuevo tramo» va dentro de `AuthorizeView Policy="@Politicas.AltaYModificacion"`, el nombre de la política que la API pone en `POST /api/tramos`, con los mismos roles, leídos de `Contracts`. Si el panel tuviera su propia lista de niveles, el día que una cambie y la otra no la vista mentiría; lo que se cumple, igual, es lo de la API. Un límite, declarado: el nombre y los roles vienen de `Contracts`, pero la regla se escribe en las dos aplicaciones, una vez en el `Program.cs` del panel (parte 4 de [T-N4.5.1](#t-n4-5-1)) y otra en el de la API ([U-N3.4](#u-n3-4)<!-- etapa 6 -->). Si la API sumara un requisito a la política, la vista mentiría igual. Juntarlas en una sola extensión compartida, en `Contracts`, lo evitaría; es criterio de esta guía y en EJ-N4.12 no se construyó. El rol llega en la cookie que emitió la API ([U-N3.4](#u-n3-4)<!-- etapa 6 -->), y el panel no lo vuelve a buscar. **Qué no es:** la autorización. El Plan la pone en el servidor: «usuarios del panel con el sistema de identidad de la plataforma y autorización en el servidor» (`PC:L232`). La vista sólo la refleja.
++Resuelve que nadie vea una acción que va a ser rechazada. En Blazor, el componente `AuthorizeView` «selectively displays UI content depending on whether the user is authorized» (Microsoft Learn, «`AuthorizeView` component»), y acepta una política: `<AuthorizeView Policy="…">`, con un bloque `Authorized` para quien la cumple y otro `NotAuthorized` para quien no. La clave está en **cuál** política: la que la API pide para la operación. En EJ-N4.12 el botón «Nuevo tramo» va dentro de `AuthorizeView Policy="@Politicas.AltaYModificacion"`, el nombre de la política que la API pone en `POST /api/tramos`, con los mismos roles, leídos de `Contracts`. Si el panel tuviera su propia lista de niveles, el día que una cambie y la otra no la vista mentiría; lo que se cumple, igual, es lo de la API. Un límite, declarado: el nombre y los roles vienen de `Contracts`, pero la regla se escribe en las dos aplicaciones, una vez en el `Program.cs` del panel (parte 4 de [T-N4.5.1](#t-n4-5-1)) y otra en el de la API ([U-N3.4](#u-n3-4)<!-- etapa 6 -->). Si la API sumara un requisito a la política, la vista mentiría igual. Juntarlas en una sola extensión compartida, en `Contracts`, lo evitaría; es criterio de esta guía y en EJ-N4.12 no se construyó. El rol llega en la cookie que emitió la API ([U-N3.4](#u-n3-4)<!-- etapa 6 -->), y el panel no lo vuelve a buscar. **Qué no es:** la autorización. El Plan la pone en el servidor: «usuarios del panel con el sistema de identidad de la plataforma y autorización en el servidor»<!-- etapa 6: PC:L232 -->. La vista sólo la refleja.
+ 
+ **Si la pantalla esconde la acción, ¿qué impide que alguien la haga igual?**
+ 
+@@ -1085,9 +1098,31 @@
+ sin rol: GET /tramos -> 200; GET /tramos/nuevo -> 302 /sin-permiso
+ ```
+ 
+-**Falla provocada: la lista sin la vista por nivel** (paso 7). Se reemplaza el `AuthorizeView` por el botón solo. Una prueba en rojo: «GET /tramos · Consulta -> 200; «Nuevo tramo»: sí; «sólo consulta»: no». Pero la página del alta lo sigue mandando a «sin permiso» («GET /tramos/nuevo · Consulta -> 302 http://localhost/sin-permiso?ReturnUrl=%2Ftramos%2Fnuevo», en la misma corrida). El botón y la página son dos defensas distintas, y ninguna es la de la API.
++**Falla provocada: la lista sin la vista por nivel** (paso 7). Se reemplaza el `AuthorizeView` por el botón solo. Una prueba en rojo: «GET /tramos · Consulta -> 200; «Nuevo tramo»: sí; «sólo consulta»: no». Pero la página del alta lo sigue mandando a «sin permiso» («GET /tramos/nuevo · Consulta -> 302 http://localhost/sin-permiso?ReturnUrl=%2Ftramos%2Fnuevo», en la misma corrida). El botón y la página son dos defensas distintas, y ninguna es la de la API. Las órdenes (`SALIDA.md`, paso 7):
++
++```bash
++sed -i -e '/<AuthorizeView Policy="@Politicas.AltaYModificacion">/,/<\/AuthorizeView>/c\        <a class="btn btn--primario" href="tramos/nuevo">Nuevo tramo</a>' src/EJ-N4.12.Tramos.Panel/Components/Pages/ListaDeTramos.razor
++dotnet build tests/EJ-N4.12.Tramos.Panel.Tests -v q -nologo 2>&1 | grep -E 'Warning\(s\)|Error\(s\)'
++dotnet test tests/EJ-N4.12.Tramos.Panel.Tests --no-build --filter 'FullyQualifiedName~VistaPorNivelTests' --logger 'console;verbosity=normal' 2>&1 | grep -E 'GET |Failed |Passed!|Failed!|Expected|But was|Error Message' | grep -v 'https port'
++```
++
++**De punta a punta, con la API de verdad** (pasos 10 a 12). La API en `localhost:5071` y el panel en `localhost:5256`, la base sembrada con `sembrar.sql`, y `curl` como navegador, con un archivo de cookies por cuenta. Cómo se levanta, con las órdenes de la `SALIDA.md` (los contenedores, en «Qué se corrió»; después, los pasos 8, 9, 10 y 10.1); las claves van como `<clave>`, y `<token>` es el token antifalsificación del formulario de ingreso:
++
++```bash
++# paso 8, dentro del contenedor del SDK: la base de la aplicación, desde cero
++dotnet ef database drop --force --context TramosDbContext --project src/EJ-N4.12.Tramos.Infrastructure --startup-project src/EJ-N4.12.Tramos.WebAPI --no-build
++dotnet ef database update --context TramosDbContext --project src/EJ-N4.12.Tramos.Infrastructure --startup-project src/EJ-N4.12.Tramos.WebAPI --no-build
++dotnet ef database update --context CuentasDbContext --project src/EJ-N4.12.Tramos.Infrastructure --startup-project src/EJ-N4.12.Tramos.WebAPI --no-build
++# paso 9, en el equipo, desde la carpeta del ejemplo: el conjunto de ejemplo
++docker run --rm --network container:ej-n4-12-pg -e PGPASSWORD=guias -v "$PWD/sembrar.sql":/sembrar.sql:ro postgis/postgis:18-3.7 psql -h localhost -U postgres -d tramos -v ON_ERROR_STOP=1 -f /sembrar.sql
++# paso 10, dentro del contenedor del SDK: la API y el panel, desde lo compilado
++(cd src/EJ-N4.12.Tramos.WebAPI && AdministradorInicial__Usuario=admin AdministradorInicial__Clave=<clave> CuentasDeEjemplo__Clave=<clave> dotnet bin/Debug/net10.0/Tramos.WebAPI.dll --urls http://localhost:5071) &
++(cd src/EJ-N4.12.Tramos.Panel && Api__Direccion=http://localhost:5071/ dotnet bin/Debug/net10.0/Tramos.Panel.dll --urls http://localhost:5256) &
++# paso 10.1: el ingreso de «consulta» deja su cookie en consulta.txt (para «carga», carga.txt)
++curl -s -i -b consulta.txt -c consulta.txt --data-urlencode __RequestVerificationToken=<token> -d usuario=consulta --data-urlencode clave=<clave> -d returnUrl=/tramos http://localhost:5256/cuenta/ingreso | grep -E '^(HTTP|Location|Set-Cookie)'
++```
+ 
+-**De punta a punta, con la API de verdad** (pasos 10 a 12). La API en `localhost:5071` y el panel en `localhost:5256`, la base sembrada con `sembrar.sql`, y `curl` como navegador, con un archivo de cookies por cuenta. Cómo se levanta, en el `README.md` y la `SALIDA.md` del ejemplo. Lo que dice cada paso:
++Lo que dice cada paso:
+ 
+ - **10.1, `consulta` en el panel:** el menú dice «nivel 1 · Consulta»; la lista, «sólo consulta» y sin el botón; `/tramos/nuevo`, 302 a `/sin-permiso`, y la página dice el nivel y qué hacer.
+ - **10.2, `consulta` con la misma cookie, directo a la API:** lo que el botón oculto no impide intentar.
+@@ -1101,7 +1136,13 @@
+ 
+   La lectura de la API con esa cookie sigue trayendo los dos tramos de `RN9999`: el nivel 1 ve y no modifica (criterios 1 y 2 de HC-7).
+ - **10.3, `carga` en el panel:** el menú dice «nivel 2 · Carga»; la lista trae el botón; el alta por el panel da «Tramo RN99990040 guardado.» y la API lo lista; la segunda vez, el rechazo de la regla, dentro del formulario: «Ya existe un tramo con el código RN99990040.».
+-- **11, falla provocada: la página del alta sin su política, con la API intacta.** El nivel 1 abre el formulario (200) y envía `RN99990050`. El panel muestra «sin permiso», porque la API respondió 403, y `RN99990050` no está en la API. Es el criterio 3 de HC-7 medido: aun con la pantalla rota, la negativa llega, porque el panel pasa por la API. En la orden, `<token>` es el token antifalsificación que trajo el formulario, que cambia en cada corrida.
++- **11, falla provocada: la página del alta sin su política, con la API intacta.** El nivel 1 abre el formulario (200) y envía `RN99990050`. El panel muestra «sin permiso», porque la API respondió 403, y `RN99990050` no está en la API. Es el criterio 3 de HC-7 medido: aun con la pantalla rota, la negativa llega, porque el panel pasa por la API. En la orden, `<token>` es el token antifalsificación que trajo el formulario, que cambia en cada corrida. La falla se provoca y el panel se vuelve a levantar con estas órdenes (`SALIDA.md`, paso 11):
++
++```bash
++sed -i '/@attribute \[Authorize(Policy = Politicas.AltaYModificacion)\]/d' src/EJ-N4.12.Tramos.Panel/Components/Pages/AltaDeTramo.razor
++dotnet build src/EJ-N4.12.Tramos.Panel -v q -nologo 2>&1 | grep -E 'Warning\(s\)|Error\(s\)'
++(cd src/EJ-N4.12.Tramos.Panel && Api__Direccion=http://localhost:5071/ dotnet bin/Debug/net10.0/Tramos.Panel.dll --urls http://localhost:5256) &
++```
+ 
+ ```text
+ $ curl -s -b consulta.txt -c consulta.txt -d _handler=alta-de-tramo --data-urlencode __RequestVerificationToken=<token> -d Pedido.Codigo=RN99990050 -d Pedido.Superficie=Pavimentada -d Pedido.ProgresivaOrigenKm=20 -d Pedido.ProgresivaDestinoKm=31.5 -w '\nHTTP %{http_code}\n' http://localhost:5256/tramos/nuevo | grep -oE 'id="(acuse|rechazo|sin-permiso)"[^>]*>[^<]*|HTTP [0-9]+' | sed -E 's/ +/ /g'
+@@ -1110,7 +1151,16 @@
+ [rc=0]
+ ```
+ 
+-- **12, falla provocada: el alta de la API sin su política, con el panel intacto.** Se borra `[Authorize(Policy = Politicas.AltaYModificacion)]` del alta en `TramosController.cs`. El panel sigue igual para el nivel 1 («sólo consulta», sin botón, `/tramos/nuevo` a `/sin-permiso`), pero con la misma cookie:
++- **12, falla provocada: el alta de la API sin su política, con el panel intacto.** Se borra `[Authorize(Policy = Politicas.AltaYModificacion)]` del alta en `TramosController.cs`, se compila y se levantan otra vez la API y el panel (`SALIDA.md`, paso 12):
++
++```bash
++sed -i '/\[Authorize(Policy = Politicas.AltaYModificacion)\]/d' src/EJ-N4.12.Tramos.WebAPI/Controllers/TramosController.cs
++dotnet build EJ-N4.12-Consulta-Sin-Permiso.slnx -v q -nologo 2>&1 | grep -E 'Warning\(s\)|Error\(s\)'
++(cd src/EJ-N4.12.Tramos.WebAPI && AdministradorInicial__Usuario=admin AdministradorInicial__Clave=<clave> CuentasDeEjemplo__Clave=<clave> dotnet bin/Debug/net10.0/Tramos.WebAPI.dll --urls http://localhost:5071) &
++(cd src/EJ-N4.12.Tramos.Panel && Api__Direccion=http://localhost:5071/ dotnet bin/Debug/net10.0/Tramos.Panel.dll --urls http://localhost:5256) &
++```
++
++  El panel sigue igual para el nivel 1 («sólo consulta», sin botón, `/tramos/nuevo` a `/sin-permiso`), pero con la misma cookie:
+ 
+ ```text
+ $ curl -s -i -b consulta.txt -X POST -H 'Content-Type: application/json' -d '{"codigo":"RN99990060","superficie":"Pavimentada","progresivaOrigenKm":20,"progresivaDestinoKm":31.5}' http://localhost:5071/api/tramos | grep -E '^(HTTP|Location)|^\{'
+@@ -1130,10 +1180,15 @@
+ #### 5. Preguntas guía
+ 
+ - Para cada acción de tu pantalla, ¿qué política la dibuja? ¿Es la misma que la API pide para esa operación, leída del mismo lugar?
++  *Pista:* el primer bloque de [T-N4.5.2, parte 2](#t-n4-5-2), `ListaDeTramos.razor` en la parte 4 y la tabla de la parte 7.
+ - ¿Qué ve un usuario de consulta en la pantalla del tramo? ¿Y qué pasa si llama a la API directamente con su cookie? ¿Qué prueba o qué recorrido lo muestra?
++  *Pista:* el segundo bloque de [T-N4.5.2, parte 2](#t-n4-5-2) y los pasos 10.1, 10.2 y 12 de la parte 4.
+ - Si la API responde 403 a una acción que la pantalla dibujó, ¿qué ve la persona? ¿Lo confunde con un rechazo de regla (422)?
++  *Pista:* `AltaDesdeElPanelTests.cs` y el paso 11 en [T-N4.5.2, parte 4](#t-n4-5-2); el rechazo de una regla, en el paso 10.3.
+ - ¿El estado «sin permiso» dice qué puede hacer la persona y a quién pedir más, sin el código del error?
++  *Pista:* el tercer bloque de [T-N4.5.2, parte 2](#t-n4-5-2) y `SinPermiso.razor` en la parte 4.
+ - ¿Cuándo no aplica? En una pantalla que todos los niveles usan igual, como la consulta de tramos: no hay nada que ocultar, y alcanza con la política de lectura de la API.
++  *Pista:* el primer bloque de [T-N4.5.2, parte 2](#t-n4-5-2) y la fila «Ver la lista» de la tabla de la parte 7.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -1146,7 +1201,7 @@
+ | La página de un alta sin `[Authorize]`, porque el botón ya no aparece | La página lleva la misma política que el botón |
+ | El acuse «guardado» después de enviar, sin mirar la respuesta | El acuse sólo con 201 ([U-N4.3](#u-n4-3)) |
+ 
+-**Antipatrones.** Deshabilitar el botón en lugar de ocultarlo y dejar la acción viva: es el defecto que el Plan anota del sistema de referencia (`PA:L255`). Probar la vista sólo con el nivel que puede. Escribir la regla del nivel en la pantalla y no en la API. Una página que lee datos de la API protegida sólo por la política de respaldo: en EJ-N4.12 una cuenta sin rol abre la lista (paso 5, «sin rol: GET /tramos -> 200»), que todavía muestra datos de ejemplo; cuando la lista lea la API, conviene que pida `Lectura` como la API (criterio de esta guía).
++**Antipatrones.** Deshabilitar el botón en lugar de ocultarlo y dejar la acción viva: es el defecto que el Plan anota del sistema de referencia<!-- etapa 6: PA:L255 -->. Probar la vista sólo con el nivel que puede. Escribir la regla del nivel en la pantalla y no en la API. Una página que lee datos de la API protegida sólo por la política de respaldo: en EJ-N4.12 una cuenta sin rol abre la lista (paso 5, «sin rol: GET /tramos -> 200»), que todavía muestra datos de ejemplo; cuando la lista lea la API, conviene que pida `Lectura` como la API (criterio de esta guía).
+ 
+ **Puntos clave.**
+ - La vista por nivel sirve a la persona: le evita ver una acción que va a ser rechazada.
+@@ -1180,4 +1235,4 @@
+ - [ ] Hay una prueba de la vista con el nivel que no puede, y la API tiene la suya del 403 ([U-N3.4](#u-n3-4)<!-- etapa 6 -->).
+ - [ ] Ninguna lista de niveles está escrita en el panel: se leen de `Contracts`. Si la política se arma en las dos aplicaciones, está dicho como límite.
+ 
+-**Fuentes.** [Microsoft Learn, *ASP.NET Core Blazor authentication and authorization*](https://learn.microsoft.com/en-us/aspnet/core/blazor/security/?view=aspnetcore-10.0), introducción, «Client-side Blazor authentication» y «`AuthorizeView` component» (actualizada el 2026-12-02; consultada el 2026-12-09); la guía de UX de Lab-Documentos, [`UX-UI-y-Flujo-de-Usuario.md`](https://github.com/hdcm-dev/Lab-Documentos/blob/82b2fe1fdf1b067ce22261d7643d4b548c912e75/Guides/Documentacion-Tecnica/Creacion-Guias-Tecnicas/95-Transversales/UX-UI-y-Flujo-de-Usuario.md), L103, L212 y L415, en `82b2fe1` (consultada el 2026-12-09); `RG/01-Marco-De-Referencia/Caso-De-Estudio.md` §3 (HC-7) y §6 (la matriz); `RG/Ejemplos/01-Clean/EJ-N4.12-Consulta-Sin-Permiso/` (2026-12-09).
++**Fuentes.** [Microsoft Learn, *ASP.NET Core Blazor authentication and authorization*](https://learn.microsoft.com/en-us/aspnet/core/blazor/security/?view=aspnetcore-10.0), introducción, «Client-side Blazor authentication» y «`AuthorizeView` component» (cita completa en [T-N4.5.1](#t-n4-5-1)); la guía de UX de Lab-Documentos (`DOC-UX`), [`UX-UI-y-Flujo-de-Usuario.md`](https://github.com/hdcm-dev/Lab-Documentos/blob/82b2fe1fdf1b067ce22261d7643d4b548c912e75/Guides/Documentacion-Tecnica/Creacion-Guias-Tecnicas/95-Transversales/UX-UI-y-Flujo-de-Usuario.md), L103, L212 y L415, en `82b2fe1` (consultada el 2026-12-09); `RG/01-Marco-De-Referencia/Caso-De-Estudio.md` §3 (HC-7) y §6 (la matriz); `RG/Ejemplos/01-Clean/EJ-N4.12-Consulta-Sin-Permiso/` (2026-12-09).

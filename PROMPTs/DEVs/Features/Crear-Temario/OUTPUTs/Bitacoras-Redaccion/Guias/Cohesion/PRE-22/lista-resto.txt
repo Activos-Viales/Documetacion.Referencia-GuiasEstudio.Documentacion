@@ -1,0 +1,12 @@
+CHANGELOG.md
+Guias/01-Arquitectura-NET-Clean/Anexo-Mapeos-EF-Core.md
+Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md
+Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean.md
+Guias/06-Capa-IA/Capa-IA.md
+Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md
+README.md
+Guias/01-Arquitectura-NET-Clean/LG-01E-pantalla.png
+Guias/01-Arquitectura-NET-Clean/LG-01E.def.json
+Guias/01-Arquitectura-NET-Clean/LG-01E.png
+Guias/01-Arquitectura-NET-Clean/LG-01E.svg
+tools/laminas/LG-01E/lg01e.py

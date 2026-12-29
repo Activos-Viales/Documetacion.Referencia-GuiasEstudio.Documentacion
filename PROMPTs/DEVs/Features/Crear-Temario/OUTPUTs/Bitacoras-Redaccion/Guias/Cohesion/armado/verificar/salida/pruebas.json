@@ -1,0 +1,202 @@
+{
+ "resultados": {
+  "V1": {
+   "limpia": 0,
+   "base": {
+    "salida": 0,
+    "hallazgos": 0
+   },
+   "plantada": {
+    "archivo": "Guias/02-Pruebas/Pruebas.md",
+    "renglon": 7183,
+    "salida": 1,
+    "hallazgos": 4,
+    "encontrada": true
+   },
+   "vacia": 1
+  },
+  "V2": {
+   "limpia": 0,
+   "base": {
+    "salida": 0,
+    "hallazgos": 0
+   },
+   "plantada": {
+    "archivo": "Guias/04-Agentes/Agentes.md",
+    "renglon": 4836,
+    "salida": 1,
+    "hallazgos": 4,
+    "encontrada": true
+   },
+   "vacia": 1
+  },
+  "V3": {
+   "limpia": 0,
+   "base": {
+    "salida": 0,
+    "hallazgos": 0
+   },
+   "plantada": {
+    "archivo": "Guias/06-Capa-IA/Capa-IA.md",
+    "renglon": 12845,
+    "salida": 1,
+    "hallazgos": 6,
+    "encontrada": true
+   },
+   "vacia": 1
+  },
+  "V4": {
+   "limpia": 0,
+   "base": {
+    "salida": 1,
+    "hallazgos": 83
+   },
+   "plantada": {
+    "archivo": "Guias/02-Pruebas/Pruebas.md",
+    "renglon": 7183,
+    "salida": 1,
+    "hallazgos": 87,
+    "encontrada": true
+   },
+   "vacia": 1
+  },
+  "V6": {
+   "base": {
+    "salida": 0,
+    "hallazgos": 0
+   },
+   "plantada": {
+    "archivo": "Guias/02-Pruebas/Pruebas.md",
+    "renglon": null,
+    "salida": 1,
+    "hallazgos": 2,
+    "encontrada": true
+   },
+   "vacia": 1
+  },
+  "V7": {
+   "base": {
+    "salida": 0,
+    "hallazgos": 0
+   },
+   "plantada": {
+    "archivo": "Guias/02-Pruebas/Pruebas.md",
+    "renglon": null,
+    "salida": 1,
+    "hallazgos": 1,
+    "encontrada": true
+   },
+   "vacia": 1
+  },
+  "V8": {
+   "base": {
+    "salida": 1,
+    "hallazgos": 53
+   },
+   "plantada": {
+    "archivo": "README.md",
+    "renglon": null,
+    "salida": 1,
+    "hallazgos": 56,
+    "encontrada": true
+   },
+   "vacia": 1
+  },
+  "V9": {
+   "base": {
+    "salida": 0,
+    "hallazgos": 0
+   },
+   "plantada": {
+    "archivo": "02-Mapa-Conceptual/Preguntas-De-Consulta.md",
+    "renglon": null,
+    "salida": 1,
+    "hallazgos": 2,
+    "encontrada": true
+   },
+   "vacia": 1,
+   "sin_archivo": 2
+  },
+  "V1+D14-D19": {
+   "control": "V1",
+   "archivo": "Guias/02-Pruebas/Pruebas.md",
+   "renglon": 7183,
+   "base": 0,
+   "salida": 1,
+   "hallazgos": 3,
+   "encontrada": true
+  },
+  "V1+D11-copia": {
+   "control": "V1",
+   "archivo": "Guias/04-Agentes/Agentes.md",
+   "renglon": 4836,
+   "base": 0,
+   "salida": 1,
+   "hallazgos": 1,
+   "encontrada": true
+  },
+  "V1+D11-dominio": {
+   "control": "V1",
+   "archivo": "Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md",
+   "renglon": 3568,
+   "base": 0,
+   "salida": 1,
+   "hallazgos": 1,
+   "encontrada": true
+  },
+  "V2+D13-otro": {
+   "control": "V2",
+   "archivo": "Presentaciones/Presentacion-001/Guion.md",
+   "renglon": 288,
+   "base": 0,
+   "salida": 1,
+   "hallazgos": 1,
+   "encontrada": true
+  },
+  "V6+V6-id": {
+   "control": "V6",
+   "archivo": "Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md",
+   "renglon": null,
+   "base": 0,
+   "salida": 1,
+   "hallazgos": 2,
+   "encontrada": true
+  },
+  "V5": {
+   "limpia": 0,
+   "plantada": {
+    "salida": 1,
+    "hallazgos": 2,
+    "encontrada": true
+   },
+   "vacia": 1
+  },
+  "V5+D10-renglon-cambiado": {
+   "control": "V5",
+   "archivo": "Guias/06-Capa-IA/Capa-IA.md",
+   "renglon": 2,
+   "base": 0,
+   "salida": 1,
+   "hallazgos": 1,
+   "encontrada": true,
+   "exceptuada_con_el_trozo": true
+  }
+ },
+ "pasa": {
+  "V1": true,
+  "V2": true,
+  "V3": true,
+  "V4": true,
+  "V6": true,
+  "V7": true,
+  "V8": true,
+  "V9": true,
+  "V1+D14-D19": true,
+  "V1+D11-copia": true,
+  "V1+D11-dominio": true,
+  "V2+D13-otro": true,
+  "V6+V6-id": true,
+  "V5": true,
+  "V5+D10-renglon-cambiado": true
+ }
+}

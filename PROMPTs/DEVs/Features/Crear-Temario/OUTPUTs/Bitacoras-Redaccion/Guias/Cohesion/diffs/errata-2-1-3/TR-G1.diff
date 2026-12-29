@@ -1,0 +1,42 @@
+--- a/BR/Guias/01-Arquitectura-NET-Clean/Trazado.md
++++ b/BR/Guias/01-Arquitectura-NET-Clean/Trazado.md
+@@ -311,10 +311,10 @@
+ | 32 | U-N3.6 | T-N3.6.1, .6.2 | esencial (DoD 5) | E1, E2 (E3 en ampliación) | EJ-N3.15 AC · `01-Clean/EJ-N3.15-Autor-Sin-Suplantacion/` | N3 §4 U-N3.6; T-N2.2.2, dueña de la pregunta de T-N3.6.2 | 12 |
+ | 33 | U-N3.7 | — | opcional | sin escenario | EJ-N3.7 (topología) | N3 §4 U-N3.7; K-N13.4 | 4 |
+ | 34 | U-N4.2 | T-N4.2.1 a .2.3 | esencial (F6) | E1, E2 · C5 | EJ-N4.3 E\* · `MU/Components/Shared/SurfaceState.cs`; EJ-N4.9 E\* · `DOC-UX:L197-L232`; EJ-N4.10 AC · `01-Clean/EJ-N4.10-Flujo-Alta-Tramo/` | N4 §4.2; `DOC-UX:L38`, `L381-L389` | 18 |
+-| 35 | U-N4.3 | T-N4.3.1 a .3.5 | esencial; T-N4.3.4 sin fuente | E1, E2 | EJ-N4.5 E\* · `MU/Components/Pages/Localidades.razor`; EJ-N4.11 AC · `01-Clean/EJ-N4.11-Alta-Bacheo/`; EJ-N4.12 AC · `01-Clean/EJ-N4.12-Consulta-Sin-Permiso/`; EJ-N4.20 AC · `01-Clean/EJ-N4.20-ABM-Tramos/` | N4 §4.3; `ENM-E` E2; `KB-HPC`, `KB-HPR`, `KB-PANEL` (privados). Ancla pública (`PLAN:L366`): T-N4.3.4 y T-N4.3.5, EJ-N4.20 con su `SALIDA.md`; lo que el ejemplo no demuestre va como criterio del material, SIN VERIFICAR | 30 |
++| 35 | U-N4.3 | T-N4.3.1 a .3.5 | esencial; T-N4.3.4 sin fuente | E1, E2 | EJ-N4.5 E\* · `MU/Components/Pages/Localidades.razor`; EJ-N4.11 AC · `01-Clean/EJ-N4.11-Alta-Bacheo/`; EJ-N4.12 es de U-N4.5 (cap. 37; errata 2.1.3, `ART` L847) y se cita; EJ-N4.20 AC · `01-Clean/EJ-N4.20-ABM-Tramos/` | N4 §4.3; `ENM-E` E2; `KB-HPC`, `KB-HPR`, `KB-PANEL` (privados). Ancla pública (`PLAN:L366`): T-N4.3.4 y T-N4.3.5, EJ-N4.20 con su `SALIDA.md`; lo que el ejemplo no demuestre va como criterio del material, SIN VERIFICAR | 30 |
+ | 36 | U-N4.4 | T-N4.4.1 a .4.6 | complementario | E2 | EJ-N4.6 E\* · `MU/Components/Pages/Encuesta.razor`; EJ-N4.7 E\* · `MU/wwwroot/css/Tokens.css`; EJ-N4.13 AC · `01-Clean/EJ-N4.13-Biblioteca-Razor/` | N4 §4.4; `ENM-E` E3; `ENM-F` F-6 (escala de capas); `DOC-UX:L413`; `KB-HV2`, `KB-BV2` (privados). Ancla pública (`PLAN:L366`), con su `SALIDA.md`: T-N4.4.1, .4.2 y .4.5, EJ-N4.13 (`Dialog` y `Wizard` compartidos, N4 núcleo `04-…md:L305`); T-N4.4.3, .4.4 y .4.6, EJ-N4.19 (la hoja mínima propia) y EJ-N4.20 (los botones del ABM); lo que no demuestren va como criterio del material, SIN VERIFICAR | 36 |
+-| 37 | U-N4.5 | T-N4.5.1, .5.2 | esencial | E1 | EJ-N4.8 E\* · `LE/src/WebBlazor.Login/Components/Pages/Account/Login.razor`; EJ-N4.12 se cita desde el capítulo 35 | N4 §4.5; `PA:L207` | 12 |
+-| 38 | U-N4.6 | T-N4.6.1 | complementario | puente a N9 | EJ-N4.18 E\* · `LD/Guides/Media-File/Tus-Service/Demos/src/TusDemo.Web/Components/Pages/Home.razor` | N4 §4.6; `ENM-E` E5; `MS-JS` | 6 |
++| 37 | U-N4.5 | T-N4.5.1, .5.2 | esencial | E1 | EJ-N4.8 E\* · `LE/src/WebBlazor.Login/Components/Pages/Account/Login.razor`; EJ-N4.12 AC · `01-Clean/EJ-N4.12-Consulta-Sin-Permiso/` (errata 2.1.3: es de este capítulo) | N4 §4.5; `PA:L207` | 12 |
++| 38 | U-N4.6 | T-N4.6.1 | complementario | puente a N9 | EJ-N4.18 E · la demo `LD/Guides/Media-File/Tus-Service/Demos/src/TusDemo.Web/Components/Pages/Home.razor` en `19fa5b9`, sin corrida; su traslado al panel, `01-Clean/EJ-N4.18-Modulo-JS-Aislado/`, con `SALIDA.md` (errata 2.1.3: un estado por tramo) | N4 §4.6; `ENM-E` E5; `MS-JS` | 6 |
+ | 39 | U-N4.10 | T-N4.10.1 a .10.4 | complementario (`PC:L340`, `L234`) | E1, E2 · C2 | EJ-N4.21 AC, A MEDIR · `01-Clean/EJ-N4.21-Costura-Mapa/` | `ENM-E` E4, E6, E9 y §2 (D3, D4); `MS-JS`; `LF-INS`; `NODE-REL`; `KB-BJS` (privado) | 24 |
+ | 40 | U-N4.7 | T-N4.7.1 a .7.4 | prueba y tasa, esenciales; heurísticas, tiempo y accesibilidad, complementarios; SUS opcional | E1, E2 | EJ-N4.14 AC · `01-Clean/EJ-N4.14-Usabilidad-Alta/` | N4 §4.7; `DOC-UX:L409`; `PA:L309` | 24 |
+ | 41 | U-N4.8 | T-N4.8.1 (alias de T-N13.3.1), .8.2, .8.3 (alias de T-N13.8.1) | opcional | E5 · C2 | EJ-N4.15 E\* · `LE/src/MovilidadUrbana.MAUI/Pages/`; EJ-N4.16 E\* · `LD/Concepts/Framework-Concept/Demo/`; EJ-N4.17 AC (ver §9) | N4 §4.8; K-N13.1; N13 §1 | 8 |
+@@ -366,7 +366,7 @@
+ 
+ **Qué se ve primero:** la pregunta de apertura y el corte de la calzada con el núcleo marcado en el centro (Domain y Application) y las capas externas (Infrastructure, WebAPI y Panel) **alrededor**, no apiladas encima ni debajo, cada una con su flecha de dependencia hacia el núcleo.
+ 
+-**Las flechas de dependencia (obligatorias en el dibujo):** Infrastructure → Application; WebAPI → Application; Panel → Application; Application → Domain. Ninguna flecha sale del núcleo hacia afuera. El dibujo no apila Application sobre Infrastructure: esa imagen es la de «la lógica depende de la base» que U-N1.9 (T-N1.9.2) y U-N1.2 desarman.
++**Las flechas de dependencia (obligatorias en el dibujo):** Infrastructure → Application; WebAPI → Application; Panel → Contracts (errata 2.1.3: como la LG-01 2.1 y el código, K-I.1); Application → Domain. Ninguna flecha sale del núcleo hacia afuera. El dibujo no apila Application sobre Infrastructure: esa imagen es la de «la lógica depende de la base» que U-N1.9 (T-N1.9.2) y U-N1.2 desarman.
+ 
+ **Las hermanas:** la 1 y la 2 comparten el dibujo del corte de la calzada de LC-00 (§3.8 de su especificación). Los textos 14 a 16 y 17 llevan, tal cual, los rótulos de capa de LC-00 §3.8 («Blazor Interactive Server para el panel», «Web API REST con OpenAPI», «EF Core · PostgreSQL con PostGIS», «.NET 10 y C#»), precedidos por el nombre de la capa Clean. Pedido a la coordinación: que LG-02 use los textos 12 a 17 de abajo tal cual, con las mismas flechas, y pinte, sobre cada capa, la prueba que le toca (T-N5.1.4).
+ 
+@@ -451,7 +451,7 @@
+ - U-N4.1 y U-N4.9 van entre U-N3.2 y U-N3.3, como en `ART` §4.3.3 (T5), porque U-N3.3 configura el ingreso del panel.
+ - La prueba de autor de U-N2.5 (corte de `ART` §4.3.3) se escribe en U-N2.5 y se ejecuta al cerrar U-N3.6, que remite a ella.
+ - U-N2.6 pide «N6» sin unidad: se toma U-N6.2; si pide U-N6.5 (restauración), queda hacia adelante.
+-- EJ-N4.17 (captura de un toque) y EJ-N13.12 de la guía 7 describen lo mismo: con K-N13.1 se propone no construir EJ-N4.17 y remitir a EJ-N13.12; como cambia la cuenta de 97 A CONSTRUIR, va como errata al expediente 0002.
++- EJ-N4.17 (captura de un toque) y EJ-N13.12 de la guía 7 describen lo mismo: con K-N13.1 se propone no construir EJ-N4.17 y remitir a EJ-N13.12; como cambia la cuenta de 97 A CONSTRUIR, va como errata al expediente 0002. **Aplicada en `ART` 2.1.3:** EJ-N4.17 no se construye y remite a EJ-N13.12.
+ - La carpeta de EJ-N1.16 (en `Integracion/`: es integración, `NI` §3.1) y la de EJ-N2.I (en `Ejemplos/01-Clean/`, como la integración parcial EJ-N12.26 de la guía 6): cerradas por la coordinación.
+ - Los artefactos sin archivo de §5: ¿alguno pasa a plantilla de la guía?
+ - U-N6.4 y U-N6.5 piden N2, N3 y N4 en `ART` §4.2 y N1, N3 y N4 en `PLAN:L468`; el trazado sigue `ART`. Lo resuelve la coordinación.
+@@ -491,6 +491,6 @@
+ | 1.0 | 2026-12-08 | Trazador de G1 (fase 1138) | Trazado inicial |
+ | 1.1 | 2026-12-08 | Aplicador de G1 (fase 1138) | Aplicación de la refutación (`Trazado.refutacion.md`): H1 a H6 y H8 a H11 aplicados; H7 aplicado en (a), (c) y (d), y en (b) se mantiene `ART` §4.2 y la diferencia con `PLAN:L468` pasa a §9. Detalle en `Trazado.aplicacion.md` |
+ | 1.2 | 2026-12-08 | Aplicador de los cruces (carta `EXP2/evidencia/015`) | Cruces de `Coordinacion-Trazados.md` §2: R8 (§4), L5 (§6, texto 20) y carpetas (§9). Detalle en `../Aplicacion-Cruces.md` |
+-| 1.3 · 2.1.1 | 2026-12-08 | Aplicador de la 2.1.1 (carta `EXP2/evidencia/016`, fase 1186) | §9: P-ENM-D.2 respondida (P1); T-N1.10.8 parte de C# básico, con Spring como único contraste y React a lo sumo en una nota; sale NestJS. Detalle en `CT/OUTPUTs/Bitacoras/Integracion-21/Aplicacion-2-1-1.md` |
++| 1.3 · 2.1.1 | 2026-12-08 | Aplicador de la 2.1.1 (carta `EXP2/evidencia/016`, fase 1186) | §9: P-ENM-D.2 respondida (P1); T-N1.10.8 parte de C# básico, con Spring como único contraste y React a lo sumo en una nota; sale NestJS. Detalle en `CT/OUTPUTs/Bitacoras/Integracion-21/Aplicacion-2-1-1.md` || 1.4 · 2.1.3 | 2026-12-10 | Aplicador de la errata (carta `EXP2/evidencia/037` §3.4; fase 1163) | Filas de `CT/OUTPUTs/Bitacoras/Integracion-2/Errata-2-1-3.md` §2 que tocan este trazado: §3, EJ-N4.12 pasa del capítulo 35 al 37 (U-N4.5) y EJ-N4.18 a un estado por tramo; §6, «Panel → Contracts»; §9, EJ-N4.17 aplicada. Detalle en `../Cohesion/Aplicacion-Errata-2-1-3.md` |
+ 
+ Sigue: refutación · refutador G1

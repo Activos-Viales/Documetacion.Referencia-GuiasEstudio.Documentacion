@@ -1,0 +1,191 @@
+--- a/U-N2.7.md
++++ b/U-N2.7.md
+@@ -5,7 +5,7 @@
+ 
+ **Qué es.** En [U-N2.1](#u-n2-1) el tramo quedó mapeado a una tabla, pero todavía no se dijo quién recuerda lo que cambiaste ni cómo decide qué `INSERT`, `UPDATE` o `DELETE` mandar. Esta unidad abre ese mecanismo de EF Core (*Entity Framework Core*, la biblioteca de .NET que traduce objetos a filas): el objeto que lleva la cuenta, cuánto vive y cómo sigue cada cambio; después, cómo un bacheo sabe de qué tramo es, cómo se guardan varios tipos de elemento que comparten un patrón común y cómo se trae un tramo con sus bacheos. Se lee partida: la apertura (dos temas) va dentro de U-N2.1, después de [T-N2.1.2](#t-n2-1-2) y antes de [T-N2.1.3](#t-n2-1-3), para que el contexto y el seguimiento estén definidos antes de confirmar y de leer sin seguimiento; el cierre (tres temas), después de [U-N2.2](#u-n2-2), cuando ya hay una base PostgreSQL.
+ 
+-**Para quién.** El practicante que da de alta y edita un bacheo sobre el tramo que dejó E1 (escenario E2), y el que tiene que decidir cómo se guardan los seis tipos de elemento del caso antes de escribirlos. Sirve igual con el desarrollo tradicional o con SDD (contexto C1): cambia cómo se pide la evidencia, no el código.
++**Para quién.** El practicante que da de alta y edita un bacheo sobre el tramo que dejó E1 (escenario E2), y el que tiene que decidir cómo se guardan los seis tipos de elemento del caso antes de escribirlos. Sirve igual con el desarrollo tradicional o con SDD (contexto C1): cambia cómo se pide la evidencia, no el código. Los ids de escenario (E1 a E7) y de contexto (C1 a C5) son los del marco de referencia ([escenarios](#mr-escenarios)<!-- etapa 6 --> y [contextos](#mr-contextos)<!-- etapa 6 -->).
+ 
+ **Qué deja.** Anotar, para el alta, la edición y la baja de un bacheo, el estado de cada entidad antes y después de cada `SaveChangesAsync` y el SQL que sale; mapear la relación tramo–bacheos con su regla de borrado; argumentar si el patrón común se guarda como jerarquía y con qué estrategia, y traer un tramo con sus bacheos sin pasar la entidad a la pantalla. Se comprueba reproduciendo los pasos 3 y 4 de EJ-N2.14 contra su `SALIDA.md`, con la pregunta de identificación de la unidad («dado un estado, decir qué SQL sale») y con el punto 3 de la definición de terminado del Plan de Trabajo de la PPS: «expuesta en la API y, si escribe, integración contra PostGIS antes de construir la pantalla» (anexos, L239).
+ 
+@@ -36,13 +36,13 @@
+ 
+ **Respuesta: el contexto, una instancia de una clase que hereda de `DbContext` (en el caso, `TramosDbContext`).**
+ 
+-Resuelve tener un solo lugar que sepa qué hay que escribir: «Each DbContext instance tracks changes made to entities. These tracked entities in turn drive the changes to the database when SaveChanges is called» ([Microsoft Learn, *Change Tracking*](https://learn.microsoft.com/en-us/ef/core/change-tracking/), consultada el 2026-12-09). **Qué no es:** una conexión abierta. En EJ-N2.14, dos pruebas arman el contexto con `UseNpgsql()` sin cadena de conexión, así que no hay adónde conectarse, y pasan en el paso 3 (`SALIDA.md`, paso 3: 14 en verde en Infrastructure). Tampoco es el repositorio: el repositorio ([T-N2.1.2](#t-n2-1-2)) es el adaptador que el dominio conoce; el contexto es lo que el adaptador usa por dentro, y el dominio no lo ve.
++Resuelve tener un solo lugar que sepa qué hay que escribir: «Each DbContext instance tracks changes made to entities. These tracked entities in turn drive the changes to the database when SaveChanges is called» ([Microsoft Learn, *Change Tracking*](https://learn.microsoft.com/en-us/ef/core/change-tracking/)). **Qué no es:** una conexión abierta. En EJ-N2.14, dos pruebas arman el contexto con `UseNpgsql()` sin cadena de conexión, así que no hay adónde conectarse, y pasan en el paso 3 (`SALIDA.md`, paso 3: 14 en verde en Infrastructure). Tampoco es el repositorio: el repositorio ([T-N2.1.2](#t-n2-1-2)) es el adaptador que el dominio conoce; el contexto es lo que el adaptador usa por dentro, y el dominio no lo ve.
+ 
+ **¿Cuánto tiene que vivir ese objeto, y quién decide cuándo nace y cuándo se descarta?**
+ 
+ **Respuesta: lo que dura una unidad de trabajo corta; en una API, un pedido, y lo decide el contenedor de servicios, que lo registra Scoped con `AddDbContext`.**
+ 
+-Microsoft lo dice así: «DbContext is designed to represent a short-lived unit-of-work», y la vida que propone es: crear el contexto, seguir algunas entidades, cambiarlas, llamar a `SaveChanges` y descartarlo (*dispose*, liberar el objeto y lo que tiene tomado); «disposing the DbContext is *the normal way* to stop tracking entities» (*Change Tracking*, 2026-12-09). Scoped quiere decir una instancia por ámbito, y en ASP.NET Core cada pedido HTTP es un ámbito ([T-N1.3.3](#t-n1-3-3)<!-- etapa 6 -->). **Qué no es:** un objeto para toda la aplicación. Un servicio Singleton que recibe el contexto en su constructor lo retendría para siempre: es la dependencia cautiva de [T-N1.3.3](#t-n1-3-3)<!-- etapa 6 -->. Con la validación del contenedor encendida, armarlo falla: en EJ-N2.14 la prueba comprueba que el mensaje dice `Cannot consume scoped service 'Tramos.Infrastructure.Persistence.TramosDbContext'`, y pasa. Que `AddDbContext` registra el contexto como Scoped sale de esa misma prueba: si lo registrara Singleton, no habría nada que rechazar.
++Microsoft lo dice así: «DbContext is designed to represent a short-lived unit-of-work», y la vida que propone es: crear el contexto, seguir algunas entidades, cambiarlas, llamar a `SaveChanges` y descartarlo (*dispose*, liberar el objeto y lo que tiene tomado); «disposing the DbContext is *the normal way* to stop tracking entities» (*Change Tracking*). Scoped quiere decir una instancia por ámbito, y en ASP.NET Core cada pedido HTTP es un ámbito ([T-N1.3.3](#t-n1-3-3)<!-- etapa 6 -->). **Qué no es:** un objeto para toda la aplicación. Un servicio Singleton que recibe el contexto en su constructor lo retendría para siempre: es la dependencia cautiva de [T-N1.3.3](#t-n1-3-3)<!-- etapa 6 -->. Con la validación del contenedor encendida, armarlo falla: en EJ-N2.14 la prueba comprueba que el mensaje dice `Cannot consume scoped service 'Tramos.Infrastructure.Persistence.TramosDbContext'`, y pasa. Que `AddDbContext` registra el contexto como Scoped sale de esa misma prueba: si lo registrara Singleton, no habría nada que rechazar.
+ 
+ ```mermaid
+ flowchart LR
+@@ -162,9 +162,13 @@
+ #### 5. Preguntas guía
+ 
+ - En tu alta de bacheo, ¿en qué línea nace el contexto y en cuál se descarta? Si la respuesta es «nunca», ¿quién lo descarta por vos?
++  - *Pista:* el segundo concepto de [T-N2.7.1, parte 2](#t-n2-7-1) y, en la parte 4, el `await using var db = Nuevo();` de las pruebas con base.
+ - Te pasan un servicio registrado con `AddSingleton` que recibe `TramosDbContext` en su constructor: ¿qué pasa al armar el contenedor con validación, y qué cambiás: el servicio o el contexto?
++  - *Pista:* las dos pruebas de la vida del contexto (`ConValidacion`), en [T-N2.7.1, parte 4](#t-n2-7-1), con las órdenes para correrlas.
+ - Un repositorio crea su propio contexto con `new` en cada método. ¿Qué pasa cuando el caso de uso llama a la unidad de trabajo para confirmar, si la unidad de trabajo tiene otro contexto? (Cada instancia sigue sólo sus entidades: la cita de la parte 2.)
++  - *Pista:* la cita del primer concepto de [T-N2.7.1, parte 2](#t-n2-7-1) y el párrafo que sigue a `UnidadDeTrabajo`, en [T-N2.1.3, parte 4](#t-n2-1-3).
+ - ¿Cuándo no aplica? Cuando la escritura no pasa por EF Core: QGIS contra la base, o el DAO de [U-N2.9](#u-n2-9), que maneja su propia conexión. Y, fuera de una API, en una consola o en una prueba no hay pedido: la vida del contexto la marca tu propio `using`.
++  - *Pista:* el `await using` de las pruebas con base, en [T-N2.7.1, parte 4](#t-n2-7-1), y el DAO de [U-N2.9](#u-n2-9).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -234,13 +238,13 @@
+ 
+ **Respuesta: por el seguimiento de cambios: el contexto guarda el valor original de cada propiedad de lo que sigue y, al guardar, manda sólo lo que cambió.**
+ 
+-«EF Core tracks changes at the property level. For example, if only a single property value is modified, then a database update will change only that value» (*Change Tracking*, 2026-12-09). En EJ-N2.14 el área de un bacheo se cambió dos veces antes de guardar, y salió un solo `UPDATE "Bacheos" SET "AreaM2" = @p0`, con el último valor. **Qué no es:** la confirmación. Seguir es llevar la cuenta; confirmar es mandarla a la base con `SaveChangesAsync`, y eso, junto con la unidad de trabajo, es de [T-N2.1.3](#t-n2-1-3). Tampoco es la consulta sin seguimiento ([T-N2.1.5](#t-n2-1-5)): ésa lee sin llevar la cuenta, a propósito.
++«EF Core tracks changes at the property level. For example, if only a single property value is modified, then a database update will change only that value» (*Change Tracking*). En EJ-N2.14 el área de un bacheo se cambió dos veces antes de guardar, y salió un solo `UPDATE "Bacheos" SET "AreaM2" = @p0`, con el último valor. **Qué no es:** la confirmación. Seguir es llevar la cuenta; confirmar es mandarla a la base con `SaveChangesAsync`, y eso, junto con la unidad de trabajo, es de [T-N2.1.3](#t-n2-1-3). Tampoco es la consulta sin seguimiento ([T-N2.1.5](#t-n2-1-5)): ésa lee sin llevar la cuenta, a propósito.
+ 
+ **¿Qué marca lleva cada objeto para que, al guardar, el contexto sepa si insertarlo, actualizarlo, borrarlo o dejarlo como está?**
+ 
+ **Respuesta: su estado de entidad (`EntityState`), uno de cinco: Detached, Added, Unchanged, Modified o Deleted.**
+ 
+-| Estado | Qué dice Microsoft (*Change Tracking*, 2026-12-09) | Al guardar |
++| Estado | Qué dice Microsoft (*Change Tracking*) | Al guardar |
+ | --- | --- | --- |
+ | `Detached` | «not being tracked by the DbContext» | nada |
+ | `Added` | «new and have not yet been inserted into the database» | `INSERT` |
+@@ -503,10 +507,15 @@
+ #### 5. Preguntas guía
+ 
+ - Para tu alta de bacheo, ¿qué estado tiene cada entidad antes de `SaveChangesAsync`, y qué comando esperás por cada una? Escribilo antes de correr y comparalo con el registro.
++  - *Pista:* la tabla de estados de [T-N2.7.2, parte 2](#t-n2-7-2), «El alta» en la parte 4 y la plantilla de la parte 7; las órdenes, en [T-N2.7.1, parte 4](#t-n2-7-1).
+ - ¿Qué estado tiene el tramo si sólo cambié uno de sus bacheos? ¿Y qué SQL sale para él?
++  - *Pista:* la salida de «La edición: dos cambios de la misma propiedad», en [T-N2.7.2, parte 4](#t-n2-7-2): mirá la línea del tramo.
+ - ¿Qué SQL sale si cambio dos veces la misma propiedad antes de guardar?
++  - *Pista:* el primer concepto de [T-N2.7.2, parte 2](#t-n2-7-2) y «La edición: dos cambios de la misma propiedad», en la parte 4.
+ - `SaveChangesAsync` devolvió 0 y no hubo error: ¿qué tres cosas revisás?
++  - *Pista:* la tabla de estados de [T-N2.7.2, parte 2](#t-n2-7-2) y «La falla provocada: el `Add` olvidado», en la parte 4; otras dos causas, en la falla provocada de [T-N2.1.5, parte 4](#t-n2-1-5) y en la cita del primer concepto de [T-N2.7.1, parte 2](#t-n2-7-1).
+ - ¿Cuándo no aplica? Cuando sólo se lee para mostrar: el seguimiento es trabajo de más, y la lectura va sin seguimiento ([T-N2.1.5](#t-n2-1-5)) o proyectada ([T-N2.7.5](#t-n2-7-5)). Y cuando escribe otro, como QGIS, que no pasa por el contexto.
++  - *Pista:* [T-N2.1.5, parte 2](#t-n2-1-5) y el segundo concepto de [T-N2.7.5, parte 2](#t-n2-7-5).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -540,7 +549,7 @@
+ - [ ] Si `SaveChangesAsync` devolvió 0, la tabla dice por qué.
+ 
+ **Fuentes.**
+-- Microsoft Learn, [*Change Tracking - EF Core*](https://learn.microsoft.com/en-us/ef/core/change-tracking/), consultada el 2026-12-09.
++- Microsoft Learn, [*Change Tracking - EF Core*](https://learn.microsoft.com/en-us/ef/core/change-tracking/).
+ - Repositorio de guías, revisión `883da15`: `Ejemplos/01-Clean/EJ-N2.14-Seguimiento-Y-Relaciones/` (`src/EJ-N2.14.Tramos.Domain/Bacheo.cs`, `tests/…/Seguimiento/SeguimientoConBaseTests.cs` y `SALIDA.md`, 2026-12-09).
+ - `Caso-De-Estudio.md`, diccionario v1 (bacheo) y catálogo de estado.
+ 
+@@ -568,13 +577,13 @@
+ 
+ **Respuesta: por una relación: en la base, una clave foránea en la fila del bacheo que apunta a la clave del tramo; en el objeto, una navegación del bacheo a su tramo.**
+ 
+-«EF Core relationship mapping is all about mapping the primary key/foreign key representation used in a relational database to the references between objects used in an object model» ([Microsoft Learn, *Introduction to relationships*](https://learn.microsoft.com/en-us/ef/core/modeling/relationships), consultada el 2026-12-09). La clave primaria identifica cada fila; la clave foránea (*foreign key*, FK) es una columna de otra tabla que tiene que coincidir con una clave primaria existente, y la base lo hace cumplir. Una navegación es la propiedad del objeto que lleva al otro extremo: «In EF Core, the `Blog.Posts` and `Post.Blog` properties are called "navigations"» (misma página). Las dos direcciones son una sola relación: «This is **one** relationship, not two». **Qué no es:** una regla del dominio ([T-N1.4.1](#t-n1-4-1)<!-- etapa 6 -->). Que el bacheo esté entre las progresivas del tramo lo valida `Bacheo.Crear`; que el tramo exista lo garantiza la clave foránea, en la base, y el diccionario del caso lo pone ahí: «La base (clave foránea)» (`Caso-De-Estudio.md`, §4.4).
++«EF Core relationship mapping is all about mapping the primary key/foreign key representation used in a relational database to the references between objects used in an object model» ([Microsoft Learn, *Introduction to relationships*](https://learn.microsoft.com/en-us/ef/core/modeling/relationships)). La clave primaria identifica cada fila; la clave foránea (*foreign key*, FK) es una columna de otra tabla que tiene que coincidir con una clave primaria existente, y la base lo hace cumplir. Una navegación es la propiedad del objeto que lleva al otro extremo: «In EF Core, the `Blog.Posts` and `Post.Blog` properties are called "navigations"» (misma página). Las dos direcciones son una sola relación: «This is **one** relationship, not two». **Qué no es:** una regla del dominio ([T-N1.4.1](#t-n1-4-1)<!-- etapa 6 -->). Que el bacheo esté entre las progresivas del tramo lo valida `Bacheo.Crear`; que el tramo exista lo garantiza la clave foránea, en la base, y el diccionario del caso lo pone ahí: «La base (clave foránea)» (`Caso-De-Estudio.md`, §4.4).
+ 
+ **¿Qué les pasa a los bacheos cuando se borra el tramo del que cuelgan?**
+ 
+ **Respuesta: lo decide el comportamiento al borrar de la relación (`OnDelete`): con `Restrict`, la base rechaza el borrado; con `Cascade`, borra también los bacheos.**
+ 
+-Lo de `Cascade` es la regla de Microsoft, no una medida del caso: el borrado en cascada es «how related entities can be automatically deleted when SaveChanges or SaveChangesAsync is called» (*Introduction to relationships*, «Find out more», consultada el 2026-12-09). La fila 1 de EJ-N2.15 no lo prueba (SIN VERIFICAR en el caso).
++Lo de `Cascade` es la regla de Microsoft, no una medida del caso: el borrado en cascada es «how related entities can be automatically deleted when SaveChanges or SaveChangesAsync is called» (*Introduction to relationships*, «Find out more»). La fila 1 de EJ-N2.15 no lo prueba (SIN VERIFICAR en el caso).
+ 
+ Resuelve una regla del diccionario: «Un tramo con bacheos no se puede borrar» (`Caso-De-Estudio.md`, §4.4). En EJ-N2.14 la relación es `Restrict`, y borrar un tramo con bacheos lo rechaza la base con el código 23001 (medido, en la parte 4). En la fila 1 de EJ-N2.15, sin decir nada, la relación obligatoria quedó `ON DELETE CASCADE`: la convención no es la regla del caso, y hay que escribirla. **Qué no es:** la baja lógica ([T-N2.5.2](#t-n2-5-2)), que marca un tramo como dado de baja sin borrar ninguna fila.
+ 
+@@ -698,10 +707,15 @@
+ #### 5. Preguntas guía
+ 
+ - En una relación uno a muchos, ¿en qué tabla está la clave foránea, y por qué no puede estar en la otra?
++  - *Pista:* el primer concepto de [T-N2.7.3, parte 2](#t-n2-7-3) y la configuración del bacheo de EJ-N2.14, en la parte 4.
+ - ¿Qué pasa si borrás un tramo con bacheos? ¿Quién lo rechaza, con qué código, y dónde lo leés en la excepción?
++  - *Pista:* el segundo concepto de [T-N2.7.3, parte 2](#t-n2-7-3) y la salida registrada de «La falla provocada: borrar un tramo con bacheos», en la parte 4.
+ - ¿Le agregás al tramo una lista de bacheos? ¿Qué ganás al dar de alta y qué le cuesta al dominio?
++  - *Pista:* «Fila 1, uno a muchos con la lista en los dos lados», de EJ-N2.15, en [T-N2.7.3, parte 4](#t-n2-7-3).
+ - QGIS borra un tramo con bacheos desde su tabla de atributos: ¿qué lo frena?
++  - *Pista:* el segundo concepto de [T-N2.7.3, parte 2](#t-n2-7-3) y la fila E3 de la parte 3.
+ - ¿Cuándo no aplica? Cuando el dato no es otra entidad sino un valor: el estado del bacheo es un código del catálogo guardado en una columna, no una relación (su conversión, en [T-N2.4.2](#t-n2-4-2)); y cuando varios tipos comparten datos pero ninguno cuelga del otro: eso es herencia ([T-N2.7.4](#t-n2-7-4)).
++  - *Pista:* la conversión del estado, en [T-N2.4.2](#t-n2-4-2), y el primer concepto de [T-N2.7.4, parte 2](#t-n2-7-4).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -748,7 +762,7 @@
+ - [ ] La navegación sin `Include` no se usa como si siempre estuviera cargada.
+ 
+ **Fuentes.**
+-- Microsoft Learn, [*Introduction to relationships*](https://learn.microsoft.com/en-us/ef/core/modeling/relationships) y [*Change Tracking - EF Core*](https://learn.microsoft.com/en-us/ef/core/change-tracking/), consultadas el 2026-12-09.
++- Microsoft Learn, [*Introduction to relationships*](https://learn.microsoft.com/en-us/ef/core/modeling/relationships), consultada el 2026-12-09, y [*Change Tracking - EF Core*](https://learn.microsoft.com/en-us/ef/core/change-tracking/).
+ - Repositorio de guías: `Ejemplos/01-Clean/EJ-N2.14-Seguimiento-Y-Relaciones/` (revisión `883da15`) y `Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos/` (revisión `8c59f17`), con sus `SALIDA.md` del 2026-12-09.
+ - `Caso-De-Estudio.md`, diccionario v1, §4.4 (bacheo).
+ 
+@@ -793,7 +807,7 @@
+ 
+ **Respuesta: con TPH (tabla por jerarquía), la estrategia por omisión, con una columna discriminadora.**
+ 
+-«By default, EF maps the inheritance using the *table-per-hierarchy* (TPH) pattern. TPH uses a single table to store the data for all types in the hierarchy, and a discriminator column is used to identify which type each row represents» ([Microsoft Learn, *Inheritance*](https://learn.microsoft.com/en-us/ef/core/modeling/inheritance), consultada el 2026-12-09). El discriminador es la columna cuyo valor dice el tipo (en la fila 5, `Tipo`, con `bacheo`, `senal_vertical` o `alcantarilla`); se configura con `HasDiscriminator`. **Qué no es:** una tabla por tipo. Las columnas propias de cada tipo quedan en la misma tabla y admiten null: en la fila 5, el catálogo de la base marca `AreaM2`, `Leyenda` y `DiametroM` como `null`, porque cada fila usa sólo las de su tipo.
++«By default, EF maps the inheritance using the *table-per-hierarchy* (TPH) pattern. TPH uses a single table to store the data for all types in the hierarchy, and a discriminator column is used to identify which type each row represents» ([Microsoft Learn, *Inheritance*](https://learn.microsoft.com/en-us/ef/core/modeling/inheritance)). El discriminador es la columna cuyo valor dice el tipo (en la fila 5, `Tipo`, con `bacheo`, `senal_vertical` o `alcantarilla`); se configura con `HasDiscriminator`. **Qué no es:** una tabla por tipo. Las columnas propias de cada tipo quedan en la misma tabla y admiten null: en la fila 5, el catálogo de la base marca `AreaM2`, `Leyenda` y `DiametroM` como `null`, porque cada fila usa sólo las de su tipo.
+ 
+ **¿Cómo guardo los tipos sin columnas que queden vacías y con una sola tabla de lo común, a la que otras tablas puedan apuntar con su clave foránea?**
+ 
+@@ -819,7 +833,7 @@
+ 
+ **La guía de Microsoft, tal cual** (*Inheritance*, «Summary and guidance»): «TPH is usually fine for most applications, and is a good default for a wide range of scenarios, so don't add the complexity of TPC if you don't need it»; «TPC is also a good mapping strategy to use when your code will mostly query for entities of a single leaf type and your benchmarks show an improvement compared with TPH»; «Use TPT only if constrained to do so by external factors».
+ 
+-**El límite de la versión, medido.** Un objeto de valor es un dato hecho de varios valores y sin identidad propia, como la progresiva de inicio y fin vista como un solo tipo. EF Core lo guarda como *tipo complejo*, que se declara con `ComplexProperty` en la configuración: «A *complex type* groups several properties into a single .NET type that is contained within an entity type; it doesn't have an identity of its own and cannot be tracked or queried independently», y en una base relacional no tiene tabla propia: sus propiedades van como columnas de la tabla de la entidad que lo contiene ([Microsoft Learn, *Complex Types*](https://learn.microsoft.com/en-us/ef/core/modeling/complex-types), consultada el 2026-12-09). En EF Core 10 un tipo complejo no se puede usar con TPT ni con TPC. La página de novedades de EF Core 11, una versión que Microsoft presenta como «currently in development», lo dice así: «EF Core has supported complex types and JSON columns for several versions […]. However, until now these features could not be used on entities with TPT (table-per-type) or TPC (table-per-concrete-type) inheritance» ([*What's New in EF Core 11*](https://learn.microsoft.com/en-us/ef/core/what-is-new/ef-core-11.0/whatsnew), consultada el 2026-12-09). Lo que importa es **cómo** falla, y se midió: con EF Core 10.0.12, la jerarquía con TPT o TPC y la progresiva como objeto de valor no se rechaza al configurarla. En los dos casos el modelo se arma y el esquema se crea sin ninguna excepción. `dotnet ef migrations add` responde `Done.` con las dos, y la migración de TPC tampoco trae las columnas de la progresiva. EF Core no deja ninguna advertencia: con el registro encendido con `LogTo`, en el nivel `Warning` no sale nada, y en `Debug` sólo el inicio y el cierre del contexto (`SALIDA.md`, pasos 10 a 12). La falla llega después:
++**El límite de la versión, medido.** Un objeto de valor es un dato hecho de varios valores y sin identidad propia, como la progresiva de inicio y fin vista como un solo tipo. EF Core lo guarda como *tipo complejo*, que se declara con `ComplexProperty` en la configuración: «A *complex type* groups several properties into a single .NET type that is contained within an entity type; it doesn't have an identity of its own and cannot be tracked or queried independently», y en una base relacional no tiene tabla propia: sus propiedades van como columnas de la tabla de la entidad que lo contiene ([Microsoft Learn, *Complex Types*](https://learn.microsoft.com/en-us/ef/core/modeling/complex-types)). En EF Core 10 un tipo complejo no se puede usar con TPT ni con TPC. La página de novedades de EF Core 11, una versión que Microsoft presenta como «currently in development», lo dice así: «EF Core has supported complex types and JSON columns for several versions […]. However, until now these features could not be used on entities with TPT (table-per-type) or TPC (table-per-concrete-type) inheritance» ([*What's New in EF Core 11*](https://learn.microsoft.com/en-us/ef/core/what-is-new/ef-core-11.0/whatsnew)). Lo que importa es **cómo** falla, y se midió: con EF Core 10.0.12, la jerarquía con TPT o TPC y la progresiva como objeto de valor no se rechaza al configurarla. En los dos casos el modelo se arma y el esquema se crea sin ninguna excepción. `dotnet ef migrations add` responde `Done.` con las dos, y la migración de TPC tampoco trae las columnas de la progresiva. EF Core no deja ninguna advertencia: con el registro encendido con `LogTo`, en el nivel `Warning` no sale nada, y en `Debug` sólo el inicio y el cierre del contexto (`SALIDA.md`, pasos 10 a 12). La falla llega después:
+ - **TPT:** las columnas `Progresiva_*` quedan en `Elementos` y el alta guarda las 6 filas, pero la consulta falla con `InvalidOperationException: Sequence contains more than one element`.
+ - **TPC:** el esquema no tiene las columnas de la progresiva en ninguna tabla; el alta guarda 3 filas **y pierde la progresiva sin avisar**, y la consulta falla con `NullReferenceException`.
+ 
+@@ -960,10 +974,15 @@
+ #### 5. Preguntas guía
+ 
+ - ¿Quién más escribe en esas tablas, además de la aplicación? Si es QGIS, ¿qué estrategia deja a la base proteger lo que apunta a un elemento?
++  - *Pista:* los conceptos de TPH, TPT y TPC en [T-N2.7.4, parte 2](#t-n2-7-4): mirá cuál deja una tabla común a la que apuntar con una clave foránea; y la fila E3 de la parte 3.
+ - ¿Qué consulta es la más frecuente: «todos los elementos de un tramo» o «los bacheos de un tramo»? ¿Qué SQL arma cada estrategia para esa consulta?
++  - *Pista:* el SQL de las filas 5 a 7 de EJ-N2.15, en [T-N2.7.4, parte 4](#t-n2-7-4).
+ - ¿Cuántas columnas quedan en null en TPH con seis tipos, y molesta eso a quien abre la tabla en QGIS?
++  - *Pista:* «Fila 5, TPH», en [T-N2.7.4, parte 4](#t-n2-7-4), y lo que el Plan pide para las capas de QGIS, al final de la parte 2.
+ - Con EF Core 10, ¿cómo comprobás que una configuración que migró sin errores también guarda y consulta lo que esperás?
++  - *Pista:* «El límite de la versión, medido», en [T-N2.7.4, parte 2](#t-n2-7-4), y «La falla provocada: TPT y TPC con un objeto de valor», en la parte 4.
+ - ¿Cuándo no conviene la herencia? Cuando los tipos comparten pocos datos y casi no se consultan juntos: seis entidades independientes, cada una con su relación al tramo, son más simples. Y en el compromiso, con un solo tipo, no hay jerarquía que mapear.
++  - *Pista:* el primer concepto de [T-N2.7.4, parte 2](#t-n2-7-4) y la fila E2 de la parte 3.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -1026,7 +1045,7 @@
+ 
+ **Respuesta: con carga anticipada (*eager loading*): `Include`, que agrega el `JOIN` y completa la navegación.**
+ 
+-Microsoft la nombra entre las tres maneras de traer datos relacionados: «Eagerly as part of a LINQ query, using `Include`» (*Introduction to relationships*, «Using relationships», 2026-12-09); su ejemplo es `context.Blogs.Include(e => e.Posts)` (*Change Tracking*). En EJ-N2.14, `Include(b => b.Tramo)` armó un `INNER JOIN "Tramos"` y el contexto quedó siguiendo los bacheos y su tramo, `Unchanged`. **Qué no es:** la navegación que se completa sola. Sin `Include`, la navegación del bacheo quedó en null aunque `TramoId` tenía valor; y cuando el mismo contexto leyó después el tramo, la navegación apareció, porque el contexto une lo que ya sigue. Eso depende de qué se leyó antes, y no reemplaza pedirla. La carga perezosa y la explícita, las otras dos maneras de esa página, no se usan en la guía.
++Microsoft la nombra entre las tres maneras de traer datos relacionados: «Eagerly as part of a LINQ query, using `Include`» (*Introduction to relationships*, «Using relationships»); su ejemplo es `context.Blogs.Include(e => e.Posts)` (*Change Tracking*). En EJ-N2.14, `Include(b => b.Tramo)` armó un `INNER JOIN "Tramos"` y el contexto quedó siguiendo los bacheos y su tramo, `Unchanged`. **Qué no es:** la navegación que se completa sola. Sin `Include`, la navegación del bacheo quedó en null aunque `TramoId` tenía valor; y cuando el mismo contexto leyó después el tramo, la navegación apareció, porque el contexto une lo que ya sigue. Eso depende de qué se leyó antes, y no reemplaza pedirla. La carga perezosa y la explícita, las otras dos maneras de esa página, no se usan en la guía.
+ 
+ **¿Cómo traigo un tramo con sus bacheos sin traer la base entera ni pasar la entidad a la pantalla?**
+ 
+@@ -1154,10 +1173,15 @@
+ #### 5. Preguntas guía
+ 
+ - La pantalla muestra el código del tramo y la progresiva y el área de cada bacheo: ¿qué columnas tiene que pedir la consulta, y cuáles sobran si usás `Include`?
++  - *Pista:* el SQL de «`Include`» y el de «La proyección», en [T-N2.7.5, parte 4](#t-n2-7-5), y la comparación que sigue a la proyección.
+ - Después de tu consulta, ¿qué sigue el contexto? ¿Lo vas a modificar? Si no, ¿por qué seguirlo?
++  - *Pista:* los «Estados después…» de cada salida de [T-N2.7.5, parte 4](#t-n2-7-5); por qué no seguir lo que no se cambia, en [T-N2.1.5, parte 2](#t-n2-1-5).
+ - Una navegación funciona en una prueba y está en null en otra: ¿qué leyó antes el contexto en cada caso?
++  - *Pista:* «La falla provocada: la navegación sin `Include`», en [T-N2.7.5, parte 4](#t-n2-7-5).
+ - ¿Qué devuelve tu proyección para un tramo sin bacheos? Escribilo y corrélo.
++  - *Pista:* la guía no lo corrió (SIN VERIFICAR, en la parte 4): el `LEFT JOIN` de «La proyección», en [T-N2.7.5, parte 4](#t-n2-7-5), dice qué esperar; se responde con tu corrida de EJ-N2.14, con las órdenes de [T-N2.7.1, parte 4](#t-n2-7-1).
+ - ¿Cuándo no aplica? Cuando vas a modificar lo que leés: ahí necesitás las entidades seguidas ([T-N2.7.2](#t-n2-7-2)), con `Include` si la regla mira la relación. Y la consulta plana de zonas y rutas, sin relación que recorrer, es de [T-N2.1.5](#t-n2-1-5).
++  - *Pista:* los conceptos de [T-N2.7.2, parte 2](#t-n2-7-2) y la consulta de rutas de [T-N2.1.5, parte 4](#t-n2-1-5).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -1205,7 +1229,7 @@
+ - [ ] El caso «sin bacheos» está probado.
+ 
+ **Fuentes.**
+-- Microsoft Learn, [*Introduction to relationships*](https://learn.microsoft.com/en-us/ef/core/modeling/relationships) y [*Change Tracking - EF Core*](https://learn.microsoft.com/en-us/ef/core/change-tracking/), consultadas el 2026-12-09.
++- Microsoft Learn, [*Introduction to relationships*](https://learn.microsoft.com/en-us/ef/core/modeling/relationships) y [*Change Tracking - EF Core*](https://learn.microsoft.com/en-us/ef/core/change-tracking/).
+ - Lab-Documentos (repositorio público), revisión `19fa5b9`: `Guides/Arquitectura/Organizacion-Estilo-Rest-API/80-Implementacion-en-NET/Serializacion-y-Modelos.md`, L200.
+ - Repositorio de guías, revisión `883da15`: `Ejemplos/01-Clean/EJ-N2.14-Seguimiento-Y-Relaciones/` (`SALIDA.md`, 2026-12-09).
+ - `Caso-De-Estudio.md`, §8 (las reglas que no viven en la base).

@@ -1,0 +1,7 @@
+$ ./rutaB.sh previo
+inicio: 2026-12-22 12:59:00 -0300
+fin: 2026-12-22 12:59:00 -0300
+--- últimas 40 líneas ---
+volumenes guias-pdc9: 0
+0
+rc=0

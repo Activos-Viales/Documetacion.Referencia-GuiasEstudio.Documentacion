@@ -1,0 +1,30 @@
+--- /vm_ext/workspaces/workspace-dev/GROUPs/Activo-Viales/Documentacion-Referencia/Documetacion.Referencia-GuiasEstudio.Documentacion/PROMPTs/DEVs/Features/Crear-Temario/OUTPUTs/Bitacoras-Redaccion/Guias/Cohesion/diffs/V015-antes/U-N13.2.md	2026-12-10 03:22:48.497151313 -0300
++++ /vm_ext/workspaces/workspace-dev/GROUPs/Activo-Viales/Documentacion-Referencia/Documetacion.Referencia-GuiasEstudio.Documentacion/PROMPTs/DEVs/Features/Crear-Temario/OUTPUTs/Bitacoras-Redaccion/Guias/07-Aplicaciones-Moviles-UICascaron/U-N13.2.md	2026-12-10 23:30:19.691092668 -0300
+@@ -20,7 +20,7 @@
+ 
+ **Temas.** [T-N13.2.1 `MauiProgram`](#t-n13-2-1) · [T-N13.2.2 Permisos por tienda](#t-n13-2-2) · [T-N13.2.3 Pantallas propias](#t-n13-2-3) · [T-N13.2.4 Ciclo de vida](#t-n13-2-4)
+ 
+-**Versiones y entorno de este capítulo.** UICascaron es el repositorio público `UICascaron-Framework/UICascaron`. Está en borrador: cada fragmento va citado con su revisión y se lee por su concepto, no como una interfaz estable. La lectura es del commit `e63fe48`; la app que genera la plantilla sale de la etiqueta `v0.1.3` (commit `c7b7ff4`), y donde las dos difieren se avisa en el lugar. La compilación del ejercicio 1 corrió con el SDK de .NET 10.0.400, el workload `maui-android` 10.0.20 y OpenJDK 17.0.21.1, dentro de la imagen de compilación del framework, `fc-demo-build:f327f6144f9b`, el 2026-12-09. Las salidas de un teléfono que se citan son de un emulador Android 13 (API 33) con WebView 109, con la plantilla 0.1.2; la corrida de EJ-N13.7 se repitió con la 0.1.3 (su `SALIDA.md` §7).
++**Versiones y entorno de este capítulo.** UICascaron es el repositorio público `UICascaron-Framework/UICascaron`. Está en borrador: cada fragmento va citado con su revisión y se lee por su concepto, no como una interfaz estable. La lectura es del commit `e63fe48`; los números de línea de la app que genera la plantilla son de la etiqueta `v0.1.3` (commit `c7b7ff4`), y donde las dos difieren se avisa en el lugar. El lector instala la 0.1.5 (etiqueta `v0.1.5`, commit `492255b`); los ejemplos que corrieron con la 0.1.3 o la 0.1.2 quedan como corrieron, y lo que muestran queda SIN VERIFICAR con la 0.1.5. La compilación del ejercicio 1 corrió con el SDK de .NET 10.0.400, el workload `maui-android` 10.0.20 y OpenJDK 17.0.21.1, dentro de la imagen de compilación del framework, `fc-demo-build:f327f6144f9b`, el 2026-12-09 con la 0.1.3 y el 2026-12-11 con la 0.1.5. Las salidas de un teléfono que se citan son de un emulador Android 13 (API 33) con WebView 109, con la plantilla 0.1.2; la corrida de EJ-N13.7 se repitió con la 0.1.3 y con la 0.1.5 (su `SALIDA.md` §7 y §8).
+ 
+ <a id="t-n13-2-1"></a>
+ ### T-N13.2.1 `MauiProgram`
+@@ -81,14 +81,14 @@
+ git diff e63fe48 v0.1.3 -- Demo/src/UICascaron.Shell/MauiProgram.cs
+ ```
+ 
+-**EJ-N13.1 (E\*, ver [T-N13.1.2](#t-n13-1-2)).** De este ejemplo, esta sección usa sólo el archivo que deja la plantilla. La app que genera `dotnet new uicascaron-app -n guia-movil` con la 0.1.3 trae el contenedor nativo completo en `src/guia-movil.Shell/`, y su `MauiProgram.cs` es el mismo archivo que el de `v0.1.3`, byte por byte (`SALIDA.md` §7, con las órdenes de abajo). Lo que generás es lo que esta sección lee. Para generar la app y compilar los dos proyectos, las órdenes están en `Ejemplos/07-Movil/EJ-N13.1-Compilar/SALIDA.md` §3; las dos que compilan son:
++**EJ-N13.1 (E\*, ver [T-N13.1.2](#t-n13-1-2)).** De este ejemplo, esta sección usa sólo el archivo que deja la plantilla. La app que genera `dotnet new uicascaron-app -n guia-movil` con la 0.1.3 trae el contenedor nativo completo en `src/guia-movil.Shell/`, y su `MauiProgram.cs` es el mismo archivo que el de `v0.1.3`, byte por byte (`SALIDA.md` §7, con las órdenes de abajo). Lo que generás es lo que esta sección lee. Para generar la app con la 0.1.5 y compilar los dos proyectos, las órdenes están en `Ejemplos/07-Movil/EJ-N13.1-Compilar/SALIDA.md` §10.3; las dos que compilan son:
+ 
+ ```bash
+-scripts/contenedor.sh dotnet build src/guia-movil.Content -c Release
+-scripts/contenedor.sh dotnet build src/guia-movil.Shell -c Debug -p:RuntimeIdentifier=android-x64
++scripts/contenedor.sh dotnet build src/GuiaMovil.Content -c Release
++scripts/contenedor.sh dotnet build src/GuiaMovil.Shell -c Debug -p:RuntimeIdentifier=android-x64
+ ```
+ 
+-En la corrida las dos dieron «Compilación correcta», 0 advertencias y 0 errores (`SALIDA.md` §2, pasos 3 y 4). Para comparar tu archivo con el del framework, desde la carpeta del repositorio clonado:
++En las dos corridas dieron «Compilación correcta», 0 advertencias y 0 errores (`SALIDA.md` §2, pasos 3 y 4, con la 0.1.3; §10.2, pasos 10 y 11, con la 0.1.5). La comparación que sigue corrió con la 0.1.3 (app `guia-movil`) y queda como corrió; con la 0.1.5 queda SIN VERIFICAR. Para comparar tu archivo con el del framework, desde la carpeta del repositorio clonado:
+ 
+ ```bash
+ git show v0.1.3:Demo/src/UICascaron.Shell/MauiProgram.cs > /tmp/framework-MauiProgram.cs

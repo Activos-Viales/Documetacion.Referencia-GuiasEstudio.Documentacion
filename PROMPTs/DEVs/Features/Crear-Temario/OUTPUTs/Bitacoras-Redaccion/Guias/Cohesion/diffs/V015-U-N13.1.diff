@@ -1,0 +1,110 @@
+--- /vm_ext/workspaces/workspace-dev/GROUPs/Activo-Viales/Documentacion-Referencia/Documetacion.Referencia-GuiasEstudio.Documentacion/PROMPTs/DEVs/Features/Crear-Temario/OUTPUTs/Bitacoras-Redaccion/Guias/Cohesion/diffs/V015-antes/U-N13.1.md	2026-12-10 06:27:58.877697254 -0300
++++ /vm_ext/workspaces/workspace-dev/GROUPs/Activo-Viales/Documentacion-Referencia/Documetacion.Referencia-GuiasEstudio.Documentacion/PROMPTs/DEVs/Features/Crear-Temario/OUTPUTs/Bitacoras-Redaccion/Guias/07-Aplicaciones-Moviles-UICascaron/U-N13.1.md	2026-12-10 23:33:14.838082381 -0300
+@@ -23,13 +23,13 @@
+ 
+ **Siglas de las fuentes.** Las fuentes que se citan muchas veces van con sigla en toda la guía. De Microsoft Learn: `MS-HOST`, *ASP.NET Core Blazor hosting models*; `MS-HWV`, *HybridWebView - .NET MAUI*; `MS-BDI`, *ASP.NET Core Blazor dependency injection*; `MS-CRIPTO`, *Overview of encryption, signatures, and hash algorithms in .NET*. De UICascaron, en `e63fe48`: `DG`, la guía del desarrollador (`Developer-Guide.md`); `MFG`, el libro del framework (`MAUI-Framework-Developer-Guide.md`); `KUIC`, su base de conocimiento (`Conocimientos/Knowledge-App-Hibrida-OTA-Offline-First.md`); `T01`, `T02` y `T04`, los documentos `01-Actualizacion-Sin-Tienda.md`, `02-Cascaron-Puente-Y-Capacidades.md` y `04-Estrategia-De-Pruebas.md`.
+ 
+-**Versiones.** La documentación de UICascaron se lee en el commit `e63fe48` del repositorio público `UICascaron-Framework/UICascaron`. El framework está en borrador, así que cada cita va «en `e63fe48`» y se lee por su concepto, no como una interfaz estable. La app de plantilla que se compila en EJ-N13.1 es la de la etiqueta `v0.1.3` (commit `c7b7ff4`). Las dos se abren así:
++**Versiones.** La documentación de UICascaron se lee en el commit `e63fe48` del repositorio público `UICascaron-Framework/UICascaron`. El framework está en borrador, así que cada cita va «en `e63fe48`» y se lee por su concepto, no como una interfaz estable. La app de plantilla que se compila en EJ-N13.1 es la de la etiqueta `v0.1.5` (commit `492255b`), la versión que instala el lector. Los ejemplos que corrieron con la 0.1.3 o la 0.1.2 quedan como corrieron, y lo que muestran queda SIN VERIFICAR con la 0.1.5. Las dos se abren así:
+ 
+ ```bash
+ git clone https://github.com/UICascaron-Framework/UICascaron.git
+ cd UICascaron
+ git show e63fe48:MAUI-Framework-Developer-Guide.md | sed -n 135,151p   # un archivo, tal como estaba en e63fe48
+-git checkout v0.1.3                                                      # el árbol de la plantilla
++git checkout v0.1.5                                                      # el árbol de la plantilla
+ ```
+ 
+ <a id="t-n13-1-1"></a>
+@@ -190,7 +190,7 @@
+ <a id="t-n13-1-2"></a>
+ ### T-N13.1.2 Contenedor nativo y contenido
+ 
+-Marca PPS: opcional · Escenarios: E5 · C2 · Ejemplos: EJ-N13.1 (E\*: la app de la plantilla `v0.1.3`, compilada en el contenedor Docker con los paquetes de un feed local, 2026-12-09; los pasos con token de GitHub, SIN VERIFICAR); EJ-N4.16 (E\*, guía 1: ver [T-N4.8.2](#t-n4-8-2)<!-- etapa 6 -->)
++Marca PPS: opcional · Escenarios: E5 · C2 · Ejemplos: EJ-N13.1 (E\*: la app de la plantilla `v0.1.3`, compilada en el contenedor Docker con los paquetes de un feed local, 2026-12-09, y la de `v0.1.5`, desde la máquina con `contenedor.sh`, 2026-12-11; los pasos con token de GitHub, SIN VERIFICAR); EJ-N4.16 (E\*, guía 1: ver [T-N4.8.2](#t-n4-8-2)<!-- etapa 6 -->)
+ 
+ #### 1. Resumen ejecutivo
+ 
+@@ -261,32 +261,46 @@
+ 
+ #### 4. Ejemplos concretos
+ 
+-**EJ-N13.1 (E\*).** Demuestra que una app nueva hecha con la plantilla de UICascaron tiene las dos piezas como dos proyectos que se compilan por separado: el contenido (`net10.0`, Blazor WebAssembly) y el contenedor nativo (`net10.0-android`, .NET MAUI), y que los dos compilan dentro del contenedor Docker de compilación del framework, sin instalar en tu máquina el workload de Android ni el JDK. Es el ejercicio 1 de `DG`, «Compilar sin instalar nada» (L275-L284), adaptado: en lugar de la demo del repositorio, se compila una app propia, y además del contenido se compila el contenedor nativo. Precondiciones: el SDK de .NET 10 en tu máquina (sólo para `dotnet new`), Docker y un token de GitHub con permiso `read:packages`. Resultado esperado: «Compilación correcta», 0 advertencias y 0 errores en cada pieza. Dónde: `Ejemplos/07-Movil/EJ-N13.1-Compilar/` (`README.md` y `SALIDA.md`); la plantilla, en la etiqueta `v0.1.3` (`c7b7ff4`).
++**EJ-N13.1 (E\*).** Demuestra que una app nueva hecha con la plantilla de UICascaron tiene las dos piezas como dos proyectos que se compilan por separado: el contenido (`net10.0`, Blazor WebAssembly) y el contenedor nativo (`net10.0-android`, .NET MAUI), y que los dos compilan dentro del contenedor Docker de compilación del framework, sin instalar en tu máquina el workload de Android ni el JDK. Es el ejercicio 1 de `DG`, «Compilar sin instalar nada» (L275-L284), adaptado: en lugar de la demo del repositorio, se compila una app propia, y además del contenido se compila el contenedor nativo. Precondiciones: Docker, `git`, el clon del framework en la etiqueta `v0.1.5` y un token de GitHub con permiso `read:packages`; .NET no hace falta en tu máquina, porque también `dotnet new` corre en el contenedor. Resultado esperado: «Compilación correcta», 0 advertencias y 0 errores en cada pieza. Dónde: `Ejemplos/07-Movil/EJ-N13.1-Compilar/` (`README.md` y `SALIDA.md`); la plantilla, en la etiqueta `v0.1.5` (`492255b`); la corrida con la 0.1.3 (`c7b7ff4`) está en §1 a §9 de esa `SALIDA.md`.
+ 
+ El **workload** de Android es el agregado del SDK de .NET que sabe compilar para Android, y el **JDK** es el kit de Java que esa compilación necesita; los dos vienen dentro de la imagen de compilación. La primera vez, `scripts/contenedor.sh` construye esa imagen desde `contenedor/Dockerfile` y la etiqueta `fc-demo-build:<huella>`, donde la huella sale del contenido del Dockerfile: si la receta cambia, se construye otra.
+ 
+-Las órdenes, como las corre el lector (`SALIDA.md` §3):
++Las órdenes, como las corre el lector con la 0.1.5 (`SALIDA.md` §10.3):
+ 
+ ```bash
+-# 1. Acceso a los paquetes de UICascaron: GitHub Packages pide un token con read:packages aunque sean públicos
+-export GITHUB_PACKAGES_USUARIO=<tu-usuario-de-github>
+-export GITHUB_PACKAGES_TOKEN=<tu-token-con-read:packages>
+-dotnet nuget add source https://nuget.pkg.github.com/UICascaron-Framework/index.json \
+-  --name uicascaron --username "$GITHUB_PACKAGES_USUARIO" --password "$GITHUB_PACKAGES_TOKEN" --store-password-in-clear-text
+-
+-# 2. La plantilla y la app
+-dotnet new install UICascaron.Templates::0.1.3
+-dotnet new uicascaron-app -n guia-movil
+-cd guia-movil
++# En la carpeta donde está el clon UICascaron (con la etiqueta v0.1.5), sin dotnet en la máquina
++mkdir -p lector && cd lector
+ 
+-# 3. El contenido (Blazor WebAssembly), en el contenedor de compilación
+-scripts/contenedor.sh dotnet build src/guia-movil.Content -c Release
+-
+-# 4. El contenedor nativo (.NET MAUI, Android x86_64), en el mismo contenedor
+-scripts/contenedor.sh dotnet build src/guia-movil.Shell -c Debug -p:RuntimeIdentifier=android-x64
++# 1. La plantilla y la app, en dos llamadas (la instalación queda en el volumen fc-home)
++FC_DOCKER="-v $PWD:/app -w /app" ../UICascaron/Demo/scripts/contenedor.sh dotnet new install UICascaron.Templates::0.1.5
++FC_DOCKER="-v $PWD:/app -w /app" ../UICascaron/Demo/scripts/contenedor.sh dotnet new uicascaron-app -n GuiaMovil --prefijo com.ejemplo
++cd GuiaMovil
++
++# 2. La primera llamada a guion.sh, con bash: da el permiso a scripts/contenedor.sh y scripts/imagen.sh
++bash scripts/guion.sh claves
++
++# 3. Las herramientas locales y los tokens de estilo
++scripts/contenedor.sh dotnet tool restore
++grep -n 'tokens.css\|app.css' src/GuiaMovil.Content/wwwroot/index.html
++
++# 4. El canal
++bash scripts/guion.sh publicar v1
++bash scripts/guion.sh firmar
++bash scripts/guion.sh verificar
++
++# 5. Las dos piezas
++scripts/contenedor.sh dotnet build src/GuiaMovil.Content -c Release
++scripts/contenedor.sh dotnet build src/GuiaMovil.Shell -c Debug -p:RuntimeIdentifier=android-x64
+ ```
+ 
+-El paso 1 y la instalación del paso 2 son los que da la página de instalación del framework (`wiki/Instalar-los-paquetes.md` en `v0.1.3`, §1 a §3); con el token, quedan SIN VERIFICAR: la corrida armó los cuatro paquetes 0.1.3 en un feed local desde `v0.1.3` y no usó GitHub Packages (`SALIDA.md` §4). El paso 1 sirve para que `dotnet new install` encuentre la plantilla, y deja el token en claro (eso dice `--store-password-in-clear-text`) en la configuración de NuGet de tu usuario, fuera del repositorio; qué archivo es queda SIN VERIFICAR. La app que crea la plantilla ya trae su `nuget.config` con esa fuente, que lee las dos variables de entorno (§2 de la misma página): en el repositorio el token no se escribe nunca. Si falta el token, la misma página anota que la restauración da `401 Unauthorized` (tabla «Si algo falla»).
++Con el token de GitHub Packages, `dotnet new install` necesita las dos variables del paso 1 de `SALIDA.md` §3, las de la página de instalación del framework (`wiki/Instalar-los-paquetes.md` en `v0.1.3`, §1 a §3); ese camino queda SIN VERIFICAR: las corridas armaron los paquetes en un feed local, sin token (`SALIDA.md` §4 y §10.4). La app que crea la plantilla ya trae su `nuget.config` con esa fuente, que lee las dos variables de entorno (§2 de la misma página): en el repositorio el token no se escribe nunca. Si falta el token, la misma página anota que la restauración da `401 Unauthorized` (tabla «Si algo falla»).
++
++Tres rodeos de la 0.1.3 que la 0.1.5 quita (`SALIDA.md` §9 y §10.2):
++- con la 0.1.3, el volumen `fc-nuget` que crea `contenedor.sh` nacía de `root`, y la primera restauración fallaba con «Access to the path '/nuget/packages' is denied.» hasta cambiarle el dueño; con la 0.1.5, `contenedor.sh` crea sus volúmenes (`fc-nuget` y `fc-home`, el `HOME` del contenedor) con tu usuario y la etiqueta `uicascaron.dueno`;
++- con la 0.1.3, la plantilla que instalaba `dotnet new install` se perdía con su contenedor, y la instalación y la app iban en una sola llamada; con la 0.1.5 queda en `fc-home`, y van en dos;
++- con la 0.1.3, `dotnet new` dejaba los guiones de la app sin permiso de ejecución, y hacía falta `chmod +x`. Con la 0.1.5 también (`ls -l`: `-rw-r--r--`): antes de `guion.sh`, `scripts/contenedor.sh` da «Permiso denegado» (código 126), también con `bash`. La primera llamada a `bash scripts/guion.sh` les da el permiso a `contenedor.sh` y a `imagen.sh`, no a `guion.sh`: por eso las órdenes empiezan por `bash scripts/guion.sh claves`, y para llamar antes a `contenedor.sh` el `chmod +x` sigue haciendo falta.
++
++Con la 0.1.3, el contenido daba dos avisos `NU1903` (§9.5, paso 7); con la 0.1.5, las dos piezas compilan con 0 advertencias y 0 errores (§10.2, pasos 10 y 11). Las salidas que siguen son de la corrida con la 0.1.3 (app `guia-movil`, 2026-12-09): quedan como corrieron, y lo demás que muestran queda SIN VERIFICAR con la 0.1.5.
+ 
+ Lo que crea la plantilla (`SALIDA.md` §6, recortado a las dos piezas):
+ 
+@@ -341,7 +355,7 @@
+ 
+ El contenedor nativo usa MAUI, la base SQLite y el paquete `UICascaron.Core`; el contenido usa el SDK de Blazor WebAssembly y el paquete `UICascaron.Content.Kit`, que trae el cliente del puente. En Linux, `FcDestinos` vale `net10.0-android` cuando no se lo da (`SALIDA.md` §2).
+ 
+-Los pasos 3 y 4, en la corrida (`SALIDA.md` §6; cada «(…)» marca las líneas de restauración y, en el contenedor nativo, un aviso de XAML que se quitaron):
++Las dos compilaciones, en la corrida con la 0.1.3 (`SALIDA.md` §6; cada «(…)» marca las líneas de restauración y, en el contenedor nativo, un aviso de XAML que se quitaron):
+ 
+ ```text
+ $ dotnet build src/guia-movil.Content -c Release
+@@ -368,7 +382,7 @@
+ 
+ Cada compilación produce un solo proyecto: compilar el contenido no arrastra al contenedor nativo, y compilar el contenedor nativo no arrastra al contenido. La salida del contenido es una carpeta `wwwroot` con archivos estáticos, lo que después viaja por el canal; la del contenedor nativo es un APK, el paquete instalable de Android, de 49.439.236 bytes, lo que se instala por la tienda. Ese APK no lleva todavía el contenido ni las claves: sirve para ver que el contenedor compila, no para instalarlo (`SALIDA.md` §2). En la corrida, `/app` es la carpeta montada; con `scripts/contenedor.sh` es `/work`, y sólo cambian las rutas de los mensajes (`SALIDA.md` §4).
+ 
+-Entorno de la corrida: imagen `fc-demo-build:f327f6144f9b`, con el SDK 10.0.400, el workload `maui-android` 10.0.20 (workload set 10.0.400.1) y OpenJDK 17.0.21.1; 2 CPU y 4 GB de memoria; 2026-12-09. La app pide el SDK 10.0.400 con `rollForward: latestPatch` en su propio `global.json`. La construcción de la imagen desde la receta se corrió el 2026-12-10, sin caché, con la orden de `scripts/imagen.sh`: tardó 20 min 40 s en una máquina con otras cargas y dejó una imagen de 8.754.314.414 B con la misma huella. En una máquina limpia, el volumen `fc-nuget` que crea `contenedor.sh` queda de `root`, y la primera compilación falla con «Access to the path '/nuget/packages' is denied.» hasta que se le cambia el dueño (`SALIDA.md` §9 y, para la orden, `SALIDA.md` de EJ-N13.10, §8.3).
++Entorno de la corrida: imagen `fc-demo-build:f327f6144f9b`, con el SDK 10.0.400, el workload `maui-android` 10.0.20 (workload set 10.0.400.1) y OpenJDK 17.0.21.1; 2 CPU y 4 GB de memoria; 2026-12-09. La app pide el SDK 10.0.400 con `rollForward: latestPatch` en su propio `global.json`. La construcción de la imagen desde la receta se corrió el 2026-12-10, sin caché, con la orden de `scripts/imagen.sh`: tardó 20 min 40 s en una máquina con otras cargas y dejó una imagen de 8.754.314.414 B con la misma huella. La corrida con la 0.1.5 usó la misma imagen: la receta de `v0.1.5` da la misma huella (`SALIDA.md` §10.1).
+ 
+ En este ejemplo no se escribe código a mano: todo lo genera la plantilla, y por eso no se copia.
+ 

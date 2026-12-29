@@ -1,0 +1,6 @@
+# Lo pide el equipo: para el servicio de las pruebas de integración (se suma después de pruebas/integracion.yaml).
+services:
+  integracion:
+    cpus: 2
+    mem_limit: 4g
+    labels: {infra.dueno: Activos-Viales, infra.tarea: turno-2660}

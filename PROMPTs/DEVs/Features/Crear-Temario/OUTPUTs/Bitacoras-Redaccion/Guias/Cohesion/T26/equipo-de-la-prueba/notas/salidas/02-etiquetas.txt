@@ -1,0 +1,13 @@
+orden: cd /vm/wt/pdc9/repo; for t in id1-i1 id1-i2 id1-i3 id1-i4 id1-i5; do echo "$t $(git rev-parse --short=7 $t^{commit} 2>&1)"; done; git tag -l "id1*"
+hora: 2026-12-22 11:24:02
+id1-i1 fd95a76
+id1-i2 09991a8
+id1-i3 f8b1f82
+id1-i4 987e043
+id1-i5 e06c32b
+id1-i1
+id1-i2
+id1-i3
+id1-i4
+id1-i5
+salida: 0

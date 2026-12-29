@@ -1,0 +1,29 @@
+# Despacho de la fase 1145 (anexo de la carta 019)
+
+- Pieza: 01-Arquitectura-NET-Clean. TR = BR/Guias/01-Arquitectura-NET-Clean/Trazado.md (TR-G1). La guía 1 se publica en cuatro documentos, uno por núcleo (PL §2); el capítulo es la unidad. La guía 1 se escribe por olas (TR §8): esta fase es la ola 1 de su núcleo.
+- Plantilla: PL 0.4 (fase 1216), con el capítulo partido, la ficha de hueco y las reglas de la carta 019 §5. Si una forma no está en PL 0.4, seguís TR §10 y lo anotás.
+- Archivos: BR/Guias/01-Arquitectura-NET-Clean/U-N<n>.k.md, uno por unidad. Si TR §2 parte la unidad en dos lugares (apertura y cierre, núcleo y cierre, continuación), las dos partes van en el mismo archivo, cada una con el encabezado y el número de capítulo de TR §2, como dice PL 0.4. Notas en BR/Guias/01-Arquitectura-NET-Clean/Notas/.
+- El caso dado: BR/01-Marco-De-Referencia/Caso-De-Estudio.md (CDE 0.2.0: historias HC-1 a HC-9, diccionario v1, catálogo v1 y matriz). La guía 1 lo usa como dato y remite a él por id; no lo redefine (ART §4.3.1).
+- La cadena de código que crece (fases 1202, 1213 y 1233): EJ-N1.11 → EJ-N1.12 → EJ-N1.13 → EJ-N2.7 (dos partes) → EJ-N2.14 → EJ-N3.3 → EJ-N3.16, cada carpeta la solución completa en su paso, con un proyecto por capa; EJ-N2.15 aparte. Leé BR/Guias/01-Arquitectura-NET-Clean/Notas/Cadena.1.md a Cadena.5.md, Cadena.panel-y-validaciones.md, Cadena.revision-2.md y Cadena.revision-3.md. Cada paso trae el proyecto Panel (Panel → Contracts, K-I.1), como el esqueleto de punta a punta de I1. EJ-N3.3 nace de unir EJ-N2.14 con la segunda parte de EJ-N2.7 y suma la migración Bacheos: el texto lo explica. No se reconstruyen: el ejecutor del capítulo construye sólo los demás ejemplos, sobre la cadena cuando la piden (copia del paso que corresponda), sin editar sus carpetas. Decisiones que valen para el texto (carta 021 §2.2): la ruta inexistente y los datos fuera del diccionario (rango y decimales de las progresivas, formato del código y de la ruta) dan 422, validados en el dominio y en el alta (1233); confirma el caso de uso con IUnidadDeTrabajo, no el controlador; las pruebas con base llevan [Category("Base")] y su propia variable.
+- Carpeta de ejemplos: RG/Ejemplos/01-Clean/<carpeta de TR §3>. Imágenes permitidas: mcr.microsoft.com/dotnet/sdk:10.0.403 y postgis/postgis:18-3.7 (volumen en /var/lib/postgresql, nunca en …/data: medido en la 1143). Paquetes: los de RG/Directory.Packages.props; si un ejemplo pide un paquete que no está, el ejecutor toma la versión estable vigente de nuget.org con su fecha, la suma a la raíz y lo anota.
+- En RG/ no va nada de la bitácora (fases, turnos, sesiones, ids K-/P-): en SALIDA.md la orden se escribe como la correría el lector (docker run …), y el turno va en las notas.
+- La ola 3 (EJ-N1.20, EJ-N2.I, la prueba de autor de EJ-N2.11, U-N4.8 y H-1) se escribe en la 1215: las secciones que la citan la dejan A CONSTRUIR con la marca «se construye en la ola 3», sin predecir su salida.
+- P-ENM-D.2 está resuelta: las equivalencias son con Spring y React (carta 019 §1, regla 4).
+- Decisiones de la presidencia: las de la carta 019 §4 y §5 y la carta 021 §2.2.
+- Esta fase (G1-b): N2, con AJ-1 y AJ-3 (herencia TPH, TPT y TPC; contraste DAO; anexo de mapeos). Capítulos (TR §2 y §3): U-N2.1 (caps. 14 y 16); U-N2.7 (caps. 15 y 18); U-N2.2 (17); U-N2.3 (19); U-N2.8 (20); U-N2.4 (21); U-N2.5 (22); U-N2.6 (23); U-N2.9 (24); y el Anexo de mapeos, como un capítulo más, en Anexo-Mapeos.md (pide EJ-N2.15). EJ-N2.I y la prueba de autor de EJ-N2.11 son de la ola 3.
+- DET = CT/ARTIFACTs/Temas/02-Persistencia-Y-Esquema-Versionado.md; N = CT/OUTPUTs/Bitacoras/Nucleos/02-Persistencia-Y-Esquema-Versionado.md.
+- U-N2.2 pide U-N6.2 (contenedores) y U-N2.3 pide U-N6.1 (Git): ya están en BR/Guias/Complemento-Entorno/ (1143); remitís por id.
+- El SRC (P-11, decisión de la presidencia): la geometría se guarda en EPSG:4326 y se mide en metros en EPSG:5348 (POSGAR 2007 / Argentina faja 6, la del tramo semilla de EJ-N6.6, a -58,4°), los dos ILUSTRATIVOS hasta que el organismo complete el dato. El ejecutor de U-N2.2 comprueba que 5348 esté en spatial_ref_sys de postgis/postgis:18-3.7 (si no está, mide con geography y lo anota) y construye EJ-N2.10 con eso, comparando ST_Length transformado a 5348 con el de geography. «¿Por qué el largo de mi tramo dio 0,02?» (T-N9.2.3) es el contraste: se escribe con la cifra que dé la corrida.
+- NetTopologySuite directo: la versión estable vigente de nuget.org, con fecha, a la raíz.
+- T-N2.7.4: lo medido en la 1202 (Cadena.3.md) manda sobre el temario: con EF Core 10, TPT y TPC con objeto de valor se configuran, migran y guardan sin error, pero la consulta falla, y TPC pierde la progresiva sin avisar. Se escribe lo medido, y la errata de ART va a la cohesión.
+- El conversor de Codigo vuelve a validar al leer (Cadena.revision.md, H12): se enseña como límite (una fila mal formada que entró por QGIS hace fallar la consulta), y la parte 4 de T-N2.3 no afirma «la misma huella» sin decir «con el mismo commit».
+- P-14 (el autor desde QGIS): queda como ADR abierto en U-N1.7 (lo escribe la 1144); aquí se remite.
+- La revisión aplica G4 como lectura crítica, con el umbral PROPUESTA (PP-2): no aprueba ni rechaza (Integracion-2/Propuestas-Prerrequisitos.md §2).
+- Cotejo con TR §3 y §8 (presidencia, 9/12 03:2x). Ejemplos propios de esta fase:
+  - EJ-N2.10 (geometría, con el SRC de arriba);
+  - EJ-N2.13, EJ-N2.8, EJ-N2.16 (CLI y scaffold) y EJ-N2.9 (catálogo y semilla, que usa el catálogo v1 de CDE);
+  - EJ-N2.11 (fecha, autor y baja), que lo necesita la 1214 y queda completo;
+  - EJ-N2.12 (volcado y restauración, con volumen guias- borrado al terminar);
+  - EJ-N2.17 (DAO frente a unidad de trabajo).
+
+  Los E: EJ-N2.1 a EJ-N2.6. EJ-N2.7, EJ-N2.14 y EJ-N2.15 son de la cadena. EJ-N2.I y la prueba de autor de EJ-N2.11 son de la ola 3.

@@ -1,0 +1,27 @@
+{
+ "que_es": "Términos que las láminas de la Presentación 001 no pueden nombrar. Los lee Generadores/verificar.py con --prohibidos <este archivo>. Vive en las notas, no en el repo público.",
+ "prohibidos": [
+  "\\bi9dev\\b",
+  "\\bhpdev\\b",
+  "\\bi7infra\\b",
+  "\\bm4dev\\b",
+  "\\binfravm\\b",
+  "Mi-Claudia",
+  "\\bBOT2?\\b",
+  "workspace-dev",
+  "/vm_ext",
+  "Gestion/",
+  "\\bHDCM\\b",
+  "Notions",
+  "PushDispatch",
+  "GuiasEstudio\\.Documentacion",
+  "\\bINFRA\\b"
+ ],
+ "jerga": [
+  "Bitacoras?-Redaccion",
+  "\\bEXP[12]\\b",
+  "\\bcarta 0\\d\\d",
+  "\\bfase \\d{3,4}\\b",
+  "quien pidió"
+ ]
+}

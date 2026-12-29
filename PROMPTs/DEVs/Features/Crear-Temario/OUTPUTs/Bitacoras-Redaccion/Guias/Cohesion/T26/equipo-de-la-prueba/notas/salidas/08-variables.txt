@@ -1,0 +1,24 @@
+orden: echo '== viales.env (nombres)'; cut -d= -f1 /vm/wt/pdc9/entrega/viales.env | grep -v '^#' | grep .; echo '== .env.example (nombres)'; grep -v '^#' /vm/wt/pdc9/repo/Integracion/ID-1-Compromiso-Desde-Cero/.env.example | cut -d= -f1 | grep .; stat -c '%a %n' /vm/wt/pdc9/entrega/viales.env
+hora: 2026-12-22 11:24:32
+== viales.env (nombres)
+POSTGRES_PASSWORD
+TRAMOS_DUENIO_CLAVE
+TRAMOS_APP_CLAVE
+API_PUERTO
+PANEL_PUERTO
+ETIQUETA_ID1
+CUENTAS_DE_PRUEBA_CLAVE
+ADMINISTRADOR_USUARIO
+ADMINISTRADOR_CLAVE
+== .env.example (nombres)
+POSTGRES_PASSWORD
+TRAMOS_DUENIO_CLAVE
+TRAMOS_APP_CLAVE
+API_PUERTO
+PANEL_PUERTO
+ETIQUETA_ID1
+CUENTAS_DE_PRUEBA_CLAVE
+ADMINISTRADOR_USUARIO
+ADMINISTRADOR_CLAVE
+600 /vm/wt/pdc9/entrega/viales.env
+salida: 0

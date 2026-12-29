@@ -1,0 +1,231 @@
+--- a/U-N1.6.md
++++ b/U-N1.6.md
+@@ -1,13 +1,13 @@
+ <a id="u-n1-6"></a>
+ ## U-N1.6 Estructura física
+ 
+-Marca PPS: esencial; la prueba de arquitectura, esencial (decisión del temario, `ART` §4.4); [T-N1.6.3](#t-n1-6-3), esencial en la variante de los ejemplos (el panel consume la API)
++Marca PPS: esencial; la prueba de arquitectura, esencial (decisión del temario de las guías, `ART` §4.4); [T-N1.6.3](#t-n1-6-3), esencial en la variante de los ejemplos (el panel consume la API)
+ 
+ **Qué es.** El caso de estudio ya tiene sus capas en el papel ([U-N1.2](#u-n1-2)) y sus primeras clases ([U-N1.4](#u-n1-4), [U-N1.5](#u-n1-5)). Esta unidad las lleva al disco: un proyecto por capa, las referencias que cada uno puede tener y lo que pasa cuando alguien agrega una que no debe. El ejemplo vivo es el esqueleto de la guía, EJ-N1.11, el primer paso de la cadena de código que crece de capítulo en capítulo. Que el esqueleto «levanta desde cero» en otra computadora (punto 4 de la definición de terminado) no se evalúa aquí: llega con [U-N6.5](#u-n6-5)<!-- etapa 6 -->, en el complemento de Entorno, después de esta guía.
+ 
+-**Para quién.** El practicante que arma el esqueleto del caso en el incremento I1 (E1, cliente web C2), y quien revisa un cambio ajeno y tiene que decidir si una referencia nueva se acepta.
++**Para quién.** El practicante que arma el esqueleto del caso en el incremento I1 (E1, el alta del tramo; C2, el cliente web), y quien revisa un cambio ajeno y tiene que decidir si una referencia nueva se acepta.
+ 
+-**Qué deja.** Leer el árbol de una solución y su tabla de referencias permitidas, decir qué proyecto alcanza a cuál (también por transitividad) y provocar y reconocer una referencia prohibida: la que el compilador frena y la que sólo frena una prueba. Se comprueba reproduciendo los pasos 2, 5, 6 y 7 de la salida de EJ-N1.11 y explicando cada código de salida; es la parte de la arquitectura del punto 4 de la definición de terminado: «revisada (…), integrada, y el sistema levanta desde cero» (`PA:L239`).
++**Qué deja.** Leer el árbol de una solución y su tabla de referencias permitidas, decir qué proyecto alcanza a cuál (también por transitividad) y provocar y reconocer una referencia prohibida: la que el compilador frena y la que sólo frena una prueba. Se comprueba reproduciendo los pasos 2, 5, 6 y 7 de la salida de EJ-N1.11 y explicando cada código de salida; es la parte de la arquitectura del punto 4 de la definición de terminado: «revisada (…), integrada, y el sistema levanta desde cero» (Plan de Trabajo de la PPS)<!-- etapa 6: PA:L239 -->.
+ 
+ **Qué hay que saber antes.**
+ - [U-N1.2](#u-n1-2) (guía 1, «Regla de dependencia y Clean»): hacia dónde apuntan las referencias.
+@@ -59,7 +59,7 @@
+ 
+ **Respuesta: porque las referencias de proyecto son transitivas: la WebAPI alcanza `Domain` a través de `Application`.**
+ 
+-Resuelve una confusión frecuente: en la tabla, `WebAPI` no tiene a `Domain` en su columna y aun así lo usa. La guía de referencia lo dice así: «las referencias de proyecto son **transitivas**, así que la WebAPI puede usar tipos de `Domain` porque los alcanza a través de `Application`»; en el laboratorio «eso es deseado» (`ARQ:L2407`). En EJ-N1.11 se ve medido: la WebAPI no tiene referencia a `Domain` y su ruta `/capas` responde `Domain` igual (parte 4). **Qué no es:** una violación de la regla. La flecha sigue apuntando hacia adentro: lo que llega por transitividad está más adentro que quien lo usa. Si un proyecto no debe ver lo que ven sus referencias, MSBuild permite apagar la transitividad con la propiedad `DisableTransitiveProjectReferences`. La documentación de Microsoft lo dice así: «Set this property to `true` to disable implicit `ProjectReference` items» ([*MSBuild reference for .NET SDK projects*](https://learn.microsoft.com/en-us/dotnet/core/project-sdk/msbuild-props#disabletransitiveprojectreferences), actualizada el 2026-11-19, consultada el 2026-12-09). La guía de referencia aclara que «no se ejercitó en el laboratorio» (`ARQ:L2407`), y en esta guía tampoco se corrió.
++Resuelve una confusión frecuente: en la tabla, `WebAPI` no tiene a `Domain` en su columna y aun así lo usa. La guía de referencia lo dice así: «las referencias de proyecto son **transitivas**, así que la WebAPI puede usar tipos de `Domain` porque los alcanza a través de `Application`»; en el laboratorio «eso es deseado» (`ARQ:L2407`). En EJ-N1.11 se ve medido: la WebAPI no tiene referencia a `Domain` y su ruta `/capas` responde `Domain` igual (parte 4). **Qué no es:** una violación de la regla. La flecha sigue apuntando hacia adentro: lo que llega por transitividad está más adentro que quien lo usa. Si un proyecto no debe ver lo que ven sus referencias, MSBuild permite apagar la transitividad con la propiedad `DisableTransitiveProjectReferences`. La documentación de Microsoft lo dice así: «Set this property to `true` to disable implicit `ProjectReference` items» ([*MSBuild reference for .NET SDK projects*](https://learn.microsoft.com/en-us/dotnet/core/project-sdk/msbuild-props#disabletransitiveprojectreferences), actualizada el 2026-11-19). La guía de referencia aclara que «no se ejercitó en el laboratorio» (`ARQ:L2407`), y en esta guía tampoco se corrió.
+ 
+ ```mermaid
+ flowchart LR
+@@ -76,6 +76,8 @@
+ 
+ #### 3. Aplicación por escenario
+ 
++Los escenarios E1 a E7 y los contextos C1 a C5 de estas tablas son los del marco de referencia ([escenarios](#mr-escenarios) y [contextos](#mr-contextos)): E1, el alta del tramo; E2, el alta del bacheo; E3, la edición desde QGIS; E4, la demostración en otra computadora; E5, el relevamiento sin señal; E6, la revisión en oficina; E7, del problema a las tareas. C1 es el método, tradicional (B) o SDD (C) ([las tres líneas](#mr-lineas)); C2, el cliente; C3, el alcance; C4, la superficie del tramo; C5, el estado de carga del dato.
++
+ | Escenario | Qué aporta el tema | Qué cambia por contexto (C1 a C5) |
+ | --- | --- | --- |
+ | E1 | El alta del tramo se reparte en el esqueleto: la entidad en `Domain`, el caso de uso en `Application`, el repositorio en `Infrastructure`, el endpoint en `WebAPI` y la pantalla en el panel | C2: el panel es Blazor Interactive Server y es un cliente remoto de la API (C3: en I1 con una entidad de ejemplo; en I2, con el tramo) |
+@@ -145,9 +147,13 @@
+ #### 5. Preguntas guía
+ 
+ - Te piden sumar la referencia `Application → Contracts` para devolver directamente el tipo de respuesta: ¿qué fila de la tabla mirás, y qué cuesta aceptarla? (`ARQ` §8.3, nota 1, lo admite como «apartamiento válido» si la API es la única puerta de entrada, al costo de tocar los casos de uso cada vez que cambia el contrato.)
++  - *Pista:* la fila de `Tramos.Application` en la tabla de [T-N1.6.1, parte 2](#t-n1-6-1), y el campo «Nota» de la plantilla de la parte 7.
+ - En la salida de `dotnet list … reference` de la WebAPI no aparece `Domain`: ¿es un error? ¿Cómo lo comprobás sin leer el código?
++  - *Pista:* [T-N1.6.1, parte 2](#t-n1-6-1), el bloque «¿Por qué la WebAPI puede usar tipos de `Domain` sin referenciarlo?», y el resultado del paso 4 en la parte 4.
+ - ¿Sobra alguna referencia en el esqueleto? Compará cada lista con la tabla.
++  - *Pista:* la salida del paso 2 en [T-N1.6.1, parte 4](#t-n1-6-1), contra la tabla de la parte 2.
+ - ¿Cuándo no aplica? Cuando la solución tiene un solo proyecto: no hay nada que se despliegue por separado ni un contrato compartido, y el árbol completo no hace falta (`ARQ` §8.6). La tabla vuelve a servir en cuanto se suma el segundo proyecto.
++  - *Pista:* [T-N1.6.1, parte 2](#t-n1-6-1), el bloque «¿Qué dice la carpeta de primer nivel de una solución?».
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -198,7 +204,7 @@
+ 
+ **Qué se necesita.** [T-N1.6.1](#t-n1-6-1) y la salida de EJ-N1.11.
+ 
+-Poner las capas en carpetas da orden a la vista, pero no impide nada: dentro de un mismo proyecto todo ve a todo. Con un proyecto por capa, el compilador sólo deja usar lo que la referencia permite, y por eso esta guía elige proyectos. Pero el compilador tiene un límite que conviene ver con los propios ojos: acepta una referencia prohibida si no forma un ciclo. Esa la detecta una prueba de arquitectura, que el Plan de Trabajo pide como métrica: «dirección de dependencias entre capas (…) con pruebas en verde en cada integración» (`FPT:L623-L625`). Cómo se diseña esa prueba es tema de la guía 2 ([T-N5.7.3](#t-n5-7-3)<!-- etapa 6 -->); aquí se ve por qué hace falta.
++Poner las capas en carpetas da orden a la vista, pero no impide nada: dentro de un mismo proyecto todo ve a todo. Con un proyecto por capa, el compilador sólo deja usar lo que la referencia permite, y por eso esta guía elige proyectos. Pero el compilador tiene un límite que conviene ver con los propios ojos: acepta una referencia prohibida si no forma un ciclo. Esa la detecta una prueba de arquitectura, que el Plan de Trabajo pide como métrica: «dirección de dependencias entre capas (…) con pruebas en verde en cada integración»<!-- etapa 6: FPT:L623-L625 -->. Cómo se diseña esa prueba es tema de la guía 2 ([T-N5.7.3](#t-n5-7-3)<!-- etapa 6 -->); aquí se ve por qué hace falta.
+ 
+ #### 2. Definición
+ 
+@@ -242,7 +248,15 @@
+ 
+ #### 4. Ejemplos concretos
+ 
+-**EJ-N1.11 (ver [T-N1.2.1](#t-n1-2-1)).** De este ejemplo, esta sección usa las tres fallas provocadas y la prueba de `Domain`. Precondiciones: la carpeta del ejemplo y el SDK 10.0.403, o la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`; las órdenes y cómo abrir el contenedor están en `SALIDA.md`. Dónde: `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md` del repositorio de guías, revisión `aa7a889`, pasos 5 a 8 (SDK 10.0.403, 2026-12-09).
++**EJ-N1.11 (ver [T-N1.2.1](#t-n1-2-1)).** De este ejemplo, esta sección usa las tres fallas provocadas y la prueba de `Domain`. Precondiciones: la carpeta del ejemplo y el SDK 10.0.403, o la imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`; las órdenes de cada falla van con ella, y el contenedor se abre como abajo. Dónde: `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md` del repositorio de guías, revisión `aa7a889`, pasos 5 a 8 (SDK 10.0.403, 2026-12-09).
++
++Sin el SDK instalado, el contenedor se abre desde la raíz del repositorio de guías, y las órdenes de cada falla se escriben adentro (`SALIDA.md`, «Qué se corrió»):
++
++```bash
++docker run --rm -it -v "$PWD":/repo -w /repo/Ejemplos/01-Clean/EJ-N1.11-Esqueleto \
++  --user "$(id -u):$(id -g)" -e HOME=/tmp -e DOTNET_NOLOGO=1 -e DOTNET_CLI_TELEMETRY_OPTOUT=1 \
++  mcr.microsoft.com/dotnet/sdk:10.0.403 bash
++```
+ 
+ La prueba de `Domain`, que se escribe a mano en `tests/EJ-N1.11.Tramos.Domain.Tests/` (el proyecto de pruebas usa NUnit 4.3.2, con las versiones de `Directory.Packages.props` de la raíz del repositorio):
+ 
+@@ -271,13 +285,36 @@
+ 
+ `GetReferencedAssemblies()` devuelve los ensamblados que el `.dll` de `Domain` nombra en su metadato, los datos que el compilador guarda junto al código. Las pruebas de `Application` e `Infrastructure` no son iguales: sólo miran los ensamblados que empiezan con `Tramos.` y comprueban que estén en su lista (`Is.SubsetOf`): `Application` sólo puede nombrar `Tramos.Domain`; `Infrastructure`, `Tramos.Application` y `Tramos.Domain` (`ReferenciasDeApplicationTests.cs` y `ReferenciasDeInfrastructureTests.cs`; README del ejemplo). Un paquete como Entity Framework no lo rechazan, y en `Infrastructure` está bien que aparezca; la de `Domain`, en cambio, rechaza todo lo que no sea `System.*`.
+ 
+-**Falla 1, sin referencia** (paso 5). Un archivo `Atajo.cs` en `Domain` con `typeof(Tramos.Infrastructure.Capa)` (`typeof` pide el tipo sin crear ningún objeto: alcanza para que el compilador tenga que encontrarlo). Resultado registrado: código de salida 1 y (con las rutas acortadas en `…`)
++**Falla 1, sin referencia** (paso 5). Un archivo `Atajo.cs` en `Domain` con `typeof(Tramos.Infrastructure.Capa)` (`typeof` pide el tipo sin crear ningún objeto: alcanza para que el compilador tenga que encontrarlo). El archivo, `src/EJ-N1.11.Tramos.Domain/Atajo.cs`, tal como lo muestra `SALIDA.md`, y la orden:
++
++```csharp
++namespace Tramos.Domain;
++
++// Falla provocada: el dominio quiere usar algo de Infrastructure.
++public static class Atajo
++{
++    public static readonly Type Destino = typeof(Tramos.Infrastructure.Capa);
++}
++```
++
++```bash
++dotnet build EJ-N1.11-Esqueleto.slnx
++```
++
++Resultado registrado: código de salida 1 y (con las rutas acortadas en `…`)
+ 
+ ```text
+ /repo/…/src/EJ-N1.11.Tramos.Domain/Atajo.cs(6,57): error CS0234: The type or namespace name 'Infrastructure' does not exist in the namespace 'Tramos' (are you missing an assembly reference?) […/EJ-N1.11.Tramos.Domain.csproj]
+ ```
+ 
+-**Falla 2, la referencia prohibida con ciclo** (paso 6). Se «arregla» con `dotnet add src/EJ-N1.11.Tramos.Domain/… reference src/EJ-N1.11.Tramos.Infrastructure/…`. La orden responde `Reference … added to the project.` y sale con **0**; el build siguiente sale con 1 (el prefijo `/usr/share/dotnet/sdk/10.0.403/NuGet.targets(1298,5):` y la ruta, acortados en `…`):
++**Falla 2, la referencia prohibida con ciclo** (paso 6). Se «arregla» con la referencia, y se vuelve a compilar:
++
++```bash
++dotnet add src/EJ-N1.11.Tramos.Domain/EJ-N1.11.Tramos.Domain.csproj reference src/EJ-N1.11.Tramos.Infrastructure/EJ-N1.11.Tramos.Infrastructure.csproj
++dotnet build EJ-N1.11-Esqueleto.slnx
++```
++
++`dotnet add` responde `Reference … added to the project.` y sale con **0**; el build siguiente sale con 1 (el prefijo `/usr/share/dotnet/sdk/10.0.403/NuGet.targets(1298,5):` y la ruta, acortados en `…`):
+ 
+ ```text
+ …: error MSB4006: There is a circular dependency in the target dependency graph involving target "_GenerateRestoreProjectPathWalk". [/repo/…/src/EJ-N1.11.Tramos.Infrastructure/EJ-N1.11.Tramos.Infrastructure.csproj]
+@@ -285,7 +322,32 @@
+ 
+ ⚠ **Trampa:** `dotnet add … reference` no conoce la tabla; acepta cualquier referencia. Y el error no señala el proyecto que se tocó (`Domain`) sino otro del ciclo (`Infrastructure` en esta corrida; en otra forma del ejemplo, con otros proyectos, señalaba `Application`; por qué cambia no se midió). Se busca la referencia nueva, no el proyecto que nombra el mensaje.
+ 
+-**Falla 3, la que el compilador no ve** (paso 7). Se agrega `Domain → Contracts` y `Atajo.cs` usa `typeof(Tramos.Contracts.Capa)`. Resultado registrado: el build sale con **0** (`Build succeeded.`, 0 errores) y la prueba de `Domain` sale con 1:
++Antes de la falla 3 se deshace la 2 (`SALIDA.md`, paso 6):
++
++```bash
++dotnet remove src/EJ-N1.11.Tramos.Domain/EJ-N1.11.Tramos.Domain.csproj reference src/EJ-N1.11.Tramos.Infrastructure/EJ-N1.11.Tramos.Infrastructure.csproj
++rm src/EJ-N1.11.Tramos.Domain/Atajo.cs
++```
++
++**Falla 3, la que el compilador no ve** (paso 7). Se agrega `Domain → Contracts` y `Atajo.cs` usa `typeof(Tramos.Contracts.Capa)`. El archivo, tal como lo muestra `SALIDA.md`, y las órdenes:
++
++```csharp
++namespace Tramos.Domain;
++
++// Falla provocada: el dominio usa un tipo de Contracts. No hay ciclo: Contracts no referencia nada.
++public static class Atajo
++{
++    public static readonly Type Destino = typeof(Tramos.Contracts.Capa);
++}
++```
++
++```bash
++dotnet add src/EJ-N1.11.Tramos.Domain/EJ-N1.11.Tramos.Domain.csproj reference src/EJ-N1.11.Tramos.Contracts/EJ-N1.11.Tramos.Contracts.csproj
++dotnet build EJ-N1.11-Esqueleto.slnx
++dotnet test tests/EJ-N1.11.Tramos.Domain.Tests/EJ-N1.11.Tramos.Domain.Tests.csproj --no-build
++```
++
++Resultado registrado: el build sale con **0** (`Build succeeded.`, 0 errores) y la prueba de `Domain` sale con 1:
+ 
+ ```text
+   Failed El_dominio_solo_usa_la_biblioteca_base_de_NET [21 ms]
+@@ -295,7 +357,15 @@
+   But was:  < "Tramos.Contracts" >
+ ```
+ 
+-Al deshacer los cambios, las 5 pruebas vuelven a verde (paso 8). **El límite de esta prueba:** mira el metadato, y el compilador sólo nombra allí los ensamblados que el código usa; por eso, una `<ProjectReference>` que nadie usa no aparece. El paso 9 lo mide: con `Domain → Contracts` y sin `Atajo.cs`, el build sale con **0** y la prueba de `Domain` también (`Passed: 1`). Esa referencia sí la muestra `dotnet list … reference` ([T-N1.6.1](#t-n1-6-1)):
++Al deshacer los cambios, las 5 pruebas vuelven a verde (pasos 7 y 8):
++
++```bash
++dotnet remove src/EJ-N1.11.Tramos.Domain/EJ-N1.11.Tramos.Domain.csproj reference src/EJ-N1.11.Tramos.Contracts/EJ-N1.11.Tramos.Contracts.csproj
++rm src/EJ-N1.11.Tramos.Domain/Atajo.cs
++dotnet test EJ-N1.11-Esqueleto.slnx
++```
++
++**El límite de esta prueba:** mira el metadato, y el compilador sólo nombra allí los ensamblados que el código usa; por eso, una `<ProjectReference>` que nadie usa no aparece. El paso 9 lo mide: con `Domain → Contracts` y sin `Atajo.cs`, el build sale con **0** y la prueba de `Domain` también (`Passed: 1`). Esa referencia sí la muestra `dotnet list … reference` ([T-N1.6.1](#t-n1-6-1)):
+ 
+ ```text
+ $ dotnet list src/EJ-N1.11.Tramos.Domain/EJ-N1.11.Tramos.Domain.csproj reference
+@@ -317,10 +387,15 @@
+ #### 5. Preguntas guía
+ 
+ - Un compañero agrega `Domain → Contracts` «porque el dominio necesita el tipo de respuesta». Compila. ¿Qué te avisa, y qué le respondés con la tabla?
++  - *Pista:* la falla 3 de [T-N1.6.2, parte 4](#t-n1-6-2), y la fila de `Tramos.Domain` en la tabla de [T-N1.6.1](#t-n1-6-1).
+ - `dotnet add … reference` terminó con 0: ¿qué orden corrés después para saber si la referencia es aceptable?
++  - *Pista:* la «Trampa» de [T-N1.6.2, parte 4](#t-n1-6-2) y la lista de verificación de la parte 7.
+ - El `.csproj` de `Domain` tiene una `<ProjectReference>` a `Contracts` que ningún archivo usa, y el build termina bien: ¿la vería la prueba de `Domain`, que mira el metadato? ¿Qué orden la vería seguro? (Lo que hace la prueba en ese caso no se corrió en esta guía.)
+-- Y si esa referencia sin uso fuera a `Infrastructure`, ¿llegaría a correr la prueba? (Pista: la falla 2.)
++  - *Pista:* «El límite de esta prueba», al final de [T-N1.6.2, parte 4](#t-n1-6-2).
++- Y si esa referencia sin uso fuera a `Infrastructure`, ¿llegaría a correr la prueba?
++  - *Pista:* la falla 2 de [T-N1.6.2, parte 4](#t-n1-6-2), y la tabla de lo que frena cada cosa en la parte 2.
+ - ¿Cuándo no aplica? Con un solo proyecto (escalón 1 de [T-N1.7.1](#t-n1-7-1)) no hay referencias entre capas: si hay capas, son carpetas y la prueba es la única defensa, como en EJ-N1.8.
++  - *Pista:* EJ-N1.8 y «El contraste», en [T-N1.6.2, parte 4](#t-n1-6-2).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -360,7 +435,7 @@
+ - [ ] `dotnet list … reference` se revisa además de la prueba: una referencia sin uso no está en el metadato, y la prueba no la ve (EJ-N1.11, `SALIDA.md`, paso 9).
+ - [ ] Si se eligen carpetas en lugar de proyectos, está el ADR que lo justifica y la prueba es obligatoria.
+ 
+-**Fuentes.** `ARQ`, guía de arquitectura .NET de Lab-Documentos (público), revisión `19fa5b9`: §8.2 (L2403-L2408), https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md, consultada el 2026-12-09; repositorio de guías, revisión `aa7a889`: `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md` (2026-12-09) y sus pruebas en `tests/`; Lab-E2E.WebBlazor, `docs/adr/0003-capas.md` y `tests/MovilidadUrbana.UnitTests/Arquitectura/ArquitecturaTests.cs` en `1f02f40` (https://github.com/hdcm-dev/Lab-E2E.WebBlazor, consultado el 2026-12-09); Plan de Trabajo de la PPS, `FPT:L623-L625`.
++**Fuentes.** `ARQ`, revisión `19fa5b9`: §8.2 (L2403-L2408); repositorio de guías, revisión `aa7a889`: `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md` (2026-12-09) y sus pruebas en `tests/`; Lab-E2E.WebBlazor, `docs/adr/0003-capas.md` y `tests/MovilidadUrbana.UnitTests/Arquitectura/ArquitecturaTests.cs` en `1f02f40` (https://github.com/hdcm-dev/Lab-E2E.WebBlazor, consultado el 2026-12-09); Plan de Trabajo de la PPS<!-- etapa 6: FPT:L623-L625 -->.
+ 
+ <a id="t-n1-6-3"></a>
+ ### T-N1.6.3 `Contracts` y cliente remoto
+@@ -381,7 +456,7 @@
+ 
+ **Respuesta: con `Contracts`, un proyecto que sólo tiene los tipos de pedido y de respuesta, y que referencian la API y sus clientes .NET.**
+ 
+-Resuelve el acuerdo sin dependencia: «`Contracts` existe para que la API y sus clientes .NET compartan los mismos tipos de petición y respuesta sin que el cliente referencie el backend» (`ARQ:L2450`). Aparece «cuando aparece el primer cliente .NET que consume la API» (`ARQ:L2448`). **Qué no es:** el documento OpenAPI, que describe la API (sus rutas, sus pedidos y sus respuestas) en un formato que no depende del lenguaje: la especificación lo define como «a standard, language-agnostic interface to HTTP APIs» ([OpenAPI Specification](https://spec.openapis.org/oas/latest.html), versión 3.2.1, consultada el 2026-12-09). Si los consumidores están escritos en otro lenguaje, un proyecto .NET no les sirve, y su contrato es el documento que publica la API (`ARQ:L2450`); eso es [T-N3.2.1](#t-n3-2-1)<!-- etapa 6 -->. Tampoco es el lugar de las entidades: `Tramo` sigue en `Domain`, y lo que la API publica de él es otro tipo, en `Contracts` ([T-N3.1.5](#t-n3-1-5)<!-- etapa 6 -->).
++Resuelve el acuerdo sin dependencia: «`Contracts` existe para que la API y sus clientes .NET compartan los mismos tipos de petición y respuesta sin que el cliente referencie el backend» (`ARQ:L2450`). Aparece «cuando aparece el primer cliente .NET que consume la API» (`ARQ:L2448`). **Qué no es:** el documento OpenAPI, que describe la API (sus rutas, sus pedidos y sus respuestas) en un formato que no depende del lenguaje: la especificación lo define como «a standard, language-agnostic interface to HTTP APIs» ([OpenAPI Specification](https://spec.openapis.org/oas/latest.html), versión 3.2.1). Si los consumidores están escritos en otro lenguaje, un proyecto .NET no les sirve, y su contrato es el documento que publica la API (`ARQ:L2450`); eso es [T-N3.2.1](#t-n3-2-1)<!-- etapa 6 -->. Tampoco es el lugar de las entidades: `Tramo` sigue en `Domain`, y lo que la API publica de él es otro tipo, en `Contracts` ([T-N3.1.5](#t-n3-1-5)<!-- etapa 6 -->).
+ 
+ Un **cliente remoto** es una aplicación que usa la API por la red (HTTP), aunque corra en la misma computadora; uno **en el mismo proceso** llama a `Application` directamente, sin HTTP.
+ 
+@@ -389,7 +464,7 @@
+ 
+ **Respuesta: si el panel es el único cliente y corre en el mismo proceso; si hay o habrá otro, el panel es un cliente remoto y comparte con la API sólo `Contracts`.**
+ 
+-Resuelve qué fila de la tabla le toca al panel. La guía de referencia admite el cliente en el mismo proceso con `Application` «Solo si el cliente corre en el mismo proceso que el backend (Blazor en el servidor) y es el único. La señal para dejar de hacerlo es la aparición de un cliente remoto» (`ARQ:L2424`). El caso tiene una API desde el principio, porque el Plan de Trabajo pide que «cada caso de uso se expone y se prueba antes de su pantalla» (`PC:L232`); por eso los ejemplos de esta guía toman la variante en que el panel consume la API (`ART` §4.4). Es una decisión de los ejemplos, no del proyecto: el proyecto la registra en su ADR, con las dos variantes, en [T-N1.7.2](#t-n1-7-2). **Qué no es:** una regla de Blazor. Blazor Interactive Server puede llamar a `Application` en el mismo proceso; lo que lo impide en los ejemplos es la tabla, no la tecnología.
++Resuelve qué fila de la tabla le toca al panel. La guía de referencia admite el cliente en el mismo proceso con `Application` «Solo si el cliente corre en el mismo proceso que el backend (Blazor en el servidor) y es el único. La señal para dejar de hacerlo es la aparición de un cliente remoto» (`ARQ:L2424`). El caso tiene una API desde el principio, porque el Plan de Trabajo pide que «cada caso de uso se expone y se prueba antes de su pantalla»<!-- etapa 6: PC:L232 -->; por eso los ejemplos de esta guía toman la variante en que el panel consume la API (`ART` §4.4). Es una decisión de los ejemplos, no del proyecto: el proyecto la registra en su ADR, con las dos variantes, en [T-N1.7.2](#t-n1-7-2). **Qué no es:** una regla de Blazor. Blazor Interactive Server puede llamar a `Application` en el mismo proceso; lo que lo impide en los ejemplos es la tabla, no la tecnología.
+ 
+ El artefacto que deja esta sección, el panel con su única referencia a `Contracts`, es el que usa la pregunta siguiente de la guía: ¿cuánta estructura necesita el problema, y dónde queda la decisión? ([U-N1.7](#u-n1-7)).
+ 
+@@ -427,9 +502,13 @@
+ #### 5. Preguntas guía
+ 
+ - Mañana se suma una app de captura sin conexión (C2): ¿qué proyectos cambian, y cuál no debería cambiar?
++  - *Pista:* la fila E5 de [T-N1.6.3, parte 3](#t-n1-6-3) y la plantilla de la fila de un cliente, en la parte 7.
+ - El panel necesita mostrar la superficie de un tramo: ¿la toma de `Tramo` (en `Domain`) o de un tipo de `Contracts`? ¿Qué referencia le faltaría en el primer caso, y qué fila de la tabla la prohíbe?
++  - *Pista:* la fila de `Tramos.Panel` en la tabla de [T-N1.6.1, parte 2](#t-n1-6-1), y la parte 6 de [T-N1.6.3](#t-n1-6-3).
+ - Un cliente escrito en otro lenguaje quiere usar la API: ¿le sirve `Contracts`? ¿Qué le sirve?
++  - *Pista:* [T-N1.6.3, parte 2](#t-n1-6-3), el «Qué no es» del primer bloque.
+ - ¿Cuándo no aplica? Cuando no hay ningún cliente .NET que consuma la API: el contrato es el documento OpenAPI (`ARQ:L2448`). Y cuando el ADR del proyecto elige el panel en el mismo proceso como único cliente: el panel referencia `Application` y `Contracts` espera al primer cliente remoto.
++  - *Pista:* [T-N1.6.3, parte 2](#t-n1-6-3), el bloque «¿Qué decide si el panel usa los casos de uso directamente o pasa por la API?».
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -465,4 +544,4 @@
+ - [ ] Ningún tipo de `Contracts` es una entidad de `Domain`.
+ - [ ] El ADR del proyecto nombra la variante elegida.
+ 
+-**Fuentes.** `ARQ`, guía de arquitectura .NET de Lab-Documentos (público), revisión `19fa5b9`: §8.3, nota 2 (L2424), y §8.5 (L2446-L2450), https://github.com/hdcm-dev/Lab-Documentos/blob/19fa5b9/Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md, consultada el 2026-12-09; OpenAPI Specification 3.2.1, https://spec.openapis.org/oas/latest.html, consultada el 2026-12-09; repositorio de guías, revisión `aa7a889`: `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md` (2026-12-09) y los `.csproj` del panel en `Ejemplos/01-Clean/`; Plan de Trabajo de la PPS, `PC:L232`.
++**Fuentes.** `ARQ`, revisión `19fa5b9`: §8.3, nota 2 (L2424), y §8.5 (L2446-L2450); OpenAPI Specification 3.2.1, https://spec.openapis.org/oas/latest.html, consultada el 2026-12-09; repositorio de guías, revisión `aa7a889`: `Ejemplos/01-Clean/EJ-N1.11-Esqueleto/SALIDA.md` (2026-12-09) y los `.csproj` del panel en `Ejemplos/01-Clean/`; Plan de Trabajo de la PPS<!-- etapa 6: PC:L232 -->.

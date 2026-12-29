@@ -1,0 +1,5 @@
+.gitignore
+README.md
+PROMPTs/DEVs/Features/Crear-Temario/INPUTs/TMP/Base-Documental-Y-Ejemplos-Existente.md
+PROMPTs/DEVs/Features/Crear-Temario/INPUTs/TMP/Temarios-Tentativo.md
+PROMPTs/DEVs/Features/Crear-Temario/INPUTs/TMP/Tematica-Ejemplo.md

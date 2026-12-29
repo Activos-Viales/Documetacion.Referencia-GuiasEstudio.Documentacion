@@ -1,0 +1,540 @@
+# Glosario común de las guías
+
+Los términos técnicos que las guías definen en su primer uso, en una línea cada uno. Este glosario **no enseña**: cada entrada repite la definición que da la guía, dice con qué término vecino no hay que confundirla cuando la guía lo dice, y remite (→) a la sección donde el término se define. Para entenderlo de verdad, se lee esa sección.
+
+Los términos del proyecto vial (tramo, progresiva, activo, relevamiento, Encuentro…) no están aquí: están en el [glosario del caso](../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-glosario)<!-- etapa 6 -->, y la lista del final dice cuáles.
+
+**Cómo se lee una entrada.** **Término** (*en inglés, si la guía lo da*): la definición de la guía. *No es:* el vecino con que se confunde. → la sección dueña. Un término con dos sentidos lleva una entrada por sentido, con su ámbito entre paréntesis.
+
+**Índice.** [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J–K](#jk) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [R](#r) · [S](#s) · [T](#t) · [U–V](#uv) · [W–Y](#wy) · [Términos del caso](#terminos-del-caso)
+
+## A
+
+- **ABM**: alta, baja y modificación, el conjunto de pantallas con que se mantiene un tipo de dato; en inglés, CRUD, que suma la consulta. → [T-N4.3.1](#t-n4-3-1)<!-- etapa 6 -->
+- **Acción**: cada método público de un controlador marcado con `[HttpPost]` o `[HttpGet]`. → [T-N3.1.2](#t-n3-1-2)<!-- etapa 6 -->
+- **Acercamiento** (*zoom*): el nivel de detalle de un mapa; 12 en la vista del ejemplo. → [T-N9.4.1](#t-n9-4-1)<!-- etapa 6 -->
+- **Acto** (en las pruebas de punta a punta): «una unidad de trabajo que alguien necesita terminar, no una funcionalidad del sistema»: dar de alta un bacheo es un acto; gestionar bacheos, no. → [T-N5.6.2](#t-n5-6-2)<!-- etapa 6 -->
+- **Acto divisible**: una operación que se puede partir en partes con sentido propio, cada una revisable antes de la siguiente, como el alta de un tramo. → [T-N4.4.1](#t-n4-4-1)<!-- etapa 6 -->
+- **Acuse** (en el panel): el aviso de que una acción se hizo («Tramo RN99990040 guardado.»); va después de la respuesta del servidor, no al apretar el botón. → [T-N4.3.5](#t-n4-3-5)<!-- etapa 6 -->
+- **Acuse** (en la costura con JavaScript): el mensaje que vuelve de JavaScript cuando la persona toca un tramo: qué tramo, con qué versión del contrato y cuándo. → [T-N4.10.2](#t-n4-10-2)<!-- etapa 6 -->
+- **Adaptador**: la clase que cumple el contrato de un puerto con una tecnología concreta: `TramoRepository` cumple `ITramoRepository` con EF Core. → [T-N2.1.2](#t-n2-1-2)<!-- etapa 6 -->
+- **Adaptador de entrada**: el papel del controlador en Clean: traduce de afuera hacia adentro. → [T-N3.1.2](#t-n3-1-2)<!-- etapa 6 -->
+- **ADO.NET**: la forma básica de .NET de abrir una conexión, mandar SQL y leer filas; un controlador la implementa para cada motor (para PostgreSQL, `Npgsql`). → [T-N2.2.1](#t-n2-2-1)<!-- etapa 6 -->
+- **ADR** (registro de decisión de arquitectura): un documento corto con una decisión, el problema que la pidió y la alternativa descartada. → [T-N1.7.2](#t-n1-7-2)<!-- etapa 6 -->
+- **Agente** (en la guía 4): un programa con un modelo adentro en el que el modelo decide qué sigue y cuándo terminó. *No es:* un workflow, aunque tenga un modelo adentro, porque ahí el camino lo escribió el programador; ni un asistente que sólo responde texto; ni el agente de código, el programa que ejecuta al modelo. → [T-N11.2.1](#t-n11-2-1)<!-- etapa 6 -->
+- **Agente de código**: el programa que ejecuta al modelo: lee el repositorio, escribe archivos y corre órdenes guiado por él (Claude Code, por ejemplo). En la guía 5 se lo llama, corto, «el agente». *No es:* el modelo, que no abre nada por su cuenta, ni la herramienta, ni el asistente conversacional. → [T-N11.1.1](#t-n11-1-1)<!-- etapa 6 --><!-- etapa 6: guía 5 sin aprobar -->
+- **Agregado**: un grupo de entidades que se modifica como una unidad, con una entidad raíz que es la única que se referencia desde afuera. → [T-N1.5.2](#t-n1-5-2)<!-- etapa 6 -->
+- **Almacén vectorial**: una base que conserva los vectores entre un arranque y el siguiente, a la que la aplicación llega por las clases de `Microsoft.Extensions.VectorData` y el conector de esa base. *No es:* la memoria del proceso, donde código propio los recalcula al arrancar. → [T-N12.4.4](#t-n12-4-4)<!-- etapa 6 -->
+- **Alternativa nativa**: hacer lo mismo que un paquete con la plataforma o con código propio, sin el paquete. → [T-N1.7.3](#t-n1-7-3)<!-- etapa 6 -->
+- **Ámbito** (*scope*): lo que en una aplicación web hace cada pedido: el período en que vive un servicio Scoped. → [T-N1.10.5](#t-n1-10-5)<!-- etapa 6 -->
+- **Análisis funcional**: mira lo que el usuario ve y pide: los criterios de la historia, los datos y sus reglas, y qué responde el sistema ante un error. *No es:* el análisis técnico. → [T-N7.4.1](#t-n7-4-1)<!-- etapa 6 -->
+- **Análisis técnico**: mira lo que hace falta para que la historia se cumpla: dónde se comprueba cada dato, qué hay que preguntar afuera y qué tiene que existir antes; corre en paralelo con el funcional. → [T-N7.4.1](#t-n7-4-1)<!-- etapa 6 -->
+- **Análisis de proximidad**: preguntar qué está cerca de qué. → [T-N9.5.3](#t-n9-5-3)<!-- etapa 6 -->
+- **Anfitrión** (*host*, en contenedores): la computadora donde corre el motor de contenedores. *No es:* el host de una aplicación .NET. → [T-N6.2.1](#t-n6-2-1)<!-- etapa 6 -->
+- **Anillo de claves**: el conjunto de claves con que Data Protection, la biblioteca de cifrado de ASP.NET Core, cifra y descifra la cookie. → [T-N3.3.2](#t-n3-3-2)<!-- etapa 6 -->
+- **Anomalía de serialización**: el resultado de confirmar un grupo de transacciones no coincide con ningún orden de correrlas una después de la otra; sólo SERIALIZABLE la impide. → [T-N2.9.4](#t-n2-9-4)<!-- etapa 6 -->
+- **Anotación de datos**: un atributo de C# sobre una propiedad (`[Required]`, obligatorio) que una validación lee. → [T-N4.3.1](#t-n4-3-1)<!-- etapa 6 -->
+- **API de mapas**: en el proyecto, Leaflet, la biblioteca de JavaScript que dibuja el mapa en el navegador. *No es:* un GIS. → [T-N9.1.1](#t-n9-1-1)<!-- etapa 6 -->
+- **Árbol de trabajo**: la carpeta con los archivos que editás en un repositorio git. → [T-N6.1.1](#t-n6-1-1)<!-- etapa 6 -->
+- **Archivo de bloqueo** (`package-lock.json`): fija la versión exacta de cada paquete de npm, incluidas las dependencias de las dependencias. → [T-N4.10.3](#t-n4-10-3)<!-- etapa 6 -->
+- **Archivo `.trx`**: el archivo de resultados que deja `dotnet test` con `--logger trx`, un XML con una línea por prueba y su resultado. → [T-N5.6.4](#t-n5-6-4)<!-- etapa 6 -->
+- **Archivo de variables**: el archivo donde queda escrito un valor para no tipearlo en cada corrida; vive fuera del repositorio y de la imagen, y se pasa con `--env-file`; el repositorio guarda sólo una plantilla sin el valor real, `.env.example`. → [T-N6.4.2](#t-n6-4-2)<!-- etapa 6 -->
+- **Argumento**: el valor que se le pasa a una función al llamarla. → [T-N11.1.2](#t-n11-1-2)<!-- etapa 6 -->
+- **ARIA**: un conjunto de atributos HTML (`aria-…`) que le dicen al lector de pantalla lo que el HTML solo no dice. → [T-N4.7.4](#t-n4-7-4)<!-- etapa 6 -->
+- **Arranque en frío**: abrir la app con el proceso cerrado; recorre todo el arranque y es el único momento en que se activa una versión nueva del contenido. → [T-N13.2.4](#t-n13-2-4)<!-- etapa 6 -->
+- **Artefacto**: un archivo que deja un paso del trabajo y que usa el paso siguiente: una spec, un plan, una lista de tareas, el código. → [T-N8.0.1](#t-n8-0-1)<!-- etapa 6 --><!-- etapa 6: guía 5 sin aprobar -->
+- **Aserción**: la línea que compara lo que pasó con lo esperado (`Assert.That(…)`). → [T-N5.1.1](#t-n5-1-1)<!-- etapa 6 -->
+- **Asistente** (en el panel): el formulario por pasos; avisa que la persona pidió otro paso, y la página concede o niega el cambio. *No es:* el asistente conversacional. → [T-N4.4.1](#t-n4-4-1)<!-- etapa 6 -->
+- **Asistente conversacional**: un programa que conversa con la persona en lenguaje natural; la guía 6 lo suma a la aplicación de la guía 1. *No es:* el formulario por pasos del panel, ni el agente de código. → [U-N12.1](#u-n12-1)<!-- etapa 6 -->
+- **Asincrónico**: quien manda un mensaje sigue con lo suyo sin esperar la respuesta. *No es:* sincrónico. → [U-N1.8](#u-n1-8)<!-- etapa 6 -->
+- **Atomicidad**: la propiedad de que un grupo de órdenes quede entero o no quede. → [T-N2.9.3](#t-n2-9-3)<!-- etapa 6 -->
+- **Atributo** (en C#): una marca entre corchetes, como `[Test]`, que una biblioteca usa para encontrar lo que marca. → [T-N1.0.2](#t-n1-0-2)<!-- etapa 6 -->
+- **Atribución**: el texto que dice de quién son los datos del mapa, en un recuadro de Leaflet. → [T-N9.4.6](#t-n9-4-6)<!-- etapa 6 -->
+- **Autenticación**: averiguar quién hace el pedido; pasa en cada pedido, con la credencial que dejó el ingreso. *No es:* la autorización, que decide después si esa persona puede hacer lo que pide, ni el ingreso, que pasa una vez. → [T-N3.3.1](#t-n3-3-1)<!-- etapa 6 -->
+- **Auto** (*Interactive Auto*, modo de render de Blazor): arranca como Interactive Server y, en las visitas siguientes, cuando el navegador ya bajó lo necesario, sigue como WebAssembly; para llegar a los datos, una interfaz con una implementación por lado. → [T-N4.1.3](#t-n4-1-3)<!-- etapa 6 -->
+- **Autocommit**: el modo en que cada orden se confirma sola. → [T-N2.9.1](#t-n2-9-1)<!-- etapa 6 -->
+- **Autorización**: decidir si quien llama puede hacer lo que pide; en ASP.NET Core, con políticas. *No es:* validación de negocio: una regla del caso rota da 422, no 403. → [T-N3.3.1](#t-n3-3-1)<!-- etapa 6 -->
+- **`AutomationId`**: la propiedad de un control MAUI que se traduce al identificador de accesibilidad de cada plataforma; cumple el papel del `data-testid` de la web. → [T-N5.5.3](#t-n5-5-3)<!-- etapa 6 -->
+- **Aviso de seguridad**: la publicación de una vulnerabilidad conocida; GitHub los numera `GHSA-…` y el registro común, `CVE-…`. → [T-N1.7.3](#t-n1-7-3)<!-- etapa 6 -->
+
+## B
+
+- **Banda de funciones** (*feature band*): en una versión del SDK como `10.0.403`, el 4; la mayor es 10, la menor 0 y el parche 03. → [T-N1.1.1](#t-n1-1-1)<!-- etapa 6 -->
+- **Base del PR**: lo ya publicado en la rama principal (`main`), contra lo que se compara el cambio. → [T-N13.7.1](#t-n13-7-1)<!-- etapa 6 -->
+- **Base primero**: la estrategia en que manda la base: el esquema se cambia en la base y el código se sigue leyéndola con el *scaffold* regenerado, o a mano; nadie corre `migrations add`. *No es:* la línea base, que pasa una base existente a migraciones. → [T-N2.8.4](#t-n2-8-4)<!-- etapa 6 -->
+- **Batería**: el conjunto de pruebas de JavaScript que corre con `npm test`, sin navegador. → [T-N4.10.4](#t-n4-10-4)<!-- etapa 6 -->
+- **BEM** (bloque, elemento, modificador): una convención de nombres de clases CSS: `.wizard`, `.wizard__paso`, `.btn--primario`; los estados van aparte, con `is-`. → [T-N4.4.4](#t-n4-4-4)<!-- etapa 6 -->
+- **Beneficio**: lo que gana quien usa el sistema cuando la historia está hecha: la parte «para…». → [T-N7.3.3](#t-n7-3-3)<!-- etapa 6 -->
+- **Bind mount**: el montaje de una carpeta del anfitrión dentro del contenedor; sirve para el código, y en Linux conserva los UID y GID numéricos. *No es:* un volumen: el bind mount depende de la estructura de carpetas y del sistema del anfitrión, y el volumen lo administra Docker por completo. → [T-N6.2.3](#t-n6-2-3)<!-- etapa 6 -->
+- **`blazor.web.js`**: el script de Blazor que la página carga en el navegador; es el que abre la conexión. → [T-N4.1.1](#t-n4-1-1)<!-- etapa 6 -->
+- **Bloqueo por intentos**: Identity bloquea la cuenta tras varios intentos fallidos; por omisión, cinco intentos y cinco minutos. → [T-N3.3.3](#t-n3-3-3)<!-- etapa 6 -->
+- **Bootstrap**: una biblioteca de CSS y JavaScript muy usada; el panel no la usa. → [T-N4.9.2](#t-n4-9-2)<!-- etapa 6 -->
+- **BSD 2-Clause**: una licencia de código abierto que permite usar y redistribuir el código conservando el aviso de derechos. → [T-N9.5.2](#t-n9-5-2)<!-- etapa 6 -->
+- **Bucle**: la repetición de pedir, ejecutar y devolver: el modelo pide una herramienta, el código la ejecuta, el resultado vuelve al modelo, y el modelo pide otra o responde. → [T-N11.2.1](#t-n11-2-1)<!-- etapa 6 -->
+- **Bucle de herramientas**: la pieza que ejecuta la herramienta que pidió el modelo, le devuelve el resultado y vuelve a llamarlo; en `Microsoft.Extensions.AI`, `UseFunctionInvocation`. → [T-N12.5.2](#t-n12-5-2)<!-- etapa 6 -->
+- **`buildx`**: el complemento de construcción de Docker. → [T-N6.3.4](#t-n6-3-4)<!-- etapa 6 -->
+- **Bundle**: un único archivo de JavaScript que trae adentro el código propio y Leaflet; no conoce Blazor ni .NET. → [T-N4.10.1](#t-n4-10-1)<!-- etapa 6 -->
+- **bUnit**: una biblioteca de pruebas que pinta componentes Razor en memoria, sin navegador ni circuito. → [T-N5.5.2](#t-n5-5-2)<!-- etapa 6 -->
+- **Búsqueda híbrida**: dos búsquedas sobre los mismos fragmentos, una por términos y otra por coseno, que dan dos listas ordenadas y se fusionan por el puesto. *No es:* pegar una lista debajo de la otra, que relega la segunda entera. → [T-N12.4.5](#t-n12-4-5)<!-- etapa 6 -->
+- **Búsqueda por términos**: la que ordena los fragmentos por las palabras que comparten con la pregunta. *No es:* un filtro: ordena, no descarta ni cuenta. → [T-N12.4.5](#t-n12-4-5)<!-- etapa 6 -->
+
+## C
+
+- **Cadena de conexión**: el texto con servidor, puerto, base, usuario y clave con que la aplicación se conecta a la base; lleva un secreto. → [T-N2.2.1](#t-n2-2-1)<!-- etapa 6 -->
+- **Cadena de consulta** (*query string*): la parte de la dirección que va después de `?`, con pares `nombre=valor` separados por `&`. → [T-N4.3.4](#t-n4-3-4)<!-- etapa 6 -->
+- **Camino mixto**: la tercera estrategia: la base existente se lee una vez con el *scaffold*, y desde ahí manda la clase y el esquema cambia por migraciones. El nombre es de esta guía, no de Microsoft. *No es:* Model First. → [T-N2.8.4](#t-n2-8-4)<!-- etapa 6 -->
+- **Campo anulable**: un campo declarado con un tipo que admite `null`, para un dato que el pedido puede no traer. → [T-N12.3.2](#t-n12-3-2)<!-- etapa 6 -->
+- **Capa** (en la arquitectura): un grupo de código con una sola clase de responsabilidad; en la guía 1, cada capa es un proyecto. *No es:* la capa de un mapa. → [T-N1.2.1](#t-n1-2-1)<!-- etapa 6 -->
+- **Capa** (en un mapa): un conjunto de elementos del mismo tipo que se muestran y se editan juntos; en la base, una tabla con una columna de geometría. → [T-N9.2.1](#t-n9-2-1)<!-- etapa 6 -->
+- **Capa de interop**: el segundo archivo de la construcción de JavaScript; importa el bundle, recibe la referencia a .NET y es el único que llama a `invokeMethodAsync`. → [T-N4.10.1](#t-n4-10-1)<!-- etapa 6 -->
+- **Capa de teselas**: la capa de Leaflet que pide las teselas y las ubica (`tileLayer`). → [T-N9.4.1](#t-n9-4-1)<!-- etapa 6 -->
+- **Capa superpuesta** (*overlay*): una capa que se prende y se apaga sobre el fondo del mapa. → [T-N9.4.2](#t-n9-4-2)<!-- etapa 6 -->
+- **Capacidad**: algo que el producto le permite hacer a alguien como unidad de valor completa: registrar un tramo es una; guardar la fecha de cada escritura, no. → [T-N7.3.1](#t-n7-3-1)<!-- etapa 6 -->
+- **Carta muerta** (*dead letter*): las operaciones pendientes que el servidor rechazó o que reintentar no arregla; no se borran, se muestran al usuario. → [T-N13.6.3](#t-n13-6-3)<!-- etapa 6 -->
+- **Caso borde**: una situación en el límite de una regla, como una progresiva de destino igual a la de origen. → [T-N7.3.4](#t-n7-3-4)<!-- etapa 6 -->
+- **Caso de prueba**: la verificación instrumentada de un criterio: con qué datos, desde qué estado, con qué acción y qué resultado observable decide si pasó. *No es:* cada prueba que lo implementa; un caso puede tener varias pruebas, en niveles distintos (el capítulo U-N5.1 llama todavía «caso de prueba» al método `[Test]`). → [T-N5.6.1](#t-n5-6-1)<!-- etapa 6 -->
+- **Catálogo cerrado**: una lista de valores fuera de la cual el dato se rechaza. → [T-N2.4.2](#t-n2-4-2)<!-- etapa 6 -->
+- **Categoría** (en el registro): el nombre jerárquico de un mensaje de registro, como `Microsoft.EntityFrameworkCore.Database.Command`. → [T-N2.8.3](#t-n2-8-3)<!-- etapa 6 -->
+- **Categoría** (en las pruebas): el rótulo de NUnit que agrupa pruebas para elegirlas o dejarlas afuera. → [T-N5.8.1](#t-n5-8-1)<!-- etapa 6 -->
+- **CDD** (*Corpus-Driven Development*, desarrollo guiado por corpus): una manera de especificar con agentes en la que todo lo especificado vive en un solo lugar, el corpus, y el cambio entra por parcelas; su lema, «el corpus gobierna, la parcela ejecuta». *No es:* SDD (Spec Kit) ni SDD ágil. → [T-N15.1.3](#t-n15-1-3)<!-- etapa 6 -->
+- **CDN**: un servidor de terceros que reparte archivos comunes a muchos sitios. → [T-N4.9.1](#t-n4-9-1)<!-- etapa 6 -->
+- **Certificado**: un archivo firmado que asocia una clave con un nombre. → [U-N3.7](#u-n3-7)<!-- etapa 6 -->
+- **`CHECK`**: la restricción que limita los valores de una columna. → [T-N1.4.3](#t-n1-4-3)<!-- etapa 6 -->
+- **Checkpointer**: el objeto que guarda el estado del grafo después de cada paso: la pieza que guarda la conversación. → [T-N11.4.1](#t-n11-4-1)<!-- etapa 6 -->
+- **Chequeo de salud** (*healthcheck*): una orden que el motor corre dentro del contenedor cada tanto, y cuyo código de salida dice si el servicio está sano (`healthy`) o no. → [T-N6.5.2](#t-n6-5-2)<!-- etapa 6 -->
+- **CI** (integración continua): cada integrante integra su trabajo a la línea principal seguido, al menos a diario, y cada integración se verifica con una construcción automatizada que incluye pruebas. *No es:* la entrega ni el despliegue continuo (CD). → [T-N6.6.1](#t-n6-6-1)<!-- etapa 6 -->
+- **Circuito**: la conexión que queda abierta entre el navegador y el servidor en el modo Interactive Server; por ella viajan el clic hacia el C# y el cambio de vuelta a la página. → [U-N4.10](#u-n4-10)<!-- etapa 6 -->
+- **Ciudad satélite** (en el mapa del conjunto): el dibujo de una especialización, una ciudad con su cuerpo propio que vive de otra, pegada a ella y con un camino corto; la guía 8 es la ciudad satélite de la 5. *No es:* un barrio, que en el mapa es un tema. → [marco de referencia, §8](../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-lectura)
+- **Claim**: cada dato de la identidad de quien llama que viaja en la cookie o en el token. → [T-N3.3.2](#t-n3-3-2)<!-- etapa 6 -->
+- **Clase parcial** (`partial class`): una clase de C# escrita en más de un archivo; el compilador junta las partes. → [T-N2.8.2](#t-n2-8-2)<!-- etapa 6 -->
+- **Clase primero**: la estrategia en que manda la clase, el modelo de EF Core: el esquema lo cambian las migraciones. Es la de este proyecto. *No es:* crear la base desde el modelo con `EnsureCreated`. → [T-N2.8.4](#t-n2-8-4)<!-- etapa 6 -->
+- **Clave** (de una integración de Spec Kit): el nombre con que se elige la integración: `claude`, `copilot`. *No es:* una contraseña. → [T-N8.0.5](#t-n8-0-5)<!-- etapa 6 --><!-- etapa 6: guía 5 sin aprobar -->
+- **Clave de idempotencia**: un valor único por envío que viaja con cada intento; con él el servidor reconoce que ya lo recibió, responde lo que guardó la primera vez y no escribe otra vez. → [T-N13.6.3](#t-n13-6-3)<!-- etapa 6 -->
+- **Clave foránea**: la columna que tiene que apuntar a una fila que existe en otra tabla. → [T-N1.4.3](#t-n1-4-3)<!-- etapa 6 -->
+- **Cliente**: el programa que llama a la API; en el caso, el panel. → [U-N3.7](#u-n3-7)<!-- etapa 6 -->
+- **Cliente guionado**: un sustituto del modelo que contesta con un guion fijo. → [T-N11.1.2](#t-n11-1-2)<!-- etapa 6 -->
+- **Clon**: una copia entera de la historia de un repositorio. → [T-N6.1.1](#t-n6-1-1)<!-- etapa 6 -->
+- **Clon limpio**: el repositorio tal como lo baja una computadora que nunca lo tuvo: sólo lo que está en sus commits. → [T-N3.5.1](#t-n3-5-1)<!-- etapa 6 -->
+- **Codificación**: la tabla que traduce cada letra a bytes en el disco; con UTF-8 la «ñ» se guarda con otros bytes que con cp1252. → [T-N6.2.1](#t-n6-2-1)<!-- etapa 6 -->
+- **Código de estado**: el número de tres cifras con que la API responde: 201 creado, 400 sin la forma del contrato, 401 sin identificar, 403 sin permiso, 422 rompe una regla del alta. → [T-N3.1.3](#t-n3-1-3)<!-- etapa 6 -->
+- **Código de salida** (`rc`): el número que devuelve cada orden al terminar; 0 dice que terminó bien. → [T-N6.2.3](#t-n6-2-3)<!-- etapa 6 -->
+- **Código estable**: la clave de un valor de catálogo, que no cambia aunque cambie su nombre. → [T-N2.4.2](#t-n2-4-2)<!-- etapa 6 -->
+- **Colaborador**: un objeto del que el sistema bajo prueba depende para hacer su trabajo, como el repositorio de un caso de uso. → [T-N5.2.1](#t-n5-2-1)<!-- etapa 6 -->
+- **Comando** (de Spec Kit): una instrucción que se escribe en el chat del agente, como `/speckit.plan`, y que el agente ejecuta con un prompt preparado por la herramienta. → [T-N8.1.3](#t-n8-1-3)<!-- etapa 6 --><!-- etapa 6: guía 5 sin aprobar -->
+- **Componente aislado**: el único lugar del panel que conoce la biblioteca del mapa. → [T-N9.4.3](#t-n9-4-3)<!-- etapa 6 -->
+- **Componente bajo prueba**: el componente que la prueba de bUnit dibuja. → [T-N5.5.2](#t-n5-5-2)<!-- etapa 6 -->
+- **Componente Razor**: un archivo `.razor` que mezcla HTML y C#; la página es un componente con ruta propia. → [T-N4.1.1](#t-n4-1-1)<!-- etapa 6 -->
+- **Compuerta** (en una entrega): una prueba que frena la entrega si una condición no se cumple. *No es:* las compuertas G1 a G5 del material (glosario del caso). → [T-N9.4.6](#t-n9-4-6)<!-- etapa 6 -->
+- **Conector** (de un almacén vectorial): la biblioteca que implementa, para una base, las clases abstractas `VectorStore` y `VectorStoreCollection<TKey, TRecord>` de `Microsoft.Extensions.VectorData`; con otro conector cambia la base sin cambiar la lógica de la aplicación. → [T-N12.4.4](#t-n12-4-4)<!-- etapa 6 -->
+- **Consistencia eventual**: durante un rato, dos partes del sistema pueden ver datos distintos, y se ponen de acuerdo después. → [U-N1.8](#u-n1-8)<!-- etapa 6 -->
+- **Constitución** (en Spec Kit): el archivo `.specify/memory/constitution.md` con las reglas que valen siempre en el proyecto; lo escribe `/speckit.constitution` una vez por proyecto y lo leen los pasos siguientes. → [T-N8.2.1](#t-n8-2-1)<!-- etapa 6 --><!-- etapa 6: guía 5 sin aprobar -->
+- **Contenedor** (Docker): un proceso que corre aislado y arranca desde un paquete ya armado, la imagen. *No es:* una máquina virtual, que arranca su propio sistema operativo; ni el contenedor de servicios, ni el contenedor nativo. → [T-N6.2.1](#t-n6-2-1)<!-- etapa 6 -->
+- **Contenedor de servicios**: un objeto de .NET, dentro de la aplicación, que crea los objetos que las clases piden. *No es:* un contenedor Docker. → [T-N1.10.3](#t-n1-10-3)<!-- etapa 6 -->
+- **Contenedor nativo**: la aplicación MAUI que se instala en el teléfono; adentro corre el contenido. *No es:* el contenedor de servicios ni un contenedor Docker. → [T-N13.1.2](#t-n13-1-2)<!-- etapa 6 -->
+- **Contenido** (en la app móvil): la parte Blazor WebAssembly que corre dentro del contenedor nativo, en un `HybridWebView`, y se actualiza por la red. → [T-N13.1.2](#t-n13-1-2)<!-- etapa 6 -->
+- **Contexto** (de un modelo): el texto que el modelo recibe en cada llamada; lo arma el programa que lo ejecuta. → [T-N11.1.1](#t-n11-1-1)<!-- etapa 6 -->
+- **Contexto de bUnit** (`BunitContext`): el objeto que dibuja los componentes y guarda los servicios que reciben. → [T-N5.5.2](#t-n5-5-2)<!-- etapa 6 -->
+- **Contexto de construcción**: la carpeta que se le pasa a `docker build`: lo que `COPY` puede ver mientras se arma la imagen. → [T-N6.4.1](#t-n6-4-1)<!-- etapa 6 -->
+- **Contexto delimitado** (*bounded context*): el borde dentro del cual un modelo del negocio y sus palabras significan una sola cosa. → [U-N1.8](#u-n1-8)<!-- etapa 6 -->
+- **Contrato de salida**: el Response, con los campos que pide la historia y ninguno más. → [T-N3.1.5](#t-n3-1-5)<!-- etapa 6 -->
+- **Control de capas**: el recuadro del mapa con las casillas de las capas. → [T-N9.4.2](#t-n9-4-2)<!-- etapa 6 -->
+- **Conversor de valor** (EF Core): dos funciones que convierten un valor al escribirlo en la base y al leerlo; así se guarda un objeto de valor como texto. → [T-N2.1.1](#t-n2-1-1)<!-- etapa 6 -->
+- **Corpus** (de un asistente): el conjunto de textos que el asistente usa para contestar. → [T-N12.4.2](#t-n12-4-2)<!-- etapa 6 -->
+- **Corpus** (en CDD): todo lo especificado del producto, una pieza por archivo, con versión: la visión, el objetivo del producto, las épicas, las historias, las reglas y las entidades. Es lo que rige. *No es:* el corpus de un asistente. → [T-N15.2.1](#t-n15-2-1)<!-- etapa 6 -->
+- **Costo de continuidad**: el tiempo que se va en abrir y cerrar sesiones y en el seguimiento, y no en construir. → [T-N7.6.4](#t-n7-6-4)<!-- etapa 6 -->
+- **Costo de salida**: lo que hay que reescribir si un paquete se saca. → [T-N1.7.3](#t-n1-7-3)<!-- etapa 6 -->
+- **CPM** (*Central Package Management*): la versión de cada paquete se escribe una sola vez, en un archivo `Directory.Packages.props` en la raíz del repositorio, y cada proyecto nombra el paquete sin versión. → [T-N1.7.3](#t-n1-7-3)<!-- etapa 6 -->
+- **CQRS**: separar la responsabilidad de las órdenes que cambian datos de la de las consultas que los leen. → [U-N1.8](#u-n1-8)<!-- etapa 6 -->
+- **Credencial**: lo que quien llama presenta para probar quién es: una contraseña, una cookie, un token, una clave o un certificado. → [U-N3.7](#u-n3-7)<!-- etapa 6 -->
+- **Criterio de aceptación**: una condición verificable de una historia, con la forma «dado, cuando, entonces». En una spec, el escenario *Given/When/Then* ([T-N8.2.2](#t-n8-2-2)<!-- etapa 6 -->). → [T-N5.6.1](#t-n5-6-1)<!-- etapa 6 -->
+- **Criterio de éxito** (en WCAG): una condición numerada que se cumple o no («2.1.1 Teclado»), con un nivel de conformidad: A, AA o AAA. → [T-N4.7.4](#t-n4-7-4)<!-- etapa 6 -->
+- **Cronograma**: el calendario de las tareas de un proyecto. → [T-N7.1.3](#t-n7-1-3)<!-- etapa 6 -->
+- **CSS aislado**: el archivo `.razor.css` al lado del componente, cuyos estilos se aplican sólo a ese componente. → [T-N4.1.1](#t-n4-1-1)<!-- etapa 6 -->
+
+## D
+
+- **Daemon**: un programa que queda corriendo en segundo plano. → [T-N6.2.4](#t-n6-2-4)<!-- etapa 6 -->
+- **Data Protection**: la biblioteca de cifrado de ASP.NET Core; cifra la cookie con el anillo de claves. → [T-N3.3.2](#t-n3-3-2)<!-- etapa 6 -->
+- **Dato cartográfico**: el que sirve para ver y medir en el mapa; en el caso, la geometría. *No es:* el dato de negocio. → [T-N9.2.2](#t-n9-2-2)<!-- etapa 6 -->
+- **Dato de negocio**: el que usa el organismo para hablar del camino, «el bache del km 3,25 de la RN9999»; en el caso, la progresiva. *No es:* el dato cartográfico. → [T-N9.2.2](#t-n9-2-2)<!-- etapa 6 -->
+- **Datos iniciales**: la parte de la semilla que no es catálogo: las filas de la red con las que el sistema empieza a trabajar. → [T-N2.4.3](#t-n2-4-3)<!-- etapa 6 -->
+- **DBSCAN**: un método de agrupamiento por densidad. → [T-N9.5.3](#t-n9-5-3)<!-- etapa 6 -->
+- **DDD** (*Domain-Driven Design*): diseño guiado por el dominio. → [U-N1.8](#u-n1-8)<!-- etapa 6 -->
+- **Decorador** (en Python): una línea con `@` encima de una función, que la pasa por otra función antes de usarla. → [T-N11.4.1](#t-n11-4-1)<!-- etapa 6 -->
+- **Defecto**: una diferencia entre lo que el sistema hace y lo que tendría que hacer según un criterio, o lo que la persona esperaba hacer y no pudo. → [T-N5.7.2](#t-n5-7-2)<!-- etapa 6 -->
+- **Delegado**: un tipo de C# que representa un método; en él se convierte una lambda. → [T-N1.0.2](#t-n1-0-2)<!-- etapa 6 -->
+- **Delegar**: dejar que un programa actúe en nombre de una persona sin darle la contraseña de esa persona. → [U-N3.7](#u-n3-7)<!-- etapa 6 -->
+- **Dependencia** (en el backlog): un ítem que tiene que estar hecho antes que otro. → [T-N7.5.1](#t-n7-5-1)<!-- etapa 6 -->
+- **Deriva**: el estado en que dos artefactos de la misma funcionalidad dicen cosas distintas. → [T-N8.4.2](#t-n8-4-2)<!-- etapa 6 --><!-- etapa 6: guía 5 sin aprobar -->
+- **Desafío** (*challenge*): lo que hace la autenticación cuando falta la credencial; su forma la decide el esquema: la cookie manda a la página de ingreso y el token contesta 401. → [T-N3.3.1](#t-n3-3-1)<!-- etapa 6 -->
+- **Descarga masiva** (*prefetch*): pedir teselas que nadie está mirando. → [T-N9.4.6](#t-n9-4-6)<!-- etapa 6 -->
+- **Desplegar**: poner en marcha una versión del sistema en el lugar donde corre. → [U-N1.8](#u-n1-8)<!-- etapa 6 -->
+- **Devcontainer**: un contenedor de desarrollo definido por un archivo `devcontainer.json` del repositorio. → [T-N6.3.3](#t-n6-3-3)<!-- etapa 6 -->
+- **Diccionario de datos**: el documento que dice, para cada dato, su tipo, su largo, si es obligatorio y su regla; la base no lo lee: lee un esquema. El del caso, el v1, está en el glosario del caso. → [T-N2.1.4](#t-n2-1-4)<!-- etapa 6 -->
+- **Digest**: la huella `sha256:` que identifica una imagen exacta. *No es:* la etiqueta, que puede moverse. → [T-N6.3.4](#t-n6-3-4)<!-- etapa 6 -->
+- **Dimensión Z**: la altura; una geometría con altura se nombra con una Z al final (`LineStringZ`). → [T-N9.2.4](#t-n9-2-4)<!-- etapa 6 -->
+- **Disparador** (*trigger*): una función que la base ejecuta sola en cada alta o modificación de una tabla, antes de guardar la fila. → [T-N9.3.2](#t-n9-3-2)<!-- etapa 6 -->
+- **DLL**: el archivo que deja la compilación de un proyecto .NET (ver ensamblado). → [T-N6.3.1](#t-n6-3-1)<!-- etapa 6 -->
+- **Doble de prueba**: una clase que implementa el mismo puerto y que la prueba controla. Se nombra por lo que hace: stub, fake, spy o mock. → [T-N1.5.3](#t-n1-5-3)<!-- etapa 6 -->
+- **Dockerfile**: el archivo de texto con las instrucciones para construir una imagen: de qué imagen parte (`FROM`), qué archivos copia (`COPY`) y qué órdenes corre (`RUN`). → [T-N6.4.1](#t-n6-4-1)<!-- etapa 6 -->
+- **`.dockerignore`**: el archivo de exclusiones que limita qué parte del contexto de construcción llega a `docker build`. → [T-N6.4.1](#t-n6-4-1)<!-- etapa 6 -->
+- **Documento de estilo** (en MapLibre): el archivo que dice cómo se ve cada capa. → [T-N9.4.5](#t-n9-4-5)<!-- etapa 6 -->
+- **Documento OpenAPI**: describe la API (sus rutas, sus pedidos y sus respuestas) en un formato que no depende del lenguaje. *No es:* el proyecto `Contracts`, que comparte tipos de C#; ni Scalar o Swagger UI, que son interfaces sobre el documento. → [T-N3.2.1](#t-n3-2-1)<!-- etapa 6 -->
+- **`DotNetObjectReference`**: la envoltura de un objeto .NET que se le pasa a JavaScript para que pueda llamar sus métodos marcados con `[JSInvokable]`. → [T-N4.10.2](#t-n4-10-2)<!-- etapa 6 -->
+- **DTO** (*data transfer object*): una clase que sólo lleva datos de un lado a otro, sin reglas. → [T-N1.2.2](#t-n1-2-2)<!-- etapa 6 -->
+
+## E
+
+- **Edición simultánea**: dos personas que cambian el mismo dato a la vez; QGIS no la controla y prevalece el último que guarda. → [T-N9.3.4](#t-n9-3-4)<!-- etapa 6 -->
+- **Elemento** (*Feature*) y **colección** (*FeatureCollection*): en GeoJSON, la colección es un objeto de tipo `FeatureCollection`, y cada elemento, un `Feature` con su geometría y sus propiedades. → [T-N9.4.7](#t-n9-4-7)<!-- etapa 6 -->
+- **Elipsoide**: la figura matemática, una esfera achatada en los polos, con que se aproxima la forma de la Tierra. → [T-N2.2.3](#t-n2-2-3)<!-- etapa 6 -->
+- **Embedding**: el vector de números en que se convierte un texto; los de significado parecido quedan cerca. → [T-N12.4.3](#t-n12-4-3)<!-- etapa 6 -->
+- **Emisor de tokens**: el programa que comprueba quién es la persona o la aplicación y entrega los tokens. → [U-N3.7](#u-n3-7)<!-- etapa 6 -->
+- **Empaquetador**: junta en un solo archivo el código propio y el de sus dependencias; en los ejemplos, esbuild. → [T-N4.10.1](#t-n4-10-1)<!-- etapa 6 -->
+- **En verde** y **en rojo**: una prueba está en verde cuando todas sus aserciones se cumplen, y en rojo cuando alguna falla. → [T-N5.1.1](#t-n5-1-1)<!-- etapa 6 -->
+- **Encabezado YAML** (*frontmatter*): el bloque entre dos líneas `---` al principio de un archivo markdown, con pares `campo: valor` que un programa lee antes que el texto. → [T-N11.2.2](#t-n11-2-2)<!-- etapa 6 -->
+- **Endpoint**: una puerta concreta de la API: una dirección con su verbo y la acción que la atiende. *No es:* HTTP, el idioma en que se habla. → [T-N3.1.2](#t-n3-1-2)<!-- etapa 6 -->
+- **Enlace de modelo** (*model binding*): el paso que convierte el JSON del pedido en el objeto de C#; después, la **validación de modelo** revisa sus atributos. → [T-N3.1.3](#t-n3-1-3)<!-- etapa 6 -->
+- **Ensamblado**: el archivo `.dll` en el que el compilador convierte cada proyecto. → [T-N1.1.2](#t-n1-1-2)<!-- etapa 6 -->
+- **Entidad sin clave** (*keyless entity type*): un tipo del modelo de EF Core declarado con `HasNoKey()`, que no se sigue ni se guarda; sirve para leer lo que devuelve una consulta o una función de la base, y se compone con LINQ. Sin `ExcludeFromMigrations`, la migración le crea una tabla. *No es:* `SqlQuery<T>`, que lee un tipo que no está en el modelo. → [T-N2.7.6](#t-n2-7-6)<!-- etapa 6 -->
+- **Entorno virtual** (en Python): una carpeta con su propio Python y sus propias bibliotecas, para que no se mezclen con las de otro proyecto. → [T-N11.4.1](#t-n11-4-1)<!-- etapa 6 -->
+- **Entregable**: lo que una tarea del Plan de Trabajo tiene que producir y alguien verifica. → [T-N7.1.1](#t-n7-1-1)<!-- etapa 6 -->
+- **Entregar y recibir un sistema**: entregar es dejar un sistema en condiciones de que otro grupo lo continúe sin preguntarle nada a sus autores, con su traspaso dentro de la etiqueta; recibir es levantarlo desde esa etiqueta, verificar lo que dice el traspaso antes de cambiar una línea y convertir lo pendiente en trabajo propio. → [U-N7.8](#u-n7-8)<!-- etapa 6 -->
+- **Entrevista**: una conversación preparada con una persona que va a usar el sistema; el **guion** es la lista de preguntas que se lleva. → [T-N7.3.2](#t-n7-3-2)<!-- etapa 6 -->
+- **Enumeración** (`enum`): un tipo de C# con una lista cerrada de valores con nombre; una variable de ese tipo vale uno, y sólo uno. → [T-N4.2.2](#t-n4-2-2)<!-- etapa 6 -->
+- **EPSG**: el número con que está registrado un sistema de referencia de coordenadas. → [T-N9.2.3](#t-n9-2-3)<!-- etapa 6 -->
+- **Escalar**: darle a una parte del sistema más recursos para que atienda más pedidos. → [U-N1.8](#u-n1-8)<!-- etapa 6 -->
+- **Eslabón**: un cliente que envuelve a otro y pasa cada pedido hacia adentro, como un filtro de Spring o un middleware; en Microsoft.Extensions.AI, un `DelegatingChatClient`. → [T-N11.4.3](#t-n11-4-3)<!-- etapa 6 -->
+- **Especialización** (de una guía): una guía con su cuerpo completo que especializa la temática de otra, como la 8 de la 5; conserva su número y se cuenta entre las guías. *No es:* un complemento, que es transversal y lo usan varias guías. → [marco de referencia, §8](../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-lectura)
+- **Esquema** (de una salida estructurada): la descripción de la forma: qué campos lleva el objeto y de qué tipo es cada uno, escrita en JSON Schema. → [T-N12.3.2](#t-n12-3-2)<!-- etapa 6 -->
+- **Esquema de seguridad** (en OpenAPI): la forma de la credencial que pide la API, declarada una vez en `components.securitySchemes`; en los ejemplos, `http` con `bearer` y JWT. → [T-N3.2.4](#t-n3-2-4)<!-- etapa 6 -->
+- **Estilo** (de un mapa): las opciones de trazo de una línea o un punto: color, grosor, trazo punteado. → [T-N9.4.4](#t-n9-4-4)<!-- etapa 6 -->
+- **Estudio de factibilidad**: en el Plan de Trabajo, el documento de la tarea 3, con las secciones A, B y C de los tres practicantes. → [T-N9.3.5](#t-n9-3-5)<!-- etapa 6 -->
+- **Etiqueta** (de una imagen): el nombre que apunta a una imagen; la imagen no cambia, la etiqueta puede moverse. *No es:* el digest. → [T-N6.3.4](#t-n6-3-4)<!-- etapa 6 -->
+- **Etiqueta** (de una versión, en git; *tag*): el nombre fijo que git le pone a una versión; en un traspaso, la versión que se entrega y desde la que el que llega levanta el sistema. *No es:* la etiqueta de una imagen de contenedor. → [U-N14.1](#u-n14-1)<!-- etapa 6 -->; en el traspaso, [T-N7.8.2](#t-n7-8-2)<!-- etapa 6 -->
+- **Evento** (en Scrum): una reunión con propósito y duración máxima fijados por la Scrum Guide; la duración máxima se llama *timebox*. → [T-N7.6.1](#t-n7-6-1)<!-- etapa 6 -->
+- **Evidencia de un punto**: lo que se puede mostrar desde el repositorio para sostener que un punto se cumple: una salida capturada, un archivo, una revisión. → [T-N5.6.3](#t-n5-6-3)<!-- etapa 6 -->
+- **Extensión** (de una base de datos): un agregado que suma tipos y funciones a la base sin cambiarla; PostGIS lo es de PostgreSQL. → [T-N9.1.2](#t-n9-1-2)<!-- etapa 6 -->
+
+## F
+
+- **Fábrica de contextos** (`IDbContextFactory<T>`): el servicio de EF Core que crea un contexto nuevo por operación; en Interactive Server reemplaza al contexto inyectado, que quedaría compartido por todo el circuito. *No es:* el método de fábrica de una entidad. → [T-N4.1.3](#t-n4-1-3)<!-- etapa 6 -->
+- **Faja**: cada franja de longitud en que se parte Argentina para un sistema proyectado, con su propio plano y su meridiano central. → [T-N2.2.3](#t-n2-2-3)<!-- etapa 6 -->
+- **Fake**: un doble que funciona: guarda en una lista y busca en ella. → [T-N5.2.2](#t-n5-2-2)<!-- etapa 6 -->
+- **Falla provocada**: un cambio hecho a propósito en el código para ver la prueba en rojo una vez. La guía 2 la llama también **rojo provocado**. → [T-N5.3.1](#t-n5-3-1)<!-- etapa 6 -->
+- **Fallo de serialización** (en las transacciones): la base deja confirmar a una transacción y a la otra le rechaza la confirmación, con SQLSTATE 40001; hay que volver a correrla entera. → [T-N2.9.4](#t-n2-9-4)<!-- etapa 6 -->
+- **Falso verde**: una prueba que pasa aunque la regla que dice proteger esté rota. → [T-N5.8.2](#t-n5-8-2)<!-- etapa 6 -->
+- **Fast-forward**: el caso en que `main` no avanzó desde que salió la rama: git sólo corre `main` hasta el último commit de la rama, sin commit nuevo. → [T-N6.1.2](#t-n6-1-2)<!-- etapa 6 -->
+- **Filtro de pruebas**: la expresión que recibe `dotnet test --filter` para correr sólo las pruebas que cumplen una condición. → [T-N5.8.1](#t-n5-8-1)<!-- etapa 6 -->
+- **Fin de línea**: los caracteres que cierran cada línea de un archivo de texto: en Windows, CRLF (`\r\n`); en Linux, LF (`\n`). → [T-N6.3.2](#t-n6-3-2)<!-- etapa 6 -->
+- **Firma** (de un documento OpenAPI): una línea por cada cosa que quien llama necesita saber (operación, seguridad, parámetro, cuerpo, código, campo y tipo), para comparar dos documentos restando una lista de la otra. → [T-N3.2.3](#t-n3-2-3)<!-- etapa 6 -->
+- **Fixture**: un archivo de datos que varias pruebas leen igual. → [T-N4.10.4](#t-n4-10-4)<!-- etapa 6 -->
+- **Foco**: el elemento de la página que recibe lo que se teclea; `Tab` lo mueve al siguiente. → [T-N4.7.4](#t-n4-7-4)<!-- etapa 6 -->
+- **Fragmento**: cada pedazo de texto que se indexa con su identificador. → [T-N12.4.3](#t-n12-4-3)<!-- etapa 6 -->
+- **Fuente citada** (en CDD): la frase del cliente de la que nace un requisito, citada tal cual, con su ubicación. → [T-N15.2.1](#t-n15-2-1)<!-- etapa 6 -->
+- **Fuente de verdad** (*source of truth*): el lado del esquema que no se corrige mirando al otro, la clase o la base. *No es:* el lado que se actualiza primero en una entrega. → [T-N2.8.4](#t-n2-8-4)<!-- etapa 6 -->
+- **Función de ventana**: una función de SQL que calcula sobre un grupo de filas sin juntarlas; `OVER (PARTITION BY …)` dice el grupo. → [T-N9.5.3](#t-n9-5-3)<!-- etapa 6 -->
+- **Función lambda**: una función sin nombre escrita en el lugar, `() => …`. → [T-N3.1.4](#t-n3-1-4)<!-- etapa 6 -->
+- **Función mapeada**: una función escalar de la base atada con `HasDbFunction` a un método estático de C#, para llamarla dentro de una consulta de LINQ; fuera de una consulta, el método lanza `NotSupportedException`. *No es:* una función que devuelve filas, que se lee con `FromSql`. → [T-N2.7.6](#t-n2-7-6)<!-- etapa 6 -->
+- **Funcionalidad** (en la guía 3): algo que el sistema hace para alguien, dicho todavía sin la forma de una historia. → [T-N7.3.2](#t-n7-3-2)<!-- etapa 6 -->
+- **Funcionalidad** (en la guía 5; *feature*, en Spec Kit): lo que se pide en una frase, «quiero que el sistema haga esto», y recibe su propia carpeta de trabajo. *No es:* la porción del compromiso (glosario del caso). → [T-N8.0.1](#t-n8-0-1)<!-- etapa 6 --><!-- etapa 6: guía 5 sin aprobar -->
+- **Fusión por rango recíproco** (*Reciprocal Rank Fusion*, RRF): juntar varias listas por el puesto: cada fragmento suma, por cada lista en la que aparece, 1 dividido por la constante de RRF más su puesto en esa lista; la constante y desde dónde se cuenta el puesto los declara cada motor. *No es:* promediar puntajes, que mezcla escalas distintas. → [T-N12.4.5](#t-n12-4-5)<!-- etapa 6 -->
+
+## G
+
+- **GA** (*general availability*): la versión estable, para producción. → [T-N11.4.3](#t-n11-4-3)<!-- etapa 6 -->
+- **GDAL**: la biblioteca libre de lectura de formatos geográficos; `gdal2tiles.py` es su herramienta que corta un ráster en teselas ([T-N9.5.1](#t-n9-5-1)<!-- etapa 6 -->). → [T-N9.2.4](#t-n9-2-4)<!-- etapa 6 -->
+- **`geography`**: el tipo de PostGIS que mide sobre el elipsoide. → [T-N2.2.3](#t-n2-2-3)<!-- etapa 6 -->
+- **GeoJSON**: un formato de texto, basado en JSON, para datos geográficos, definido por la RFC 7946. → [T-N9.4.7](#t-n9-4-7)<!-- etapa 6 -->
+- **Geocodificación**: pasar de una dirección postal a coordenadas, y al revés. → [T-N9.1.3](#t-n9-1-3)<!-- etapa 6 -->
+- **Geometría**: la forma de un elemento en el mapa, escrita como coordenadas. Frente a la progresiva, ver el glosario del caso. → [T-N9.2.1](#t-n9-2-1)<!-- etapa 6 -->
+- **Gestor de incidencias**: el sistema del proyecto donde se anotan y se siguen los defectos hasta que se cierran, como las *issues* de GitHub. → [T-N5.7.2](#t-n5-7-2)<!-- etapa 6 -->
+- **GIS** (en español, SIG, sistema de información geográfica): un sistema que guarda información con ubicación y permite gestionarla, relacionarla y analizarla. *No es:* una API de mapas. → [T-N9.1.2](#t-n9-1-2)<!-- etapa 6 -->
+- **`.gitattributes`**: el archivo que decide, con una regla por extensión, con qué fin de línea llega cada archivo de texto a cada computadora, sin depender de cómo esté configurado git en ella. → [T-N6.3.2](#t-n6-3-2)<!-- etapa 6 -->
+- **glibc**: la biblioteca básica de C del sistema operativo. → [T-N6.2.1](#t-n6-2-1)<!-- etapa 6 -->
+- **`global.json`**: el archivo que hace que todos compilen con la misma versión del SDK. → [T-N1.1.1](#t-n1-1-1)<!-- etapa 6 -->
+
+## H
+
+- **Hallazgo** (en usabilidad): un problema observado en una pantalla, escrito como lo que pasa y no como la solución, con la pantalla y el elemento donde pasa. *No es:* el hallazgo del caso (E5), que está en el glosario del caso. → [T-N4.7.1](#t-n4-7-1)<!-- etapa 6 -->
+- **Handoff** (*traspaso*): un agente le pasa la tarea a otro. → [T-N11.2.3](#t-n11-2-3)<!-- etapa 6 -->
+- **Heurística**: una regla práctica, general, que orienta el juicio sin dar una respuesta exacta. → [T-N4.7.1](#t-n4-7-1)<!-- etapa 6 -->
+- **Hoja de estilos**: un archivo `.css` con las reglas que dan forma a las clases. → [T-N4.9.3](#t-n4-9-3)<!-- etapa 6 -->
+- **Hook**: una orden que el agente de código ejecuta solo, cada vez que ocurre un evento configurado, sin pasar por la decisión del modelo. → [T-N11.3.3](#t-n11-3-3)<!-- etapa 6 -->
+- **Host** (en .NET): lo que arranca y sirve la aplicación; en una aplicación web de .NET 10 se arma con `WebApplication.CreateBuilder(args)` y se construye con `builder.Build()`. *No es:* el anfitrión de los contenedores. → [T-N1.10.1](#t-n1-10-1)<!-- etapa 6 -->
+- **HTTP**: el protocolo en que se hablan el cliente y la API; **REST** es una forma de usarlo para que la API se lea igual de una operación a la otra. → [T-N3.1.1](#t-n3-1-1)<!-- etapa 6 -->
+- **`HttpOnly`** y **`SameSite`**: los dos atributos que protegen la cookie en el navegador: el primero impide que el JavaScript de la página la lea; el segundo la deja afuera de casi todos los pedidos que otro sitio arma por la persona. → [T-N3.3.2](#t-n3-3-2)<!-- etapa 6 -->
+- **Huella** (*fingerprint*): el pedazo que el panel agrega al nombre de un archivo estático (`an811hf2px` en la corrida). → [T-N4.1.1](#t-n4-1-1)<!-- etapa 6 -->
+- **`HybridWebView`**: un control que muestra páginas web dentro de la app. → [T-N9.5.2](#t-n9-5-2)<!-- etapa 6 -->
+
+## I
+
+- **`iconv`**: una orden que convierte un archivo de una codificación a otra; `file` dice qué codificación cree que tiene. → [T-N6.2.1](#t-n6-2-1)<!-- etapa 6 -->
+- **Idempotente** (un método HTTP): repetirlo deja el servidor igual que hacerlo una vez. → [T-N3.1.1](#t-n3-1-1)<!-- etapa 6 -->
+- **Identidad** (de quien llama): en ASP.NET Core, el `ClaimsPrincipal` de `HttpContext.User`, con sus datos. *No es:* la identidad de una entidad. → [T-N3.3.1](#t-n3-3-1)<!-- etapa 6 -->
+- **Identidad** (de una entidad): su `Id`; el tramo sigue siendo el mismo aunque cambie su superficie. → [T-N1.4.1](#t-n1-4-1)<!-- etapa 6 -->
+- **Imagen** (de contenedor): un paquete que no cambia una vez construido; los contenedores arrancan desde ella. → [T-N6.2.1](#t-n6-2-1)<!-- etapa 6 -->
+- **Incidencia**: la ficha de un trabajo en la herramienta de seguimiento que elija el equipo. → [T-N7.6.4](#t-n7-6-4)<!-- etapa 6 -->
+- **Índice** (en git): la selección de cambios que entran al próximo commit, la que hace `git add`. → [T-N6.1.1](#t-n6-1-1)<!-- etapa 6 -->
+- **Índice único**: el que impide dos filas con el mismo valor. → [T-N1.4.3](#t-n1-4-3)<!-- etapa 6 -->
+- **Informe preliminar**: la entrega del estudio de factibilidad en el Encuentro 2. → [T-N9.3.5](#t-n9-3-5)<!-- etapa 6 -->
+- **Infraestructura** (en las pruebas): lo que está fuera del código propio y se toca por un protocolo: bases, archivos, red. → [T-N5.1.2](#t-n5-1-2)<!-- etapa 6 -->
+- **Ingeniería inversa** (*reverse engineering*): generar, desde el esquema de una base, las clases de entidad y el contexto de EF Core; es lo que hace el *scaffold*. *No es:* una migración: lee la base y no la cambia. → [T-N2.8.2](#t-n2-8-2)<!-- etapa 6 -->
+- **Integración** (de Spec Kit): la adaptación de Spec Kit a un agente de código, que se elige con su clave. *No es:* integrar una rama, ni la integración continua. → [T-N8.0.5](#t-n8-0-5)<!-- etapa 6 --><!-- etapa 6: guía 5 sin aprobar -->
+- **Integrar** (*merge*, en git): juntar una rama con otra. → [T-N6.1.2](#t-n6-1-2)<!-- etapa 6 -->
+- **Interactive WebAssembly** (modo de render de Blazor): el C# de la página baja al navegador y corre allí; le pide los datos a una API del servidor. *No es:* Interactive Server, donde el C# corre en el servidor. → [T-N4.1.3](#t-n4-1-3)<!-- etapa 6 -->
+- **Interfaz** (en C#): declara los métodos sin escribirlos; una clase la implementa. → [T-N1.0.2](#t-n1-0-2)<!-- etapa 6 -->
+- **Interop**: la llamada entre los dos lenguajes, de C# a JavaScript o al revés. → [T-N4.6.1](#t-n4-6-1)<!-- etapa 6 -->
+- **Interpolación** (en Compose): escribir `${NOMBRE:?mensaje}` para que Compose ponga el valor del archivo de variables, o se detenga con el mensaje si falta. → [T-N6.5.1](#t-n6-5-1)<!-- etapa 6 -->
+- **Interpolar** (en mapas): calcular un punto intermedio en proporción: el km 3,25 de un tramo de 0 a 12,5 está al 26 % del recorrido. → [T-N9.2.2](#t-n9-2-2)<!-- etapa 6 -->
+- **Inyección de SQL**: el ataque en que el texto que escribe una persona termina ejecutándose como parte de la consulta. Con EF Core se evita mandando el SQL interpolado, cuyos `{…}` viajan como parámetros; el texto armado con `+` en `FromSqlRaw` la permite ([T-N2.7.6](#t-n2-7-6)<!-- etapa 6 -->). → [T-N4.3.2](#t-n4-3-2)<!-- etapa 6 -->
+- **Issue**: un pedido registrado en el repositorio de GitHub: un error, una mejora, una pregunta. → [T-N8.0.3](#t-n8-0-3)<!-- etapa 6 --><!-- etapa 6: guía 5 sin aprobar -->
+- **Ítem** (del backlog): cada renglón de la lista: una historia, un objetivo que todavía no es historia, una investigación. → [T-N7.5.1](#t-n7-5-1)<!-- etapa 6 -->
+
+<a id="jk"></a>
+## J–K
+
+- **JWT** (*JSON Web Token*): un token firmado que lleva datos: tres partes separadas por puntos, y la del medio trae los datos de la persona. → [T-N3.2.4](#t-n3-2-4)<!-- etapa 6 -->
+- **K0 a K3** (en CDD): la clase de una decisión según cuánto cuesta deshacerla, de K0, operativa, que toma el agente, a K3, de valor o sin retorno, que toma sólo una persona. → [T-N15.2.1](#t-n15-2-1)<!-- etapa 6 -->
+- **Kernel**: el núcleo del sistema operativo, la parte que reparte la memoria, los procesos y los archivos entre los programas. → [T-N6.2.1](#t-n6-2-1)<!-- etapa 6 -->
+
+## L
+
+- **Layout**: el componente que envuelve a las páginas con lo que se repite en todas, como la barra y el menú. → [T-N4.1.2](#t-n4-1-2)<!-- etapa 6 -->
+- **Lazo** (en CDD): el registro de una duda o un pedido que surge mientras se ejecuta; no se escribe código para él hasta que quede especificado en el corpus. → [T-N15.2.1](#t-n15-2-1)<!-- etapa 6 -->
+- **Leaflet**: una biblioteca de JavaScript para dibujar mapas; la que elige el Plan, con fondo OpenStreetMap. → [T-N4.10.1](#t-n4-10-1)<!-- etapa 6 -->
+- **Lector de pantalla**: el programa que lee en voz alta, o en braille, lo que hay en la pantalla, para quien no la ve. → [T-N4.7.4](#t-n4-7-4)<!-- etapa 6 -->
+- **Lectura fantasma**: que una consulta con condición devuelva otro conjunto de filas porque otra transacción confirmó filas que la cumplen. → [T-N2.9.4](#t-n2-9-4)<!-- etapa 6 -->
+- **Lectura no repetible**: una transacción vuelve a leer una fila que ya leyó y la encuentra cambiada por otra transacción que confirmó en el medio; pasa con READ COMMITTED, no con REPEATABLE READ. → [T-N2.9.4](#t-n2-9-4)<!-- etapa 6 -->
+- **Lectura sucia**: ver lo que otra transacción escribió y todavía no confirmó; PostgreSQL no la permite en ningún nivel. → [T-N2.9.4](#t-n2-9-4)<!-- etapa 6 -->
+- **Licencia**: el permiso con que el autor deja usar su código, y sus condiciones. Una **licencia dual** ofrece dos a elegir, por ejemplo una abierta con obligaciones y una comercial paga. → [T-N1.7.3](#t-n1-7-3)<!-- etapa 6 -->
+- **Licencia de producción**: el permiso que exige un proveedor para usar su SDK en una app publicada. → [T-N9.5.2](#t-n9-5-2)<!-- etapa 6 -->
+- **Línea base**: la primera migración generada desde el código del *scaffold* y anotada en la base existente sin correrla: se crea la tabla del historial y se inserta su fila. *No es:* volver al *scaffold*: desde ahí manda la clase. → [T-N2.8.5](#t-n2-8-5)<!-- etapa 6 -->
+- **LINQ**: la consulta escrita en C# con métodos como `Where` y `Select`, que EF Core traduce a SQL. → [T-N2.2.3](#t-n2-2-3)<!-- etapa 6 -->
+- **`localStorage`**: un almacén de pares clave y valor que el navegador guarda para cada sitio y que no viaja al servidor. → [T-N4.6.1](#t-n4-6-1)<!-- etapa 6 -->
+- **Localizador**: la descripción de cómo encontrar un elemento de la página, que se resuelve recién al usarlo; los buenos se apoyan en el rol y el nombre accesible, o en un identificador de prueba. → [T-N5.5.4](#t-n5-5-4)<!-- etapa 6 -->
+- **logcat**: el registro del teléfono. → [T-N13.5.1](#t-n13-5-1)<!-- etapa 6 -->
+- **Lote**: varias órdenes en un mismo envío a la base. → [T-N2.9.3](#t-n2-9-3)<!-- etapa 6 -->
+- **LTR** (*Long Term Release*): la versión de QGIS de soporte extendido. → [T-N9.1.2](#t-n9-1-2)<!-- etapa 6 -->
+- **LTS**: una versión de .NET de soporte de largo plazo; .NET 10 lo es. → [T-N1.1.1](#t-n1-1-1)<!-- etapa 6 -->
+
+## M
+
+- **Manejador** (*handler*, en autorización): el código que comprueba un requisito. → [T-N3.4.1](#t-n3-4-1)<!-- etapa 6 -->
+- **Manejo** (de un modelo): las convenciones que adopta quien lo usa, como la forma de redactar las reglas. *No es:* el modelo ni el programa que lo ejecuta. → [T-N11.1.1](#t-n11-1-1)<!-- etapa 6 -->
+- **Manifiesto de estáticos**: la lista de archivos que el panel sabe servir bajo `_content/…`. → [T-N4.10.3](#t-n4-10-3)<!-- etapa 6 -->
+- **Manifiesto de herramientas**: el archivo `.config/dotnet-tools.json` del repositorio, que declara las herramientas locales de .NET. → [T-N2.8.1](#t-n2-8-1)<!-- etapa 6 -->
+- **Mapa de importación**: un `<script type="importmap">` en la página que traduce el nombre sin huella al nombre con huella para los módulos JS. → [T-N4.1.1](#t-n4-1-1)<!-- etapa 6 -->
+- **Marcado**: el HTML que produce un componente. → [T-N5.5.2](#t-n5-5-2)<!-- etapa 6 -->
+- **Marcador circular** (`circleMarker`): un punto dibujado como círculo, sin imagen. → [T-N9.4.2](#t-n9-4-2)<!-- etapa 6 -->
+- **Marco** (*framework*): un conjunto de bibliotecas que ya trae resueltas las piezas que se repiten: el bucle que llama al modelo, la ejecución de herramientas, la memoria de la conversación. → [U-N11.4](#u-n11-4)<!-- etapa 6 -->
+- **Materializar**: armar un objeto con los valores de una fila. → [T-N2.9.1](#t-n2-9-1)<!-- etapa 6 -->
+- **MAUI** (.NET MAUI): el marco de .NET para escribir una app que se instala en el teléfono. → [U-N3.7](#u-n3-7)<!-- etapa 6 -->
+- **MCP** (*Model Context Protocol*): el transporte por el que una aplicación descubre y llama herramientas de otro proceso. → [T-N11.2.1](#t-n11-2-1)<!-- etapa 6 -->
+- **Mediana**: el valor del medio de una lista ordenada; si la lista es par, el promedio de los dos del medio. Un valor extremo no la arrastra. → [T-N4.7.3](#t-n4-7-3)<!-- etapa 6 -->
+- **Mensaje de registro**: una línea que la aplicación emite con un nivel, una categoría y un evento con número. → [T-N2.8.3](#t-n2-8-3)<!-- etapa 6 -->
+- **Mermaid**: una forma de escribir diagramas como texto, en un bloque `mermaid` de un archivo Markdown, que un visor dibuja. → [T-N4.2.1](#t-n4-2-1)<!-- etapa 6 -->
+- **Método de fábrica** (*Factory Method*): un método `static` que es el único camino para crear la clase desde afuera, como `Tramo.Crear`. → [T-N1.4.1](#t-n1-4-1)<!-- etapa 6 -->
+- **Método seguro** (en HTTP): el que sólo lee, como `GET`. → [T-N3.1.1](#t-n3-1-1)<!-- etapa 6 -->
+- **Microcopy**: el texto corto de una interfaz: rótulos, botones, ayudas y mensajes. → [T-N4.2.3](#t-n4-2-3)<!-- etapa 6 -->
+- **Middleware**: cada pieza del pipeline de una aplicación web; actúan en el orden en que `Program.cs` las agrega. → [T-N1.10.2](#t-n1-10-2)<!-- etapa 6 -->
+- **Miga de pan** (*breadcrumb*): la línea de enlaces que muestra el camino desde el inicio hasta la pantalla actual. → [T-N4.9.3](#t-n4-9-3)<!-- etapa 6 -->
+- **Migración**: el archivo que crea o cambia las tablas, generado desde el código. → [T-N1.4.3](#t-n1-4-3)<!-- etapa 6 -->
+- **Minimal API**: la otra forma de escribir una API en ASP.NET Core, sin controladores: cada endpoint es una línea en `Program.cs` con una función. → [T-N3.1.4](#t-n3-1-4)<!-- etapa 6 -->
+- **Mitigación**: lo que se hace antes para que un riesgo sea menos probable o cueste menos si ocurre. → [T-N7.7.3](#t-n7-7-3)<!-- etapa 6 -->
+- **Mock**: un doble que, como el spy, sirve para verificar la llamada que la regla promete. → [T-N5.2.2](#t-n5-2-2)<!-- etapa 6 -->
+- **Modal**: una ventana que se pone por encima de la página y no deja usar lo de abajo hasta que se cierra; el **velo** es la capa semitransparente que tapa la página detrás. → [T-N4.4.2](#t-n4-4-2)<!-- etapa 6 -->
+- **Model First**: la estrategia de EF6 en que el modelo se dibujaba en un diseñador gráfico, guardado en un archivo EDMX, y de él se generaba la base; EF Core no la trae. *No es:* el camino mixto. → [T-N2.8.4](#t-n2-8-4)<!-- etapa 6 -->
+- **Modelo de embeddings**: el modelo que da los vectores, elegido aparte del modelo de chat, que redacta; pueden ser de dos proveedores. → [T-N12.4.4](#t-n12-4-4)<!-- etapa 6 -->
+- **Modelo de lectura**: lo que devuelve una consulta de Application, para que el controlador no reciba la entidad. → [T-N3.1.5](#t-n3-1-5)<!-- etapa 6 -->
+- **Modelo de lenguaje** (o **modelo**): el programa entrenado que recibe un texto y produce una continuación de ese texto. → [T-N11.1.1](#t-n11-1-1)<!-- etapa 6 -->
+- **Modo de render**: lo que decide, para cada componente de Blazor, dónde se dibuja y si es interactivo. → [T-N4.1.1](#t-n4-1-1)<!-- etapa 6 -->
+- **Modo estricto de bUnit**: toda llamada a JavaScript que la prueba no preparó la hace fallar. → [T-N9.4.3](#t-n9-4-3)<!-- etapa 6 -->
+- **Módulo JS** (aislado): un archivo `.js` que exporta sus funciones y que la página importa con `IJSRuntime`. → [T-N4.6.1](#t-n4-6-1)<!-- etapa 6 -->
+- **Monolito**: un sistema que se construye y se pone en marcha como una sola pieza, aunque por dentro tenga capas o proyectos. → [U-N1.8](#u-n1-8)<!-- etapa 6 -->
+- **MSBuild**: el motor que compila y prueba los proyectos detrás de `dotnet build` y `dotnet test`; un **target de MSBuild** es un paso con nombre de esa construcción ([T-N4.10.3](#t-n4-10-3)<!-- etapa 6 -->). → [T-N5.8.1](#t-n5-8-1)<!-- etapa 6 -->
+- **Multi-stage** (Dockerfile de varias etapas): una etapa con el SDK compila y publica, y la etapa final, sobre una imagen que sólo tiene el runtime, copia lo publicado. → [T-N6.4.1](#t-n6-4-1)<!-- etapa 6 -->
+- **Mutante**: un cambio de una línea en el código, hecho a propósito para que un criterio deje de cumplirse. → [T-N8.4.1](#t-n8-4-1)<!-- etapa 6 --><!-- etapa 6: guía 5 sin aprobar -->
+- **MVP** (*Minimum Viable Product*): producto mínimo viable, la primera versión que ya sirve para algo. → [U-N1.8](#u-n1-8)<!-- etapa 6 -->
+
+## N
+
+- **NetTopologySuite**: la biblioteca de geometría de .NET que da a C# tipos como `LineString`. → [T-N2.2.3](#t-n2-2-3)<!-- etapa 6 -->
+- **Nivel de aislamiento**: la regla con que la base decide qué ve una transacción de lo que escriben las demás al mismo tiempo; el de PostgreSQL por defecto es READ COMMITTED. *No es:* la atomicidad, que dice si lo que escribe mi transacción queda entero o no queda. → [T-N2.9.4](#t-n2-9-4)<!-- etapa 6 -->
+- **Nivel de conformidad** (en WCAG): A, AA o AAA. → [T-N4.7.4](#t-n4-7-4)<!-- etapa 6 -->
+- **No respondible** (pregunta): una pregunta que parece tener respuesta y cuya respuesta correcta es «no sé» o «el producto no hace eso». → [T-N12.6.3](#t-n12-6-3)<!-- etapa 6 -->
+- **Node.js**: el entorno que corre JavaScript fuera del navegador; **npm** es su gestor de paquetes. → [T-N4.10.1](#t-n4-10-1)<!-- etapa 6 -->
+- **Npgsql**: el proveedor de PostgreSQL para .NET. → [U-N2.2](#u-n2-2)<!-- etapa 6 -->
+- **NUnit**: la biblioteca de pruebas de los ejemplos: marca cada prueba con `[Test]` y la verifica con `Assert.That`. → [T-N5.2.1](#t-n5-2-1)<!-- etapa 6 -->
+
+## O
+
+- **Objeto de valor** (*Value Object*): un tipo que no tiene identidad y se compara por su contenido; en el caso, `CodigoDeTramo`. *No es:* una entidad, porque no tiene `Id` ni vida propia; tampoco un `enum` como `Superficie`, que enumera un conjunto cerrado pero no lleva comportamiento. → [T-N1.4.1](#t-n1-4-1)<!-- etapa 6 -->
+- **ODbL**: la licencia de los datos de OpenStreetMap, que pide compartir con la misma licencia lo que se construye con ellos. → [T-N9.4.6](#t-n9-4-6)<!-- etapa 6 -->
+- **Ola** (en CDD): un grupo de parcelas de un mismo sprint, independientes entre sí, que pueden avanzar a la vez. → [T-N15.2.1](#t-n15-2-1)<!-- etapa 6 -->
+- **Operación de datos**: la instrucción de una migración que inserta, cambia o borra filas. *No es:* las que cambian la estructura (`CreateTable`). → [T-N2.4.1](#t-n2-4-1)<!-- etapa 6 -->
+- **Oráculo**: la comprobación fijada antes de correr que decide si la respuesta es la esperada. → [T-N11.2.1](#t-n11-2-1)<!-- etapa 6 -->
+- **Orquestar**: decidir qué paso va, en qué orden y cuándo se pasa al siguiente. La orquestación es el esquema que fija quién reparte el trabajo (el código, un modelo o una persona), si los pasos van en serie o en paralelo y quién da el resultado por bueno. → [T-N11.2.3](#t-n11-2-3)<!-- etapa 6 -->
+- **OSI** (Open Source Initiative): la organización que mantiene la lista de licencias de código abierto. → [T-N6.1.4](#t-n6-1-4)<!-- etapa 6 -->
+- **OTA** (*over-the-air*): la actualización del contenido que llega por la red, sin pasar por las tiendas. → [T-N13.1.2](#t-n13-1-2)<!-- etapa 6 -->
+- **Outbox**: una tabla de la base local donde cada operación que necesita servidor queda como fila pendiente, escrita en la misma transacción que el documento. → [T-N13.6.2](#t-n13-6-2)<!-- etapa 6 -->
+
+## P
+
+- **Paginar**: mostrar una colección por partes de tamaño fijo, las páginas, con un paginador para pasar de una a otra. → [T-N4.3.4](#t-n4-3-4)<!-- etapa 6 -->
+- **Parámetro de salida**: un parámetro por el que un procedimiento devuelve un valor a quien lo llama; en PostgreSQL, `INOUT` u `OUT`, y desde EF Core se lee como una fila con `SqlQuery<T>`. *No es:* lo que devuelve una función. → [T-N2.7.6](#t-n2-7-6)<!-- etapa 6 -->
+- **Parcela** (en CDD): un recorte del corpus que cabe en un sprint; declara qué requisitos lee y cuáles modifica, y se ejecuta con pruebas primero. → [T-N15.2.1](#t-n15-2-1)<!-- etapa 6 -->
+- **Parche** (un archivo de `diff`): un archivo de texto con las diferencias entre dos versiones de uno o más archivos. *No es:* el número de parche de una versión del SDK. → [T-N13.7.2](#t-n13-7-2)<!-- etapa 6 -->
+- **Participante**: la persona que intenta la tarea en una prueba de usabilidad; no es quien la conduce ni quien la observa. **Pensar en voz alta** es pedirle que diga lo que va pensando. → [T-N4.7.2](#t-n4-7-2)<!-- etapa 6 -->
+- **Paso** (en el asistente del panel): cada parte de un acto divisible, en pantalla. → [T-N4.4.1](#t-n4-4-1)<!-- etapa 6 -->
+- **Patrón de opciones**: una clase con las propiedades de una sección de la configuración, que se registra y se recibe como `IOptions<T>`. → [T-N1.10.6](#t-n1-10-6)<!-- etapa 6 -->
+- **Perfil**: un tipo de usuario del sistema: quien carga datos, quien sólo consulta y el técnico que usa QGIS. → [T-N7.3.2](#t-n7-3-2)<!-- etapa 6 -->
+- **`PGDATA`**: la variable que le dice a PostgreSQL en qué carpeta están sus datos. → [T-N6.2.2](#t-n6-2-2)<!-- etapa 6 -->
+- **Pipeline** (en una aplicación web): la cadena de piezas, los middleware, que recorre cada pedido; se arma después de `builder.Build()`. *No es:* el pipeline de integración continua ([U-N6.6](#u-n6-6)<!-- etapa 6 -->). → [T-N1.10.2](#t-n1-10-2)<!-- etapa 6 -->
+- **Planteo** (en CDD): la idea escrita con sus actores, su alcance y sus preguntas abiertas, en la fase previa, antes de sembrar el corpus. → [T-N15.2.2](#t-n15-2-2)<!-- etapa 6 -->
+- **Plugin**: un paquete que se instala en el agente de código y trae juntos skills, agentes definidos y un servidor MCP. → [T-N11.3.3](#t-n11-3-3)<!-- etapa 6 -->
+- **Política** (de autorización): un conjunto de requisitos con nombre que el framework evalúa antes de ejecutar la acción. La **por defecto** la usa `[Authorize]` sin nombre; la **de respaldo** (*fallback*) se aplica a todo endpoint sin metadatos de autorización ([T-N3.4.2](#t-n3-4-2)<!-- etapa 6 -->). → [T-N3.4.1](#t-n3-4-1)<!-- etapa 6 -->
+- **Política de uso de teselas**: las reglas del servidor público de OpenStreetMap. → [T-N9.4.6](#t-n9-4-6)<!-- etapa 6 -->
+- **PR** (*pull request*): una propuesta de cambio que otro revisa antes de integrarla a la rama principal. → [U-N6.1](#u-n6-1)<!-- etapa 6 -->
+- **Precisión 9,3**: un número de hasta 9 dígitos, 3 de ellos decimales; en kilómetros, hasta 999.999,999 con resolución de un metro. → [T-N1.4.2](#t-n1-4-2)<!-- etapa 6 -->
+- **Prefijo** (de un pedido a un modelo): el comienzo del pedido que se repite igual. → [T-N12.4.2](#t-n12-4-2)<!-- etapa 6 -->
+- **Prerenderizado**: la primera pasada: el servidor arma la página como HTML y la manda antes de que exista ninguna conexión. → [T-N4.1.1](#t-n4-1-1)<!-- etapa 6 -->
+- **Primer arranque**: si no hay cuentas y la configuración trae un administrador inicial, la API lo crea con ese usuario y esa clave; después ya no crea otro. → [T-N3.3.3](#t-n3-3-3)<!-- etapa 6 -->
+- **`ProblemDetails`**: el formato estándar de una respuesta de error HTTP en ASP.NET Core (RFC 9457). → [T-N3.1.3](#t-n3-1-3)<!-- etapa 6 -->
+- **Procedimiento almacenado**: un programa guardado en la base que se ejecuta con una orden (`CALL`). Se llama solo, no dentro de una consulta, como una función; desde EF Core, con `ExecuteSql`, y entra en la transacción del contexto si se la abre antes. Lo crea una migración, con `migrationBuilder.Sql` ([T-N2.7.6](#t-n2-7-6)<!-- etapa 6 -->). → [T-N2.9.3](#t-n2-9-3)<!-- etapa 6 -->
+- **Prompt**: el texto de instrucciones que la aplicación le manda al modelo junto con la pregunta. → [T-N12.2.1](#t-n12-2-1)<!-- etapa 6 -->
+- **Propiedad en la sombra** (*shadow property*): existe en el modelo de EF Core y en la tabla, pero no en la clase. → [T-N2.1.4](#t-n2-1-4)<!-- etapa 6 -->
+- **Proveedor** (de un modelo): quien sirve el modelo: el servidor Ollama local, Gemini o Claude. → [T-N12.3.4](#t-n12-3-4)<!-- etapa 6 -->
+- **Proveedor de base de datos**: el paquete que conecta EF Core con un motor. → [T-N2.2.1](#t-n2-2-1)<!-- etapa 6 -->
+- **Proveedor de datos** (en QGIS): la parte de QGIS que sabe leer un formato o una base. → [T-N9.3.1](#t-n9-3-1)<!-- etapa 6 -->
+- **Proveedor de identidad**: un servicio, propio o de otra organización, que guarda las cuentas y hace el ingreso por todas las aplicaciones que confían en él. → [U-N3.7](#u-n3-7)<!-- etapa 6 -->
+- **Proyección**: un `Select` que arma, dentro de la consulta, sólo lo que se va a mostrar. → [T-N2.7.5](#t-n2-7-5)<!-- etapa 6 -->
+- **Proyecto de destino** y **proyecto de inicio**: en las herramientas de EF Core, el proyecto donde están el contexto y las migraciones (`--project`), y el programa que arranca para leer el contexto configurado (`--startup-project`). → [T-N2.8.1](#t-n2-8-1)<!-- etapa 6 -->
+- **Proyecto de pruebas**: un proyecto aparte, que referencia al proyecto que prueba y se corre con `dotnet test`. → [T-N1.5.3](#t-n1-5-3)<!-- etapa 6 -->
+- **Proyecto de QGIS**: el archivo `.qgs`, con capas, estilos y orígenes de datos, sin los datos. → [T-N9.3.1](#t-n9-3-1)<!-- etapa 6 -->
+- **Prueba de arquitectura**: una prueba automática que mira el código o el ensamblado y falla si una capa usa a otra que la tabla no le permite. → [T-N1.6.2](#t-n1-6-2)<!-- etapa 6 -->
+- **Prueba exploratoria**: un programa pequeño hecho para aprender cuánto cuesta algo, no para quedar en el producto. → [T-N9.2.5](#t-n9-2-5)<!-- etapa 6 -->
+- **Prueba intermitente** (*flaky*): pasa y falla sobre el mismo código, porque depende de algo que la prueba no controla (el tiempo, el orden, otros datos, la máquina); se corrige quitando esa dependencia, no reintentando. *No es:* el rojo provocado, que falla siempre. → [T-N5.5.4](#t-n5-5-4)<!-- etapa 6 -->
+- **Puente simulado**: lo que reemplaza al contenedor nativo cuando el contenido se abre en un navegador sin ventana. *No es:* el cascarón ni el teléfono. → [T-N13.7.3](#t-n13-7-3)<!-- etapa 6 -->
+- **Puerto** (en Clean): una interfaz que el centro declara para hablar con afuera; su implementación vive afuera. *No es:* el puerto de red. → [T-N1.3.1](#t-n1-3-1)<!-- etapa 6 -->
+- **Puerto** (de red): el número por el que un programa recibe conexiones en un equipo; PostgreSQL escucha en el 5432. → [T-N6.2.3](#t-n6-2-3)<!-- etapa 6 -->
+- **Punto de quiebre** (o **punto de corte**): el ancho de pantalla en el que una regla de CSS cambia la disposición; se escribe con `@media`. → [T-N4.4.4](#t-n4-4-4)<!-- etapa 6 -->
+- **PyQGIS**: la forma de manejar QGIS desde Python, con los mismos objetos que usa el programa de escritorio. → [T-N9.2.4](#t-n9-2-4)<!-- etapa 6 -->
+
+## R
+
+- **RAG** (*Retrieval-Augmented Generation*, generación aumentada con recuperación): recuperar, en cada pregunta, sólo los fragmentos que importan y responder con ellos. → [T-N12.4.3](#t-n12-4-3)<!-- etapa 6 -->
+- **Ráster**: una imagen georreferenciada: cada píxel tiene coordenadas. → [T-N9.5.1](#t-n9-5-1)<!-- etapa 6 -->
+- **`record`**: un tipo cuyos objetos son iguales cuando guardan los mismos datos. → [T-N1.1.3](#t-n1-1-3)<!-- etapa 6 -->
+- **Recurso** (en una API HTTP): lo que identifica una dirección: `/api/tramos` es la colección de tramos y `/api/tramos/{id}`, un tramo. → [T-N3.1.1](#t-n3-1-1)<!-- etapa 6 -->
+- **Reflexión**: la manera de .NET de leer, mientras el programa corre, qué tipos, campos y métodos tiene un ensamblado. → [T-N1.7.2](#t-n1-7-2)<!-- etapa 6 -->
+- **Registro de avance**: la nota que cada practicante deja al cerrar una sesión de trabajo, con lo hecho, lo pendiente y lo que necesita de otro. → [T-N7.7.1](#t-n7-7-1)<!-- etapa 6 -->
+- **Regla de dependencia**: la regla de Clean que dice hacia dónde puede apuntar cada referencia entre proyectos: hacia el dominio, para que la regla del tramo no dependa de la base. → [U-N1.2](#u-n1-2)<!-- etapa 6 -->
+- **Relación de contraste**: cuánto se distingue un color de texto de su fondo, de 1:1 a 21:1. → [T-N4.4.4](#t-n4-4-4)<!-- etapa 6 -->
+- **Release**: la compilación optimizada, la que se publica. → [T-N1.4.4](#t-n1-4-4)<!-- etapa 6 -->
+- **Reproyectar**: transformar una geometría de un sistema de referencia a otro (`ST_Transform`). → [T-N9.2.3](#t-n9-2-3)<!-- etapa 6 -->
+- **Requisito** (del sistema): una condición que el sistema tiene que cumplir. *No es:* el requisito de una política de autorización. → [T-N7.1.3](#t-n7-1-3)<!-- etapa 6 -->
+- **Requisito** (de autorización; *requirement*): una condición de una política; el manejador es el código que la comprueba. → [T-N3.4.1](#t-n3-4-1)<!-- etapa 6 -->
+- **Requisito funcional** (en una spec): una capacidad que el sistema DEBE tener, dicha sin tecnología, con un id `FR-001`. → [T-N8.2.2](#t-n8-2-2)<!-- etapa 6 --><!-- etapa 6: guía 5 sin aprobar -->
+- **Requisito no funcional**: dice con qué calidad hace el sistema lo que hace, no qué hace. → [T-N5.7.3](#t-n5-7-3)<!-- etapa 6 -->
+- **Reserva**: las horas de la Fase 3 sin tarea asignada de antemano, que los tutores aplican primero a la porción atrasada. → [T-N7.7.1](#t-n7-7-1)<!-- etapa 6 -->
+- **Respaldo probado**: un respaldo que se restauró en una base de prueba y en el que se encontró un dato que se sabía que estaba. → [T-N6.5.3](#t-n6-5-3)<!-- etapa 6 -->
+- **Respuesta por partes** (*streaming*): pedirle al modelo la respuesta en fragmentos a medida que salen, y juntarlos al final. → [T-N12.3.1](#t-n12-3-1)<!-- etapa 6 -->
+- **Resultado** (frente a tarea): algo que una persona que no hizo el trabajo puede comprobar mirando el sistema o el documento. *No es:* una tarea, el trabajo que hace el equipo para llegar ahí. → [T-N7.6.2](#t-n7-6-2)<!-- etapa 6 -->
+- **Rojo provocado**: la falla que se causa a propósito, con un cambio chico en el código bajo prueba, para ver que la prueba la detecta (ver falla provocada). → [T-N5.8.2](#t-n5-8-2)<!-- etapa 6 -->
+- **Rol** (en PostgreSQL): un usuario o un grupo de usuarios de la base; una cuenta que entra al rol recibe sus permisos. → [T-N2.5.1](#t-n2-5-1)<!-- etapa 6 -->
+- **`root`**: el administrador del sistema. → [T-N6.2.3](#t-n6-2-3)<!-- etapa 6 -->
+- **Runner**: la máquina que ejecuta el workflow de integración continua. → [T-N13.7.1](#t-n13-7-1)<!-- etapa 6 -->
+- **Runtime**: lo que ejecuta el programa ya compilado. *No es:* el SDK, la herramienta que compila. → [T-N1.1.1](#t-n1-1-1)<!-- etapa 6 -->
+- **Ruta** (de una URL): la parte de la dirección que elige la página (`/tramos/RN99990020`). *No es:* la ruta vial del caso. → [T-N4.9.2](#t-n4-9-2)<!-- etapa 6 -->
+
+## S
+
+- **Sandbox** (*caja de arena*): el encierro en que el navegador corre el código de una página; no la deja abrir archivos del equipo ni conectarse directo a una base. → [T-N4.1.3](#t-n4-1-3)<!-- etapa 6 -->
+- **SDD ágil**: una variante de SDD en la que un orquestador reparte el pedido entre especialistas y cada uno escribe en la carpeta de su disciplina. Se llama así porque sus agentes trabajan con métodos ágiles (Scrum, backlog y sprints), aunque arma la especificación entera antes de codificar; no quiere decir que Spec Kit no sea ágil. *No es:* SDD (Spec Kit). → [T-N8.0.6](#t-n8-0-6)<!-- etapa 6 -->
+- **SDK** (*software development kit*): el conjunto de herramientas que crea, compila, prueba y ejecuta código .NET, con una sola orden, `dotnet`. → [T-N1.1.1](#t-n1-1-1)<!-- etapa 6 -->
+- **Secret Manager**: la herramienta `dotnet user-secrets`, que guarda los secretos de desarrollo en un archivo JSON de la carpeta del usuario, en una subcarpeta con el nombre del `UserSecretsId` del proyecto. → [T-N3.5.2](#t-n3-5-2)<!-- etapa 6 -->
+- **Secreto**: un valor que le da a quien lo conoce un acceso que el sistema reserva para otros. → [T-N3.5.1](#t-n3-5-1)<!-- etapa 6 -->
+- **`SECURITY DEFINER`**: una función que corre con los permisos de su dueña y no con los de quien la llama. → [T-N9.3.4](#t-n9-3-4)<!-- etapa 6 -->
+- **Seguir** (*tracking*): que el contexto de EF Core registre qué entidades le entregó la base o le diste vos, y qué les pasó desde entonces. → [T-N2.7.2](#t-n2-7-2)<!-- etapa 6 -->
+- **Sello de seguridad**: el dato de Identity que, al cambiar, invalida las cookies existentes la próxima vez que se controlan. → [T-N3.3.2](#t-n3-3-2)<!-- etapa 6 -->
+- **Semilla** (de una base): el conjunto de filas con las que nace una base. *No es:* la semilla de la app móvil. → [T-N2.4.1](#t-n2-4-1)<!-- etapa 6 -->
+- **Semilla** (de la app móvil): una versión completa del contenido que viaja dentro de la app, firmada igual que el canal, y que se instala por el mismo camino que una versión bajada; así hay algo que mostrar sin red desde el primer arranque. *No es:* un destino de vuelta atrás, ni la semilla de una base. → [T-N13.5.2](#t-n13-5-2)<!-- etapa 6 -->
+- **Serialización** (en la API): la conversión del JSON en un objeto de C# al entrar, y del objeto en JSON al salir. → [T-N3.1.1](#t-n3-1-1)<!-- etapa 6 -->
+- **Servicio** (en .NET): cualquier objeto que el contenedor de servicios entrega. *No es:* un servicio web. → [T-N1.10.3](#t-n1-10-3)<!-- etapa 6 -->
+- **Servidor de recursos** (*resource server*): la API que guarda los datos protegidos y acepta tokens; en el caso, la API del tramo. → [U-N3.7](#u-n3-7)<!-- etapa 6 -->
+- **Servidor Ollama local**: un programa que ejecuta modelos en tu propia máquina, sin un servicio externo. → [T-N11.1.1](#t-n11-1-1)<!-- etapa 6 -->
+- **Sesión** (con un agente de código): cada vez que se abre el agente y se trabaja con él hasta cerrarlo; empieza con el contexto vacío, salvo lo que se carga al arrancar. → [T-N11.3.2](#t-n11-3-2)<!-- etapa 6 -->
+- **`session_user`**: la cuenta con que se abrió la conexión a la base. → [T-N5.4.1](#t-n5-4-1)<!-- etapa 6 -->
+- **Setter privado**: `{ get; private set; }`: la propiedad se lee desde cualquier lado y se cambia sólo desde adentro de la clase. → [T-N1.4.1](#t-n1-4-1)<!-- etapa 6 -->
+- **Severidad** (de un defecto): cuánto impide; en los ejemplos, crítico, mayor o menor. → [T-N5.7.2](#t-n5-7-2)<!-- etapa 6 -->
+- **SignalR**: la biblioteca de ASP.NET Core con que el servidor y el navegador mantienen una conexión abierta en las dos direcciones. → [T-N4.1.1](#t-n4-1-1)<!-- etapa 6 -->
+- **Similitud coseno**: la función con que se comparan dos vectores; con ella, más alto es más parecido, y una función de distancia invierte el sentido. → [T-N12.4.4](#t-n12-4-4)<!-- etapa 6 -->
+- **Sin pantalla**: QGIS corriendo sin ventana. → [T-N9.3.1](#t-n9-3-1)<!-- etapa 6 -->
+- **Sincrónico**: quien hace un pedido espera la respuesta antes de seguir. → [U-N1.8](#u-n1-8)<!-- etapa 6 -->
+- **Sistema bajo prueba** (SUT): lo que la prueba ejercita, delimitado: un método, una clase con sus colaboradores, un proceso entero. → [T-N5.1.2](#t-n5-1-2)<!-- etapa 6 -->
+- **Sistema de identidad**: en los ejemplos, ASP.NET Core Identity: guarda la cuenta y el hash de la clave, verifica la clave y emite la cookie. → [T-N3.3.3](#t-n3-3-3)<!-- etapa 6 -->
+- **Sistema proyectado**: un sistema de coordenadas que pasa la superficie curva de la Tierra a un plano, donde las distancias salen en metros. → [T-N2.2.3](#t-n2-2-3)<!-- etapa 6 -->
+- **Skill**: una carpeta con un `SKILL.md` (encabezado YAML con `name` y `description`, más instrucciones) que el agente carga cuando se la pide por su nombre. → [T-N11.3.1](#t-n11-3-1)<!-- etapa 6 -->
+- **Socket de Unix**: un archivo especial por el que dos programas de la misma computadora se hablan sin pasar por la red. → [T-N6.5.2](#t-n6-5-2)<!-- etapa 6 -->
+- **Spec**: la forma corta de «especificación», el documento que se escribe antes del código. → [T-N8.0.1](#t-n8-0-1)<!-- etapa 6 --><!-- etapa 6: guía 5 sin aprobar -->
+- **Spy**: un doble que anota cómo lo llamaron, y la prueba lo pregunta. → [T-N5.2.2](#t-n5-2-2)<!-- etapa 6 -->
+- **SQL**: el lenguaje con que se escriben y leen las filas de una base. → [T-N1.4.3](#t-n1-4-3)<!-- etapa 6 -->
+- **SQL interpolado**: el texto con `{…}` que reciben `FromSql`, `SqlQuery` y `ExecuteSql`: cada `{…}` viaja como un parámetro de la base, no como parte del texto. *No es:* el texto armado con `+`, ni el texto ya armado que reciben las variantes `…Raw`: el valor que se pone dentro de ese texto llega a la base como parte de la consulta, y en las `…Raw` sólo va como parámetro el que se pasa aparte. → [T-N2.7.6](#t-n2-7-6)<!-- etapa 6 -->
+- **SQLSTATE**: el código de cinco caracteres con que PostgreSQL informa el resultado de una orden; la clase 23 es la violación de una restricción. → [T-N1.4.3](#t-n1-4-3)<!-- etapa 6 -->
+- **SRID**: el número del sistema de referencia guardado con cada geometría. → [T-N2.2.3](#t-n2-2-3)<!-- etapa 6 -->
+- **`ST_CoveredBy`**, **`ST_DWithin`** y **`ST_Transform`**: funciones espaciales de PostGIS: si ningún punto de A queda afuera de B ([T-N9.3.4](#t-n9-3-4)<!-- etapa 6 -->); si dos geometrías están a menos de una distancia, en la unidad del sistema en que están guardadas ([T-N9.2.3](#t-n9-2-3)<!-- etapa 6 -->); y el paso de una geometría de un sistema de referencia a otro ([T-N9.5.3](#t-n9-5-3)<!-- etapa 6 -->).
+- **Staging** (en la app móvil): el directorio aparte donde la versión ya bajada y verificada espera su activación, una sola a la vez, hasta el próximo arranque en frío; el teléfono guarda además la activa (`current`) y la anterior (`previous`). *No es:* la versión activa: una versión en *staging* no se ve. → [T-N13.5.1](#t-n13-5-1)<!-- etapa 6 -->
+- **Stub**: un doble que devuelve respuestas preparadas; la prueba nunca le pregunta nada. → [T-N5.2.2](#t-n5-2-2)<!-- etapa 6 -->
+- **Suite**: el conjunto de pruebas que se corre junto porque necesita lo mismo. → [T-N5.1.1](#t-n5-1-1)<!-- etapa 6 -->
+- **Superusuario**: la cuenta de PostgreSQL que saltea todos los controles de permisos. → [T-N5.4.1](#t-n5-4-1)<!-- etapa 6 -->
+- **SVG**: el formato de dibujo vectorial del navegador, con que Leaflet dibuja las líneas. → [T-N9.4.5](#t-n9-4-5)<!-- etapa 6 -->
+
+## T
+
+- **Tamaño** (de un ítem): cuánto trabajo pide; en este proyecto, en horas. → [T-N7.5.2](#t-n7-5-2)<!-- etapa 6 -->
+- **Tarea** (de una historia; *tarea técnica*): una parte de la historia, en una capa, que una persona termina y comprueba con una prueba que pasa o con una demostración: «crear la tabla de tramos». *No es:* el trabajo técnico sin historia, ni la historia misma, ni una tarea del Plan. → [T-N7.4.2](#t-n7-4-2)<!-- etapa 6 -->
+- **`TaskCompletionSource<bool>`**: una clase de .NET que da una tarea que alguien completa más tarde, a mano. → [T-N4.4.2](#t-n4-4-2)<!-- etapa 6 -->
+- **Tesela**: cada recorte cuadrado de imagen con que se arma el fondo del mapa; el navegador pide sólo las de la zona y el acercamiento que se están mirando. Las **teselas vectoriales** mandan el fondo como datos, no como imágenes ([T-N9.4.5](#t-n9-4-5)<!-- etapa 6 -->). → [T-N9.1.1](#t-n9-1-1)<!-- etapa 6 -->
+- **Testcontainers**: una biblioteca que crea, desde el código de la prueba, los contenedores que la prueba necesita, y los borra al terminar. → [T-N5.4.3](#t-n5-4-3)<!-- etapa 6 -->
+- **Tiempo de diseño**: cuando trabajás sobre el código (generás una migración, leés una base). *No es:* el **tiempo de ejecución**, cuando la aplicación atiende pedidos. → [T-N2.8.1](#t-n2-8-1)<!-- etapa 6 -->
+- **Tipo de geometría**: la forma: `Point` (un lugar), `LineString` (un recorrido) o `Polygon` (un área). → [T-N9.2.1](#t-n9-2-1)<!-- etapa 6 -->
+- **Tipo de medio**: lo que el servidor declara en `content-type`; para GeoJSON, `application/geo+json`. → [T-N9.4.7](#t-n9-4-7)<!-- etapa 6 -->
+- **Token** (de diseño): un valor visual con nombre (un color, un espaciado, un radio) que se define una vez y se usa por su nombre; toma la forma de una **variable de CSS**. → [T-N4.4.3](#t-n4-4-3)<!-- etapa 6 -->
+- **Token** (de un modelo): la unidad en que se cuenta el texto que el modelo lee y escribe: una palabra corta o un pedazo de una larga. → [T-N11.1.1](#t-n11-1-1)<!-- etapa 6 -->
+- **Token de acceso**: una credencial con vencimiento que un emisor entrega y que una API acepta sin volver a pedir la contraseña; el **token Bearer** es el que el cliente manda en el encabezado `Authorization` ([T-N3.2.4](#t-n3-2-4)<!-- etapa 6 -->). → [U-N3.7](#u-n3-7)<!-- etapa 6 -->
+- **Token de cancelación**: un objeto de .NET que avisa que hay que dejar de esperar. *No es:* el token de un modelo, el pedazo de texto. → [T-N12.3.1](#t-n12-3-1)<!-- etapa 6 -->
+- **Toolchain**: las herramientas de compilación: el SDK, el compilador y el runtime. → [T-N6.3.1](#t-n6-3-1)<!-- etapa 6 -->
+- **Transacción**: un grupo de operaciones que la base aplica entero o no aplica. → [T-N2.1.3](#t-n2-1-3)<!-- etapa 6 -->
+- **Transformer** (de OpenAPI): una clase que recibe el documento, una operación o un esquema mientras se genera y lo modifica. → [T-N3.2.2](#t-n3-2-2)<!-- etapa 6 -->
+- **Traspaso** (informe de; *`TRASPASO.md`*): el documento en la raíz del repositorio, dentro de la etiqueta que se entrega, que dice en qué estado queda cada incremento, qué se decidió, qué falta, cómo se levanta, quién es dueño de qué y dónde están las claves, sin escribirlas. *No es:* el manual técnico ni la guía de instalación, ni el *handoff* entre agentes. → [T-N7.8.1](#t-n7-8-1)<!-- etapa 6 -->
+- **TypeScript**: JavaScript con tipos que se comprueban antes de correr; se traduce a JavaScript. → [T-N4.10.1](#t-n4-10-1)<!-- etapa 6 -->
+
+<a id="uv"></a>
+## U–V
+
+- **UID y GID**: los números de usuario y de grupo. → [T-N6.2.3](#t-n6-2-3)<!-- etapa 6 -->
+- **Único generador**: el proyecto que construye un artefacto; los demás sólo lo usan. → [T-N4.10.3](#t-n4-10-3)<!-- etapa 6 -->
+- **Unidad de trabajo**: el objeto que junta lo que un pedido preparó y lo confirma de una vez. → [T-N1.5.2](#t-n1-5-2)<!-- etapa 6 -->
+- **`uv`**: un instalador de herramientas de Python; con él se instala `specify`, el programa de Spec Kit. → [T-N8.0.5](#t-n8-0-5)<!-- etapa 6 --><!-- etapa 6: guía 5 sin aprobar -->
+- **Variable de entorno**: un valor con nombre que el sistema operativo le pasa al programa cuando lo arranca, como `POSTGRES_PASSWORD`. → [T-N6.1.3](#t-n6-1-3)<!-- etapa 6 -->
+- **ViewModel**: la clase con lo que una pantalla muestra; un *form model*, la clase con lo que un formulario edita. → [T-N1.9.3](#t-n1-9-3)<!-- etapa 6 -->
+- **Vista** (en una base): una consulta guardada con nombre, sin datos propios. → [T-N9.3.3](#t-n9-3-3)<!-- etapa 6 -->
+- **VM** (*virtual machine*, máquina virtual): una computadora simulada por software. *No es:* un contenedor. → [T-N6.2.1](#t-n6-2-1)<!-- etapa 6 -->
+
+<a id="wy"></a>
+## W–Y
+
+- **WCAG**: la recomendación del W3C sobre accesibilidad del contenido web; la versión 2.2. → [T-N4.7.4](#t-n4-7-4)<!-- etapa 6 -->
+- **WebGL**: la interfaz del navegador para dibujar con la placa de video. → [T-N9.4.5](#t-n9-4-5)<!-- etapa 6 -->
+- **WGS 84**: el sistema mundial de longitud y latitud, en grados, que usan el GPS y Google Earth. → [T-N9.2.3](#t-n9-2-3)<!-- etapa 6 -->
+- **Workflow** (con un modelo): un camino de varios pasos escrito en el código, en el que alguno de los pasos puede llamar a un modelo. *No es:* el agente, en el que el modelo decide el próximo paso. En integración continua, el workflow es el archivo de pasos que ejecuta el runner ([U-N6.6](#u-n6-6)<!-- etapa 6 -->). → [T-N11.2.1](#t-n11-2-1)<!-- etapa 6 -->
+- **XAML**: el lenguaje de marcado de MAUI que describe una pantalla con controles nativos. → [T-N13.2.3](#t-n13-2-3)<!-- etapa 6 -->
+- **XML**: un formato de texto con etiquetas; KML está escrito en él. → [T-N9.2.4](#t-n9-2-4)<!-- etapa 6 -->
+- **XYZ** y **TMS**: dos formas de numerar las filas de teselas: XYZ cuenta desde arriba y es la que Leaflet usa por defecto; TMS, desde abajo. → [T-N9.5.1](#t-n9-5-1)<!-- etapa 6 -->
+- **YAML**: un formato de texto para datos, con líneas `clave: valor`. → [T-N11.3.1](#t-n11-3-1)<!-- etapa 6 -->
+
+<a id="terminos-del-caso"></a>
+## Términos del caso
+
+Están en el [glosario del caso](../01-Marco-De-Referencia/Marco-De-Referencia.md#mr-glosario)<!-- etapa 6 --> y no se repiten aquí: tramo, activo, relevamiento, inspección, superficie, catálogo, diccionario de datos v1, historia, matriz nivel × operación, cuenta de la aplicación, hallazgo (E5), porción vertical, herramienta (frente a agente de código), asistente de inspección, geometría frente a progresiva, SRC, KML y KMZ, capa publicada; y, entre los otros términos del proyecto, compromiso, Bloques 1, 2 y 3, porción, corte T-22, extensión `X`, núcleo, unidad y tema, compuerta, Encuentro, período y tarea n del Plan.<!-- etapa 6: guía 5 sin aprobar; «funcionalidad» y «agente» de la línea C todavía no están en el glosario del caso -->

@@ -1,0 +1,98 @@
+{
+ "rutas": {
+  "RL-1": {
+   "L": 52,
+   "enlaces": 13
+  },
+  "RL-2": {
+   "L": 53,
+   "enlaces": 7
+  },
+  "RL-3": {
+   "L": 54,
+   "enlaces": 6
+  },
+  "RL-4": {
+   "L": 55,
+   "enlaces": 5
+  },
+  "RL-5": {
+   "L": 56,
+   "enlaces": 2
+  },
+  "RL-6": {
+   "L": 57,
+   "enlaces": 8
+  },
+  "RL-7": {
+   "L": 58,
+   "enlaces": 9
+  },
+  "RL-8": {
+   "L": 59,
+   "enlaces": 6
+  }
+ },
+ "rojos": [],
+ "solo_por_titulo": [
+  {
+   "L": 58,
+   "destino": "02-Mapa-Conceptual/Rutas-De-Lectura.md#9-rl-7--entity-framework-y-clean"
+  },
+  {
+   "L": 59,
+   "destino": "02-Mapa-Conceptual/Rutas-De-Lectura.md#10-rl-8--recibo-un-sistema-hecho"
+  }
+ ],
+ "arbol": [
+  "README.md",
+  "CHANGELOG.md",
+  "global.json",
+  "Directory.Packages.props",
+  "00-Temario",
+  "01-Marco-De-Referencia",
+  "02-Mapa-Conceptual",
+  "03-Metodos-Y-Marcos",
+  "Anexos",
+  "Guias",
+  "Guias/01-Arquitectura-NET-Clean",
+  "Guias/02-Pruebas",
+  "Guias/03-Desarrollo-Tradicional",
+  "Guias/04-Agentes",
+  "Guias/05-Desarrollo-Con-SDD",
+  "Guias/06-Capa-IA",
+  "Guias/07-Aplicaciones-Moviles-UICascaron",
+  "Guias/08-SDD-En-Equipo",
+  "Guias/Complemento-CDD",
+  "Guias/Complemento-Entorno-Contenedores-Git-CI",
+  "Guias/Complemento-Mapas-Y-GIS",
+  "Ejemplos",
+  "Ejemplos/01-Clean",
+  "Ejemplos/02-Pruebas",
+  "Ejemplos/03-Tradicional",
+  "Ejemplos/04-Agentes",
+  "Ejemplos/05-SDD",
+  "Ejemplos/06-Capa-IA",
+  "Ejemplos/07-Movil",
+  "Ejemplos/08-SDD-En-Equipo",
+  "Ejemplos/Complementos",
+  "Integracion",
+  "Integracion/ID-1-Compromiso-Desde-Cero",
+  "Integracion/ID-2-Misma-Porcion-B-Y-C",
+  "Integracion/ID-3-Tramo-En-El-Mapa",
+  "Integracion/Pruebas-De-Concepto",
+  "Presentaciones",
+  "Presentaciones/Presentacion-001",
+  "Presentaciones/Presentacion-002",
+  "Resumenes",
+  "tools",
+  "tools/laminas"
+ ],
+ "changelog": {
+  "enlaces": 126,
+  "rotos": 0
+ },
+ "control": "V8",
+ "veredicto": "VERDE",
+ "resumen": "README: 8 de 8 rutas, 56 enlaces en las rutas (2 sólo por título); árbol: 42 nodos; CHANGELOG: {'enlaces': 126, 'rotos': 0}; rojos 0"
+}

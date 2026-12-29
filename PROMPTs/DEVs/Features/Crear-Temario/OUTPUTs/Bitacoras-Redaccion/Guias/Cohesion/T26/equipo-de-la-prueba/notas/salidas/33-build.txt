@@ -1,0 +1,45 @@
+$ bash rutaP.sh build
+inicio: 2026-12-22 13:06:33 -0300
+fin: 2026-12-22 13:07:02 -0300
+--- últimas 40 líneas ---
+#19 [api stage-1 3/4] COPY --from=build /app .
+#19 DONE 2.0s
+
+#20 [api stage-1 4/4] RUN mkdir /claves && chown 1654 /claves
+#20 DONE 1.1s
+
+#21 [panel stage-1 4/4] RUN mkdir /claves && chown 1654 /claves
+#21 DONE 1.3s
+
+#22 [panel] exporting to image
+#22 exporting layers
+#22 exporting layers 0.8s done
+#22 exporting manifest sha256:9df3f1ee1e49883e6959a9f092ee66706e0774477df708045b139e010d2bb3a9 0.1s done
+#22 exporting config sha256:9f34ca756f99269bf20a73cb8de97eb41e9f59aad817fd0d3e3fc16ff621838f
+#22 exporting config sha256:9f34ca756f99269bf20a73cb8de97eb41e9f59aad817fd0d3e3fc16ff621838f 0.0s done
+#22 exporting attestation manifest sha256:6ac88e9f65a7ca809ee03a6f3373f49bfae0b1671bd4c85aaaf39f0cc28e95a4
+#22 exporting attestation manifest sha256:6ac88e9f65a7ca809ee03a6f3373f49bfae0b1671bd4c85aaaf39f0cc28e95a4 0.0s done
+#22 exporting manifest list sha256:61588d359ab7f2ff6926294c643177a50a7c90e78ccca253458fdec2587fde3a 0.0s done
+#22 naming to docker.io/library/tramos-panel:pdc9 done
+#22 unpacking to docker.io/library/tramos-panel:pdc9
+#22 unpacking to docker.io/library/tramos-panel:pdc9 0.2s done
+#22 DONE 1.2s
+
+#23 [api] exporting to image
+#23 exporting layers 0.8s done
+#23 exporting manifest sha256:c3ed0263ef98068cb0ede8ed3fe7a301411e04883db7982ab59e72a6b69cce6f 0.1s done
+#23 exporting config sha256:2e4c17fc7256bba2cd9f89c1d4377c7a49d3422af3999e6b7f56eee56b6336d7 0.0s done
+#23 exporting attestation manifest sha256:dbedcdb27fb815319f4350b6fac6fb36a9002bb97dda26726849863ccf4eab3b 0.1s done
+#23 exporting manifest list sha256:b875fc07ff5ab6ccdf9c324ae3de0cb70ba1571c96a39dd05bd2eb2078ad853c 0.1s done
+#23 naming to docker.io/library/tramos-api:pdc9 0.0s done
+#23 unpacking to docker.io/library/tramos-api:pdc9 0.2s done
+#23 DONE 1.3s
+
+#24 [api] resolving provenance for metadata file
+#24 DONE 0.0s
+
+#25 [panel] resolving provenance for metadata file
+#25 DONE 0.0s
+ Image tramos-api:pdc9 Built 
+ Image tramos-panel:pdc9 Built 
+rc=0

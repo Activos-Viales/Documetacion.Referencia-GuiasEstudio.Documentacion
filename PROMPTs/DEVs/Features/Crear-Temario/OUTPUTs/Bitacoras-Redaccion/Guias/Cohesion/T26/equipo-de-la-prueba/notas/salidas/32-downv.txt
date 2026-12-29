@@ -1,0 +1,13 @@
+$ bash rutaP.sh downv
+inicio: 2026-12-22 13:06:29 -0300
+fin: 2026-12-22 13:06:33 -0300
+--- últimas 40 líneas ---
+ Container guias-pdc9-db-1 Stopping 
+ Container guias-pdc9-db-1 Stopped 
+ Container guias-pdc9-db-1 Removing 
+ Container guias-pdc9-db-1 Removed 
+ Volume guias-pdc9_datos Removing 
+ Network guias-pdc9_default Removing 
+ Volume guias-pdc9_datos Removed 
+ Network guias-pdc9_default Removed 
+rc=0

@@ -1,0 +1,17 @@
+# Costura G6-e · ejecutor (fase 1328, U-N12.9, EJ-N12.26) · 2026-12-09
+
+| Pendiente | Estado | Qué y por qué |
+| --- | --- | --- |
+| H9 README L12 y L22 | HECHO | L12 nombra los tres valores de `Consola:Redaccion` (apagada, `guionada`, `modelo`) y la raíz de IA de EJ-N12.25; L22 suma `modelo` |
+| H9 README «Lo que se suma» y «Cómo se corre» | HECHO | fila del csproj (`EJ-N12.25.Proveedores`) y fila de la corrida con modelo; «Cómo se corre» remite a `SALIDA.md`, «Con modelo» (sin orden inventada desde el host) |
+| H9 SALIDA título y subtítulo | HECHO | «Salida (sin modelo)» → «Salida»; «Lo que sirve a quien escribe» → «Qué mirar»; la bajada nombra la sección «Con modelo» |
+| H9 cita de .3 | HECHO | T-N12.9.3, «El modal del alta, arriba»: `SALIDA.md`, «Qué mirar» |
+| README sin modo `modelo` («corridas con modelo») | HECHO | lo mismo que H9 |
+| `corrida/sdk.sh` (hallado, no estaba en la lista) | HECHO, sin volver a correr | turno 1438: con el csproj actual, sdk.sh falla al compilar el panel (`Program.cs(5,14): error CS0234 … 'Proveedores'`, rc 1 en el build y en el publish), porque no copia EJ-N12.20 ni EJ-N12.25. Sumé las dos líneas `copiar`, iguales a las de `sdk-modelo.sh`, que compiló con ellas (D, rc 0). El capítulo se ajustó: citas de sdk.sh «líneas 44 a 48» y «36 a 41», y Precondiciones de la apertura; la SALIDA, «Dónde». Las secciones A a C quedan como registro de la corrida de las 18:53 |
+| H1 de la aplicación, pendiente de corrida: el foco tras «Detener», una sugerencia y «no disponible» | BLOQUEO, turno 1473 | el arreglo y la medición estaban listos; el turno estuvo en cola desde 20:43 y, ya activo, `docker run` quedó colgado 13 min sin crear el contenedor (el demonio de i9dev no creaba ninguno desde 20:53:45; otros `docker run` colgados 12 a 19 min). Lo cancelé (salida 130) y **revertí** el cambio en `RG/` y en la copia del capítulo: no dejo código sin compilar. Las tres filas siguen SIN VERIFICAR, como estaban |
+| Observación del `@ref` que queda no nulo | SIN VERIFICAR | va con la misma corrida; el arreglo no depende de eso: decide por el estado |
+| H3 (hash de EJ-N12.26 en «Dónde» y Fuentes) | no tocado | no es corrida ni `RG/`; la decisión 3 da `5550b64`; para el revisor o la presidencia |
+
+**El arreglo del H1, para volver a correr** (copia en el scratchpad de la sesión, `g6e-1328/foco.patch`, `navegador-foco.sh` y `navegador-foco.mjs`): en `ConsolaConversacional.razor`, (1) `OnDetener="DetenerAsync"`, que llama a `Conversacion.Detener()` y deja `despuesDelRender = EnfocarEntradaAsync`; (2) las dos `Sugerencias` con `OnElegir="ElegirSugerenciaAsync"`, que fija lo mismo antes de preguntar; (3) en `ConsultarAsync`, si el estado queda `NoDisponible`, lo mismo; (4) `EnfocarEntradaAsync` va al campo sólo si el estado no es `NoDisponible`, y si no, al título. La medición: Chromium a 1280, 768 y 390, paneles A (guionada) y B: el foco después de la tarjeta, de «Detener» y de una píldora (campo), y después de «no disponible» (título), más el registro del servidor sin `fail:`. Hace falta: un turno con el demonio de i9dev creando contenedores (INFRA), y después actualizar el bloque 2 de la parte 2, las tres filas, la pregunta 4 y el punto clave de T-N12.9.4.
+
+Turnos: 1438 (terminado, sdk.sh tal como estaba), 1454 (cancelado en cola: monté por error un archivo ajeno como `/trabajo`; no corrió nada), 1473 (cancelado, BLOQUEO). `docker ps --filter name=guias-g6e`: nada mío encendido; ningún volumen creado.

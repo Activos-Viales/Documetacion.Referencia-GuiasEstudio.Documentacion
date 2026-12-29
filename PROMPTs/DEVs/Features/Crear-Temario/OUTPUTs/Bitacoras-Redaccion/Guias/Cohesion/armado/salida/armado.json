@@ -1,0 +1,1509 @@
+{
+ "piezas": {
+  "01-Arquitectura-NET-Clean": {
+   "rg": "Guias/01-Arquitectura-NET-Clean",
+   "capitulos": [
+    "U-N1.0",
+    "U-N1.9",
+    "U-N1.1",
+    "U-N1.10",
+    "U-N1.2",
+    "U-N1.3",
+    "U-N1.4",
+    "U-N1.5",
+    "U-N1.6",
+    "U-N1.7",
+    "U-N1.8",
+    "U-N2.1",
+    "U-N2.7",
+    "U-N2.2",
+    "U-N2.3",
+    "U-N2.8",
+    "U-N2.4",
+    "U-N2.5",
+    "U-N2.6",
+    "U-N2.9",
+    "U-N3.1",
+    "U-N3.2",
+    "U-N4.1",
+    "U-N4.9",
+    "U-N3.3",
+    "U-N3.4",
+    "U-N3.5",
+    "U-N3.6",
+    "U-N3.7",
+    "U-N4.2",
+    "U-N4.3",
+    "U-N4.4",
+    "U-N4.5",
+    "U-N4.6",
+    "U-N4.10",
+    "U-N4.7",
+    "U-N4.8",
+    "H-1",
+    "Anexo-Mapeos"
+   ],
+   "frontmatter": "armado desde TR §7 y las SALIDA.md (decisión 5)"
+  },
+  "02-Pruebas": {
+   "rg": "Guias/02-Pruebas",
+   "capitulos": [
+    "U-N5.1",
+    "U-N5.2",
+    "U-N5.3",
+    "U-N5.4",
+    "U-N5.5",
+    "U-N5.6",
+    "U-N5.7",
+    "U-N5.8"
+   ],
+   "frontmatter": "00-Frontmatter.md"
+  },
+  "03-Desarrollo-Tradicional": {
+   "rg": "Guias/03-Desarrollo-Tradicional",
+   "capitulos": [
+    "00-Como-Leer",
+    "U-N7.1",
+    "U-N7.2",
+    "U-N7.3",
+    "U-N7.4",
+    "U-N7.5",
+    "U-N7.7",
+    "U-N7.6",
+    "G3-Pruebas",
+    "U-N7.8"
+   ],
+   "frontmatter": "00-Frontmatter.md"
+  },
+  "04-Agentes": {
+   "rg": "Guias/04-Agentes",
+   "capitulos": [
+    "U-N11.1",
+    "U-N11.2",
+    "U-N11.3",
+    "U-N11.4",
+    "U-N11.5",
+    "U-N11.6"
+   ],
+   "frontmatter": "armado desde TR §7 y las SALIDA.md (decisión 5)"
+  },
+  "05-Desarrollo-Con-SDD": {
+   "rg": "Guias/05-Desarrollo-Con-SDD",
+   "capitulos": [
+    "U-N8.0",
+    "U-N8.1",
+    "U-N8.2",
+    "U-N8.3",
+    "U-N8.4"
+   ],
+   "frontmatter": "00-Frontmatter.md"
+  },
+  "06-Capa-IA": {
+   "rg": "Guias/06-Capa-IA",
+   "capitulos": [
+    "00-Como-Leer",
+    "U-N12.1",
+    "U-N12.2",
+    "U-N12.9",
+    "U-N12.3",
+    "U-N12.4",
+    "U-N12.5",
+    "U-N12.6",
+    "U-N12.7",
+    "U-N12.8"
+   ],
+   "frontmatter": "00-Frontmatter.md"
+  },
+  "07-Aplicaciones-Moviles-UICascaron": {
+   "rg": "Guias/07-Aplicaciones-Moviles-UICascaron",
+   "capitulos": [
+    "U-N13.1",
+    "U-N13.2",
+    "U-N13.3",
+    "U-N13.4",
+    "U-N13.5",
+    "U-N13.6",
+    "U-N13.7",
+    "U-N13.8"
+   ],
+   "frontmatter": "armado desde TR §7 y las SALIDA.md (decisión 5)"
+  },
+  "08-SDD-En-Equipo": {
+   "rg": "Guias/08-SDD-En-Equipo",
+   "capitulos": [
+    "U-N14.1",
+    "U-N14.2",
+    "U-N14.3",
+    "U-N14.4",
+    "U-N14.5",
+    "U-N14.6",
+    "U-N14.7"
+   ],
+   "frontmatter": "00-Frontmatter.md"
+  },
+  "Complemento-Entorno": {
+   "rg": "Guias/Complemento-Entorno-Contenedores-Git-CI",
+   "capitulos": [
+    "U-N6.1",
+    "U-N6.2",
+    "U-N6.3",
+    "U-N6.4",
+    "U-N6.5",
+    "U-N6.6"
+   ],
+   "frontmatter": "00-Frontmatter.md"
+  },
+  "Complemento-Mapas-Y-GIS": {
+   "rg": "Guias/Complemento-Mapas-Y-GIS",
+   "capitulos": [
+    "U-N9.1",
+    "U-N9.2",
+    "U-N9.3",
+    "U-N9.4",
+    "U-N9.5"
+   ],
+   "frontmatter": "00-Frontmatter.md"
+  },
+  "Complemento-CDD": {
+   "rg": "Guias/Complemento-CDD",
+   "capitulos": [
+    "U-N15.1",
+    "U-N15.2",
+    "U-N15.3"
+   ],
+   "frontmatter": "00-Frontmatter.md"
+  }
+ },
+ "otras": {
+  "01-Marco-De-Referencia/Marco-De-Referencia.md": "01-Marco-De-Referencia/Marco-De-Referencia.md",
+  "01-Marco-De-Referencia/Caso-De-Estudio.md": "01-Marco-De-Referencia/Caso-De-Estudio.md",
+  "Piezas/02-Mapa-Conceptual/README.md": "02-Mapa-Conceptual/README.md",
+  "Piezas/02-Mapa-Conceptual/Mapa-Simple.md": "02-Mapa-Conceptual/Mapa-Simple.md",
+  "Piezas/02-Mapa-Conceptual/Rutas-De-Lectura.md": "02-Mapa-Conceptual/Rutas-De-Lectura.md",
+  "Piezas/02-Mapa-Conceptual/Preguntas-De-Consulta.md": "02-Mapa-Conceptual/Preguntas-De-Consulta.md",
+  "Piezas/02-Mapa-Conceptual/Estoy-Aca-Que-Aplico.md": "02-Mapa-Conceptual/Estoy-Aca-Que-Aplico.md",
+  "Piezas/03-Metodos-Y-Marcos/README.md": "03-Metodos-Y-Marcos/README.md",
+  "Piezas/Anexos/Glosario.md": "Anexos/Glosario.md",
+  "Piezas/Anexos/Listas-De-Verificacion/README.md": "Anexos/Listas-De-Verificacion/README.md",
+  "Piezas/Anexos/Listas-De-Verificacion/Guia-2-Pruebas.md": "Anexos/Listas-De-Verificacion/Guia-2-Pruebas.md",
+  "Piezas/Anexos/Listas-De-Verificacion/Guia-5-SDD.md": "Anexos/Listas-De-Verificacion/Guia-5-SDD.md"
+ },
+ "no_resuelven": [],
+ "ambiguas": [],
+ "revisiones": {
+  "sin_ruta": [
+   {
+    "doc": "Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md",
+    "hash": "883da15"
+   },
+   {
+    "doc": "Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md",
+    "hash": "aa7a889"
+   },
+   {
+    "doc": "Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md",
+    "hash": "264647b"
+   },
+   {
+    "doc": "Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md",
+    "hash": "73a6603"
+   },
+   {
+    "doc": "Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md",
+    "hash": "73a6603"
+   },
+   {
+    "doc": "Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md",
+    "hash": "883da15"
+   },
+   {
+    "doc": "Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md",
+    "hash": "b2428a1"
+   },
+   {
+    "doc": "Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md",
+    "hash": "b2428a1"
+   },
+   {
+    "doc": "Guias/02-Pruebas/Pruebas.md",
+    "hash": "b2428a1"
+   },
+   {
+    "doc": "Guias/02-Pruebas/Pruebas.md",
+    "hash": "aa7a889"
+   },
+   {
+    "doc": "Guias/02-Pruebas/Pruebas.md",
+    "hash": "aa7a889"
+   },
+   {
+    "doc": "Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md",
+    "hash": "7cbcc15"
+   },
+   {
+    "doc": "Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md",
+    "hash": "7cbcc15"
+   },
+   {
+    "doc": "Guias/06-Capa-IA/Capa-IA.md",
+    "hash": "95c5fdd"
+   },
+   {
+    "doc": "Guias/06-Capa-IA/Capa-IA.md",
+    "hash": "95c5fdd"
+   },
+   {
+    "doc": "Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md",
+    "hash": "79d501f"
+   }
+  ],
+  "aa7a889 -> aa7a889 (Ejemplos/01-Clean/EJ-N1.11-Esqueleto, Ejemplos/01-Clean/EJ-N1.12-Entidad-Tramo, Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo)": 1,
+  "aa7a889 -> aa7a889 (Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario)": 20,
+  "883da15 -> 883da15 (Ejemplos/01-Clean/EJ-N2.14-Seguimiento-Y-Relaciones)": 8,
+  "b2428a1 -> b2428a1 (Ejemplos/01-Clean/EJ-N3.3-Endpoints-Tramo)": 8,
+  "264647b -> 264647b (Ejemplos/01-Clean/EJ-N1.14-Ciclos-De-Vida)": 2,
+  "aa7a889 -> aa7a889 (Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo)": 3,
+  "aa7a889 -> aa7a889 (Ejemplos/01-Clean/EJ-N1.12-Entidad-Tramo, Ejemplos/01-Clean/EJ-N1.13-Alta-De-Tramo, Ejemplos/01-Clean/EJ-N2.7-Esquema-Desde-Diccionario)": 1,
+  "264647b -> aa7a889 (Ejemplos/01-Clean/EJ-N1.17-Alta-Esquema-Clasico)": 1,
+  "79d501f -> aa7a889 (Ejemplos/01-Clean/EJ-N1.1-Solucion-Dos-Proyectos)": 1,
+  "aa7a889 -> aa7a889 (Ejemplos/01-Clean/EJ-N1.12-Entidad-Tramo)": 3,
+  "aa7a889 -> aa7a889 (Ejemplos/01-Clean/EJ-N1.21-Arranque-Tres-Versiones)": 1,
+  "aa7a889 -> aa7a889 (Ejemplos/01-Clean/EJ-N1.22-Errores-De-Arranque)": 4,
+  "264647b -> 264647b (Ejemplos/01-Clean/EJ-N1.2-Conceptos-DI)": 1,
+  "aa7a889 -> aa7a889 (Ejemplos/01-Clean/EJ-N1.11-Esqueleto)": 11,
+  "73a6603 -> aa7a889 (Ejemplos/01-Clean/EJ-N1.11-Esqueleto)": 1,
+  "73a6603 -> 264647b (Ejemplos/01-Clean/EJ-N1.7-AddApplication)": 1,
+  "aa7a889 -> 264647b (Ejemplos/01-Clean/EJ-N1.2-Conceptos-DI)": 1,
+  "aa7a889 -> aa7a889 (Ejemplos/01-Clean/EJ-N2.10-Geometria-Tramo)": 3,
+  "8c59f17 -> af1043c (Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos)": 6,
+  "d10": [
+   {
+    "doc": "Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md",
+    "hash": "8c59f17",
+    "origen": "U-N2.7:L766"
+   },
+   {
+    "doc": "Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md",
+    "hash": "8c59f17",
+    "origen": "U-N2.4:L696"
+   },
+   {
+    "doc": "Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md",
+    "hash": "329bfb0",
+    "origen": "U-N6.2:L311"
+   },
+   {
+    "doc": "Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md",
+    "hash": "329bfb0",
+    "origen": "U-N6.2:L484"
+   },
+   {
+    "doc": "Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md",
+    "hash": "95c5fdd",
+    "origen": "U-N6.4:L24"
+   },
+   {
+    "doc": "Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md",
+    "hash": "95c5fdd",
+    "origen": "U-N6.5:L27"
+   }
+  ],
+  "aa7a889 -> c8a6e00 (Ejemplos/01-Clean/EJ-N2.17-DAO-Frente-A-Unidad-De-Trabajo)": 2,
+  "aa7a889 -> af1043c (Ejemplos/01-Clean/EJ-N2.15-Anexo-Mapeos)": 1,
+  "aa7a889 -> c8a6e00 (Ejemplos/01-Clean/EJ-N2.19-Base-Existente-Y-Linea-Base)": 5,
+  "264647b -> 264647b (Ejemplos/01-Clean/EJ-N2.8-Migracion-Aditiva)": 5,
+  "264647b -> 264647b (Ejemplos/01-Clean/EJ-N2.13-EnsureCreated-Y-Migrar)": 1,
+  "aa7a889 -> aa7a889 (Ejemplos/01-Clean/EJ-N2.16-CLI-Scaffold-Y-Registro)": 6,
+  "aa7a889 -> aa7a889 (Ejemplos/01-Clean/EJ-N2.9-Catalogo-Y-Semilla)": 3,
+  "aa7a889 -> aa7a889 (Ejemplos/01-Clean/EJ-N2.11-Fecha-Autor-Baja)": 3,
+  "aa7a889 -> aa7a889 (Ejemplos/01-Clean/EJ-N3.15-Autor-Sin-Suplantacion)": 4,
+  "aa7a889 -> aa7a889 (Ejemplos/01-Clean/EJ-N2.12-Volcado-Y-Restauracion)": 3,
+  "aa7a889 -> aa7a889 (Ejemplos/01-Clean/EJ-N2.I-Migrar-Sembrar-Levantar)": 1,
+  "264647b -> c8a6e00 (Ejemplos/01-Clean/EJ-N2.17-DAO-Frente-A-Unidad-De-Trabajo)": 5,
+  "264647b -> 264647b (Ejemplos/01-Clean/EJ-N3.2-Localidades-Sin-Identidad)": 3,
+  "b2428a1 -> b2428a1 (Ejemplos/01-Clean/EJ-N3.16-DTO-Y-Mapeo)": 2,
+  "b2428a1 -> 00047e9 (Ejemplos/01-Clean/EJ-N3.6-Contrato-OpenAPI)": 1,
+  "264647b -> 264647b (Ejemplos/01-Clean/EJ-N3.5-Prueba-De-Documentacion)": 1,
+  "aa7a889 -> 00047e9 (Ejemplos/01-Clean/EJ-N3.9-Ingreso-Panel)": 4,
+  "aa7a889 -> aa7a889 (Ejemplos/01-Clean/EJ-N3.11-Politicas-Por-Nivel)": 4,
+  "aa7a889 -> aa7a889 (Ejemplos/01-Clean/EJ-N3.12-Autorizacion-Por-Recurso)": 1,
+  "aa7a889 -> aa7a889 (Ejemplos/01-Clean/EJ-N3.14-Secretos-Fuera-Del-Repo)": 1,
+  "264647b -> 264647b (Ejemplos/01-Clean/EJ-N4.1-Pagina-Interactive-Server)": 1,
+  "264647b -> 264647b (Ejemplos/01-Clean/EJ-N4.2-Modo-Para-Toda-La-App)": 1,
+  "aa7a889 -> aa7a889 (Ejemplos/01-Clean/EJ-N4.4-Aviso-De-Reconexion)": 1,
+  "aa7a889 -> 00047e9 (Ejemplos/01-Clean/EJ-N4.19-Cascaron-Panel)": 1,
+  "aa7a889 -> aa7a889 (Ejemplos/01-Clean/EJ-N4.10-Flujo-Alta-Tramo)": 1,
+  "aa7a889 -> e06c32b (Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos)": 1,
+  "aa7a889 -> aa7a889 (Ejemplos/01-Clean/EJ-N4.11-Alta-Bacheo)": 1,
+  "73a6603 -> e06c32b (Ejemplos/01-Clean/EJ-N4.20-ABM-Tramos)": 2,
+  "dbde341 -> dbde341 (Ejemplos/01-Clean/EJ-N4.12-Consulta-Sin-Permiso)": 1,
+  "aa7a889 -> dbde341 (Ejemplos/01-Clean/EJ-N4.12-Consulta-Sin-Permiso)": 2,
+  "73a6603 -> 73a6603 (Ejemplos/01-Clean/EJ-N4.8-Ingreso-Y-Ruta-Protegida)": 1,
+  "aa7a889 -> f7d8c0c (Ejemplos/01-Clean/EJ-N4.18-Modulo-JS-Aislado)": 1,
+  "aa7a889 -> aa7a889 (Ejemplos/01-Clean/EJ-N4.21-Costura-Mapa)": 1,
+  "aa7a889 -> aa7a889 (Ejemplos/01-Clean/EJ-N4.14-Usabilidad-Alta)": 3,
+  "883da15 -> b2428a1 (Ejemplos/01-Clean/EJ-N3.3-Endpoints-Tramo)": 1,
+  "aa7a889 -> e06c32b (Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App)": 1,
+  "eee92fb -> af1043c (Ejemplos/06-Capa-IA/EJ-N12.27-Almacen-Y-Busqueda-Hibrida)": 4,
+  "95c5fdd -> fa24733 (Ejemplos/06-Capa-IA/EJ-N12.I-Asistente-Inspeccion)": 1,
+  "79d501f -> 883da15 (Ejemplos/Complementos/Entorno/EJ-N6.3)": 1,
+  "8c097dc -> 00047e9 (Ejemplos/Complementos/Entorno/EJ-N6.15)": 1,
+  "372f648 -> fa24733 (Ejemplos/Complementos/Mapas/EJ-N9.1-Piezas)": 2,
+  "372f648 -> aa7a889 (Ejemplos/01-Clean/EJ-N4.21-Costura-Mapa)": 1,
+  "372f648 -> e06c32b (Ejemplos/02-Pruebas/EJ-N5.8-PostGIS-Cuenta-App)": 1,
+  "372f648 -> e06c32b (Ejemplos/Complementos/Mapas/EJ-N9.4-QGIS-Dos-Cuentas)": 1,
+  "372f648 -> 00047e9 (Ejemplos/Complementos/Mapas/EJ-N9.5-Capa-Publicada)": 1,
+  "372f648 -> dbde341 (Ejemplos/Complementos/Mapas/EJ-N9.6-Mapa-Tramos)": 1,
+  "372f648 -> 372f648 (Ejemplos/Complementos/Mapas/EJ-N9.7-Mapa-Aislado)": 1,
+  "372f648 -> f8544cf (Integracion/ID-3-Tramo-En-El-Mapa)": 1,
+  "372f648 -> e06c32b (Ejemplos/Complementos/Mapas/EJ-N9.8-Mapa-Sin-Conexion)": 1,
+  "372f648 -> e06c32b (Ejemplos/Complementos/Mapas/EJ-N9.9-Agrupar-Por-Radio)": 1
+ },
+ "plantillas": {
+  "01-Arquitectura-NET-Clean": [
+   "Guias/01-Arquitectura-NET-Clean/Plantilla-ADR.md"
+  ],
+  "02-Pruebas": [
+   "Guias/02-Pruebas/Plantilla-Caso-De-Prueba.md",
+   "Guias/02-Pruebas/Plantilla-Plan-De-Pruebas.md"
+  ],
+  "03-Desarrollo-Tradicional": [
+   "Guias/03-Desarrollo-Tradicional/Plantilla-Historia-De-Usuario.md",
+   "Guias/03-Desarrollo-Tradicional/Plantilla-Traspaso.md"
+  ],
+  "04-Agentes": [],
+  "05-Desarrollo-Con-SDD": [
+   "Guias/05-Desarrollo-Con-SDD/Plantilla-Plan.md",
+   "Guias/05-Desarrollo-Con-SDD/Plantilla-Spec.md",
+   "Guias/05-Desarrollo-Con-SDD/Plantilla-Tasks.md"
+  ],
+  "06-Capa-IA": [],
+  "07-Aplicaciones-Moviles-UICascaron": [
+   "Guias/07-Aplicaciones-Moviles-UICascaron/Plantilla-Capacidad-Del-Puente.md",
+   "Guias/07-Aplicaciones-Moviles-UICascaron/Plantilla-Publicacion-De-Contenido.md"
+  ],
+  "08-SDD-En-Equipo": [
+   "Guias/08-SDD-En-Equipo/Plantillas/CODEOWNERS",
+   "Guias/08-SDD-En-Equipo/Plantillas/pull_request_template.md",
+   "Guias/08-SDD-En-Equipo/Plantillas/requerimiento.yml",
+   "Guias/08-SDD-En-Equipo/Plantillas/ruleset-rama-principal.json"
+  ],
+  "Complemento-Entorno": [],
+  "Complemento-Mapas-Y-GIS": [],
+  "Complemento-CDD": []
+ },
+ "frontmatter_armado": [
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "sdk": "SDK 10.0.403, 10.0.400; Node.js 22.23.5, 24.18.1; PostgreSQL 18.7, 17.6; PostGIS 3.7.0; Playwright 1.62.1; Android 13; WebView 94, 83, 155",
+   "cuenta_sdk": {
+    "SDK 10.0.403": 5,
+    "Playwright 1.62.1": 2,
+    "PostgreSQL 18.7": 22,
+    "Node.js 22.23.5": 3,
+    "Node.js 24.18.1": 1,
+    "PostGIS 3.7.0": 6,
+    "Android 13": 1,
+    "WebView 94": 2,
+    "WebView 83": 1,
+    "WebView 155": 1,
+    "SDK 10.0.400": 1,
+    "PostgreSQL 17.6": 2
+   },
+   "u": 37,
+   "t": 129,
+   "h": [
+    "H-1"
+   ],
+   "ej": 76
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "sdk": "SDK 10.0.403, 10.0.400; Node.js 22.23.5, 24.18.1; PostgreSQL 18.7, 17.6; PostGIS 3.7.0; Playwright 1.62.1; Android 13; WebView 94, 83, 155",
+   "cuenta_sdk": {
+    "SDK 10.0.403": 5,
+    "Playwright 1.62.1": 2,
+    "PostgreSQL 18.7": 22,
+    "Node.js 22.23.5": 3,
+    "Node.js 24.18.1": 1,
+    "PostGIS 3.7.0": 6,
+    "Android 13": 1,
+    "WebView 94": 2,
+    "WebView 83": 1,
+    "WebView 155": 1,
+    "SDK 10.0.400": 1,
+    "PostgreSQL 17.6": 2
+   },
+   "u": 11,
+   "t": 39,
+   "h": [],
+   "ej": 24
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "sdk": "SDK 10.0.403, 10.0.400; Node.js 22.23.5, 24.18.1; PostgreSQL 18.7, 17.6; PostGIS 3.7.0; Playwright 1.62.1; Android 13; WebView 94, 83, 155",
+   "cuenta_sdk": {
+    "SDK 10.0.403": 5,
+    "Playwright 1.62.1": 2,
+    "PostgreSQL 18.7": 22,
+    "Node.js 22.23.5": 3,
+    "Node.js 24.18.1": 1,
+    "PostGIS 3.7.0": 6,
+    "Android 13": 1,
+    "WebView 94": 2,
+    "WebView 83": 1,
+    "WebView 155": 1,
+    "SDK 10.0.400": 1,
+    "PostgreSQL 17.6": 2
+   },
+   "u": 9,
+   "t": 34,
+   "h": [],
+   "ej": 22
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "sdk": "SDK 10.0.403, 10.0.400; Node.js 22.23.5, 24.18.1; PostgreSQL 18.7, 17.6; PostGIS 3.7.0; Playwright 1.62.1; Android 13; WebView 94, 83, 155",
+   "cuenta_sdk": {
+    "SDK 10.0.403": 5,
+    "Playwright 1.62.1": 2,
+    "PostgreSQL 18.7": 22,
+    "Node.js 22.23.5": 3,
+    "Node.js 24.18.1": 1,
+    "PostGIS 3.7.0": 6,
+    "Android 13": 1,
+    "WebView 94": 2,
+    "WebView 83": 1,
+    "WebView 155": 1,
+    "SDK 10.0.400": 1,
+    "PostgreSQL 17.6": 2
+   },
+   "u": 7,
+   "t": 22,
+   "h": [],
+   "ej": 15
+  },
+  {
+   "pieza": "01-Arquitectura-NET-Clean",
+   "sdk": "SDK 10.0.403, 10.0.400; Node.js 22.23.5, 24.18.1; PostgreSQL 18.7, 17.6; PostGIS 3.7.0; Playwright 1.62.1; Android 13; WebView 94, 83, 155",
+   "cuenta_sdk": {
+    "SDK 10.0.403": 5,
+    "Playwright 1.62.1": 2,
+    "PostgreSQL 18.7": 22,
+    "Node.js 22.23.5": 3,
+    "Node.js 24.18.1": 1,
+    "PostGIS 3.7.0": 6,
+    "Android 13": 1,
+    "WebView 94": 2,
+    "WebView 83": 1,
+    "WebView 155": 1,
+    "SDK 10.0.400": 1,
+    "PostgreSQL 17.6": 2
+   },
+   "u": 10,
+   "t": 34,
+   "h": [
+    "H-1"
+   ],
+   "ej": 22
+  },
+  {
+   "pieza": "04-Agentes",
+   "sdk": "Python 3.13.18; Node.js 26.14.0; servidor Ollama local 0.40.11; modelo qwen3.5:4b",
+   "cuenta_sdk": {
+    "Python 3.13.18": 14,
+    "servidor Ollama local 0.40.11": 3,
+    "modelo qwen3.5:4b": 10,
+    "Node.js 26.14.0": 2
+   },
+   "u": 6,
+   "t": 18,
+   "h": [],
+   "ej": 17
+  },
+  {
+   "pieza": "07-Aplicaciones-Moviles-UICascaron",
+   "sdk": "SDK 10.0.400; Python 3.12.3; Android 13, 35, 12; WebView 159, 109",
+   "cuenta_sdk": {
+    "SDK 10.0.400": 25,
+    "Python 3.12.3": 1,
+    "Android 13": 8,
+    "Android 12": 2,
+    "WebView 109": 1,
+    "Android 35": 2,
+    "WebView 159": 2
+   },
+   "u": 8,
+   "t": 32,
+   "h": [],
+   "ej": 18
+  }
+ ],
+ "perdida": {
+  "01-Arquitectura-NET-Clean/U-N1.0": {
+   "antes": 47633,
+   "comentarios": 374,
+   "despues": 47259,
+   "perdida_total_pct": 0.79,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N1.9": {
+   "antes": 83390,
+   "comentarios": 734,
+   "despues": 82656,
+   "perdida_total_pct": 0.88,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N1.1": {
+   "antes": 49973,
+   "comentarios": 281,
+   "despues": 49692,
+   "perdida_total_pct": 0.56,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N1.10": {
+   "antes": 135681,
+   "comentarios": 697,
+   "despues": 134984,
+   "perdida_total_pct": 0.51,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N1.2": {
+   "antes": 52916,
+   "comentarios": 737,
+   "despues": 52179,
+   "perdida_total_pct": 1.39,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N1.3": {
+   "antes": 61041,
+   "comentarios": 593,
+   "despues": 60448,
+   "perdida_total_pct": 0.97,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N1.4": {
+   "antes": 62835,
+   "comentarios": 901,
+   "despues": 61934,
+   "perdida_total_pct": 1.43,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N1.5": {
+   "antes": 67069,
+   "comentarios": 996,
+   "despues": 66073,
+   "perdida_total_pct": 1.49,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N1.6": {
+   "antes": 45367,
+   "comentarios": 837,
+   "despues": 44530,
+   "perdida_total_pct": 1.84,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N1.7": {
+   "antes": 64974,
+   "comentarios": 1597,
+   "despues": 63377,
+   "perdida_total_pct": 2.46,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N1.8": {
+   "antes": 15993,
+   "comentarios": 465,
+   "despues": 15528,
+   "perdida_total_pct": 2.91,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N2.1": {
+   "antes": 84233,
+   "comentarios": 1207,
+   "despues": 83026,
+   "perdida_total_pct": 1.43,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N2.7": {
+   "antes": 120606,
+   "comentarios": 680,
+   "despues": 119926,
+   "perdida_total_pct": 0.56,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N2.2": {
+   "antes": 67505,
+   "comentarios": 956,
+   "despues": 66549,
+   "perdida_total_pct": 1.42,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N2.3": {
+   "antes": 67303,
+   "comentarios": 146,
+   "despues": 67157,
+   "perdida_total_pct": 0.22,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N2.8": {
+   "antes": 106137,
+   "comentarios": 137,
+   "despues": 106000,
+   "perdida_total_pct": 0.13,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N2.4": {
+   "antes": 69313,
+   "comentarios": 230,
+   "despues": 69083,
+   "perdida_total_pct": 0.33,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N2.5": {
+   "antes": 69269,
+   "comentarios": 384,
+   "despues": 68885,
+   "perdida_total_pct": 0.55,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N2.6": {
+   "antes": 51497,
+   "comentarios": 518,
+   "despues": 50979,
+   "perdida_total_pct": 1.01,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N2.9": {
+   "antes": 110412,
+   "comentarios": 726,
+   "despues": 109686,
+   "perdida_total_pct": 0.66,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N3.1": {
+   "antes": 113009,
+   "comentarios": 1320,
+   "despues": 111689,
+   "perdida_total_pct": 1.17,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N3.2": {
+   "antes": 106259,
+   "comentarios": 494,
+   "despues": 105765,
+   "perdida_total_pct": 0.46,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N4.1": {
+   "antes": 79501,
+   "comentarios": 667,
+   "despues": 78834,
+   "perdida_total_pct": 0.84,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N4.9": {
+   "antes": 109724,
+   "comentarios": 431,
+   "despues": 109293,
+   "perdida_total_pct": 0.39,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N3.3": {
+   "antes": 138708,
+   "comentarios": 606,
+   "despues": 138102,
+   "perdida_total_pct": 0.44,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N3.4": {
+   "antes": 137379,
+   "comentarios": 977,
+   "despues": 136402,
+   "perdida_total_pct": 0.71,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N3.5": {
+   "antes": 72091,
+   "comentarios": 486,
+   "despues": 71605,
+   "perdida_total_pct": 0.67,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N3.6": {
+   "antes": 68336,
+   "comentarios": 749,
+   "despues": 67587,
+   "perdida_total_pct": 1.1,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N3.7": {
+   "antes": 20763,
+   "comentarios": 592,
+   "despues": 20171,
+   "perdida_total_pct": 2.85,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N4.2": {
+   "antes": 90121,
+   "comentarios": 880,
+   "despues": 89241,
+   "perdida_total_pct": 0.98,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N4.3": {
+   "antes": 184132,
+   "comentarios": 1202,
+   "despues": 182930,
+   "perdida_total_pct": 0.65,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N4.4": {
+   "antes": 137977,
+   "comentarios": 410,
+   "despues": 137567,
+   "perdida_total_pct": 0.3,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N4.5": {
+   "antes": 74912,
+   "comentarios": 630,
+   "despues": 74282,
+   "perdida_total_pct": 0.84,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N4.6": {
+   "antes": 31332,
+   "comentarios": 180,
+   "despues": 31152,
+   "perdida_total_pct": 0.57,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N4.10": {
+   "antes": 108759,
+   "comentarios": 406,
+   "despues": 108353,
+   "perdida_total_pct": 0.37,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N4.7": {
+   "antes": 108064,
+   "comentarios": 1505,
+   "despues": 106559,
+   "perdida_total_pct": 1.39,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/U-N4.8": {
+   "antes": 25335,
+   "comentarios": 303,
+   "despues": 25032,
+   "perdida_total_pct": 1.2,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/H-1": {
+   "antes": 3848,
+   "comentarios": 433,
+   "despues": 3415,
+   "perdida_total_pct": 11.25,
+   "perdida_visible": 0
+  },
+  "01-Arquitectura-NET-Clean/Anexo-Mapeos": {
+   "antes": 17998,
+   "comentarios": 400,
+   "despues": 17598,
+   "perdida_total_pct": 2.22,
+   "perdida_visible": 0
+  },
+  "02-Pruebas/U-N5.1": {
+   "antes": 61929,
+   "comentarios": 776,
+   "despues": 61153,
+   "perdida_total_pct": 1.25,
+   "perdida_visible": 0
+  },
+  "02-Pruebas/U-N5.2": {
+   "antes": 57794,
+   "comentarios": 614,
+   "despues": 57180,
+   "perdida_total_pct": 1.06,
+   "perdida_visible": 0
+  },
+  "02-Pruebas/U-N5.3": {
+   "antes": 47820,
+   "comentarios": 523,
+   "despues": 47297,
+   "perdida_total_pct": 1.09,
+   "perdida_visible": 0
+  },
+  "02-Pruebas/U-N5.4": {
+   "antes": 132595,
+   "comentarios": 1363,
+   "despues": 131232,
+   "perdida_total_pct": 1.03,
+   "perdida_visible": 0
+  },
+  "02-Pruebas/U-N5.5": {
+   "antes": 88053,
+   "comentarios": 352,
+   "despues": 87701,
+   "perdida_total_pct": 0.4,
+   "perdida_visible": 0
+  },
+  "02-Pruebas/U-N5.6": {
+   "antes": 96305,
+   "comentarios": 552,
+   "despues": 95753,
+   "perdida_total_pct": 0.57,
+   "perdida_visible": 0
+  },
+  "02-Pruebas/U-N5.7": {
+   "antes": 95691,
+   "comentarios": 1345,
+   "despues": 94346,
+   "perdida_total_pct": 1.41,
+   "perdida_visible": 0
+  },
+  "02-Pruebas/U-N5.8": {
+   "antes": 47307,
+   "comentarios": 941,
+   "despues": 46366,
+   "perdida_total_pct": 1.99,
+   "perdida_visible": 0
+  },
+  "03-Desarrollo-Tradicional/00-Como-Leer": {
+   "antes": 21276,
+   "comentarios": 777,
+   "despues": 20499,
+   "perdida_total_pct": 3.65,
+   "perdida_visible": 0
+  },
+  "03-Desarrollo-Tradicional/U-N7.1": {
+   "antes": 46539,
+   "comentarios": 873,
+   "despues": 45666,
+   "perdida_total_pct": 1.88,
+   "perdida_visible": 0
+  },
+  "03-Desarrollo-Tradicional/U-N7.2": {
+   "antes": 44137,
+   "comentarios": 964,
+   "despues": 43173,
+   "perdida_total_pct": 2.18,
+   "perdida_visible": 0
+  },
+  "03-Desarrollo-Tradicional/U-N7.3": {
+   "antes": 60127,
+   "comentarios": 1476,
+   "despues": 58651,
+   "perdida_total_pct": 2.45,
+   "perdida_visible": 0
+  },
+  "03-Desarrollo-Tradicional/U-N7.4": {
+   "antes": 51136,
+   "comentarios": 919,
+   "despues": 50217,
+   "perdida_total_pct": 1.8,
+   "perdida_visible": 0
+  },
+  "03-Desarrollo-Tradicional/U-N7.5": {
+   "antes": 57149,
+   "comentarios": 1196,
+   "despues": 55953,
+   "perdida_total_pct": 2.09,
+   "perdida_visible": 0
+  },
+  "03-Desarrollo-Tradicional/U-N7.7": {
+   "antes": 47871,
+   "comentarios": 855,
+   "despues": 47016,
+   "perdida_total_pct": 1.79,
+   "perdida_visible": 0
+  },
+  "03-Desarrollo-Tradicional/U-N7.6": {
+   "antes": 62050,
+   "comentarios": 1165,
+   "despues": 60885,
+   "perdida_total_pct": 1.88,
+   "perdida_visible": 0
+  },
+  "03-Desarrollo-Tradicional/G3-Pruebas": {
+   "antes": 20006,
+   "comentarios": 1175,
+   "despues": 18831,
+   "perdida_total_pct": 5.87,
+   "perdida_visible": 0
+  },
+  "03-Desarrollo-Tradicional/U-N7.8": {
+   "antes": 31388,
+   "comentarios": 0,
+   "despues": 31388,
+   "perdida_total_pct": 0.0,
+   "perdida_visible": 0
+  },
+  "04-Agentes/U-N11.1": {
+   "antes": 48078,
+   "comentarios": 259,
+   "despues": 47819,
+   "perdida_total_pct": 0.54,
+   "perdida_visible": 0
+  },
+  "04-Agentes/U-N11.2": {
+   "antes": 57777,
+   "comentarios": 446,
+   "despues": 57331,
+   "perdida_total_pct": 0.77,
+   "perdida_visible": 0
+  },
+  "04-Agentes/U-N11.3": {
+   "antes": 89463,
+   "comentarios": 639,
+   "despues": 88824,
+   "perdida_total_pct": 0.71,
+   "perdida_visible": 0
+  },
+  "04-Agentes/U-N11.4": {
+   "antes": 112174,
+   "comentarios": 460,
+   "despues": 111714,
+   "perdida_total_pct": 0.41,
+   "perdida_visible": 0
+  },
+  "04-Agentes/U-N11.5": {
+   "antes": 79757,
+   "comentarios": 326,
+   "despues": 79431,
+   "perdida_total_pct": 0.41,
+   "perdida_visible": 0
+  },
+  "04-Agentes/U-N11.6": {
+   "antes": 55284,
+   "comentarios": 249,
+   "despues": 55035,
+   "perdida_total_pct": 0.45,
+   "perdida_visible": 0
+  },
+  "05-Desarrollo-Con-SDD/U-N8.0": {
+   "antes": 65711,
+   "comentarios": 844,
+   "despues": 64867,
+   "perdida_total_pct": 1.28,
+   "perdida_visible": 0
+  },
+  "05-Desarrollo-Con-SDD/U-N8.1": {
+   "antes": 54716,
+   "comentarios": 1041,
+   "despues": 53675,
+   "perdida_total_pct": 1.9,
+   "perdida_visible": 0
+  },
+  "05-Desarrollo-Con-SDD/U-N8.2": {
+   "antes": 56185,
+   "comentarios": 929,
+   "despues": 55256,
+   "perdida_total_pct": 1.65,
+   "perdida_visible": 0
+  },
+  "05-Desarrollo-Con-SDD/U-N8.3": {
+   "antes": 73025,
+   "comentarios": 1310,
+   "despues": 71715,
+   "perdida_total_pct": 1.79,
+   "perdida_visible": 0
+  },
+  "05-Desarrollo-Con-SDD/U-N8.4": {
+   "antes": 93202,
+   "comentarios": 2229,
+   "despues": 90973,
+   "perdida_total_pct": 2.39,
+   "perdida_visible": 0
+  },
+  "06-Capa-IA/00-Como-Leer": {
+   "antes": 22593,
+   "comentarios": 1118,
+   "despues": 21475,
+   "perdida_total_pct": 4.95,
+   "perdida_visible": 0
+  },
+  "06-Capa-IA/U-N12.1": {
+   "antes": 97159,
+   "comentarios": 720,
+   "despues": 96439,
+   "perdida_total_pct": 0.74,
+   "perdida_visible": 0
+  },
+  "06-Capa-IA/U-N12.2": {
+   "antes": 102009,
+   "comentarios": 2051,
+   "despues": 99958,
+   "perdida_total_pct": 2.01,
+   "perdida_visible": 0
+  },
+  "06-Capa-IA/U-N12.9": {
+   "antes": 186816,
+   "comentarios": 2312,
+   "despues": 184504,
+   "perdida_total_pct": 1.24,
+   "perdida_visible": 0
+  },
+  "06-Capa-IA/U-N12.3": {
+   "antes": 151038,
+   "comentarios": 683,
+   "despues": 150355,
+   "perdida_total_pct": 0.45,
+   "perdida_visible": 0
+  },
+  "06-Capa-IA/U-N12.4": {
+   "antes": 117875,
+   "comentarios": 256,
+   "despues": 117619,
+   "perdida_total_pct": 0.22,
+   "perdida_visible": 0
+  },
+  "06-Capa-IA/U-N12.5": {
+   "antes": 121448,
+   "comentarios": 703,
+   "despues": 120745,
+   "perdida_total_pct": 0.58,
+   "perdida_visible": 0
+  },
+  "06-Capa-IA/U-N12.6": {
+   "antes": 109217,
+   "comentarios": 1201,
+   "despues": 108016,
+   "perdida_total_pct": 1.1,
+   "perdida_visible": 0
+  },
+  "06-Capa-IA/U-N12.7": {
+   "antes": 87019,
+   "comentarios": 320,
+   "despues": 86699,
+   "perdida_total_pct": 0.37,
+   "perdida_visible": 0
+  },
+  "06-Capa-IA/U-N12.8": {
+   "antes": 75321,
+   "comentarios": 1192,
+   "despues": 74129,
+   "perdida_total_pct": 1.58,
+   "perdida_visible": 0
+  },
+  "07-Aplicaciones-Moviles-UICascaron/U-N13.1": {
+   "antes": 68034,
+   "comentarios": 492,
+   "despues": 67542,
+   "perdida_total_pct": 0.72,
+   "perdida_visible": 0
+  },
+  "07-Aplicaciones-Moviles-UICascaron/U-N13.2": {
+   "antes": 79004,
+   "comentarios": 342,
+   "despues": 78662,
+   "perdida_total_pct": 0.43,
+   "perdida_visible": 0
+  },
+  "07-Aplicaciones-Moviles-UICascaron/U-N13.3": {
+   "antes": 95144,
+   "comentarios": 447,
+   "despues": 94697,
+   "perdida_total_pct": 0.47,
+   "perdida_visible": 0
+  },
+  "07-Aplicaciones-Moviles-UICascaron/U-N13.4": {
+   "antes": 72673,
+   "comentarios": 198,
+   "despues": 72475,
+   "perdida_total_pct": 0.27,
+   "perdida_visible": 0
+  },
+  "07-Aplicaciones-Moviles-UICascaron/U-N13.5": {
+   "antes": 77907,
+   "comentarios": 102,
+   "despues": 77805,
+   "perdida_total_pct": 0.13,
+   "perdida_visible": 0
+  },
+  "07-Aplicaciones-Moviles-UICascaron/U-N13.6": {
+   "antes": 117544,
+   "comentarios": 454,
+   "despues": 117090,
+   "perdida_total_pct": 0.39,
+   "perdida_visible": 0
+  },
+  "07-Aplicaciones-Moviles-UICascaron/U-N13.7": {
+   "antes": 74728,
+   "comentarios": 385,
+   "despues": 74343,
+   "perdida_total_pct": 0.52,
+   "perdida_visible": 0
+  },
+  "07-Aplicaciones-Moviles-UICascaron/U-N13.8": {
+   "antes": 46190,
+   "comentarios": 759,
+   "despues": 45431,
+   "perdida_total_pct": 1.64,
+   "perdida_visible": 0
+  },
+  "08-SDD-En-Equipo/U-N14.1": {
+   "antes": 65651,
+   "comentarios": 3564,
+   "despues": 62087,
+   "perdida_total_pct": 5.43,
+   "perdida_visible": 0
+  },
+  "08-SDD-En-Equipo/U-N14.2": {
+   "antes": 88732,
+   "comentarios": 5396,
+   "despues": 83336,
+   "perdida_total_pct": 6.08,
+   "perdida_visible": 0
+  },
+  "08-SDD-En-Equipo/U-N14.3": {
+   "antes": 101014,
+   "comentarios": 5254,
+   "despues": 95760,
+   "perdida_total_pct": 5.2,
+   "perdida_visible": 0
+  },
+  "08-SDD-En-Equipo/U-N14.4": {
+   "antes": 99449,
+   "comentarios": 3830,
+   "despues": 95619,
+   "perdida_total_pct": 3.85,
+   "perdida_visible": 0
+  },
+  "08-SDD-En-Equipo/U-N14.5": {
+   "antes": 78859,
+   "comentarios": 4714,
+   "despues": 74145,
+   "perdida_total_pct": 5.98,
+   "perdida_visible": 0
+  },
+  "08-SDD-En-Equipo/U-N14.6": {
+   "antes": 112608,
+   "comentarios": 7049,
+   "despues": 105559,
+   "perdida_total_pct": 6.26,
+   "perdida_visible": 0
+  },
+  "08-SDD-En-Equipo/U-N14.7": {
+   "antes": 62022,
+   "comentarios": 2967,
+   "despues": 59055,
+   "perdida_total_pct": 4.78,
+   "perdida_visible": 0
+  },
+  "Complemento-Entorno/U-N6.1": {
+   "antes": 51131,
+   "comentarios": 224,
+   "despues": 50907,
+   "perdida_total_pct": 0.44,
+   "perdida_visible": 0
+  },
+  "Complemento-Entorno/U-N6.2": {
+   "antes": 52957,
+   "comentarios": 318,
+   "despues": 52639,
+   "perdida_total_pct": 0.6,
+   "perdida_visible": 0
+  },
+  "Complemento-Entorno/U-N6.3": {
+   "antes": 42725,
+   "comentarios": 430,
+   "despues": 42295,
+   "perdida_total_pct": 1.01,
+   "perdida_visible": 0
+  },
+  "Complemento-Entorno/U-N6.4": {
+   "antes": 49755,
+   "comentarios": 369,
+   "despues": 49386,
+   "perdida_total_pct": 0.74,
+   "perdida_visible": 0
+  },
+  "Complemento-Entorno/U-N6.5": {
+   "antes": 108065,
+   "comentarios": 1153,
+   "despues": 106912,
+   "perdida_total_pct": 1.07,
+   "perdida_visible": 0
+  },
+  "Complemento-Entorno/U-N6.6": {
+   "antes": 52444,
+   "comentarios": 448,
+   "despues": 51996,
+   "perdida_total_pct": 0.85,
+   "perdida_visible": 0
+  },
+  "Complemento-Mapas-Y-GIS/U-N9.1": {
+   "antes": 46603,
+   "comentarios": 128,
+   "despues": 46475,
+   "perdida_total_pct": 0.27,
+   "perdida_visible": 0
+  },
+  "Complemento-Mapas-Y-GIS/U-N9.2": {
+   "antes": 110717,
+   "comentarios": 903,
+   "despues": 109814,
+   "perdida_total_pct": 0.82,
+   "perdida_visible": 0
+  },
+  "Complemento-Mapas-Y-GIS/U-N9.3": {
+   "antes": 134816,
+   "comentarios": 1479,
+   "despues": 133337,
+   "perdida_total_pct": 1.1,
+   "perdida_visible": 0
+  },
+  "Complemento-Mapas-Y-GIS/U-N9.4": {
+   "antes": 158620,
+   "comentarios": 1577,
+   "despues": 157043,
+   "perdida_total_pct": 0.99,
+   "perdida_visible": 0
+  },
+  "Complemento-Mapas-Y-GIS/U-N9.5": {
+   "antes": 74039,
+   "comentarios": 655,
+   "despues": 73384,
+   "perdida_total_pct": 0.88,
+   "perdida_visible": 0
+  },
+  "Complemento-CDD/U-N15.1": {
+   "antes": 4320,
+   "comentarios": 0,
+   "despues": 4320,
+   "perdida_total_pct": 0.0,
+   "perdida_visible": 0
+  },
+  "Complemento-CDD/U-N15.2": {
+   "antes": 4879,
+   "comentarios": 0,
+   "despues": 4879,
+   "perdida_total_pct": 0.0,
+   "perdida_visible": 0
+  },
+  "Complemento-CDD/U-N15.3": {
+   "antes": 6585,
+   "comentarios": 0,
+   "despues": 6585,
+   "perdida_total_pct": 0.0,
+   "perdida_visible": 0
+  },
+  "01-Marco-De-Referencia/Marco-De-Referencia.md": {
+   "antes": 40491,
+   "comentarios": 5512,
+   "despues": 34979,
+   "perdida_total_pct": 13.61,
+   "perdida_visible": 0
+  },
+  "01-Marco-De-Referencia/Caso-De-Estudio.md": {
+   "antes": 35804,
+   "comentarios": 0,
+   "despues": 35804,
+   "perdida_total_pct": 0.0,
+   "perdida_visible": 0
+  },
+  "Piezas/02-Mapa-Conceptual/README.md": {
+   "antes": 21241,
+   "comentarios": 811,
+   "despues": 20430,
+   "perdida_total_pct": 3.82,
+   "perdida_visible": 0
+  },
+  "Piezas/02-Mapa-Conceptual/Mapa-Simple.md": {
+   "antes": 9192,
+   "comentarios": 823,
+   "despues": 8369,
+   "perdida_total_pct": 8.95,
+   "perdida_visible": 0
+  },
+  "Piezas/02-Mapa-Conceptual/Rutas-De-Lectura.md": {
+   "antes": 34480,
+   "comentarios": 4735,
+   "despues": 29745,
+   "perdida_total_pct": 13.73,
+   "perdida_visible": 0
+  },
+  "Piezas/02-Mapa-Conceptual/Preguntas-De-Consulta.md": {
+   "antes": 20318,
+   "comentarios": 1396,
+   "despues": 18922,
+   "perdida_total_pct": 6.87,
+   "perdida_visible": 0
+  },
+  "Piezas/02-Mapa-Conceptual/Estoy-Aca-Que-Aplico.md": {
+   "antes": 23633,
+   "comentarios": 4739,
+   "despues": 18894,
+   "perdida_total_pct": 20.05,
+   "perdida_visible": 0
+  },
+  "Piezas/03-Metodos-Y-Marcos/README.md": {
+   "antes": 8173,
+   "comentarios": 755,
+   "despues": 7418,
+   "perdida_total_pct": 9.24,
+   "perdida_visible": 0
+  },
+  "Piezas/Anexos/Glosario.md": {
+   "antes": 85441,
+   "comentarios": 8203,
+   "despues": 77238,
+   "perdida_total_pct": 9.6,
+   "perdida_visible": 0
+  },
+  "Piezas/Anexos/Listas-De-Verificacion/README.md": {
+   "antes": 1286,
+   "comentarios": 193,
+   "despues": 1093,
+   "perdida_total_pct": 15.01,
+   "perdida_visible": 0
+  },
+  "Piezas/Anexos/Listas-De-Verificacion/Guia-2-Pruebas.md": {
+   "antes": 14333,
+   "comentarios": 432,
+   "despues": 13901,
+   "perdida_total_pct": 3.01,
+   "perdida_visible": 0
+  },
+  "Piezas/Anexos/Listas-De-Verificacion/Guia-5-SDD.md": {
+   "antes": 10884,
+   "comentarios": 356,
+   "despues": 10528,
+   "perdida_total_pct": 3.27,
+   "perdida_visible": 0
+  }
+ },
+ "imagenes": [],
+ "duplicadas": [],
+ "documentos": {
+  "Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md": {
+   "caracteres": 691288,
+   "remisiones": 1091
+  },
+  "Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md": {
+   "caracteres": 755576,
+   "remisiones": 1004
+  },
+  "Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-3-API.md": {
+   "caracteres": 664126,
+   "remisiones": 622
+  },
+  "Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md": {
+   "caracteres": 959828,
+   "remisiones": 901
+  },
+  "Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean.md": {
+   "caracteres": 6422,
+   "remisiones": 1
+  },
+  "Guias/01-Arquitectura-NET-Clean/Anexo-Mapeos-EF-Core.md": {
+   "caracteres": 18810,
+   "remisiones": 26
+  },
+  "Guias/02-Pruebas/Pruebas.md": {
+   "caracteres": 641899,
+   "remisiones": 678
+  },
+  "Guias/03-Desarrollo-Tradicional/Desarrollo-Tradicional.md": {
+   "caracteres": 446850,
+   "remisiones": 697
+  },
+  "Guias/04-Agentes/Agentes.md": {
+   "caracteres": 446692,
+   "remisiones": 482
+  },
+  "Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md": {
+   "caracteres": 347563,
+   "remisiones": 469
+  },
+  "Guias/06-Capa-IA/Capa-IA.md": {
+   "caracteres": 1080068,
+   "remisiones": 1073
+  },
+  "Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md": {
+   "caracteres": 641653,
+   "remisiones": 704
+  },
+  "Guias/08-SDD-En-Equipo/SDD-En-Equipo.md": {
+   "caracteres": 592046,
+   "remisiones": 742
+  },
+  "Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md": {
+   "caracteres": 363671,
+   "remisiones": 371
+  },
+  "Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md": {
+   "caracteres": 533315,
+   "remisiones": 554
+  },
+  "Guias/Complemento-CDD/Complemento-CDD.md": {
+   "caracteres": 18519,
+   "remisiones": 42
+  },
+  "01-Marco-De-Referencia/Marco-De-Referencia.md": {
+   "caracteres": 34979,
+   "remisiones": 23
+  },
+  "01-Marco-De-Referencia/Caso-De-Estudio.md": {
+   "caracteres": 35804,
+   "remisiones": 30
+  },
+  "02-Mapa-Conceptual/README.md": {
+   "caracteres": 21046,
+   "remisiones": 34
+  },
+  "02-Mapa-Conceptual/Mapa-Simple.md": {
+   "caracteres": 9209,
+   "remisiones": 25
+  },
+  "02-Mapa-Conceptual/Rutas-De-Lectura.md": {
+   "caracteres": 47719,
+   "remisiones": 279
+  },
+  "02-Mapa-Conceptual/Preguntas-De-Consulta.md": {
+   "caracteres": 24191,
+   "remisiones": 94
+  },
+  "02-Mapa-Conceptual/Estoy-Aca-Que-Aplico.md": {
+   "caracteres": 36005,
+   "remisiones": 286
+  },
+  "03-Metodos-Y-Marcos/README.md": {
+   "caracteres": 8908,
+   "remisiones": 29
+  },
+  "Anexos/Glosario.md": {
+   "caracteres": 107546,
+   "remisiones": 499
+  },
+  "Anexos/Listas-De-Verificacion/README.md": {
+   "caracteres": 1093,
+   "remisiones": 0
+  },
+  "Anexos/Listas-De-Verificacion/Guia-2-Pruebas.md": {
+   "caracteres": 14792,
+   "remisiones": 51
+  },
+  "Anexos/Listas-De-Verificacion/Guia-5-SDD.md": {
+   "caracteres": 11628,
+   "remisiones": 39
+  }
+ },
+ "copias": [
+  "Guias/01-Arquitectura-NET-Clean/Plantilla-ADR.md",
+  "Guias/02-Pruebas/Plantilla-Caso-De-Prueba.md",
+  "Guias/02-Pruebas/Plantilla-Plan-De-Pruebas.md",
+  "Guias/03-Desarrollo-Tradicional/Plantilla-Historia-De-Usuario.md",
+  "Guias/03-Desarrollo-Tradicional/Plantilla-Traspaso.md",
+  "Guias/05-Desarrollo-Con-SDD/Plantilla-Plan.md",
+  "Guias/05-Desarrollo-Con-SDD/Plantilla-Spec.md",
+  "Guias/05-Desarrollo-Con-SDD/Plantilla-Tasks.md",
+  "Guias/07-Aplicaciones-Moviles-UICascaron/Plantilla-Capacidad-Del-Puente.md",
+  "Guias/07-Aplicaciones-Moviles-UICascaron/Plantilla-Publicacion-De-Contenido.md",
+  "Guias/08-SDD-En-Equipo/Plantillas/CODEOWNERS",
+  "Guias/08-SDD-En-Equipo/Plantillas/pull_request_template.md",
+  "Guias/08-SDD-En-Equipo/Plantillas/requerimiento.yml",
+  "Guias/08-SDD-En-Equipo/Plantillas/ruleset-rama-principal.json"
+ ]
+}

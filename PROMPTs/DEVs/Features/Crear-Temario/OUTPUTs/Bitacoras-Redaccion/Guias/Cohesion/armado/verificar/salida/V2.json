@@ -1,0 +1,207 @@
+{
+ "archivos": 5206,
+ "por_clase": {
+  "host": 0,
+  "ruta local": 0,
+  "repositorio u organización privada": 0,
+  "sesión": 0,
+  "persona": 0
+ },
+ "hallazgos": [],
+ "excepciones_d13": [],
+ "repos_sin_respaldo": [],
+ "repos_ok": [
+  {
+   "repo_en_lista": false,
+   "estado": "público",
+   "citas": 1,
+   "primera": "Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md:L4424",
+   "repo": "actions/checkout"
+  },
+  {
+   "repo_en_lista": false,
+   "estado": "público",
+   "citas": 3,
+   "primera": "Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md:L4424",
+   "repo": "actions/runner-images"
+  },
+  {
+   "repo_en_lista": false,
+   "estado": "público",
+   "citas": 3,
+   "primera": "Ejemplos/04-Agentes/07-Skill-Del-Caso/README.md:L46",
+   "repo": "agentskills/agentskills"
+  },
+  {
+   "repo_en_lista": false,
+   "estado": "público",
+   "citas": 13,
+   "primera": "00-Temario/README.md:L346",
+   "repo": "bmad-code-org/BMAD-METHOD"
+  },
+  {
+   "repo_en_lista": false,
+   "estado": "público",
+   "citas": 18,
+   "primera": "00-Temario/README.md:L347",
+   "repo": "buildermethods/agent-os"
+  },
+  {
+   "repo_en_lista": false,
+   "estado": "público",
+   "citas": 4,
+   "primera": "Guias/06-Capa-IA/Capa-IA.md:L7803",
+   "repo": "CommunityToolkit/AI"
+  },
+  {
+   "repo_en_lista": false,
+   "estado": "público",
+   "citas": 2,
+   "primera": "Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md:L2982",
+   "repo": "docker-library/docs"
+  },
+  {
+   "repo_en_lista": false,
+   "estado": "público",
+   "citas": 5,
+   "primera": "Ejemplos/Complementos/Entorno/EJ-N6.6/SALIDA.md:L436",
+   "repo": "docker-library/postgres"
+  },
+  {
+   "repo_en_lista": false,
+   "estado": "público",
+   "citas": 2,
+   "primera": "Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md:L1332",
+   "repo": "docker/compose"
+  },
+  {
+   "repo_en_lista": false,
+   "estado": "público",
+   "citas": 2,
+   "primera": "Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-1-Clean-Y-Arranque.md:L2992",
+   "repo": "dotnet-architecture/eShopOnWeb"
+  },
+  {
+   "repo_en_lista": false,
+   "estado": "público",
+   "citas": 1,
+   "primera": "Guias/02-Pruebas/Pruebas.md:L3987",
+   "repo": "dotnet/aspnetcore"
+  },
+  {
+   "repo_en_lista": false,
+   "estado": "público",
+   "citas": 3,
+   "primera": ".gitignore:L4",
+   "repo": "github/gitignore"
+  },
+  {
+   "repo_en_lista": false,
+   "estado": "público",
+   "citas": 1,
+   "primera": "Guias/08-SDD-En-Equipo/SDD-En-Equipo.md:L5204",
+   "repo": "github/ruleset-recipes"
+  },
+  {
+   "repo_en_lista": false,
+   "estado": "público",
+   "citas": 66,
+   "primera": "02-Mapa-Conceptual/Mapa-De-La-Estructura-SDD.SALIDA.md:L13",
+   "repo": "github/spec-kit"
+  },
+  {
+   "repo_en_lista": false,
+   "estado": "público",
+   "citas": 1,
+   "primera": "Guias/08-SDD-En-Equipo/SDD-En-Equipo.md:L4420",
+   "repo": "google/eng-practices"
+  },
+  {
+   "repo_en_lista": false,
+   "estado": "público",
+   "citas": 203,
+   "primera": "Ejemplos/01-Clean/EJ-N1.15-ADR-Capas/docs/adr/0001-capas-como-proyectos.md:L60",
+   "repo": "hdcm-dev/Lab-Documentos"
+  },
+  {
+   "repo_en_lista": false,
+   "estado": "público",
+   "citas": 98,
+   "primera": "Ejemplos/01-Clean/EJ-N1.15-ADR-Capas/docs/adr/0001-capas-como-proyectos.md:L35",
+   "repo": "hdcm-dev/Lab-E2E.WebBlazor"
+  },
+  {
+   "repo_en_lista": false,
+   "estado": "público",
+   "citas": 4,
+   "primera": "Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md:L4221",
+   "repo": "Leaflet/Leaflet"
+  },
+  {
+   "repo_en_lista": false,
+   "estado": "público",
+   "citas": 1,
+   "primera": "Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md:L5776",
+   "repo": "maplibre/maplibre-gl-js"
+  },
+  {
+   "repo_en_lista": false,
+   "estado": "público",
+   "citas": 1,
+   "primera": "Guias/Complemento-Mapas-Y-GIS/Complemento-Mapas-Y-GIS.md:L4047",
+   "repo": "microsoft/playwright"
+  },
+  {
+   "repo_en_lista": false,
+   "estado": "público",
+   "citas": 1,
+   "primera": "Guias/02-Pruebas/Pruebas.md:L7012",
+   "repo": "microsoft/vstest"
+  },
+  {
+   "repo_en_lista": false,
+   "estado": "público",
+   "citas": 1,
+   "primera": "Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-4-Panel.md:L11107",
+   "repo": "nodejs/Release"
+  },
+  {
+   "repo_en_lista": false,
+   "estado": "fuera de VIS; responde sin credenciales",
+   "citas": 2,
+   "primera": "Guias/01-Arquitectura-NET-Clean/Arquitectura-NET-Clean-2-Persistencia-EF-Core.md:L8868",
+   "repo": "npgsql/npgsql"
+  },
+  {
+   "repo_en_lista": false,
+   "estado": "público",
+   "citas": 22,
+   "primera": "Ejemplos/01-Clean/EJ-N3.6-Contrato-OpenAPI/SALIDA.md:L2102",
+   "repo": "npm/cli"
+  },
+  {
+   "repo_en_lista": false,
+   "estado": "público",
+   "citas": 2,
+   "primera": "Guias/06-Capa-IA/Capa-IA.md:L6796",
+   "repo": "open-webui/open-webui"
+  },
+  {
+   "repo_en_lista": false,
+   "estado": "público",
+   "citas": 2,
+   "primera": "Guias/Complemento-Entorno-Contenedores-Git-CI/Complemento-Entorno-Contenedores-Git-CI.md:L2887",
+   "repo": "postgis/docker-postgis"
+  },
+  {
+   "repo_en_lista": false,
+   "estado": "público",
+   "citas": 43,
+   "primera": "Ejemplos/07-Movil/EJ-N13.10-Compuerta/SALIDA.md:L59",
+   "repo": "UICascaron-Framework/UICascaron"
+  }
+ ],
+ "control": "V2",
+ "veredicto": "VERDE",
+ "resumen": "5206 archivos; coincidencias de la lista por clase: host 0, ruta local 0, repositorio u organización privada 0, sesión 0, persona 0 (más 0 por excepción D13); repos citados: 27 (0 sin respaldo público)"
+}

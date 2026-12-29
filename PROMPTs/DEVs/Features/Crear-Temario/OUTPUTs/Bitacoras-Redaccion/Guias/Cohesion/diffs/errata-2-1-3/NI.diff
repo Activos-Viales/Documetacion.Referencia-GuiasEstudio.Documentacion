@@ -1,0 +1,52 @@
+--- a/CT/OUTPUTs/Bitacoras/NI-Caso-De-Estudio.md
++++ b/CT/OUTPUTs/Bitacoras/NI-Caso-De-Estudio.md
+@@ -3,7 +3,7 @@
+ | Tipo | informe |
+ | Fecha | 2026-12-06 |
+ | Autor | diseñador del caso de estudio |
+-| Corrige | — |
++| Corrige | — · **Errata 2.1.3** (2026-12-10, fase 1163; `CT/OUTPUTs/Bitacoras/Integracion-2/Errata-2-1-3.md` §2): §5.1, §5.2 (Intención y Proceso), §5.3 y §5.4, marcadas «errata 2.1.3» |
+ | Secciones leídas | Secciones de Mesa-De-Expertos-A-Pedido 3.3 leídas: índice y §3.3 (`KB-MESA:L282-L295`). Además: `001`; `002` §1–§5; folios 003–006; `MAPA` §1–§4; `COH` entero; `IDEA` §1–§5 y Decisiones; R1 §2, §5; R3 §4, §5; §5 de N1 a N9; N10 §3.4–§3.6, §5.4–§6, §7.3, §8; N8 §4.0, §7.1; N7 §3.2; las líneas del Plan citadas |
+ 
+ # Caso de estudio del temario de activos viales (NI)
+@@ -351,7 +351,7 @@
+ 
+ **Contradicción.** EJ-N1.16 dice «`AltaDeBacheo` sobre un tramo», o sea E2 (N1 §5); EJ-N8.10, «La porción E1 → E2» (N8 §5); `COH` §3.2 aplica la ruta C «sobre la porción conducida de E1», y la opción recomendada de L-1 hace esencial «la spec de E1» (`COH` §8) [E2].
+ 
+-**Resolución: se compara E1.** E2 entra como extensión: «el cambio de E2 que entra por la spec» (EJ-N8.9, N8 §5) [E2]. Motivo: E1 tiene el núcleo mínimo propuesto (T-N8.2.2 y T-N8.4.1, N8 §4.0) y abre la columna conducida (N10 §3.5); así la comparación cabe si quien pidió elige la opción (a) de L-1. EJ-N1.16 se lee «`AltaDeTramo` con B y con C; el bacheo, como extensión». El dictamen corrige su descripción; esta carta no toca núcleos.
++**Resolución: se compara E1.** E2 entra como extensión: «el cambio de E2 que entra por la spec» (EJ-N8.9, N8 §5) [E2]. **Errata 2.1.3:** ese cambio es la consulta del tramo por su código (FR-021), que E2 necesita (`RG/Ejemplos/05-SDD/EJ-N8.9-Converge-Y-Matriz-E1/SALIDA.md` §8); el bacheo (HC-5, HC-6) es la spec 002 de `id2c-i3` y queda fuera de la comparación. Motivo: E1 tiene el núcleo mínimo propuesto (T-N8.2.2 y T-N8.4.1, N8 §4.0) y abre la columna conducida (N10 §3.5); así la comparación cabe si quien pidió elige la opción (a) de L-1. EJ-N1.16 se lee «`AltaDeTramo` con B y con C; el bacheo, como extensión». El dictamen corrige su descripción; esta carta no toca núcleos.
+ 
+ ### 5.2 Qué queda fijo y qué cambia
+ 
+@@ -361,13 +361,13 @@
+ | --- | --- | --- | --- |
+ | Esqueleto | EJ-N1.11 | El mismo | Sí |
+ | Entorno | U-N6.3 | El mismo (`COH` §7, P-10) | Sí |
+-| Intención | `PA:L205` en historias (EJ-N7.7) | `PA:L205` en la spec (EJ-N8.6) | Sí: el mismo texto |
++| Intención | `PA:L205` en historias (EJ-N7.7) | La frase de HC-2 (`Caso-De-Estudio.md` §3.2), no una historia de B, en la spec (EJ-N8.6) (errata 2.1.3; `TR5` §1 y §3) | La funcionalidad, sí; el texto, no (errata 2.1.3) |
+ | Contrato | EJ-N3.6 | EJ-N3.6, escrito primero en la spec | El contrato sí; cuándo se escribe, no |
+ | Terminado | `PA:L239` | `PA:L239` | Sí |
+ | Datos | Sintéticos (K22) | Sintéticos, ninguno real en el asistente (L-2) | Sí |
+-| **Proceso** | Historia → tareas por capa (EJ-N7.9) → código → pruebas → revisión | Constitución (EJ-N8.5) → spec (EJ-N8.6) → Clarify (EJ-N8.7) → plan y tareas (EJ-N8.8) → código asistido → verificación (EJ-N8.9) → revisión firmada (T-N8.4.3) | **Cambia** |
++| **Proceso** | Historia → tareas por capa (EJ-N7.9) → código → pruebas → revisión | constitution → specify → clarify → plan → checklist → tasks → analyze → implement → converge (Spec Kit 1.4.9; EJ-N8.5 a EJ-N8.9), y la revisión firmada (T-N8.4.3) (errata 2.1.3) | **Cambia** |
+ 
+-El ciclo de C es el del pedido, con los cuatro artefactos que comparten el curso y Spec Kit (N8 §7.1) [E2].
++El ciclo de C es el del pedido, con los cuatro artefactos que comparten el curso y Spec Kit (N8 §7.1) [E2]. **Errata 2.1.3:** desde el rediseño de la guía 5 es el de Spec Kit 1.4.9, de specify a converge (`TR5` §6).
+ 
+ ```mermaid
+ flowchart TB
+@@ -381,12 +381,12 @@
+ 
+ ### 5.3 Qué se compara
+ 
+-EJ-N8.10 compara «artefactos, tiempos declarados y defectos» (N8 §5) [E2]. ¿Qué comparación mala pasaría? Una que mida **sólo el tiempo**: si la misma persona hace B y después C, la segunda vez conoce el dominio y C parece más rápida por el orden [C]. Por eso el tiempo se lee con los defectos que encuentran la matriz criterio → prueba (EJ-N8.9) y la revisión, y el orden de las corridas se declara como un eje más. Aislar el orden pediría otra pareja de corridas en orden inverso: es [C] y queda como pregunta al piloto (N10 §8.2).
++EJ-N8.10 compara «artefactos, tiempos declarados y defectos» (N8 §5) [E2]. ¿Qué comparación mala pasaría? Una que mida **sólo el tiempo**: si la misma persona hace B y después C, la segunda vez conoce el dominio y C parece más rápida por el orden [C]. Por eso el tiempo se lee con los defectos que encuentran la matriz criterio → prueba (EJ-N8.9) y la revisión, y el orden de las corridas se declara como un eje más. Aislar el orden pediría otra pareja de corridas en orden inverso: es [C] y queda como pregunta al piloto (N10 §8.2). **Errata 2.1.3:** la premisa «la misma persona hace B y después C» no rige: B (fase 1156) y C (fase 1153) son fases distintas, con agentes distintos. El orden se declara como fue, con la compuerta de que C no leyó a B (`BR/Integracion/ID-2/Notas/ID-2.alcance.md` §2).
+ 
+ ### 5.4 Qué artefactos salen
+ 
+ - **B:** historias con criterios, tareas por capa, ítem de la lista y PR revisado (EJ-N7.7 a EJ-N7.9; EJ-N6.3).
+-- **C:** constitución, `spec.md`, registro de Clarify, `plan.md`, `tasks.md`, matriz criterio → prueba y revisión firmada (EJ-N8.5 a EJ-N8.9; T-N8.4.3).
++- **C:** constitución, `spec.md`, registro de Clarify, `plan.md`, `tasks.md`, matriz criterio → prueba y revisión firmada (EJ-N8.5 a EJ-N8.9; T-N8.4.3); además, el checklist, el informe de analyze y la salida de converge (errata 2.1.3; `TR5` §5).
+ - **Común:** la porción en el mismo esqueleto, las pruebas en verde y la tabla diferencial (EJ-N1.16, EJ-N8.10).
+ 
+ **Nivel.** IC depende de L-1. Si no hay respuesta, queda con «nivel: sin fuente» y el dictamen lo presenta pendiente (`COH` §8) [E2].

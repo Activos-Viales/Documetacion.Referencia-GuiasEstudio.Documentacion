@@ -1,0 +1,66 @@
+--- /vm_ext/workspaces/workspace-dev/GROUPs/Activo-Viales/Documentacion-Referencia/Documetacion.Referencia-GuiasEstudio.Documentacion/PROMPTs/DEVs/Features/Crear-Temario/OUTPUTs/Bitacoras-Redaccion/Guias/Cohesion/diffs/V015-antes/U-N13.4.md	2026-12-10 06:28:03.081861630 -0300
++++ /vm_ext/workspaces/workspace-dev/GROUPs/Activo-Viales/Documentacion-Referencia/Documetacion.Referencia-GuiasEstudio.Documentacion/PROMPTs/DEVs/Features/Crear-Temario/OUTPUTs/Bitacoras-Redaccion/Guias/07-Aplicaciones-Moviles-UICascaron/U-N13.4.md	2026-12-10 23:31:20.113503988 -0300
+@@ -17,7 +17,7 @@
+ 
+ **Temas.** [T-N13.4.1 Un solo método](#t-n13-4-1) · [T-N13.4.2 Catálogo, `requires`, `optional`](#t-n13-4-2) · [T-N13.4.3 El contrato](#t-n13-4-3) · T-N13.4.4 Cámara, audio y GPS (A CONSTRUIR)
+ 
+-La versión de UICascaron que lee este capítulo es el commit `e63fe48` del repositorio público `UICascaron-Framework/UICascaron`: el framework está en borrador, así que cada fragmento de código va citado «en `e63fe48`» y se lee por su concepto, no como una interfaz estable. Donde la plantilla de la app que usa la guía, la etiqueta `v0.1.3`, dice otra cosa, se avisa en el lugar.
++La versión de UICascaron que lee este capítulo es el commit `e63fe48` del repositorio público `UICascaron-Framework/UICascaron`: el framework está en borrador, así que cada fragmento de código va citado «en `e63fe48`» y se lee por su concepto, no como una interfaz estable. Donde la plantilla de la app, en la etiqueta `v0.1.3`, dice otra cosa, se avisa en el lugar, y los números de línea citados «en `v0.1.3`» son de esa versión. El lector instala la 0.1.5 (etiqueta `v0.1.5`, commit `492255b`); los ejemplos que corrieron con la 0.1.3 o la 0.1.2 quedan como corrieron, y lo que muestran queda SIN VERIFICAR con la 0.1.5.
+ 
+ <a id="t-n13-4-1"></a>
+ ### T-N13.4.1 Un solo método
+@@ -264,7 +264,7 @@
+ 
+ Cada entrada es: id, versión propia, permisos de Android, claves de iOS y, en la tercera, las aplicaciones que Android le deja ver (`<queries>`). No hay cámara, ni micrófono, ni ubicación.
+ 
+-**2. La declaración.** Es el archivo que el lector escribe a mano en su app, así que va entero. Así está en la etiqueta `v0.1.3` (`c7b7ff4`), la versión de la plantilla que usa la guía:
++**2. La declaración.** Es el archivo que el lector escribe a mano en su app, así que va entero. Así está en la etiqueta `v0.1.3` (`c7b7ff4`), igual en `v0.1.5`, la versión que instala el lector:
+ 
+ ```json
+ {
+@@ -311,7 +311,7 @@
+ 
+ Es el contenido en un Chromium sin ventana, no el teléfono: en el contenedor nativo real la capacidad tampoco está en el catálogo (punto 1), pero esa pantalla no se capturó en un emulador.
+ 
+-**4. La misma falta, vista en una corrida.** Al publicar el contenido, la herramienta del framework compara la declaración con el catálogo y avisa. Lo muestra la corrida de EJ-N13.7, que se describe en [T-N13.5.3](#t-n13-5-3): la app que crea la plantilla 0.1.2 (`GuiaMovil`, puente 1.4.0), compilada con la imagen del framework `fc-demo-build:f327f6144f9b` (SDK de .NET 10.0.400), el 2026-12-09; su `SALIDA.md` §7 la repite con la 0.1.3. Al correr `scripts/guion.sh publicar v1`, salió:
++**4. La misma falta, vista en una corrida.** Al publicar el contenido, la herramienta del framework compara la declaración con el catálogo y avisa. Lo muestra la corrida de EJ-N13.7, que se describe en [T-N13.5.3](#t-n13-5-3): la app que crea la plantilla 0.1.2 (`GuiaMovil`, puente 1.4.0), compilada con la imagen del framework `fc-demo-build:f327f6144f9b` (SDK de .NET 10.0.400), el 2026-12-09; su `SALIDA.md` §7 la repite con la 0.1.3, y §8 con la 0.1.5, con el mismo aviso (§8.6.1). Al correr `scripts/guion.sh publicar v1`, salió:
+ 
+ ```text
+   aviso P12: optional «camera.capture» no está en el catálogo de este cascarón: el contenido oculta esa función.
+@@ -321,16 +321,22 @@
+   requires: []  optional: [device.info >=1.0.0 <2.0.0, network.status >=1.1.0 <2.0.0, auth.session >=1.0.0 <2.0.0, camera.capture >=1.0.0 <2.0.0]
+ ```
+ 
+-Dónde: `Ejemplos/07-Movil/EJ-N13.7-V1-A-V2/SALIDA.md`, §6.1, «NUEVA» y «CANAL». Para verlo vos, son las órdenes 1 a 3 de esa misma `SALIDA.md` (§3), hasta `publicar v1`. `dotnet new` necesita .NET 10 en tu máquina; si no lo tenés, `SALIDA.md` §4 indica correrlo con `../UICascaron/Demo/scripts/contenedor.sh`. Así, en dos órdenes, no anda: la plantilla que instala la primera se pierde con su contenedor, y la segunda dice «No se encontraron plantillas ni subcomandos que coincidan: "uicascaron-app".». Las dos tienen que ir en un solo contenedor, con tu carpeta montada, porque ese guion trabaja en la carpeta del framework (`FC_DOCKER="-v $PWD:/app -w /app" ../UICascaron/Demo/scripts/contenedor.sh bash -c '…'`; corrida con la plantilla 0.1.3 y un feed local en `Ejemplos/07-Movil/EJ-N13.1-Compilar/SALIDA.md`, §9). Con .NET en tu máquina:
++Dónde: `Ejemplos/07-Movil/EJ-N13.7-V1-A-V2/SALIDA.md`, §6.1, «NUEVA» y «CANAL». Para verlo vos con la 0.1.5, son las órdenes 1 a 3 de esa misma `SALIDA.md` (§8.3), hasta `publicar v1`, sin .NET en tu máquina: `dotnet new` corre en el contenedor de compilación. Con la 0.1.3, en dos llamadas a `contenedor.sh` no andaba: la plantilla que instalaba la primera se perdía con su contenedor, la segunda decía «No se encontraron plantillas ni subcomandos que coincidan: "uicascaron-app".», y las dos iban en un solo contenedor (`Ejemplos/07-Movil/EJ-N13.1-Compilar/SALIDA.md`, §9). Con la 0.1.5, la instalación queda en el volumen `fc-home`, y van en dos (§10 de esa misma salida):
+ 
+ ```bash
++# 1. Acceso a los paquetes de UICascaron: GitHub Packages pide un token con read:packages aunque sean públicos
+ export GITHUB_PACKAGES_USUARIO=<tu-usuario-de-github>
+ export GITHUB_PACKAGES_TOKEN=<tu-token-con-read:packages>
+-dotnet new install UICascaron.Templates::0.1.2
+-dotnet new uicascaron-app -n GuiaMovil --prefijo com.ejemplo
++
++# 2. La app, con la plantilla 0.1.5, en el contenedor de compilación: instalar y crear en dos llamadas.
++#    En la carpeta donde va a quedar la app: scripts/contenedor.sh, scripts/imagen.sh y contenedor/Dockerfile de Demo/ en v0.1.5
++bash scripts/contenedor.sh dotnet new install UICascaron.Templates::0.1.5
++bash scripts/contenedor.sh dotnet new uicascaron-app -n GuiaMovil --prefijo com.ejemplo
+ cd GuiaMovil
+-scripts/guion.sh claves
+-scripts/guion.sh publicar v1
++
++# 3. Claves, contenido v1, índice firmado, semilla y verificación
++bash scripts/guion.sh claves
++bash scripts/guion.sh publicar v1
+ ```
+ 
+ El primer paso, con el token de GitHub, queda SIN VERIFICAR, por lo que dice [T-N13.1.2](#t-n13-1-2). Si una capacidad faltante estuviera en `requires`, el mismo programa avisa que «el actualizador no activará el paquete en él» (`Demo/tools/UICascaron.Tools/Empaquetador.cs` en `v0.1.3`, L199); ese aviso no salió en ninguna corrida: SIN VERIFICAR.
+@@ -389,7 +395,7 @@
+ 
+ **Fuentes.**
+ - UICascaron, `e63fe48`: `02-Cascaron-Puente-Y-Capacidades.md` (L60-L61), `MAUI-Framework-Developer-Guide.md` (L957-L958, L993-L995), `CatalogoDeCapacidades.cs` (L5-L6, L37-L49), `Demo/src/UICascaron.Content/Pages/Formulario.razor` (L87-L100), `Demo/src/UICascaron.Content/Bridge/BridgeSession.cs` (L132-L147), `Demo/src/UICascaron.Content/Testing/recorrido.mjs` (L160, igual en `v0.1.3`); `v0.1.3`: `declaracion-del-contenido.json`, `TablaDeMetodos.cs` (L21-L22), `Demo/tools/UICascaron.Tools/Empaquetador.cs` (L199).
+-- `Ejemplos/07-Movil/EJ-N13.7-V1-A-V2/SALIDA.md` del repositorio de guías (corrida del 2026-12-09, plantilla 0.1.2): §3, §4 y §6.1.
++- `Ejemplos/07-Movil/EJ-N13.7-V1-A-V2/SALIDA.md` del repositorio de guías (corrida del 2026-12-09, plantilla 0.1.2): §3, §4 y §6.1; con la 0.1.5 (2026-12-11), §8.3 y §8.6.1.
+ - *Versionado Semántico 2.0.0*, https://semver.org/lang/es/.
+ - react.dev, *Conditional Rendering*, https://react.dev/learn/conditional-rendering.
+ 

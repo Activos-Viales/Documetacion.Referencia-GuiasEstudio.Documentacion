@@ -1,0 +1,186 @@
+{
+  "id": "LG-06E-proyeccion",
+  "titulo": "Embeddings y búsqueda vectorial en .NET · proyección",
+  "version": "1.0",
+  "fuentes": {
+    "especificacion": "LG-06E, veredicto y especificación: §4.4 (elementos, por número) y §5 (las hojas)",
+    "capitulo": "guía 6, U-N12.4, T-N12.4.3 a T-N12.4.5",
+    "regla": "cada pieza con texto lleva en «fuentes» los números de elemento de §4.4 de donde sale su texto, u «hoja» si el texto está escrito en la línea de su hoja en §5"
+  },
+  "lienzo": {"ancho": 1920, "alto": 1080, "margen": 80, "alto_titulo": 188},
+  "pie": "LG-06E · hoja {n} de {total} · 2026-12-15 · datos ILUSTRATIVOS",
+  "paleta": {
+    "fondo": "#FAF8F3", "tinta": "#1F2328", "blanco": "#FFFFFF",
+    "indexar": "#1D3F6E", "preguntar": "#B5560A",
+    "tabla": "#EDEBE6", "tabla-cabecera": "#EDEBE6", "tabla-borde": "#3A3A3A",
+    "placa": "#E4E6EA", "servicio": "#3B4150", "escudo": "#1F2328", "barra": "#3A3A3A",
+    "pregunta-verde": "#2D6A4F", "noes": "#5A6170",
+    "ilu": "#FFF4C7", "ilu-borde": "#9A7400", "sin-verificar": "#E3A33B"
+  },
+  "estilos": {
+    "titulo": {"px": 72, "fam": "sans", "peso": "b", "color": "tinta"},
+    "cuerpo": {"px": 44, "fam": "sans", "color": "tinta"},
+    "cuerpo-b": {"px": 44, "fam": "sans", "peso": "b", "color": "tinta"},
+    "indexar-b": {"px": 44, "fam": "sans", "peso": "b", "color": "indexar"},
+    "preguntar-b": {"px": 44, "fam": "sans", "peso": "b", "color": "preguntar"},
+    "servicio-nombre": {"px": 44, "fam": "sans", "peso": "b", "color": "blanco"},
+    "servicio-sub": {"px": 44, "fam": "sans", "color": "blanco"},
+    "cita": {"px": 44, "fam": "sans", "italica": true, "color": "tinta"},
+    "placa": {"px": 40, "fam": "mono", "color": "tinta"},
+    "cabecera": {"px": 40, "fam": "sans", "peso": "b", "color": "tinta"},
+    "detalle": {"px": 40, "fam": "cond", "color": "tinta"},
+    "noes": {"px": 44, "fam": "sans", "color": "noes"},
+    "ilu": {"px": 44, "fam": "sans", "italica": true, "color": "tinta"},
+    "ilu-rotulo": {"px": 40, "fam": "sans", "peso": "b", "color": "tinta"},
+    "escudo": {"px": 40, "fam": "sans", "peso": "b", "color": "blanco"},
+    "pie": {"px": 40, "fam": "sans", "color": "noes"}
+  },
+  "trazos": {
+    "indexar": {"color": "indexar", "grosor": 10},
+    "preguntar": {"color": "preguntar", "grosor": 10, "guiones": "28 16"},
+    "brazo": {"color": "servicio", "grosor": 6},
+    "despues": {"color": "tinta", "grosor": 4}
+  },
+  "figuras": {"paso_borde": 6, "glifo": {"celdas": 8, "lado": 12, "separacion": 3}},
+  "hojas": [
+    {
+      "id": "hoja-01",
+      "titulo": "Dos modelos",
+      "piezas": [
+        {"t": "servicio", "id": "servicio-embeddings", "caja": [80, 230, 740, 400], "enchufe_x": 140, "relleno_arriba": 28,
+         "textos": [["Modelo de embeddings", "servicio-nombre"], ["da los vectores", "servicio-sub"]], "fuentes": [6]},
+        {"t": "servicio", "id": "servicio-chat", "caja": [1180, 230, 1840, 400], "enchufe_x": 1240, "relleno_arriba": 28,
+         "textos": [["Modelo de chat", "servicio-nombre"], ["redacta", "servicio-sub"]], "fuentes": [11]},
+        {"t": "texto", "id": "regla-funcion", "caja": [760, 425, 1840, 482], "texto": "un modelo por función", "estilo": "cuerpo-b", "fuentes": [10]},
+        {"t": "texto", "id": "regla-proveedores", "caja": [760, 485, 1840, 542], "texto": "pueden ser de dos proveedores", "fuentes": [10]},
+        {"t": "noes", "id": "noes-chat", "caja": [760, 565, 1840, 622], "texto": "No es: pedirle los vectores al modelo de chat", "fuentes": [10]},
+        {"t": "cartel", "id": "cartel-cita", "caja": [80, 690, 1840, 925], "hilo": [300, 400]},
+        {"t": "texto", "id": "cita", "caja": [110, 712, 1810, 769], "texto": "Anthropic does not offer its own embedding model.", "estilo": "cita", "fondo": "blanco", "fuentes": [4]},
+        {"t": "placa", "id": "cita-url", "x": 110, "y": 782, "texto": "https://platform.claude.com/docs/en/build-with-claude/embeddings", "fuentes": [4]},
+        {"t": "texto", "id": "cita-fecha", "caja": [110, 854, 1810, 906], "texto": "consultada el 2026-12-14", "estilo": "detalle", "fondo": "blanco", "fuentes": [4]}
+      ]
+    },
+    {
+      "id": "hoja-02",
+      "titulo": "Indexar llena la tabla",
+      "piezas": [
+        {"t": "texto", "id": "camino-indexar", "caja": [80, 200, 1000, 257], "texto": "Indexar · al arrancar o por lote", "estilo": "indexar-b", "fuentes": ["hoja"]},
+        {"t": "paso", "id": "paso-fuente", "caja": [80, 290, 400, 390], "camino": "indexar", "texto": "fuente", "fuentes": [15]},
+        {"t": "paso", "id": "paso-fragmentos", "caja": [300, 470, 820, 620], "camino": "indexar", "texto": "fragmentos con id, por título con tope", "fuentes": [15]},
+        {"t": "paso", "id": "paso-vector", "caja": [640, 703, 1100, 843], "camino": "indexar", "texto": "vector de cada fragmento", "fuentes": [15]},
+        {"t": "trazo", "id": "K1a", "estilo": "indexar", "puntos": [[200, 390], [200, 545], [300, 545]], "flecha": true},
+        {"t": "trazo", "id": "K1b", "estilo": "indexar", "puntos": [[560, 620], [560, 773], [640, 773]], "flecha": true},
+        {"t": "trazo", "id": "K1", "estilo": "indexar", "puntos": [[1100, 773], [1180, 773]], "flecha": true},
+        {"t": "texto", "id": "donde-viven", "caja": [1180, 280, 1840, 337], "texto": "Donde viven los vectores", "estilo": "cuerpo-b", "fuentes": [17]},
+        {"t": "tabla", "id": "registro", "caja": [1180, 360, 1840, 840], "alto_cabecera": 80, "filas": 3, "glifo_color": "indexar",
+         "estilo": "cabecera",
+         "columnas": [{"texto": "clave", "ancho": 160}, {"texto": "texto", "ancho": 160}, {"texto": "nivel", "ancho": 150}, {"texto": "vector", "ancho": 190}],
+         "fuentes": [26]}
+      ]
+    },
+    {
+      "id": "hoja-03",
+      "titulo": "Dónde viven, y cómo se elige",
+      "piezas": [
+        {"t": "rect", "id": "fila-memoria", "caja": [80, 220, 1000, 310], "relleno": "tabla", "borde": "tabla-borde", "grosor": 3, "rx": 8, "clase": "fila"},
+        {"t": "texto", "id": "lugar-memoria", "caja": [104, 220, 980, 310], "texto": "memoria, a mano", "vertical": "centro", "fondo": "tabla", "fuentes": [19]},
+        {"t": "rect", "id": "fila-inmemory", "caja": [80, 330, 1000, 420], "relleno": "tabla", "borde": "tabla-borde", "grosor": 3, "rx": 8, "clase": "fila"},
+        {"t": "placa", "id": "lugar-inmemory", "x": 104, "y": 345, "texto": "InMemory", "fuentes": ["hoja"]},
+        {"t": "texto", "id": "lugar-inmemory-nota", "caja": [346, 330, 980, 420], "texto": "sólo para prototipos", "vertical": "centro", "fondo": "tabla", "fuentes": ["hoja"]},
+        {"t": "rect", "id": "fila-base", "caja": [80, 440, 1000, 590], "relleno": "tabla", "borde": "tabla-borde", "grosor": 3, "rx": 8, "clase": "fila"},
+        {"t": "texto", "id": "lugar-base", "caja": [104, 440, 980, 590], "texto": "la base que la aplicación ya tiene, con su conector", "vertical": "centro", "fondo": "tabla", "fuentes": [22]},
+        {"t": "rect", "id": "fila-motor", "caja": [80, 610, 1000, 700], "relleno": "tabla", "borde": "tabla-borde", "grosor": 3, "rx": 8, "clase": "fila"},
+        {"t": "texto", "id": "lugar-motor", "caja": [104, 610, 980, 700], "texto": "un motor dedicado", "vertical": "centro", "fondo": "tabla", "fuentes": [23]},
+        {"t": "casilla", "id": "casilla-origen", "x": 1080, "y": 226, "lado": 46, "tilde": true},
+        {"t": "texto", "id": "criterio-origen", "caja": [1150, 220, 1840, 277], "texto": "Origen", "estilo": "cuerpo-b", "fuentes": [24]},
+        {"t": "texto", "id": "criterio-origen-nota", "caja": [1150, 282, 1840, 386], "texto": "Sale de la aplicación y cambia con el despliegue: memoria", "estilo": "detalle", "fuentes": [24]},
+        {"t": "casilla", "id": "casilla-tamano", "x": 1080, "y": 416, "lado": 46},
+        {"t": "texto", "id": "criterio-tamano", "caja": [1150, 410, 1840, 467], "texto": "Tamaño", "fuentes": [24]},
+        {"t": "casilla", "id": "casilla-instancias", "x": 1080, "y": 491, "lado": 46},
+        {"t": "texto", "id": "criterio-instancias", "caja": [1150, 485, 1840, 542], "texto": "Instancias", "fuentes": [24]},
+        {"t": "casilla", "id": "casilla-hibrida", "x": 1080, "y": 566, "lado": 46},
+        {"t": "texto", "id": "criterio-hibrida", "caja": [1150, 560, 1840, 617], "texto": "Híbrida", "fuentes": [24]},
+        {"t": "casilla", "id": "casilla-permisos", "x": 1080, "y": 641, "lado": 46},
+        {"t": "texto", "id": "criterio-permisos", "caja": [1150, 635, 1840, 692], "texto": "Permisos", "fuentes": [24]},
+        {"t": "texto", "id": "aviso", "caja": [80, 770, 1840, 884], "texto": "La tabla es la forma de los datos, no una base: los vectores pueden vivir en memoria", "fuentes": [42]}
+      ]
+    },
+    {
+      "id": "hoja-04",
+      "titulo": "Preguntar llega a la misma tabla, con el mismo modelo",
+      "piezas": [
+        {"t": "texto", "id": "camino-preguntar", "caja": [80, 290, 760, 347], "texto": "Preguntar · por pedido", "estilo": "preguntar-b", "fuentes": ["hoja"]},
+        {"t": "servicio", "id": "servicio-embeddings", "caja": [1180, 320, 1840, 410], "enchufe_x": 1600, "relleno_arriba": 16,
+         "textos": [["Modelo de embeddings", "servicio-nombre"]], "fuentes": [6]},
+        {"t": "texto", "id": "mismo-modelo", "caja": [1230, 420, 1840, 524], "texto": "el mismo modelo (una vez por brazo)", "estilo": "detalle", "fuentes": [9]},
+        {"t": "trazo", "id": "K3", "estilo": "brazo", "puntos": [[1205, 410], [1205, 490], [560.5, 490], [560.5, 520]], "flecha": true},
+        {"t": "texto", "id": "permiso", "caja": [110, 400, 445, 457], "texto": "permiso antes", "alinear": "end", "fuentes": [25]},
+        {"t": "paso", "id": "paso-pregunta", "caja": [470, 365, 770, 450], "camino": "preguntar", "texto": "pregunta", "fuentes": [29]},
+        {"t": "tabla", "id": "registro", "caja": [80, 470, 400, 790], "alto_cabecera": 60, "filas": 3, "glifo_color": "indexar",
+         "columnas": [{"ancho": 60}, {"ancho": 60}, {"ancho": 60}, {"ancho": 140}]},
+        {"t": "barra", "id": "barra", "caja": [415, 462, 445, 810]},
+        {"t": "trazo", "id": "K2", "estilo": "preguntar", "puntos": [[500, 450], [500, 475], [450, 475], [450, 740], [490, 740]], "flecha": true},
+        {"t": "trazo", "id": "K2b", "estilo": "preguntar", "puntos": [[450, 625], [490, 625]], "flecha": true},
+        {"t": "paso", "id": "rama-coseno", "caja": [490, 520, 870, 656], "camino": "preguntar", "texto": "lista por coseno", "sangria": 127, "fuentes": [27]},
+        {"t": "glifo", "id": "glifo-pregunta", "cx": 560.5, "cy": 573.3, "color": "preguntar"},
+        {"t": "paso", "id": "rama-terminos", "caja": [490, 672, 870, 808], "camino": "preguntar", "texto": "lista por términos", "fuentes": [28]},
+        {"t": "paso", "id": "paso-evidencia", "caja": [898, 520, 1150, 808], "camino": "preguntar", "texto": "evidencia", "fuentes": [30]},
+        {"t": "trazo", "id": "K2c", "estilo": "preguntar", "puntos": [[870, 600], [898, 600]]},
+        {"t": "trazo", "id": "K2d", "estilo": "preguntar", "puntos": [[870, 740], [898, 740]]},
+        {"t": "paso", "id": "paso-fusion", "caja": [1178, 592, 1440, 736], "camino": "preguntar", "texto": "fusión por puesto", "fuentes": [31]},
+        {"t": "trazo", "id": "K2e", "estilo": "preguntar", "puntos": [[1150, 664], [1178, 664]]},
+        {"t": "paso", "id": "paso-k", "caja": [1468, 592, 1840, 736], "camino": "preguntar", "texto": "los k primeros con su fuente", "fuentes": [34]},
+        {"t": "trazo", "id": "K2f", "estilo": "preguntar", "puntos": [[1440, 664], [1468, 664]]},
+        {"t": "texto", "id": "encuentro", "caja": [80, 830, 860, 934], "texto": "aquí se encuentran el vector de la pregunta y el del fragmento", "estilo": "detalle", "fuentes": [27]}
+      ]
+    },
+    {
+      "id": "hoja-05",
+      "titulo": "Se fusiona por puesto",
+      "piezas": [
+        {"t": "paso", "id": "rama-coseno", "caja": [80, 220, 900, 510], "camino": "preguntar", "texto": ""},
+        {"t": "texto", "id": "rama-coseno-nombre", "caja": [104, 236, 876, 293], "texto": "lista por coseno", "estilo": "cuerpo-b", "fondo": "blanco", "fuentes": [27]},
+        {"t": "ilu", "id": "ejemplo-coseno", "caja": [104, 306, 876, 437], "textos": [["grietas a lo largo de la calzada", "ilu"], ["ILUSTRATIVO", "ilu-rotulo"]], "fuentes": [27]},
+        {"t": "paso", "id": "rama-terminos", "caja": [80, 560, 900, 850], "camino": "preguntar", "texto": ""},
+        {"t": "texto", "id": "rama-terminos-nombre", "caja": [104, 576, 876, 633], "texto": "lista por términos", "estilo": "cuerpo-b", "fondo": "blanco", "fuentes": [28]},
+        {"t": "ilu", "id": "ejemplo-terminos", "caja": [104, 646, 876, 834], "textos": [["¿Qué dice el manual sobre la fisura FL-3?", "ilu"], ["ILUSTRATIVO", "ilu-rotulo"]], "fuentes": [28]},
+        {"t": "trazo", "id": "K2-coseno", "estilo": "preguntar", "puntos": [[900, 365], [960, 365]], "flecha": true},
+        {"t": "trazo", "id": "K2-terminos", "estilo": "preguntar", "puntos": [[900, 705], [960, 705]], "flecha": true},
+        {"t": "rect", "id": "panel", "caja": [960, 210, 1840, 890], "relleno": "blanco", "borde": "tinta", "grosor": 4, "rx": 8, "clase": "panel"},
+        {"t": "texto", "id": "formula", "caja": [990, 230, 1810, 401], "texto": "puntaje de un fragmento = suma, en cada lista, de 1/(60 + puesto), con el puesto desde 1", "fondo": "blanco", "fuentes": [32]},
+        {"t": "texto", "id": "constante", "caja": [990, 415, 1810, 472], "texto": "60 = la constante de RRF", "estilo": "cuerpo-b", "fondo": "blanco", "fuentes": [32]},
+        {"t": "noes", "id": "noes-promedio", "caja": [990, 490, 1810, 547], "texto": "No es promediar puntajes.", "fondo": "blanco", "fuentes": [32]},
+        {"t": "ilu", "id": "calculo", "caja": [990, 580, 1810, 840], "textos": [["A = 1/61", "ilu"], ["B = 1/63 + 1/62", "ilu"], ["B queda delante de A", "ilu"], ["ILUSTRATIVO", "ilu-rotulo"]], "fuentes": [33]}
+      ]
+    },
+    {
+      "id": "hoja-06",
+      "titulo": "Lo que fija el código y lo que se mide",
+      "piezas": [
+        {"t": "texto", "id": "fija-titulo", "caja": [80, 210, 1150, 267], "texto": "Lo que fija el código", "estilo": "cuerpo-b", "fuentes": [37]},
+        {"t": "texto", "id": "fija-sin-modelo", "caja": [80, 270, 1150, 327], "texto": "se prueban sin modelo", "fuentes": [37]},
+        {"t": "escudo", "id": "R1", "x": 80, "y": 346, "ancho": 76, "alto": 70, "texto": "R1", "fuentes": [37]},
+        {"t": "texto", "id": "R1-texto", "caja": [180, 350, 1150, 407], "texto": "el mismo modelo indexa y consulta", "fuentes": [37]},
+        {"t": "escudo", "id": "R2", "x": 80, "y": 422, "ancho": 76, "alto": 70, "texto": "R2", "fuentes": [37]},
+        {"t": "texto", "id": "R2-texto", "caja": [180, 426, 1150, 483], "texto": "cambiar de modelo obliga a reindexar", "fuentes": [37]},
+        {"t": "escudo", "id": "R3", "x": 80, "y": 498, "ancho": 76, "alto": 70, "texto": "R3", "fuentes": [37]},
+        {"t": "texto", "id": "R3-texto", "caja": [180, 502, 1150, 559], "texto": "la dimensión se comprueba al arrancar", "fuentes": [37]},
+        {"t": "escudo", "id": "R4", "x": 80, "y": 574, "ancho": 76, "alto": 70, "texto": "R4", "fuentes": [37]},
+        {"t": "texto", "id": "R4-texto", "caja": [180, 578, 1150, 635], "texto": "el permiso va antes de puntuar", "fuentes": [37]},
+        {"t": "escudo", "id": "R5", "x": 80, "y": 650, "ancho": 76, "alto": 70, "texto": "R5", "fuentes": [37]},
+        {"t": "texto", "id": "R5-texto", "caja": [180, 654, 1150, 711], "texto": "sin evidencia, vacío", "fuentes": [37]},
+        {"t": "escudo", "id": "R6", "x": 80, "y": 726, "ancho": 76, "alto": 70, "texto": "R6", "fuentes": [37]},
+        {"t": "texto", "id": "R6-texto", "caja": [180, 730, 1150, 787], "texto": "sin modelo de embeddings, sólo términos", "fuentes": [37]},
+        {"t": "escudo", "id": "R7", "x": 80, "y": 802, "ancho": 76, "alto": 70, "texto": "R7", "fuentes": [37]},
+        {"t": "texto", "id": "R7-texto", "caja": [180, 806, 1150, 920], "texto": "la cita se valida en código, y «No sé» es un camino previsto", "fuentes": [37]},
+        {"t": "ficha", "id": "ficha-mide", "caja": [1230, 210, 1840, 510]},
+        {"t": "texto", "id": "mide-titulo", "caja": [1260, 232, 1810, 289], "texto": "Lo que se mide", "estilo": "cuerpo-b", "fondo": "blanco", "fuentes": [39]},
+        {"t": "texto", "id": "mide-acierto", "caja": [1260, 304, 1810, 361], "texto": "tasa de acierto en k", "fondo": "blanco", "fuentes": [39]},
+        {"t": "texto", "id": "mide-mrr", "caja": [1260, 372, 1810, 486], "texto": "rango recíproco medio (MRR)", "fondo": "blanco", "fuentes": [39]},
+        {"t": "sello", "id": "sello-sin-verificar", "caja": [1230, 562, 1306, 638]},
+        {"t": "texto", "id": "sin-verificar", "caja": [1330, 560, 1840, 617], "texto": "SIN VERIFICAR", "estilo": "cuerpo-b", "fuentes": [41]},
+        {"t": "texto", "id": "sin-verificar-proveedores", "caja": [1330, 620, 1840, 734], "texto": "los proveedores con clave (Voyage AI)", "fuentes": [41]}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+--- a/U-N1.3.md
++++ b/U-N1.3.md
+@@ -1,13 +1,13 @@
+ <a id="u-n1-3"></a>
+ ## U-N1.3 Inversión e inyección
+ 
+-Marca PPS: esencial (`PC:L230`)
++Marca PPS: esencial<!-- etapa 6: PC:L230 -->
+ 
+ **Qué es.** En [U-N1.2](#u-n1-2) quedó una regla: ninguna flecha sale del centro. Pero el alta de un tramo tiene que terminar guardada, y guardar es cosa de afuera. Esta unidad responde cómo guarda el dominio un tramo sin nombrar la base, quién decide qué objeto concreto hace ese trabajo y cuánto vive cada objeto que entrega el contenedor. Termina en el error más común del registro: un objeto que vive toda la aplicación y se queda con otro que tendría que vivir un solo pedido. El cómo de .NET (registrar, resolver, las dos mitades de `Program.cs`) ya lo dio [U-N1.10](#u-n1-10). Acá queda el porqué. El diagnóstico al arrancar es de [T-N1.10.7](#t-n1-10-7), en el cierre de U-N1.10.
+ 
+-**Para quién.** El practicante (perfiles A, B y C) que arma el alta del tramo (E1) sobre el esqueleto del caso. Sirve igual con el método tradicional o con SDD (C1). Con el panel, que pasa por la API (C2), hay un solo lugar donde se juntan las capas, y esta unidad dice cuál.
++**Para quién.** El practicante (perfiles A, B y C) que arma el alta del tramo (E1) sobre el esqueleto del caso. Sirve igual con el método tradicional o con SDD (C1). Con el panel, que pasa por la API (C2), hay un solo lugar donde se juntan las capas, y esta unidad dice cuál. E1 a E7 son los escenarios del caso; C1 a C5, sus contextos; N1, el primer núcleo de esta guía, e I1, un incremento: los define el [marco de referencia](#mr-escenarios)<!-- etapa 6 --> ([contextos](#mr-contextos)<!-- etapa 6 -->, [núcleos](#mr-lectura)<!-- etapa 6 -->, [incrementos](#mr-incrementos)<!-- etapa 6 -->); en C1, B es el método tradicional y C, SDD.
+ 
+-**Qué deja.** Tres cosas. Declarar una interfaz en el centro y su implementación afuera. Señalar en `Program.cs` el único lugar que las une. Elegir el ciclo de vida de cada registro y justificarlo. Se comprueba con la evaluación de la unidad: dado un registro con el ciclo de vida equivocado, el lector lo corrige y explica el síntoma (`ART` §5.1.2, fila de U-N1.3). Es lo que pide el Plan de Trabajo para la estructura: «reglas de negocio escritas una vez en el centro, probadas sin base ni pantalla, compartidas por panel y API» (`PC:L230`).
++**Qué deja.** Tres cosas. Declarar una interfaz en el centro y su implementación afuera. Señalar en `Program.cs` el único lugar que las une. Elegir el ciclo de vida de cada registro y justificarlo. Se comprueba con la evaluación de la unidad: dado un registro con el ciclo de vida equivocado, el lector lo corrige y explica el síntoma<!-- etapa 6: ART §5.1.2, fila de U-N1.3 -->. Es lo que pide el Plan de Trabajo para la estructura: «reglas de negocio escritas una vez en el centro, probadas sin base ni pantalla, compartidas por panel y API»<!-- etapa 6: PC:L230 -->.
+ 
+ **Qué hay que saber antes.**
+ - [U-N1.2](#u-n1-2) (guía 1, «Regla de dependencia y Clean»): las referencias apuntan hacia adentro.
+@@ -73,11 +73,11 @@
+ 
+ **Respuesta: la inyección de dependencias. Un contenedor crea el objeto concreto y se lo entrega a la clase por su constructor.**
+ 
+-Resuelve que nadie dentro del caso de uso tenga que escribir `new TramoRepositoryEnMemoria(...)`, que es justo lo que la inversión quiere evitar. La guía de arquitectura la define como el «Mecanismo por el cual un **contenedor** entrega a cada clase las implementaciones de las interfaces que pide en su constructor» (`ARQ:L257`). Microsoft la describe en tres piezas: una interfaz que abstrae la implementación, el registro de la dependencia en un contenedor de servicios y la «Injection of the service into the constructor of the class where it's used». Y agrega: «The framework takes on the responsibility of creating an instance of the dependency and disposing of it when it's no longer needed» ([Microsoft Learn, *Dependency injection - .NET*](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview), actualizada el 2026-04-23, consultada el 2026-12-09). El contenedor, el registro y la resolución ya se vieron en [U-N1.10](#u-n1-10).
++Resuelve que nadie dentro del caso de uso tenga que escribir `new TramoRepositoryEnMemoria(...)`, que es justo lo que la inversión quiere evitar. La guía de arquitectura la define como el «Mecanismo por el cual un **contenedor** entrega a cada clase las implementaciones de las interfaces que pide en su constructor» (`ARQ:L257`). Microsoft la describe en tres piezas: una interfaz que abstrae la implementación, el registro de la dependencia en un contenedor de servicios y la «Injection of the service into the constructor of the class where it's used». Y agrega: «The framework takes on the responsibility of creating an instance of the dependency and disposing of it when it's no longer needed» ([Microsoft Learn, *Dependency injection - .NET*](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview)). El contenedor, el registro y la resolución ya se vieron en [U-N1.10](#u-n1-10).
+ 
+ **Qué no es:**
+ - No es la inversión: hay inyección por constructor sin contenedor (`Paso1`) y contenedor sin que nada esté invertido.
+-- No es «salir a buscar» la dependencia. Pedirle el servicio al contenedor desde adentro de la clase es el localizador de servicios, que Microsoft desaconseja: «Avoid using the *service locator pattern*. For example, don't invoke GetService to obtain a service instance when you can use DI instead» ([Microsoft Learn, *Dependency injection guidelines*](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/guidelines), actualizada el 2026-12-08, consultada el 2026-12-09). Resolver es de [T-N1.10.5](#t-n1-10-5).
++- No es «salir a buscar» la dependencia. Pedirle el servicio al contenedor desde adentro de la clase es el localizador de servicios, que Microsoft desaconseja: «Avoid using the *service locator pattern*. For example, don't invoke GetService to obtain a service instance when you can use DI instead» ([Microsoft Learn, *Dependency injection guidelines*](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/guidelines)). Resolver es de [T-N1.10.5](#t-n1-10-5).
+ 
+ ```mermaid
+ flowchart LR
+@@ -106,7 +106,7 @@
+ | E5 | Fuera del compromiso: un cliente sin conexión podría guardar en el teléfono con otra implementación del mismo puerto. No se construye (criterio de esta guía) | C2: cliente MAUI |
+ | E7 | Antes de escribir código, decidir qué necesita el centro de afuera (guardar, consultar rutas, confirmar) y nombrarlo con palabras del caso | C1: igual con B y con C |
+ 
+-En C1 no hay diferencia de contenido. Con B, la interfaz sale de partir la historia en tareas por capa. Con C, la especificación nombra el puerto como restricción. La interfaz es la misma (`ART` §5.1.2, «Metodología»).
++En C1 no hay diferencia de contenido. Con B, la interfaz sale de partir la historia en tareas por capa. Con C, la especificación nombra el puerto como restricción. La interfaz es la misma<!-- etapa 6: ART §5.1.2, «Metodología» -->.
+ 
+ #### 4. Ejemplos concretos
+ 
+@@ -201,10 +201,15 @@
+ #### 5. Preguntas guía
+ 
+ - `Domain` necesita guardar un tramo. ¿Qué escribís en `Domain` y qué escribís en `Infrastructure`? ¿Hacia dónde apunta cada referencia?
++  - *Pista:* la primera respuesta de [T-N1.3.1, parte 2](#t-n1-3-1) y los dos archivos de la parte 4.
+ - Te pasan un caso de uso con `new RepositorioSql(...)` en el medio de `Handle`. ¿Qué regla rompe, y qué cambiarías primero, la interfaz o el registro?
++  - *Pista:* la segunda respuesta de [T-N1.3.1, parte 2](#t-n1-3-1) y la regla de [T-N1.2.1, parte 2](#t-n1-2-1).
+ - En `Paso1` de EJ-N1.2 no hay contenedor. ¿Hay inversión? ¿Hay inyección? ¿Qué cambia en `Paso2`?
++  - *Pista:* los dos «Qué no es» de [T-N1.3.1, parte 2](#t-n1-3-1) y EJ-N1.2 en la parte 4.
+ - ¿Por qué el mismo `AltaDeTramoHandler` funciona con el repositorio en memoria y con uno falso de prueba sin cambiar una línea?
++  - *Pista:* las flechas del diagrama de [T-N1.3.1, parte 2](#t-n1-3-1); la prueba con un repositorio falso es de [T-N1.5.3](#t-n1-5-3).
+ - ¿Cuándo no aplica? Cuando el código de adentro no necesita nada de afuera: una regla que sólo calcula con sus datos (la progresiva de destino mayor que la de origen) no pide interfaz. Tampoco hace falta en un guion o un prototipo con una sola implementación posible y sin reglas que proteger; ahí la interfaz agrega un archivo y no impide nada (`ARQ:L531`, para la regla de dependencia en general).
++  - *Pista:* el «¿Cuándo no aplica?» de [T-N1.2.1](#t-n1-2-1), para la regla en general.
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -319,7 +324,7 @@
+ | E5 | Fuera del compromiso: una app MAUI sería otra aplicación, con su propio composition root | C2: cliente MAUI |
+ | E7 | Decidir, antes del código, cuántos puntos de entrada tendrá el sistema; cada uno es un composition root | C1: igual con B y con C |
+ 
+-En C1 no hay diferencia de contenido. Con C, la constitución puede fijar qué registra cada capa, y se verifica igual, leyendo `Program.cs` (`ART` §5.1.2, U-N1.10, «Metodología»).
++En C1 no hay diferencia de contenido. Con C, la constitución puede fijar qué registra cada capa, y se verifica igual, leyendo `Program.cs`<!-- etapa 6: ART §5.1.2, U-N1.10, «Metodología» -->.
+ 
+ #### 4. Ejemplos concretos
+ 
+@@ -376,10 +381,15 @@
+ #### 5. Preguntas guía
+ 
+ - Abrís una solución que no conocés. ¿Cómo encontrás el composition root, y qué buscás para saber qué implementación recibe `ITramoRepository`?
++  - *Pista:* la respuesta de [T-N1.3.2, parte 2](#t-n1-3-2) y la búsqueda de la palabra `Infrastructure` en EJ-N1.3, parte 4.
+ - La `WebAPI` referencia a `Infrastructure`. ¿Rompe la regla de dependencia? ¿Qué uso de esa referencia sí la rompería?
++  - *Pista:* el segundo «Qué no es» de [T-N1.3.2, parte 2](#t-n1-3-2).
+ - Querés cambiar el repositorio en memoria por uno con EF Core. ¿Qué archivos tocás, y cuáles no deberían cambiar?
++  - *Pista:* la fila E1 de [T-N1.3.2, parte 3](#t-n1-3-2) y el comentario de EJ-N1.3 en la parte 4.
+ - ¿Dónde vive el registro si hay dos puntos de entrada, el panel y la API? ¿Y en la variante del caso, donde el panel pasa por la API?
++  - *Pista:* el párrafo bajo el diagrama de [T-N1.3.2, parte 2](#t-n1-3-2) y EJ-N1.7 en la parte 4.
+ - ¿Cuándo no aplica? En un programa sin contenedor y con dos o tres piezas, el composition root existe igual, pero es una línea con `new` (`Paso1/Program.cs:L1` de EJ-N1.2), y separarlo por capa no aporta. Tampoco se agrega un segundo composition root para «ordenar» una sola aplicación: uno por proceso que arranca.
++  - *Pista:* la definición de Seemann en [T-N1.3.2, parte 2](#t-n1-3-2) y `Paso1` de EJ-N1.2 en [T-N1.3.1, parte 4](#t-n1-3-1).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -429,7 +439,7 @@
+ - [ ] Cambiar una implementación toca `Infrastructure` (y su `Add…`), no `Domain` ni `Application`.
+ 
+ **Fuentes.**
+-- `ARQ`, `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` del repositorio público Lab-Documentos, revisión `19fa5b9` (L258, L437 a L441, L2424).
++- `ARQ` (L258, L437 a L441, L2424).
+ - Mark Seemann, *Composition Root*, https://blog.ploeh.dk/2011/07/28/CompositionRoot/, vía `ARQ` (referencia de L2938).
+ - Lab-Documentos, `…/MyProject/src/Backend/MyProject.WebAPI/Program.cs`, revisión `19fa5b9`.
+ - Lab-E2E.WebBlazor (repositorio público), `src/MovilidadUrbana.Web/Application/DependencyInjection.cs`, revisión `59399ba`.
+@@ -450,7 +460,7 @@
+ 
+ #### 2. Definición
+ 
+-El ámbito (*scope*) es el tramo de trabajo que el contenedor abre y cierra. En una API, ASP.NET Core abre uno por cada pedido HTTP; en una prueba se abre a mano con `CreateScope()`. Microsoft: «A scoped service should always be used from within a scope–either an implicit scope (such as ASP.NET Core's per-request scope) or an explicit scope created with IServiceScopeFactory.CreateScope()» ([Microsoft Learn, *Service lifetimes*](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/service-lifetimes), actualizada el 2026-12-08, consultada el 2026-12-09). Descartar (*dispose*) un objeto es avisarle que no se va a usar más, para que libere lo que tiene; en .NET, llamar a su `Dispose()`.
++El ámbito (*scope*) es el tramo de trabajo que el contenedor abre y cierra. En una API, ASP.NET Core abre uno por cada pedido HTTP; en una prueba se abre a mano con `CreateScope()`. Microsoft: «A scoped service should always be used from within a scope–either an implicit scope (such as ASP.NET Core's per-request scope) or an explicit scope created with IServiceScopeFactory.CreateScope()» ([Microsoft Learn, *Service lifetimes*](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/service-lifetimes)). Descartar (*dispose*) un objeto es avisarle que no se va a usar más, para que libere lo que tiene; en .NET, llamar a su `Dispose()`.
+ 
+ **¿Cuánto dura lo que entrega el contenedor?**
+ 
+@@ -507,8 +517,6 @@
+ | E4 | En la demostración en otra computadora, el entorno lo fija la configuración. Con Production, el registro equivocado no frenó el arranque en EJ-N1.14: lo encontró una prueba. Criterio de esta guía: una prueba de ciclos de vida en verde antes de E4 | C3: en I1 ya hay registros que probar |
+ | E7 | No aplica: el ciclo de vida se decide con el código, no al partir el problema en tareas | — |
+ 
+-En C1 no hay diferencia de contenido: el registro y su prueba son los mismos con B y con C.
+-
+ #### 4. Ejemplos concretos
+ 
+ **EJ-N1.14 (ejemplo base; ver la apertura).** De él, esta sección usa los dos registros, la unidad de trabajo, las cuatro pruebas y la falla provocada.
+@@ -577,7 +585,7 @@
+ }
+ ```
+ 
+-`IServiceCollection` viene del paquete `Microsoft.Extensions.DependencyInjection.Abstractions`, en la versión 10.0.12 que fija `Directory.Packages.props` en la raíz del repositorio (nuget.org, https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection.Abstractions/10.0.12, consultada el 2026-12-09). Es la misma versión que ya arrastra EF Core 10.0.12.
++`IServiceCollection` viene del paquete `Microsoft.Extensions.DependencyInjection.Abstractions`, en la versión 10.0.12 que fija `Directory.Packages.props` en la raíz del repositorio (nuget.org, https://www.nuget.org/packages/Microsoft.Extensions.DependencyInjection.Abstractions/10.0.12). Es la misma versión que ya arrastra EF Core 10.0.12.
+ 
+ La línea de `IUnidadDeTrabajo` usa una fábrica: `sp => sp.GetRequiredService<UnidadDeTrabajoEnMemoria>()` le pide al contenedor la unidad concreta del mismo ámbito. Así el repositorio, que pide la clase concreta, y el caso de uso, que pide la interfaz, reciben el mismo objeto dentro de un pedido. La prueba de Scoped lo comprueba (abajo). Registrar por fábrica es de [T-N1.10.4](#t-n1-10-4).
+ 
+@@ -728,13 +736,23 @@
+ 
+ **La corrección** (`SALIDA.md`, paso 5): se vuelve a `AddScoped<AltaDeTramoHandler>()` y `dotnet test` da las 36 pruebas en verde.
+ 
++```bash
++sed -i 's/services.AddSingleton<AltaDeTramoHandler>();/services.AddScoped<AltaDeTramoHandler>();/' src/EJ-N1.14.Tramos.Application/DependencyInjection.cs
++dotnet test EJ-N1.14-Ciclos-De-Vida.slnx
++```
++
+ #### 5. Preguntas guía
+ 
+ - ¿Qué pasa con el `DbContext` si el handler es Singleton? `AddDbContext` lo registra Scoped: «the AddDbContext extension method registers DbContext types with a scoped lifetime by default» (*Service lifetimes*). ¿Qué parte de la falla de EJ-N1.14 se repetiría?
++  - *Pista:* la falla provocada de [T-N1.3.3, parte 4](#t-n1-3-3) y el dibujo de la parte 2.
+ - Para cada servicio de `AddInfrastructure`, ¿qué pasaría si cambiaras su ciclo de vida por cada uno de los otros dos? ¿Cuál de los cambios lo detecta una prueba de EJ-N1.14, y cuál no?
++  - *Pista:* la tabla de «Qué vive cuánto» y las cuatro pruebas, en [T-N1.3.3, parte 4](#t-n1-3-3).
+ - Te pasan un registro con un servicio Singleton que recibe uno Transient. ¿Es una dependencia cautiva? ¿Qué tendrías que saber del Transient para decidir?
++  - *Pista:* la segunda respuesta de [T-N1.3.3, parte 2](#t-n1-3-3) y la columna del porqué en la tabla de la parte 4.
+ - La aplicación arrancó y las altas se guardan. ¿Qué mirarías para saber si la unidad de trabajo es la de cada pedido?
++  - *Pista:* la prueba decisiva y la «Trampa», en [T-N1.3.3, parte 4](#t-n1-3-3).
+ - ¿Cuándo no aplica? Cuando el servicio no guarda estado y no recibe nada con estado: ahí cualquier ciclo de vida da el mismo resultado, y Microsoft desaconseja el Singleton: «Avoid using singleton lifetime for services that have no state themself» (*Dependency injection guidelines*). En un programa que no atiende pedidos, como la consola de EJ-N1.2, no hay un ámbito natural y Scoped no tiene a qué atarse si nadie abre uno.
++  - *Pista:* la tabla de [T-N1.3.3, parte 4](#t-n1-3-3) y la consola de EJ-N1.2 en [T-N1.10.3, parte 4](#t-n1-10-3).
+ 
+ #### 6. Criterios de calidad
+ 
+@@ -782,10 +800,10 @@
+ - [ ] Al cambiar el caso de uso a Singleton, esa prueba se pone en rojo.
+ 
+ **Fuentes.**
+-- `ARQ`, `Guides/Dot-NET-Arquitectura-Guide/Dot-NET-Arquitectura-Guide.md` del repositorio público Lab-Documentos, revisión `19fa5b9` (L463 a L467).
++- `ARQ` (L463 a L467).
+ - Microsoft Learn, *Service lifetimes (dependency injection)*, https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/service-lifetimes (actualizada el 2026-12-08; consultada el 2026-12-09).
+-- Microsoft Learn, *Dependency injection guidelines*, https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/guidelines, «Captive dependency» y «Recommendations» (actualizada el 2026-12-08; consultada el 2026-12-09).
+-- Microsoft Learn, *Dependency injection - .NET*, https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/overview, «Scope validation» (actualizada el 2026-04-23; consultada el 2026-12-09).
++- Microsoft Learn, *Dependency injection guidelines*, «Captive dependency» y «Recommendations» ([T-N1.3.1](#t-n1-3-1)).
++- Microsoft Learn, *Dependency injection - .NET*, «Scope validation» ([T-N1.3.1](#t-n1-3-1)).
+ - nuget.org, `Microsoft.Extensions.DependencyInjection.Abstractions` 10.0.12 (consultada el 2026-12-09).
+ - `Ejemplos/01-Clean/EJ-N1.14-Ciclos-De-Vida/SALIDA.md`, pasos 3 a 5 (2026-12-09, SDK 10.0.403).
+ - `Ejemplos/01-Clean/EJ-N1.22-Errores-De-Arranque/SALIDA.md`, «Lo que sirve a quien escribe» (Development frente a Production).

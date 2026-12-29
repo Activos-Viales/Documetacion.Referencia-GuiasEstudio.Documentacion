@@ -1,0 +1,14 @@
+# 1827 · sql (EJ-N2.17, SQL propio desde EF, T-N2.7.6) · mié 16/12/2026 13:49 · HECHO
+
+**Creado** (Ejemplos/01-Clean/EJ-N2.17-DAO-Frente-A-Unidad-De-Trabajo/): `Application/SqlPropioConEf.cs` (D-EF, D-EF-1, INY, Q, F-1, F-2, P-OUT y sus comprobaciones), `Infrastructure/Ef/BacheoDeTramo.cs`. **Editado:** `Base/esquema.sql` (+ `bacheos_de_tramo(uuid) RETURNS TABLE`, `area_bacheada_m2(uuid)`, `contar_bacheos_de_tramo(uuid, INOUT integer)`; el de D intacto), `ContrasteDbContext.cs` (registro opcional, `BacheoDeTramo` con `HasNoKey().ToTable("BacheosDeTramo", t => t.ExcludeFromMigrations())` **tomado de Filas.md**, `HasDbFunction`), `Program.cs` (dos altas en la lista y un bucle de lecturas; con un rojo sale con 1), README y SALIDA.md («SQL propio desde EF», filas D-EF/D-EF-1 en «Resultado», nota en «Salida completa»). Intactos: Dao/, Domain/, AltasConDao, AltasConEf, Bitacora, csproj. Compartidos: no tocados; no faltó paquete. Sin tests/ (lo decide el diseño).
+
+**Corridas.** Base `ej-n2-sql-pg` en el 2104 (etiquetas infra.*, --cpus 1 --memory 1g, tmpfs), parada al final (docker stop; --rm). SDK con el lanzador: **turno 2113**, prioritario 2/4, 16:47:04-16:47:23 UTC, cerrado «terminado». `sdk:10.0.403` @sha256:212fe4cb…efe61e; `postgis:18-3.7` @sha256:d15ce495…f21269; PostgreSQL 18.7; EF 10.0.12 / Npgsql 10.0.3.
+- build: 0 avisos, 0 errores (el `FromSqlRaw` con `+` no disparó EF1002).
+- `-- A B C B-1 B-2 C-1 D`: rc 0; `diff` con la «Salida completa» publicada tras normalizar `(Nms)`: vacío.
+- `-- D-EF D-EF-1 INY Q F-1 F-2 P-OUT`: rc 0, 8 comprobaciones en verde. D-EF repetido: 0 filas, el contexto da el bacheo km 13 `Unchanged` → `Detached` tras Clear; tramo sin código hasta `ReloadAsync`. D-EF-1: queda el km 13. INY: `WHERE "Codigo" = @p0` (0 filas) frente a `'x' OR '1'='1'` (2 de 2). Q: `FROM (…) AS s LIMIT 2`, 2.70. F-1: Where/OrderBy compuestos sobre la función, 0 entradas seguidas. F-2: `area_bacheada_m2(t."Id")` en el SELECT. P-OUT: **corrió la forma (1)** (`CALL …(@p0, NULL)` devuelve la fila `cantidad`, `SqlQuery<T>` con `[Column]` y ToListAsync).
+
+**Rojos provocados** (en una copia, scratchpad/sql-rojo, misma corrida): D-EF↔D-EF-1 intercambiadas y sin CommitAsync; INY con FromSqlRaw y `+`; `max` en area_bacheada_m2; `"AreaM2" * 2` en bacheos_de_tramo; `count(*) + 1` en el procedimiento → «Comprobaciones en rojo: 8», rc 1; las ocho, una vez cada una. El repo no llevó esos cambios: no hubo que deshacer nada en él.
+
+**SIN VERIFICAR:** forma (2) de P-OUT (no hizo falta); `SqlQuery` compuesto sobre un `CALL`; EF1002 con texto interpolado en `FromSqlRaw`; el error de un procedimiento que confirma dentro de una transacción; SQL Server.
+
+**docker ps -aq:** mío no queda nada (el 6da0368306e6 se fue); la lista cambió en un contenedor ajeno que ya no está (f08f64a675a2), no tocado.

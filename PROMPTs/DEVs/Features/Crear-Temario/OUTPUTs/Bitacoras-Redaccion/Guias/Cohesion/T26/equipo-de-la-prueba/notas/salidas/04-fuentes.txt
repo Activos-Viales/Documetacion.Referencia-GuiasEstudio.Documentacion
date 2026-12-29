@@ -1,0 +1,28 @@
+orden: cd /vm/wt/pdc9/repo; for p in Integracion/ID-1-Compromiso-Desde-Cero/README.md Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I5.md Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I1.md Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I2.md Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I3.md Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I4.md Integracion/ID-1-Compromiso-Desde-Cero/INSTALACION.md Integracion/ID-1-Compromiso-Desde-Cero/.env.example Integracion/ID-1-Compromiso-Desde-Cero/pruebas/probar.sh Ejemplos/01-Clean/EJ-N1.15-ADR-Capas/docs/adr/0001-capas-como-proyectos.md Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/adr/0003-escrituras-del-asistente-con-aprobacion.md Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/adr/0004-proveedor-por-configuracion.md Guias/08-SDD-En-Equipo/Plantillas/CODEOWNERS Integracion/Pruebas-De-Concepto/PdC-1-Desde-Cero/README.md Integracion/ID-3-Tramo-En-El-Mapa/sistema/README.md Integracion/ID-3-Tramo-En-El-Mapa/sistema/SALIDA.md; do git cat-file -e id1-i5:$p 2>/dev/null && echo "OK $p" || echo "FALTA $p"; done; git ls-tree -r --name-only id1-i5 | grep -i codeowners; git ls-tree -r --name-only id1-i5 | grep -iE 'desde-cero.sh|marco' | head
+hora: 2026-12-22 11:24:09
+OK Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I5.md
+OK Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I1.md
+OK Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I2.md
+OK Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I3.md
+OK Integracion/ID-1-Compromiso-Desde-Cero/SALIDA-I4.md
+OK Integracion/ID-1-Compromiso-Desde-Cero/INSTALACION.md
+OK Integracion/ID-1-Compromiso-Desde-Cero/.env.example
+OK Integracion/ID-1-Compromiso-Desde-Cero/pruebas/probar.sh
+OK Ejemplos/01-Clean/EJ-N1.15-ADR-Capas/docs/adr/0001-capas-como-proyectos.md
+OK Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/adr/0003-escrituras-del-asistente-con-aprobacion.md
+OK Ejemplos/06-Capa-IA/EJ-N12.24-Riesgo-Y-ADR/adr/0004-proveedor-por-configuracion.md
+OK Guias/08-SDD-En-Equipo/Plantillas/CODEOWNERS
+OK Integracion/Pruebas-De-Concepto/PdC-1-Desde-Cero/README.md
+OK Integracion/ID-3-Tramo-En-El-Mapa/sistema/README.md
+OK Integracion/ID-3-Tramo-En-El-Mapa/sistema/SALIDA.md
+Guias/08-SDD-En-Equipo/Plantillas/CODEOWNERS
+01-Marco-De-Referencia/Caso-De-Estudio.md
+01-Marco-De-Referencia/Marco-De-Referencia.md
+03-Metodos-Y-Marcos/Historia-Clase-Capa-Pregunta.SALIDA.md
+03-Metodos-Y-Marcos/Historia-Clase-Capa-Pregunta.md
+03-Metodos-Y-Marcos/README.md
+03-Metodos-Y-Marcos/Tradicional-Frente-A-SDD.SALIDA.md
+03-Metodos-Y-Marcos/Tradicional-Frente-A-SDD.md
+03-Metodos-Y-Marcos/ej-n8-12.sh
+Integracion/Pruebas-De-Concepto/PdC-1-Desde-Cero/pruebas/desde-cero.sh
+salida: 0

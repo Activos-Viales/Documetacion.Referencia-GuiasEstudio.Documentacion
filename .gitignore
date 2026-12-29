@@ -426,3 +426,13 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Evidencia cruda de los agentes (Knowledge-Mesa-De-Expertos-A-Pedido §5.3): las capturas masivas quedan
+# locales y en el respaldo privado. Se versionan los pedidos, los informes, las bitácoras y las salidas reales
+# (láminas, pósteres y sus versiones).
+**/evidencia*/**/*.png
+**/evidencia*/**/*.jpg
+**/evidencia*/**/*.ndjson
+# Recortes que los jurados y revisores sacan de cada lámina o póster, y capturas de medidas.
+PROMPTs/DEVs/Features/*/OUTPUTs/**/*recortes*/**/*.png
+PROMPTs/DEVs/Features/*/OUTPUTs/**/*.medidas/**/*.png

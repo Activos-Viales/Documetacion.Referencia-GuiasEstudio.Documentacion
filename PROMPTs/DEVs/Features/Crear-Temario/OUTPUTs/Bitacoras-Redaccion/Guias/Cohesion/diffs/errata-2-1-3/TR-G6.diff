@@ -1,0 +1,20 @@
+--- a/BR/Guias/06-Capa-IA/Trazado.md
++++ b/BR/Guias/06-Capa-IA/Trazado.md
+@@ -74,7 +74,8 @@
+ - T-N12.3.2 Salida estructurada
+ - T-N12.3.3 La salida es una propuesta
+ - T-N12.3.4 Tres proveedores, tres adaptadores, un puerto
+-- T-N12.3.5 Montar el servidor Ollama local en un contenedor
++- T-N12.3.5 Montar tu ecosistema de IA local con Compose
++- T-N12.3.6 Conectar el editor a tu servidor local (opcional)
+ 
+ **U-N12.4 ¿Qué sabe el modelo? La escalera de conocimiento** · ¿La respuesta es un dato exacto o un conocimiento que hay que recuperar?
+ - T-N12.4.1 El dato exacto se consulta
+@@ -321,6 +322,6 @@
+ | --- | --- | --- | --- |
+ | 1.0 | 2026-12-08 | trazador G6 (carta 012, §3.1) | Trazado inicial |
+ | 1.1 | 2026-12-08 | aplicador G6 (carta 012, §3.3) | Refutación `Trazado.refutacion.md`: H-1 a H-9 aplicados; H-8, en parte; H-10, pasado a §9. Detalle en `Trazado.aplicacion.md` |
+-| 1.2 | 2026-12-08 | Aplicador de los cruces (carta `EXP2/evidencia/015`) | Aplica los cruces de `Coordinacion-Trazados.md` §2: R7 (§4: la guía 4 toma también T-N12.3.4 y T-N12.5.2); carpeta de EJ-N12.I cerrada en `Ejemplos/06-Capa-IA/` (§9). Detalle en `../Aplicacion-Cruces.md` |
++| 1.2 | 2026-12-08 | Aplicador de los cruces (carta `EXP2/evidencia/015`) | Aplica los cruces de `Coordinacion-Trazados.md` §2: R7 (§4: la guía 4 toma también T-N12.3.4 y T-N12.5.2); carpeta de EJ-N12.I cerrada en `Ejemplos/06-Capa-IA/` (§9). Detalle en `../Aplicacion-Cruces.md` || 1.3 · 2.1.3 | 2026-12-10 | Aplicador de la errata (carta `EXP2/evidencia/037` §3.4; fase 1163) | §2: T-N12.3.5 con su título nuevo y T-N12.3.6, alineados con U-N12.3 y la LG-06 2.1 (`CT/OUTPUTs/Bitacoras/Integracion-2/Errata-2-1-3.md` §2). Detalle en `../Cohesion/Aplicacion-Errata-2-1-3.md` |
+ 
+ Sigue: coordinación · V-COO

@@ -1,0 +1,375 @@
+--- a/armado/verificar/V1_bitacora.py
++++ b/armado/verificar/V1_bitacora.py
+@@ -20,7 +20,9 @@
+     ('ruta de bitácora', re.compile(r'Bitacoras(?:-Redaccion)?/|Expedientes/|Mis-Devoluciones|PROMPTs/DEVs')),
+     ('carta', re.compile(r'\bcartas? (?:\d{3}\b|`?EXP)', re.I)),
+     ('fase', re.compile(r'\bfases? \d{4}\b', re.I)),
+-    ('fase (número suelto, posible)', re.compile(r'\b(?:la|de la|en la|tras la|desde la|por la|a la) 1[1-4]\d\d\b(?![.,]\d)')),
++    # \s+ y no un espacio: el número puede quedar en el renglón siguiente («el verificador de la\n1325»,
++    # LG-06/lg06.py en el cierre; con un espacio solo, V1 no lo veía: R2, Cierre.armado-0.md, BLOQUEO 1)
++    ('fase (número suelto, posible)', re.compile(r'\b(?:la|de la|en la|tras la|desde la|por la|a la)\s+1[1-4]\d\d\b(?![.,]\d)')),
+     ('presidencia', re.compile(r'presidencia', re.I)),
+     ('quien pidió', re.compile(r'\bquien pidió', re.I)),
+     ('revisión pendiente', re.compile(r'revisión pendiente', re.I)),
+@@ -29,20 +31,78 @@
+     ('SDD estándar', re.compile(r'SDD estándar', re.I)),
+     ('estándar de la industria', re.compile(r'estándar de la industria', re.I)),
+     ('del PO', re.compile(r'\bdel PO\b')),
++    # D14 (rótulo de LG-ENT) y D19 (00-Temario/README.md): jerga de la mesa que escribió las guías
++    ('la mesa de escritura', re.compile(r'\bla mesa de escritura\b', re.I)),
++    ('inferencia de la mesa', re.compile(r'\binferencia de la mesa\b', re.I)),
+ ]
+ 
+-# Despacho 1163 §3: «quien pidió» en el sentido del dominio, salida del agente; queda como está.
+-EXCEPCIONES = {
++# D11 (Decisiones-Presidencia.md, 1163; rige R6): de «quien pidió» quedan dos clases de renglones, y
++# V1 las exceptúa por su contenido, nunca por número de renglón ni por archivo entero:
++# 1. Los del dominio: «quien pidió» es la persona que pide el alta o la funcionalidad, y el texto es
++#    salida de un agente o un archivo del ejemplo (no es la bitácora). Va cada archivo con un trozo
++#    literal de su renglón; si el renglón cambia, el trozo ya no está y el hallazgo vuelve a rojo.
++EXC_DOMINIO = [
++    # despacho 1163 §3: la idea del assessment (salida del agente de EJ-N14.4)
+     ('Ejemplos/08-SDD-En-Equipo/EJ-N14.4-Assess/.specify/assessments/prioridad-de-reparacion/concept.md',
+-     'quien pidió'),
+-}
+-
++     'Se identifica a quien pidió la funcionalidad'),
++    # el Agent Skill de EJ-N11 (`autorAlta`): la cuenta de la persona que pidió el registro
++    ('Ejemplos/04-Agentes/06-Agent-Skills/registrar-bacheo/SKILL.md',
++     '`autorAlta` con el nombre de la cuenta de quien pidió.'),
++    ('Ejemplos/04-Agentes/06-Agent-Skills/registrar-bacheo/references/formato-del-registro.md',
++     '| `autorAlta` | El nombre de la cuenta de quien pidió el alta |'),
++    # FR-015: la lista de control que escribió el agente de Spec Kit (EJ-N8.6 y las copias de E1 y ID-2)
++    ('Ejemplos/05-SDD/EJ-N8.6-Spec-E1/specs/001-alta-tramo/checklists/requirements.md',
++     'porque quien pidió la funcionalidad lo exige explícitamente para las pruebas de integración'),
++    ('Ejemplos/05-SDD/EJ-N8.7-Clarify-E1/specs/001-alta-tramo/checklists/requirements.md',
++     'porque quien pidió la funcionalidad lo exige explícitamente para las pruebas de integración'),
++    ('Ejemplos/05-SDD/EJ-N8.8-Plan-Y-Tareas-E1/specs/001-alta-tramo/checklists/requirements.md',
++     'porque quien pidió la funcionalidad lo exige explícitamente para las pruebas de integración'),
++    ('Ejemplos/05-SDD/EJ-N8.9-Converge-Y-Matriz-E1/specs/001-alta-tramo/checklists/requirements.md',
++     'porque quien pidió la funcionalidad lo exige explícitamente para las pruebas de integración'),
++    ('Ejemplos/05-SDD/EJ-N8.17-E2E-Desde-La-Spec/b/specs/001-alta-tramo/checklists/requirements.md',
++     'porque quien pidió la funcionalidad lo exige explícitamente para las pruebas de integración'),
++    ('Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/specs/001-alta-tramo/checklists/requirements.md',
++     'porque quien pidió la funcionalidad lo exige explícitamente para las pruebas de integración'),
++    # D11: FR-015 citado en la guía 5 (U-N8.x), entre comillas, de la lista de control de EJ-N8.6
++    ('Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md',
++     '«FR-015 nombra PostgreSQL con PostGIS porque quien pidió la funcionalidad lo exige'),
++]
++# 2. Los que reproducen literal un renglón de un archivo de RG/ (la guía 4 copia el Skill y su
++#    referencia). Va la guía y el archivo que reproduce: el renglón entero (sin sangría ni «>») tiene que
++#    ser igual a un renglón de ese archivo; si se aparta, deja de ser copia y es rojo.
++EXC_COPIA = [
++    ('Guias/04-Agentes/Agentes.md', 'Ejemplos/04-Agentes/06-Agent-Skills/registrar-bacheo/SKILL.md'),
++    ('Guias/04-Agentes/Agentes.md',
++     'Ejemplos/04-Agentes/06-Agent-Skills/registrar-bacheo/references/formato-del-registro.md'),
++]
++# Las tres de 00-Temario/README.md y la del marco no se exceptúan: D11 y D1 las mandan reescribir.
+ 
+-# «quien pidió el alta», «quien pidió la funcionalidad»: posible sentido del dominio. Se marca y
+-# sigue contando: lo decide la presidencia (despacho 1163 §4, V2: «la mira una por una»).
++# «quien pidió el alta», «quien pidió la funcionalidad»: posible sentido del dominio. Sólo marca el
++# hallazgo (posible_dominio) y sigue contando: lo que exceptúa es la lista de D11, no esta forma.
+ DOMINIO = re.compile(r'quien pidió (?:el|la|los|las|un|una) \w+', re.I)
+ 
+ 
++def _limpio(s):
++    return re.sub(r'^[\s>]*', '', s).rstrip()
++
++
++def exceptuada(raiz, rel, clase, linea, cache):
++    """D11: True si el renglón con «quien pidió» es del dominio o copia literal de un archivo de RG/."""
++    if clase != 'quien pidió':
++        return False
++    if any(rel == a and frag in linea for a, frag in EXC_DOMINIO):
++        return True
++    for a, fuente in EXC_COPIA:
++        if rel != a:
++            continue
++        if fuente not in cache:
++            pf = os.path.join(raiz, fuente)
++            cache[fuente] = {_limpio(x) for x in leer(pf).splitlines()} if os.path.isfile(pf) else set()
++        if _limpio(linea) in cache[fuente]:
++            return True
++    return False
++
++
+ def zona(rel):
+     p = rel.split('/')
+     return p[0] if len(p) > 1 else '(raíz)'
+@@ -56,7 +116,7 @@
+     lista = archivos(raiz)
+     if not lista:
+         terminar('V1', ROJO, 'ningún archivo que revisar en la raíz', {'hallazgos': []}, salida)
+-    hall, exc = [], []
++    hall, exc, cache = [], [], {}
+     for rel in lista:
+         t = leer(os.path.join(raiz, rel))
+         pro = mascara_prosa(t) if rel.endswith('.md') else None
+@@ -69,12 +129,13 @@
+                 h = {'archivo': rel, 'L': ln, 'clase': clase, 'donde': donde, 'cita': cita}
+                 if clase == 'quien pidió' and DOMINIO.search(t[m.start():m.end() + 30]):
+                     h['posible_dominio'] = True
+-                (exc if (rel, clase) in EXCEPCIONES else hall).append(h)
++                linea = t[t.rfind('\n', 0, m.start()) + 1:(t.find('\n', m.start()) + 1 or len(t) + 1) - 1]
++                (exc if exceptuada(raiz, rel, clase, linea, cache) else hall).append(h)
+     por_clase, por_zona = {}, {}
+     for h in hall:
+         por_clase[h['clase']] = por_clase.get(h['clase'], 0) + 1
+         por_zona[zona(h['archivo'])] = por_zona.get(zona(h['archivo']), 0) + 1
+-    res = '%d archivos; %d coincidencias (%d por excepción del despacho)' % (len(lista), len(hall), len(exc))
++    res = '%d archivos; %d coincidencias (%d por excepción: despacho 1163 §3 y D11)' % (len(lista), len(hall), len(exc))
+     terminar('V1', ROJO if hall else VERDE, res,
+              {'archivos': len(lista), 'por_clase': por_clase, 'por_zona': por_zona,
+               'hallazgos': hall, 'excepciones': exc}, salida)
+--- a/armado/verificar/V2_privados.py
++++ b/armado/verificar/V2_privados.py
+@@ -10,6 +10,7 @@
+ Rojo: una coincidencia de la lista, un repo privado en VIS o uno sin fila que no responde.
+ Lista vacía o con menos de cinco clases: rojo.
+ """
++import hashlib
+ import os
+ import re
+ import subprocess
+@@ -23,6 +24,23 @@
+            'login', 'topics', 'apps', 'users', 'site', 'about', 'pricing', 'security', 'collections'}
+ URL_REPO = re.compile(r'https?://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)')
+ 
++# D13 (Decisiones-Presidencia.md, 1163): el guion del expositor nombra la sigla del CDD en dos renglones
++# y queda así: el guion es del expositor, la lámina del CDD no está en el repositorio y el texto no da
++# ninguna ruta. Se exceptúa por archivo y por el texto de cada renglón, no por número ni por el archivo
++# entero. El texto va como sha256 (20 primeros hex) del renglón sin espacios en los bordes, para no copiar
++# aquí un término de la lista (punto 1 de arriba). Cada texto se exceptúa una sola vez: una copia del
++# renglón en otro lugar del guion, o el renglón cambiado, vuelve a dar rojo.
++EXC_D13 = {
++    'Presentaciones/Presentacion-001/Guion.md': {
++        'c7ca4f0f03b9923babaa',  # el renglón que en 3990f2f es la L176 (ya estaba en a41e939)
++        'b1dde866b70120c9bc79',  # el renglón que en 3990f2f es la L186
++    },
++}
++
++
++def huella(linea):
++    return hashlib.sha256(linea.strip().encode('utf-8')).hexdigest()[:20]
++
+ 
+ def lista(despacho, vacia):
+     t = leer(despacho)
+@@ -71,15 +89,21 @@
+     lst = archivos(raiz)
+     if not lst:
+         terminar('V2', ROJO, 'ningún archivo que revisar en la raíz', {'hallazgos': []}, salida)
+-    hall, por_clase, repos = [], {c: 0 for c in CLASES}, {}
++    hall, exc, por_clase, repos = [], [], {c: 0 for c in CLASES}, {}
+     for rel in lst:
+         t = leer(os.path.join(raiz, rel))
+         nombre_coincide = any(r.search(rel) for _, r in clases)
+         donde = '(ruta que coincide con la lista)' if nombre_coincide else rel
++        lineas, usadas = t.split('\n'), {}
+         for clase, r in clases:
+             for m in r.finditer(t):
++                ln = renglon(t, m.start())
++                hu = huella(lineas[ln - 1]) if rel in EXC_D13 else None
++                if hu in EXC_D13.get(rel, ()) and usadas.setdefault(hu, ln) == ln:
++                    exc.append({'archivo': rel, 'L': ln, 'clase': clase, 'decision': 'D13'})
++                    continue
+                 por_clase[clase] += 1
+-                hall.append({'archivo': donde, 'L': renglon(t, m.start()), 'clase': clase})
++                hall.append({'archivo': donde, 'L': ln, 'clase': clase})
+         for m in URL_REPO.finditer(t):
+             owner, repo = m.group(1), re.sub(r'\.git$', '', m.group(2)).rstrip('.')
+             if owner.lower() in NO_REPO or not repo:
+@@ -100,10 +124,11 @@
+             fila['repo'] = d['repo']
+         (repos_mal if ('privado' in estado or 'NO responde' in estado) else repos_ok).append(fila)
+     rojo = bool(hall or repos_mal)
+-    res = '%d archivos; coincidencias de la lista por clase: %s; repos citados: %d (%d sin respaldo público)' % (
+-        len(lst), ', '.join('%s %d' % (c, n) for c, n in por_clase.items()), len(repos), len(repos_mal))
++    res = ('%d archivos; coincidencias de la lista por clase: %s (más %d por excepción D13); repos citados: %d '
++           '(%d sin respaldo público)') % (
++        len(lst), ', '.join('%s %d' % (c, n) for c, n in por_clase.items()), len(exc), len(repos), len(repos_mal))
+     terminar('V2', ROJO if rojo else VERDE, res,
+-             {'archivos': len(lst), 'por_clase': por_clase, 'hallazgos': hall,
++             {'archivos': len(lst), 'por_clase': por_clase, 'hallazgos': hall, 'excepciones_d13': exc,
+               'repos_sin_respaldo': repos_mal, 'repos_ok': repos_ok}, salida)
+ 
+ 
+--- a/armado/verificar/V4_enlaces.py
++++ b/armado/verificar/V4_enlaces.py
+@@ -11,6 +11,9 @@
+   documentos de las guías también son rojos: una remisión por id no sabría a cuál ir.
+ Los enlaces externos (http, mailto…) se cuentan y no se abren.
+ Lista vacía (--vacia, o ningún enlace en la raíz): rojo.
++Sin excepciones, a propósito: los enlaces a la guía 7, parte 2 (#u-n13-8 y sus temas) se quitan en
++la fuente, sin enlace y con «A CONSTRUIR» (R8; D17 de Decisiones-Presidencia.md). Un enlace roto
++a la parte 2 es rojo y lo arregla el dueño del archivo, no este control.
+ """
+ import os
+ import sys
+--- a/armado/verificar/V6_mapa.py
++++ b/armado/verificar/V6_mapa.py
+@@ -6,8 +6,8 @@
+ les da la subsección (§5.1 a §5.10; §5.9, N10 transversal, no tiene guía).
+ Lo de RG/: por carpeta de guía, la unión de los `traces` del frontmatter de sus documentos y la
+ de sus secciones (<a id> con la forma de PL §5.1).
+-- hueco (rojo): un id del mapa sin sección en su guía, o fuera de sus traces. La guía 7 parte 2
+-  (N13.8 en adelante) es excepción del despacho 1163 §1: se cuenta aparte;
++- hueco (rojo): un id del mapa sin sección en su guía, o fuera de sus traces. Los seis ids de la guía 7
++  parte 2 (EXCEPCION_G7_P2, despacho 1163 §1 y D7) se cuentan aparte;
+ - sobrante (rojo): un id U/T/H de los traces o una sección u-n…/t-n… que el mapa no tiene;
+ - solapamiento (rojo): un id con sección en más de una guía, o en los traces de dos guías;
+ - contradicciones: las K de `ART` §4.6 remiten a secciones; la que no existe en RG/ es rojo.
+@@ -29,7 +29,11 @@
+             '7': '07-Aplicaciones-Moviles-UICascaron', '8': '08-SDD-En-Equipo',
+             'N6': 'Complemento-Entorno-Contenedores-Git-CI', 'N9': 'Complemento-Mapas-Y-GIS'}
+ ID = re.compile(r'(?:[UT]-N\d+(?:\.\d+){1,2}|H-\d+)\b')
+-EXCEPCION_G7_P2 = re.compile(r'^[UT]-N13\.(?:[89]|\d{2})(?:\.|$)')
++# Excepciones por id, una por una (no por patrón: un id nuevo de la guía 7 que falte es hueco):
++# - U-N13.8 y T-N13.8.1 a T-N13.8.4: la guía 7, parte 2 (1180), que no se escribe en esta versión
++#   (despacho 1163 §1; D7 y D17 de Decisiones-Presidencia.md: queda «A CONSTRUIR»);
++# - T-N13.4.4 (Cámara, audio y GPS): también de la parte 2, exceptuado «como U-N13.8» por D7.
++EXCEPCION_G7_P2 = {'U-N13.8', 'T-N13.8.1', 'T-N13.8.2', 'T-N13.8.3', 'T-N13.8.4', 'T-N13.4.4'}
+ 
+ 
+ def mapa(art_txt):
+@@ -108,7 +112,7 @@
+         if i not in tr.get(c, set()):
+             falta.append('fuera de traces')
+         if falta:
+-            (exc if EXCEPCION_G7_P2.match(i) else huecos).append({'id': i, 'guia': c, 'falta': falta})
++            (exc if i in EXCEPCION_G7_P2 else huecos).append({'id': i, 'guia': c, 'falta': falta})
+         con_sec = [g for g, s in secs.items() if id_a_ancla(i) in s]
+         con_tr = [g for g, s in tr.items() if i in s]
+         if len(con_sec) > 1 or len(con_tr) > 1:
+@@ -130,14 +134,14 @@
+         if len(cel) > 4 and not re.fullmatch(r'P-\d+', cel[1]) and re.search(r'\bK\d+', cel[2]):
+             k_total += 1
+             for i in ID.findall(cel[3]):
+-                if id_a_ancla(i) not in todas and not EXCEPCION_G7_P2.match(i):
++                if id_a_ancla(i) not in todas and not i in EXCEPCION_G7_P2:
+                     k_rotas.append({'contradicciones': cel[2][:60], 'remite_a': i})
+         if len(cel) > 4 and re.fullmatch(r'P-\d+', cel[1]) and not cel[3].startswith(('Resuelta', '**Resuelta')):
+             abiertas.append({'id': cel[1], 'estado': cel[3][:120]})
+     trazas_ej = set().union(*[{x for x in s if x.startswith('EJ-')} for s in tr.values()])
+     ej_fuera = sorted(trazas_ej - ej_del_mapa(art_txt))
+     rojo = bool(huecos or sobrantes or solap or k_rotas)
+-    res = ('mapa %d ids en %d guías; huecos %d (más %d de la guía 7 parte 2, excepción del despacho); '
++    res = ('mapa %d ids en %d guías; huecos %d (más %d de la guía 7 parte 2, excepción por id: despacho 1163 §1 y D7); '
+            'sobrantes %d; solapamientos %d; K de §4.6: %d filas, %d remisiones sin sección; preguntas abiertas %d; '
+            'EJ de traces sin mención en ART %d (observación)'
+            % (len(m_ids), len(set(m_ids.values())), len(huecos), len(exc), len(sobrantes), len(solap), k_total,
+--- a/armado/verificar/V7_largo.py
++++ b/armado/verificar/V7_largo.py
+@@ -10,7 +10,10 @@
+ - BR bruto, BR sin comentarios (implementación propia, no la del armado) y RG;
+ - rojo si un capítulo no está en RG/ o si RG < 99 % de BR sin comentarios (texto visible perdido);
+ - alarma, no tope (carta 026 §3, l. 13): las secciones de RG/ de más de 30.000 caracteres y las que
+-  quedan fuera de 11.000 a 26.000 se cuentan; no dan rojo.
++  quedan fuera de 11.000 a 26.000 se cuentan; no dan rojo. Lo confirma D20 (Decisiones-Presidencia.md,
++  1163): «Alarma, no tope» (carta 037 §1: no se parten secciones); lo que pase de 40.000 va a la 2.2 y
++  se lista aparte (mas_de_40000), también sin rojo. El rojo sigue siendo sólo el texto visible perdido
++  (D12: la regla del 1 % «Va»).
+ Lista vacía (--vacia, o ningún capítulo): rojo.
+ """
+ import os
+@@ -32,7 +35,7 @@
+ 
+ def main():
+     raiz, vacia, salida = args()
+-    filas, rojos, alarmas = [], [], {'mas_de_30000': [], 'fuera_11000_26000': 0, 'secciones': 0}
++    filas, rojos, alarmas = [], [], {'mas_de_30000': [], 'mas_de_40000': [], 'fuera_11000_26000': 0, 'secciones': 0}
+     for pieza, carpeta in sorted(PIEZAS.items()):
+         dbr = os.path.join(GUIAS_BR, pieza)
+         drg = os.path.join(raiz, 'Guias', carpeta)
+@@ -81,17 +84,19 @@
+                     secs[actual] = secs.get(actual, 0) + len(x)
+             for (d, a), n in secs.items():
+                 alarmas['secciones'] += 1
+-                if n > 30000:
++                if n > 30000:  # D20: alarma; nunca entra en `rojos`
+                     alarmas['mas_de_30000'].append({'capitulo': f[:-3], 'ancla': a, 'caracteres': n})
++                if n > 40000:  # D20: va a la 2.2
++                    alarmas['mas_de_40000'].append({'capitulo': f[:-3], 'ancla': a, 'caracteres': n})
+                 if not 11000 <= n <= 26000:
+                     alarmas['fuera_11000_26000'] += 1
+     if not filas:
+         terminar('V7', ROJO, 'ningún capítulo que medir: el control no mira nada', {}, salida)
+     tot = {k: sum(f.get(k) or 0 for f in filas) for k in ('br', 'br_sin_comentarios', 'rg')}
+     res = ('%d capítulos: BR %d, BR sin comentarios %d, RG %d caracteres; rojos %d; secciones %d, '
+-           'de más de 30.000: %d; fuera de 11.000–26.000: %d (alarma, no tope)'
++           'de más de 30.000: %d (de más de 40.000, a la 2.2: %d); fuera de 11.000–26.000: %d (alarma, no tope: D20)'
+            % (len(filas), tot['br'], tot['br_sin_comentarios'], tot['rg'], len(rojos), alarmas['secciones'],
+-              len(alarmas['mas_de_30000']), alarmas['fuera_11000_26000']))
++              len(alarmas['mas_de_30000']), len(alarmas['mas_de_40000']), alarmas['fuera_11000_26000']))
+     terminar('V7', ROJO if rojos else VERDE, res, {'totales': tot, 'rojos': rojos, 'alarmas': alarmas,
+                                                    'capitulos': filas}, salida)
+ 
+--- a/armado/verificar/probar.py
++++ b/armado/verificar/probar.py
+@@ -99,6 +99,12 @@
+     if not os.path.isdir(BASE):
+         subprocess.run(['rsync', '-a', '--exclude=.git', '--exclude=/Ejemplos', '--exclude=/Integracion', RG + '/', BASE + '/'],
+                        check=True)
++    # D11: la excepción por copia lee el archivo de RG/Ejemplos que la guía 4 reproduce; la base no
++    # trae Ejemplos/, así que se suma sólo esa carpeta (un Skill, tres archivos)
++    skill = 'Ejemplos/04-Agentes/06-Agent-Skills/registrar-bacheo/'
++    if not os.path.isdir(os.path.join(BASE, skill)):
++        os.makedirs(os.path.join(BASE, skill), exist_ok=True)
++        subprocess.run(['rsync', '-a', os.path.join(RG, skill), os.path.join(BASE, skill)], check=True)
+     if not os.path.isdir(MINI):
+         subprocess.run(['git', 'clone', '-q', '--shared', '--no-checkout', RG, MINI], check=True)
+         subprocess.run(['git', '-C', MINI, 'sparse-checkout', 'set', '--no-cone', '/README.md',
+@@ -189,6 +195,42 @@
+                 fila['sin_archivo'] = correr(c, BASE)[0]
+         res[c] = fila
+         print(c, json.dumps(fila, ensure_ascii=False))
++    # Lo que suma el cierre: cada excepción y cada patrón nuevo, con su falla plantada (consigna del
++    # verificador del cierre). Cada una tiene que dar rojo, con más hallazgos que la base y encontrada.
++    guion = 'Presentaciones/Presentacion-001/Guion.md'
++    l176 = leer(os.path.join(BASE, guion)).split('\n')[175]
++    g7 = 'Guias/07-Aplicaciones-Moviles-UICascaron/Aplicaciones-Moviles-UICascaron.md'
++    extras = [
++        # D14 y D19: los dos patrones nuevos; y el número partido por un salto (R2 del cierre)
++        ('V1', 'D14-D19', 'Guias/02-Pruebas/Pruebas.md',
++         dict(agregar='Lo escribió la mesa de escritura, por inferencia de la mesa; lo pidió el verificador de la\n1325.'),
++         lambda d, ln: all(any(h['clase'] == k and h['L'] == ln and h['archivo'].endswith('Pruebas.md')
++                               for h in d.get('hallazgos', []))
++                           for k in ('la mesa de escritura', 'inferencia de la mesa', 'fase (número suelto, posible)'))),
++        # D11, copia: el renglón de `autorAlta` cambiado deja de ser copia del Skill y es rojo
++        ('V1', 'D11-copia', 'Guias/04-Agentes/Agentes.md',
++         dict(agregar='| `autorAlta` | El nombre de la cuenta de quien pidió el alta | `otra.cuenta` |'),
++         lambda d, ln: encontrado(d, 'Agentes.md', ln)),
++        # D11, dominio: otro «quien pidió» en el archivo de FR-015 no entra por el archivo
++        ('V1', 'D11-dominio', 'Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md',
++         dict(agregar='Así lo resolvió quien pidió la guía.'),
++         lambda d, ln: encontrado(d, 'Desarrollo-Con-SDD.md', ln)),
++        # D13: un término de la lista en el guion, fuera de los dos renglones exceptuados
++        ('V2', 'D13-otro', guion, dict(agregar='Ver %s.' % repo), lambda d, ln: encontrado(d, 'Guion.md', ln)),
++        # D13: la copia exacta del renglón exceptuado, en otro lugar: cada texto se exceptúa una vez
++        ('V2', 'D13-copia', guion, dict(agregar=l176), lambda d, ln: encontrado(d, 'Guion.md', ln)),
++        # V6: la excepción va por id; un tema de la guía 7 que no está en la lista es hueco
++        ('V6', 'V6-id', g7, dict(reemplazos=[('<a id="t-n13-4-3"></a>', '<a id="t-n13-4-9"></a>')]),
++         lambda d, ln: any(h['id'] == 'T-N13.4.3' for h in d.get('huecos', []))),
++    ]
++    for c, nombre, rel, kw, ver in extras:
++        e0, d0, _ = correr(c, BASE)
++        with Plantar(BASE, rel, **kw) as ln:
++            e1, d1, _ = correr(c, BASE)
++        fila = {'control': c, 'archivo': rel, 'renglon': ln, 'base': n_hall(c, d0), 'salida': e1,
++                'hallazgos': n_hall(c, d1), 'encontrada': bool(ver(d1, ln))}
++        res['%s+%s' % (c, nombre)] = fila
++        print(c, nombre, json.dumps(fila, ensure_ascii=False))
+     # V5, en el clon mini
+     fila = {}
+     with Plantar(MINI, 'Guias/Prueba-V5.md', agregar='Ver `%s`, revisión `%s`.' % (ej, git_ult[0])):
+@@ -204,6 +246,9 @@
+     print('V5', json.dumps(fila, ensure_ascii=False))
+     ok = {}
+     for c, f in res.items():
++        if '+' in c:
++            ok[c] = f['salida'] == 1 and f['encontrada'] and f['hallazgos'] > f['base']
++            continue
+         ok[c] = (f.get('limpia', 0) == 0 and f['plantada']['salida'] == 1 and bool(f['plantada']['encontrada'])
+                  and f['vacia'] == 1 and f['plantada']['hallazgos'] > f.get('base', {}).get('hallazgos', 0)
+                  and f.get('sin_archivo', 2) == 2)

@@ -1,0 +1,1126 @@
+--- a/Laminas/LG-ENT-Entorno/Generadores/lgent.py
++++ b/Laminas/LG-ENT-Entorno/Generadores/lgent.py
+@@ -54,7 +54,7 @@
+ 
+ 
+ def limpiar(t):
+-    """El trazado escribe el código entre comillas invertidas; la pizarra no."""
++    """Los capítulos escriben el código entre comillas invertidas; la pizarra no."""
+     return t.replace('`', '')
+ 
+ 
+@@ -433,7 +433,7 @@
+                         sw=2, tipo='rotulo')
+         yr = self.parrafo(RX0 + 20, y + 60, RX1 - RX0 - 40, d['meta']['rotulo'], 25, peso='b',
+                           caja='ROTULO')
+-        yr = self.parrafo(RX0 + 20, yr + 6, RX1 - RX0 - 40, 'Fuentes: ' + d['meta']['fuentes'], T_ID,
++        yr = self.parrafo(RX0 + 20, yr + 6, RX1 - RX0 - 40, 'Fuentes: ' + d['meta']['pie_fuentes'], T_ID,
+                           color=P['secundario'], caja='ROTULO')
+         rot['y1'] = yr + 16
+         return max(yfin, rot['y1'])
+--- a/Laminas/LG-ENT-Entorno/Generadores/verificar_lgent.py
++++ b/Laminas/LG-ENT-Entorno/Generadores/verificar_lgent.py
+@@ -16,6 +16,7 @@
+   8. Contraste WCAG 2.1 de 4,5:1 o más contra su fondo.
+   9. Nada privado: IP, rutas de máquina, URL y los términos de la variable
+      LGENT_PRIVADOS (o LC00_PRIVADOS), separados por comas.
++ 10. Sin el trazado (D34): ni la definición ni el SVG citan el trazado.
+ 
+ Uso:  python3 Generadores/verificar_lgent.py      (desde LG-ENT-Entorno)
+ """
+@@ -221,8 +222,27 @@
+             if w in low:
+                 falla('9 privado', 'término prohibido en %r' % s[:50])
+ 
++    # 10. Sin el trazado (D34): lo que se publica, la definición y el SVG, cita la guía o
++    # el complemento publicado, nunca el trazado, que el lector no tiene. Una ruta a
++    # Trazado.md es un metadato de la bitácora, que el armado poda.
++    def _citas_del_trazado(texto):
++        return re.findall(r'(?i)[^"\n]{0,40}\btrazado\b[^"\n]{0,40}', texto.replace('Trazado.md', ''))
++    def _valores(o):
++        if isinstance(o, dict):
++            return [v for x in o.values() for v in _valores(x)]
++        if isinstance(o, list):
++            return [v for x in o for v in _valores(x)]
++        return [o] if isinstance(o, str) else []
++    # los valores, no las claves: la clave «trazado» con su ruta es metadato que el armado poda
++    _citas = _citas_del_trazado('\n'.join(_valores(d)))
++    _svg = lgent.DEF.replace('.def.json', '.svg')
++    if os.path.isfile(_svg):
++        _citas += _citas_del_trazado(open(_svg, encoding='utf-8').read())
++    for _c in _citas:
++        falla('10 sin trazado', 'cita el trazado: «%s»' % _c.strip())
++
+     nombres = ['1 cobertura', '2 molde', '3 texto en caja', '4 superposiciones', '5 conexiones',
+-               '6 líneas', '7 tamaño', '8 contraste', '9 privado']
++               '6 líneas', '7 tamaño', '8 contraste', '9 privado', '10 sin trazado']
+     for k in nombres:
+         fl = fallas.get(k, [])
+         print('%-20s %s' % (k, 'verde' if not fl else 'ROJO (%d)' % len(fl)))
+--- a/Laminas/LG-ENT-Entorno/LEEME.md
++++ b/Laminas/LG-ENT-Entorno/LEEME.md
+@@ -124,3 +124,7 @@
+ ## Cierre de la cohesión (armado de las láminas, vuelta 1)
+ 
+ 2026-12-10, armador (carta 037 §3.5; `Cohesion/Decisiones-Presidencia.md`). D14: T-N6.2.2 dice «Versión fija: postgis/postgis:18-3.7», como el capítulo, sin «la mesa de escritura». D16: rojo «SIN LISTA». SVG y PNG regenerados.
++
++## Fase 1400 (D34: sin el trazado)
++
++2026-12-10, armador de láminas del retrabajo. El pie decía «Fuentes: el trazado del complemento de entorno (§1 a §6)…», que el lector no tiene. Ahora cita el complemento publicado: «el complemento de entorno (capítulos U-N6.1 a U-N6.6 y sus temas) y el temario 2.1.1, §5.8.1». La clave pasa de `meta.fuentes` a `meta.pie_fuentes` (`lgent.py` la dibuja): «fuentes» es el metadato que el armado poda, y éste se dibuja. Cambia el SVG en ese pie (mismo alto); PNG con `armado/laminas/render.sh`. El verificador suma un control: ni la definición (sus valores; una ruta a `Trazado.md` es metadato que el armado poda) ni el SVG citan el trazado. Fallas plantadas en copias, en rojo; con la lista vacía, rojo.
+--- a/Laminas/LG-ENT-Entorno/LG-ENT.def.json
++++ b/Laminas/LG-ENT-Entorno/LG-ENT.def.json
+@@ -5,7 +5,7 @@
+   "fecha": "2026-12-08",
+   "ancho": 2400,
+   "ancho_impresion": 3600,
+-  "fuentes": "el trazado del complemento de entorno (§1 a §6) y el temario 2.1.1, §5.8.1",
++  "pie_fuentes": "el complemento de entorno (capítulos U-N6.1 a U-N6.6 y sus temas) y el temario 2.1.1, §5.8.1",
+   "arco": "cómo se pasa de un repositorio que comparten tres personas a un sistema que otra persona levanta desde cero, en una computadora que nunca lo tuvo",
+   "titulo": "Entorno, contenedores, Git y CI: el mismo repositorio, el mismo sistema",
+   "subtitulo": "Complemento de entorno (núcleo N6) · 6 capítulos, 20 temas y la ficha H-2 · no tiene número de guía: se lee en el paso de cada ruta que lo usa",
+--- a/Laminas/LG-ENT-Entorno/LG-ENT.svg
++++ b/Laminas/LG-ENT-Entorno/LG-ENT.svg
+@@ -501,6 +501,6 @@
+ <text x="864" y="8171.6" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">alcance) · DoD = definición de terminado · Tn =</text>
+ <text x="864" y="8200.7" font-family="DejaVu Sans" font-size="22" fill="#141414" xml:space="preserve">tarea del plan · In = incremento</text>
+ <text x="1560" y="7972.4" font-family="DejaVu Sans" font-size="25" fill="#141414" font-weight="bold" xml:space="preserve">LG-ENT 2.0 · pizarra · 2026-12-08</text>
+-<text x="1560" y="8008.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">Fuentes: el trazado del complemento de entorno (§1 a §6) y el</text>
+-<text x="1560" y="8037.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">temario 2.1.1, §5.8.1</text>
++<text x="1560" y="8008.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">Fuentes: el complemento de entorno (capítulos U-N6.1 a U-N6.6 y</text>
++<text x="1560" y="8037.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" xml:space="preserve">sus temas) y el temario 2.1.1, §5.8.1</text>
+ </svg>
+--- a/Laminas/LG-03-Desarrollo-Tradicional/Generadores/lg03.py
++++ b/Laminas/LG-03-Desarrollo-Tradicional/Generadores/lg03.py
+@@ -181,7 +181,7 @@
+             return h
+         ren = partir(a['texto'], 'mono', 'b', px, x1 - x0 - 2 * pad)
+         lista = a.get('lista', [])
+-        # 2.0 aplicación H1: la pregunta del trazado §6, bajo el artefacto, en gris
++        # 2.0 aplicación H1: la pregunta de la pastilla, bajo el artefacto, en gris
+         preg = partir(a['pregunta'], 'sans', 'n', T['cuerpo'], x1 - x0 - 2 * pad) if a.get('pregunta') else []
+         h = ((len(ren) + len(lista)) * INTERLINEA * px + len(preg) * INTERLINEA * T['cuerpo'] + 2 * pad
+              + (6 if lista else 0) + (4 if preg else 0))
+--- a/Laminas/LG-03-Desarrollo-Tradicional/Generadores/verificar_lg03.py
++++ b/Laminas/LG-03-Desarrollo-Tradicional/Generadores/verificar_lg03.py
+@@ -27,6 +27,8 @@
+                  hay bajada desde una pastilla a la caja de C, ni un texto que
+                  diga que la historia «baja a una spec» (despacho de la 1151,
+                  decisión 5)
++ 15. sin trazado Sin el trazado (D34): ni la definición ni el SVG citan el trazado; citan la
++                 guía o el complemento publicado.
+ 
+ Uso:  LG03_PRIVADOS=a,b,c python3 Generadores/verificar_lg03.py --trazado <Trazado.md> [definición]
+ 
+@@ -261,6 +263,25 @@
+         if t['rect'][0] < 0 or t['rect'][2] > W:
+             falla('lienzo', '«%s» fuera del ancho' % t['t'][:30])
+ 
++    # 15. Sin el trazado (D34): lo que se publica, la definición y el SVG, cita la guía o
++    # el complemento publicado, nunca el trazado, que el lector no tiene. Una ruta a
++    # Trazado.md es un metadato de la bitácora, que el armado poda.
++    def _citas_del_trazado(texto):
++        return re.findall(r'(?i)[^"\n]{0,40}\btrazado\b[^"\n]{0,40}', texto.replace('Trazado.md', ''))
++    def _valores(o):
++        if isinstance(o, dict):
++            return [v for x in o.values() for v in _valores(x)]
++        if isinstance(o, list):
++            return [v for x in o for v in _valores(x)]
++        return [o] if isinstance(o, str) else []
++    # los valores, no las claves: la clave «trazado» con su ruta es metadato que el armado poda
++    _citas = _citas_del_trazado('\n'.join(_valores(d)))
++    _svg = ruta.replace('.def.json', '.svg')
++    if os.path.isfile(_svg):
++        _citas += _citas_del_trazado(open(_svg, encoding='utf-8').read())
++    for _c in _citas:
++        falla('sin trazado', 'cita el trazado: «%s»' % _c.strip())
++
+     print('LG-03 2.1 · %d ids de la §2 del trazado · %d temas · %d pastillas · %d textos · %d cajas · %d líneas (%d conexiones)' % (
+         len(ids), len(temas), len(eje), len(pz.textos), len(pz.cajas), len(pz.lineas), len(conexiones)))
+     if rojo:
+@@ -268,7 +289,7 @@
+         for r in rojo:
+             print('  ' + r)
+         sys.exit(1)
+-    print('VERDE: los 14 controles')
++    print('VERDE: los 15 controles')
+ 
+ 
+ if __name__ == '__main__':
+--- a/Laminas/LG-03-Desarrollo-Tradicional/LEEME.md
++++ b/Laminas/LG-03-Desarrollo-Tradicional/LEEME.md
+@@ -149,3 +149,7 @@
+ ## Cierre de la cohesión (armado de las láminas, vuelta 1)
+ 
+ 2026-12-10, armador (carta 037 §3.5; `Cohesion/Decisiones-Presidencia.md`). D14: la definición pierde `fuentes.trazado`; el verificador recibe el trazado con `--trazado` y da rojo sin él o si la ruta vuelve a la definición. El comentario de `lg03.py` deja de citar el despacho. El SVG no cambia.
++
++## Fase 1400 (D34: sin el trazado)
++
++2026-12-10, armador de láminas del retrabajo. Las cuatro «fuente» del paso 8 («trazado §4», «§5», «§2 y §9.4.1») citan la sección publicada: «guía 3, «Las pruebas en la línea tradicional», 8.1» a «8.4»; el «adaptado» de T-N7.2.1 cita «(guía 3, T-N7.2.1)». No se dibujan: el SVG queda igual. El verificador suma un control: ni la definición (sus valores; una ruta a `Trazado.md` es metadato que el armado poda) ni el SVG citan el trazado. Fallas plantadas en copias, en rojo; con la lista vacía, rojo.
+--- a/Laminas/LG-03-Desarrollo-Tradicional/LG-03.def.json
++++ b/Laminas/LG-03-Desarrollo-Tradicional/LG-03.def.json
+@@ -157,7 +157,7 @@
+           "id": "T-N7.2.1",
+           "titulo": "Problema",
+           "linea": "«Reemplazar el sistema actual por un sistema web propio…» · no es la solución",
+-          "adaptado": "ART dice el nombre del sistema actual del organismo; la guía no nombra sistemas del organismo (trazado §9.2)"
++          "adaptado": "ART dice el nombre del sistema actual del organismo; la guía no nombra sistemas del organismo (guía 3, T-N7.2.1)"
+         },
+         {
+           "id": "T-N7.2.2",
+@@ -699,27 +699,27 @@
+           "id": "8.1",
+           "titulo": "De la historia al caso",
+           "linea": "El criterio pertenece a la historia; el caso, a la prueba",
+-          "fuente": "trazado §4"
++          "fuente": "guía 3, «Las pruebas en la línea tradicional», 8.1"
+         },
+         {
+           "id": "8.2",
+           "titulo": "Qué prueba lleva cada tarea",
+           "linea": "Cada capa con su prueba; lo enseña la guía 2",
+-          "fuente": "trazado §4",
++          "fuente": "guía 3, «Las pruebas en la línea tradicional», 8.2",
+           "remite": "→ guía 2, T-N5.1.4"
+         },
+         {
+           "id": "8.3",
+           "titulo": "El plan de pruebas de la línea",
+           "linea": "La plantilla es de la guía 2; acá se aplica a la porción",
+-          "fuente": "trazado §5",
++          "fuente": "guía 3, «Las pruebas en la línea tradicional», 8.3",
+           "remite": "→ guía 2, U-N5.7"
+         },
+         {
+           "id": "8.4",
+           "titulo": "Ver fallar la prueba antes de aceptarla, y cerrar con el terminado",
+           "linea": "El cierre usa el terminado de la guía 2",
+-          "fuente": "trazado §2 y §9.4.1",
++          "fuente": "guía 3, «Las pruebas en la línea tradicional», 8.4",
+           "remite": "→ guía 2, T-N5.6.3"
+         }
+       ],
+--- a/Laminas/LG-05-Desarrollo-Con-SDD/Generadores/verificar_lg05.py
++++ b/Laminas/LG-05-Desarrollo-Con-SDD/Generadores/verificar_lg05.py
+@@ -25,6 +25,8 @@
+     variable LG05_PRIVADOS, separados por comas (la lista no se escribe acá;
+     sin la variable, rojo «SIN LISTA», D16).
+ 11. El rótulo dice lo que pide la carta 018 §3.
++12. Sin el trazado (D34): ni la definición ni el SVG citan el trazado; citan la
++    guía o el complemento publicado.
+ """
+ import os
+ import re
+@@ -268,6 +270,25 @@
+     if d['pie']['rotulo'] != ROTULO:
+         falla('11 rótulo', 'dice «%s»' % d['pie']['rotulo'])
+ 
++    # 12. Sin el trazado (D34): lo que se publica, la definición y el SVG, cita la guía o
++    # el complemento publicado, nunca el trazado, que el lector no tiene. Una ruta a
++    # Trazado.md es un metadato de la bitácora, que el armado poda.
++    def _citas_del_trazado(texto):
++        return re.findall(r'(?i)[^"\n]{0,40}\btrazado\b[^"\n]{0,40}', texto.replace('Trazado.md', ''))
++    def _valores(o):
++        if isinstance(o, dict):
++            return [v for x in o.values() for v in _valores(x)]
++        if isinstance(o, list):
++            return [v for x in o for v in _valores(x)]
++        return [o] if isinstance(o, str) else []
++    # los valores, no las claves: la clave «trazado» con su ruta es metadato que el armado poda
++    _citas = _citas_del_trazado('\n'.join(_valores(d)))
++    _svg = lg05.DEF.replace('.def.json', '.svg')
++    if os.path.isfile(_svg):
++        _citas += _citas_del_trazado(open(_svg, encoding='utf-8').read())
++    for _c in _citas:
++        falla('12 sin trazado', 'cita el trazado: «%s»' % _c.strip())
++
+     print('Lienzo %d x %d px · %d formas · %d renglones · %d trazos · %d bloques'
+           % (p.W, p.H, len(p.formas), len(p.textos), len(p.trazos), len(p.elementos)))
+     print('Cobertura: %d unidades y %d temas de la §2 del trazado; %d conexiones; contraste mínimo %.2f:1; '
+@@ -277,7 +298,7 @@
+         for r in rojo[:60]:
+             print(' -', r)
+         return 1
+-    print('VERDE: los once controles')
++    print('VERDE: los doce controles')
+     return 0
+ 
+ 
+--- a/Laminas/LG-05-Desarrollo-Con-SDD/LEEME.md
++++ b/Laminas/LG-05-Desarrollo-Con-SDD/LEEME.md
+@@ -196,3 +196,7 @@
+ ## Cierre de la cohesión (armado de las láminas, vuelta 1)
+ 
+ 2026-12-10, armador (carta 037 §3.5; `Cohesion/Decisiones-Presidencia.md`). D14: las anclas «ART §…» de la definición dicen «temario, U-N8.0», «temario, N8», etc. D15: la cobertura mide su alcance, «Variante: SDD continuo»: la §2 de `TR5` menos los «Nuevos» de la §3, que son de la LG-05E, y el título tiene que decirlo. D16: rojo «SIN LISTA». El SVG no cambia.
++
++## Fase 1400 (D34: sin el trazado)
++
++2026-12-10, armador de láminas del retrabajo. El pie cita «guía 5 (capítulos U-N8.0 a U-N8.4 y sus temas)» en lugar del trazado. Las 31 anclas: §6 → «guía 5, «La lámina de la guía», lámina complementaria»; §2, capítulo k → «guía 5, U-N8.k−1»; §5 → la plantilla publicada; lo que la guía no desarrolla (prerrequisitos y preguntas abiertas de la variante) lo dice así, sin atribuírselo a la guía. Cambia el SVG en el pie (mismo alto). El verificador suma un control: ni la definición (sus valores; una ruta a `Trazado.md` es metadato que el armado poda) ni el SVG citan el trazado. Fallas plantadas en copias, en rojo; con la lista vacía, rojo.
+--- a/Laminas/LG-05-Desarrollo-Con-SDD/LG-05.def.json
++++ b/Laminas/LG-05-Desarrollo-Con-SDD/LG-05.def.json
+@@ -51,14 +51,14 @@
+   "cabecera": [
+     {"t": "texto", "id": "TITULO", "estilo": "titulo", "texto": "Guía 5 · Variante: SDD continuo · el mapa en dos niveles"},
+     {"t": "texto", "id": "ARCO", "estilo": "arco", "texto": "Cómo una historia elegida para el período baja a una spec, y de la spec al código verificado contra ella, sin que cambie el descenso del producto.", "ancla": "temario, U-N8.0 Propósito; ART:L1021"},
+-    {"t": "texto", "id": "ENTRADA", "estilo": "entrada", "texto": "Si ya sé bajar de un problema a las tareas, ¿qué cambia cuando una porción se construye con SDD?", "ancla": "Trazado §6, elemento 2; T-N8.0.1"},
+-    {"t": "texto", "id": "PARTES", "estilo": "lectura", "texto": "Parte 1, el diseño: pasos 1 a 4 (U-N8.0 a U-N8.3, sobre la arquitectura de la guía 1) · Parte 2, las pruebas: paso 5 (U-N8.4) y las vueltas.", "ancla": "temario, N8, «La guía 5 en dos partes»; Trazado §6, elemento 20"},
++    {"t": "texto", "id": "ENTRADA", "estilo": "entrada", "texto": "Si ya sé bajar de un problema a las tareas, ¿qué cambia cuando una porción se construye con SDD?", "ancla": "guía 5, «La lámina de la guía», lámina complementaria; T-N8.0.1"},
++    {"t": "texto", "id": "PARTES", "estilo": "lectura", "texto": "Parte 1, el diseño: pasos 1 a 4 (U-N8.0 a U-N8.3, sobre la arquitectura de la guía 1) · Parte 2, las pruebas: paso 5 (U-N8.4) y las vueltas.", "ancla": "temario, N8, «La guía 5 en dos partes»; guía 5, «La lámina de la guía», lámina complementaria"},
+     {"t": "texto", "id": "LECTURA", "estilo": "lectura", "texto": "Cómo se lee: a la izquierda, el paso, su pregunta y sus temas · en el centro, el artefacto que deja, en caja gris; la flecha une los de la porción, desde que baja la historia · a la derecha, el ejemplo del caso vial («ILUSTRATIVO» si no sale de una fuente), las notas y las remisiones (→ guía n). «Paso n» es un capítulo de la guía; el ciclo de la porción se divide en fases (en los títulos de T-N8.0.3 y T-N8.0.4, «paso» es la fase)."}
+   ],
+   "banda": {
+     "t": "banda", "id": "BANDA",
+     "titulo": "Nivel de producto (numeración de la guía 3): igual que el mapa-simple; no cambia con SDD",
+-    "ancla": "Trazado §6, elemento 3 y tabla (filas P y S); LG-03 1.1 pastillas 1–6 y 9; temario, U-N8.0, tabla del mapa",
++    "ancla": "guía 5, «La lámina de la guía», lámina complementaria; LG-03 1.1 pastillas 1–6 y 9; temario, U-N8.0, tabla del mapa",
+     "cajas": [
+       {"id": "P1", "artefacto": "1 · Problema", "pregunta": "¿Qué problema queremos resolver?"},
+       {"id": "P2", "artefacto": "2 · Visión", "pregunta": "¿Qué producto imaginamos para resolverlo?"},
+@@ -77,7 +77,7 @@
+     "hasta": "A-NOTAS",
+     "carril_x": 900,
+     "texto": "Cada historia elegida baja a una spec. La historia del Sprint es la porción: una funcionalidad que atraviesa todas las capas. La flecha baja por la izquierda hasta el paso 3, donde la porción entra al ciclo: research y spec.md.",
+-    "ancla": "ART:L1021 (§5.3.1); carta 018 §2; Trazado §6, elemento 4; temario, U-N8.0, T-N8.0.2 (PC:L255)"
++    "ancla": "ART:L1021 (§5.3.1); carta 018 §2; guía 5, «La lámina de la guía», lámina complementaria; temario, U-N8.0, T-N8.0.2 (PC:L255)"
+   },
+   "pasos": [
+     {
+@@ -85,9 +85,9 @@
+       "filas": [
+         {
+           "izq": [
+-            {"t": "paso", "id": "U-N8.0", "n": 1, "nombre": "Del mapa-simple al SDD: el mapa en dos niveles", "parte": "Parte 1, el diseño", "pregunta": "¿Dónde está mi porción, y qué cambia cuando se construye con SDD?", "ancla": "Trazado §2, capítulo 1"},
++            {"t": "paso", "id": "U-N8.0", "n": 1, "nombre": "Del mapa-simple al SDD: el mapa en dos niveles", "parte": "Parte 1, el diseño", "pregunta": "¿Dónde está mi porción, y qué cambia cuando se construye con SDD?", "ancla": "guía 5, U-N8.0"},
+             {"t": "texto", "texto": "Abre la guía para quien viene del mapa-simple. El descenso del producto no cambia: cambia cómo se ejecuta cada porción.", "ancla": "temario, U-N8.0 Propósito"},
+-            {"t": "remisiones", "rotulo": "Antes:", "items": ["→ guía 3, U-N7.3 a U-N7.6", "→ guía 4, U-N11.2 y U-N11.3"], "ancla": "Trazado §1, prerrequisitos de U-N8.0"}
++            {"t": "remisiones", "rotulo": "Antes:", "items": ["→ guía 3, U-N7.3 a U-N7.6", "→ guía 4, U-N11.2 y U-N11.3"], "ancla": "lámina complementaria: lo que la variante pide antes de U-N8.0; la guía 5 da lo suyo en «Qué hay que saber antes»"}
+           ],
+           "cen": [
+             {"t": "artefacto", "id": "A-MAPA", "titulo": "mapa de la porción", "cadena": false, "lineas": ["- fase del ciclo en que está", "- artefacto que le falta", "- pieza del asistente que actúa", "- paso del mapa-simple que le toca", "(lo deja el capítulo; no es una fase del ciclo)"], "ancla": "temario, U-N8.0, objetivo y evaluación de U-N8.0 (EJ-N8.11)"}
+@@ -139,7 +139,7 @@
+         {
+           "izq": [
+             {"t": "tema", "id": "T-N8.0.4", "titulo": "Quién hace qué en cada paso", "es": "Qué decide la persona y qué pieza del asistente actúa en cada paso: lo dicen «Persona» y «Asistente» en cada caja gris.", "no_es": "delegar la decisión.", "ancla": "temario, U-N8.0, T-N8.0.4"},
+-            {"t": "nota", "titulo": "Lo que decide la persona no se delega", "lineas": ["La persona firma la spec, aprueba el plan antes del código, y revisa y firma la matriz.", "El asistente investiga, redacta, propone, ejecuta y corre las pruebas."], "ancla": "Trazado §6, elemento 19; temario, U-N8.0, columnas «Persona» y «Asistente»"}
++            {"t": "nota", "titulo": "Lo que decide la persona no se delega", "lineas": ["La persona firma la spec, aprueba el plan antes del código, y revisa y firma la matriz.", "El asistente investiga, redacta, propone, ejecuta y corre las pruebas."], "ancla": "guía 5, «La lámina de la guía», lámina complementaria; temario, U-N8.0, columnas «Persona» y «Asistente»"}
+           ],
+           "der": [
+             {"t": "nota", "titulo": "Lo que se parece y no es", "lineas": ["Verificar no es la Sprint Review.", "tasks.md no es el Sprint Backlog.", "La spec no reemplaza a la historia: la vuelve verificable."], "ancla": "temario, U-N8.0, párrafo bajo la tabla (ENM-B §2, desacuerdo 3)"},
+@@ -153,8 +153,8 @@
+       "filas": [
+         {
+           "izq": [
+-            {"t": "paso", "id": "U-N8.1", "n": 2, "nombre": "Qué es SDD y por qué existe", "parte": "Parte 1, el diseño", "pregunta": "¿Qué artefacto manda, en qué orden se produce y cuánto tiene que vivir?", "ancla": "Trazado §2, capítulo 2"},
+-            {"t": "remisiones", "rotulo": "Antes:", "items": ["→ guía 3, U-N7.3 a U-N7.5", "→ guía 1, U-N1.2"], "ancla": "Trazado §1, prerrequisitos de U-N8.1"}
++            {"t": "paso", "id": "U-N8.1", "n": 2, "nombre": "Qué es SDD y por qué existe", "parte": "Parte 1, el diseño", "pregunta": "¿Qué artefacto manda, en qué orden se produce y cuánto tiene que vivir?", "ancla": "guía 5, U-N8.1"},
++            {"t": "remisiones", "rotulo": "Antes:", "items": ["→ guía 3, U-N7.3 a U-N7.5", "→ guía 1, U-N1.2"], "ancla": "lámina complementaria: lo que la variante pide antes de U-N8.1; la guía 5 da lo suyo en «Qué hay que saber antes»"}
+           ],
+           "cen": [
+             {"t": "artefacto", "id": "A-CICLO", "titulo": "ciclo adoptado", "cadena": false, "lineas": ["0 Constitución", "1 Research", "2 Specify", "3 Clarify", "4 Build: plan · tareas · implementar · verificar", "↺ volver a la spec", "↺ mejorar el cómo", "+ el nivel de la spec, elegido", "(lo deja el capítulo; vale para todas las porciones)"], "ancla": "temario, N8, T-N8.1.3 y objetivo de U-N8.1; temario, U-N8.0, tabla"}
+@@ -174,7 +174,7 @@
+           ],
+           "der": [
+             {"t": "ejemplo", "rotulo": "El patrón, en otro dominio:", "cita": "«RF-014», una spec en versión inservible y en versión ejecutable, con su plan y sus tareas. Es de reserva de salas: se copia el patrón, no el dominio.", "fuente": "guía de SDD de referencia (EJ-N8.1)", "ancla": "N8 §5, EJ-N8.1 (DOC-SDD:L125-L229)"},
+-            {"t": "nota", "titulo": "Tradicional frente a SDD: la dueña es esta sección", "lineas": ["Tradicional-Frente-A-SDD.md resume la tabla del mapa y remite acá; la comparación medida de la misma porción hecha en la línea tradicional y con SDD es EJ-N8.10, que se arma en la etapa de integración del caso."], "ancla": "Trazado §9.3, cruce 5; temario, las guías y su núcleo dueño"}
++            {"t": "nota", "titulo": "Tradicional frente a SDD: la dueña es esta sección", "lineas": ["Tradicional-Frente-A-SDD.md resume la tabla del mapa y remite acá; la comparación medida de la misma porción hecha en la línea tradicional y con SDD es EJ-N8.10, que se arma en la etapa de integración del caso."], "ancla": "guía 5, T-N8.1.1 (EJ-N8.12 y EJ-N8.10); temario, las guías y su núcleo dueño"}
+           ]
+         },
+         {
+@@ -188,7 +188,7 @@
+         },
+         {
+           "izq": [
+-            {"t": "tema", "id": "T-N8.1.2", "titulo": "Los tres niveles", "es": "Cuánto tiene que vivir la spec después de la tarea.", "no_es": "el ciclo (T-N8.1.3): el ciclo da el orden, no cuánto vive la spec. La deriva va después (→ paso 5, T-N8.4.2).", "ancla": "temario, N8, T-N8.1.2; Trazado §2 («Su qué no es descarta el ciclo, ya leído; la deriva va sólo como remisión»)"},
++            {"t": "tema", "id": "T-N8.1.2", "titulo": "Los tres niveles", "es": "Cuánto tiene que vivir la spec después de la tarea.", "no_es": "el ciclo (T-N8.1.3): el ciclo da el orden, no cuánto vive la spec. La deriva va después (→ paso 5, T-N8.4.2).", "ancla": "temario, N8, T-N8.1.2; guía 5, T-N8.1.2"},
+             {"t": "rama", "ramas": [
+               {"titulo": "Spec-First", "texto": "Según Böckeler, todos los enfoques que encontró lo son."},
+               {"titulo": "Spec-Anchored", "texto": "La spec vive con el código: meta del equipo (terminado, punto 6)."},
+@@ -196,7 +196,7 @@
+             ], "ancla": "N8 §4.1 (T-N8.1.2) y §4.4 (T-N8.4.2); N8 §1, tabla «Fuera»"}
+           ],
+           "der": [
+-            {"t": "nota", "titulo": "Sin ejemplo y SIN VERIFICAR", "lineas": ["La tabla que dice cuándo elegir cada nivel es SIN VERIFICAR.", "No hay ejemplo asignado: es un hueco declarado en el temario."], "ancla": "temario, N8, T-N8.1.2; Trazado §9.1, punto 2"}
++            {"t": "nota", "titulo": "Sin ejemplo y SIN VERIFICAR", "lineas": ["La tabla que dice cuándo elegir cada nivel es SIN VERIFICAR.", "No hay ejemplo asignado: es un hueco declarado en el temario."], "ancla": "temario, N8, T-N8.1.2; guía 5, T-N8.1.2 (la tabla de decisión, SIN VERIFICAR)"}
+           ]
+         }
+       ]
+@@ -206,8 +206,8 @@
+       "filas": [
+         {
+           "izq": [
+-            {"t": "paso", "id": "U-N8.2", "n": 3, "nombre": "Constitución y especificación", "parte": "Parte 1, el diseño", "pregunta": "¿Qué reglas valen siempre, y qué debe hacer esta porción sin decir cómo?", "ancla": "Trazado §2, capítulo 3"},
+-            {"t": "remisiones", "rotulo": "Antes:", "items": ["→ guía 3, U-N7.3", "→ guía 1, U-N1.2 y U-N1.6"], "ancla": "Trazado §1, prerrequisitos de U-N8.2"}
++            {"t": "paso", "id": "U-N8.2", "n": 3, "nombre": "Constitución y especificación", "parte": "Parte 1, el diseño", "pregunta": "¿Qué reglas valen siempre, y qué debe hacer esta porción sin decir cómo?", "ancla": "guía 5, U-N8.2"},
++            {"t": "remisiones", "rotulo": "Antes:", "items": ["→ guía 3, U-N7.3", "→ guía 1, U-N1.2 y U-N1.6"], "ancla": "lámina complementaria: lo que la variante pide antes de U-N8.2; la guía 5 da lo suyo en «Qué hay que saber antes»"}
+           ],
+           "der": [
+             {"t": "ejemplo", "rotulo": "La porción conducida:", "cita": "«E1, alta de un tramo con superficie.» La superficie del tramo es el único contexto que cambia el cálculo (en el temario, el contexto C4).", "fuente": "temario, §2.1 y §2.2", "ancla": "ART:L163; temario, contextos, C4"}
+@@ -235,7 +235,7 @@
+           ],
+           "cen": [
+             {"t": "artefacto", "id": "A-NOTAS", "titulo": "notas de research", "lineas": ["- una página, con fuente"], "persona": "decide qué se investiga.", "asistente": "subagentes con su propio contexto devuelven un resumen (→ guía 4, T-N11.2.2).", "ancla": "temario, U-N8.0, fila 1"},
+-            {"t": "artefacto", "id": "A-SPEC", "titulo": "spec.md", "lineas": ["- objetivo", "- escenarios", "- requisitos DEBE / NO DEBE", "- casos borde", "- fuera de alcance", "- criterios con id"], "persona": "la firma.", "asistente": "redacta con una skill de especificar (→ guía 4, T-N11.3.1).", "ancla": "temario, U-N8.0, fila 2; Trazado §5, Plantilla-Spec.md"}
++            {"t": "artefacto", "id": "A-SPEC", "titulo": "spec.md", "lineas": ["- objetivo", "- escenarios", "- requisitos DEBE / NO DEBE", "- casos borde", "- fuera de alcance", "- criterios con id"], "persona": "la firma.", "asistente": "redacta con una skill de especificar (→ guía 4, T-N11.3.1).", "ancla": "temario, U-N8.0, fila 2; guía 5, Plantilla-Spec.md"}
+           ],
+           "der": [
+             {"t": "malobueno", "titulo": "La spec dice el qué y el porqué:", "malo": "«Hacé el alta de tramos en Blazor.»", "bueno": "«RF-TRA-01. El sistema DEBE registrar un tramo de una ruta existente con su geometría y su tipo de superficie. NO DEBE aceptar una escritura sin fecha y autor. CA-TRA-01-1: Dado…, cuando…, entonces…»", "marca": "ILUSTRATIVO · los separan los ids, los criterios y lo prohibido", "fuente": "núcleo N8, §4.2", "ancla": "N8 §4.2, ejemplo trabajado RF-TRA-01 (ILUSTRATIVO) y «Malo/Bueno»"},
+@@ -247,11 +247,11 @@
+             {"t": "tema", "id": "T-N8.2.3", "titulo": "Clarify", "es": "La IA pregunta antes del plan («have it interview you»): ¿qué quedó sin decidir en la spec?", "no_es": "revisión del código.", "ancla": "temario, N8, T-N8.2.3; temario, U-N8.0, fila 3"}
+           ],
+           "cen": [
+-            {"t": "artefacto", "id": "A-CLAR", "titulo": "spec corregida", "lineas": ["registro de Clarify:", "pregunta de la IA → decisión → quién firma"], "persona": "responde y decide.", "asistente": "entrevista.", "ancla": "temario, U-N8.0, fila 3; Trazado §5, «Sin archivo propio»"}
++            {"t": "artefacto", "id": "A-CLAR", "titulo": "spec corregida", "lineas": ["registro de Clarify:", "pregunta de la IA → decisión → quién firma"], "persona": "responde y decide.", "asistente": "entrevista.", "ancla": "temario, U-N8.0, fila 3; guía 5: sin plantilla propia (las de la guía son spec, plan y tareas)"}
+           ],
+           "der": [
+             {"t": "ejemplo", "rotulo": "Una pregunta de Clarify sobre E1:", "cita": "«IA: ¿qué tipos de superficie acepta el alta? Persona: los del catálogo v1; se suma a la spec como requisito y como criterio.»", "marca": "ILUSTRATIVO"},
+-            {"t": "nota", "titulo": "SIN VERIFICAR", "lineas": ["Cómo corre Clarify en Spec Kit; si OpenCode corre con el servidor Ollama local, y con qué calidad para Clarify."], "ancla": "Trazado §9.1, puntos 1 y 4"}
++            {"t": "nota", "titulo": "SIN VERIFICAR", "lineas": ["Cómo corre Clarify en Spec Kit; si OpenCode corre con el servidor Ollama local, y con qué calidad para Clarify."], "ancla": "lámina complementaria: pregunta abierta de la variante, que la guía 5 no desarrolla (clarify: T-N8.2.3)"}
+           ]
+         }
+       ]
+@@ -261,8 +261,8 @@
+       "filas": [
+         {
+           "izq": [
+-            {"t": "paso", "id": "U-N8.3", "n": 4, "nombre": "Del plan al código sobre Clean", "parte": "Parte 1, el diseño", "pregunta": "¿Cómo paso de la spec al código por capas, sin que el asistente decida?", "ancla": "Trazado §2, capítulo 4"},
+-            {"t": "remisiones", "rotulo": "Antes:", "items": ["→ guía 1, U-N1.4 a U-N1.6", "→ guía 2, U-N5.2", "→ Entorno, U-N6.1"], "ancla": "Trazado §1, prerrequisitos de U-N8.3"}
++            {"t": "paso", "id": "U-N8.3", "n": 4, "nombre": "Del plan al código sobre Clean", "parte": "Parte 1, el diseño", "pregunta": "¿Cómo paso de la spec al código por capas, sin que el asistente decida?", "ancla": "guía 5, U-N8.3"},
++            {"t": "remisiones", "rotulo": "Antes:", "items": ["→ guía 1, U-N1.4 a U-N1.6", "→ guía 2, U-N5.2", "→ Entorno, U-N6.1"], "ancla": "lámina complementaria: lo que la variante pide antes de U-N8.3; la guía 5 da lo suyo en «Qué hay que saber antes»"}
+           ],
+           "der": [
+             {"t": "ejemplo", "rotulo": "El orden lo da el Plan:", "cita": "«regla con pruebas, después API, después pantalla»", "fuente": "Plan de Trabajo, citado en el núcleo N8, §4.3", "ancla": "N8 §4.3, T-N8.3.2 (PC:L232)"}
+@@ -273,7 +273,7 @@
+             {"t": "tema", "id": "T-N8.3.1", "titulo": "Plan", "es": "El enfoque técnico con nuestro stack y nuestras capas. Detecta ambigüedad y la sube a la spec antes de implementar.", "no_es": "repetir la spec.", "ancla": "temario, N8, T-N8.3.1; N8 §4.3"}
+           ],
+           "cen": [
+-            {"t": "artefacto", "id": "A-PLAN", "titulo": "plan.md", "lineas": ["- spec que aborda", "- enfoque con el stack", "- capas, y en qué orden", "- decisiones que firma una persona", "- ambigüedades subidas a la spec", "- contexto del agente (traces)"], "persona": "lo aprueba antes del código.", "asistente": "propone el enfoque.", "ancla": "temario, U-N8.0, fila 4 plan; Trazado §5, Plantilla-Plan.md"}
++            {"t": "artefacto", "id": "A-PLAN", "titulo": "plan.md", "lineas": ["- spec que aborda", "- enfoque con el stack", "- capas, y en qué orden", "- decisiones que firma una persona", "- ambigüedades subidas a la spec", "- contexto del agente (traces)"], "persona": "lo aprueba antes del código.", "asistente": "propone el enfoque.", "ancla": "temario, U-N8.0, fila 4 plan; guía 5, Plantilla-Plan.md"}
+           ],
+           "der": [
+             {"t": "ejemplo", "rotulo": "Lo dice el curso de SDD (fase 4):", "cita": "«plan first. Have the agent propose the approach, and review it before any code»", "fuente": "el curso de SDD, citado en el temario §5.5.1", "ancla": "temario, U-N8.0, fila 4 plan"}
+@@ -284,7 +284,7 @@
+             {"t": "tema", "id": "T-N8.3.2", "titulo": "Tareas", "es": "Lista ordenada, cada tarea con el criterio que la cierra; orden regla → API → pantalla. La genera el agente y el novel la revisa contra el plan.", "no_es": "una tarea cuya terminación depende de la opinión.", "ancla": "temario, N8, T-N8.3.2; N8 §4.3"}
+           ],
+           "cen": [
+-            {"t": "artefacto", "id": "A-TASKS", "titulo": "tasks.md", "lineas": ["- id · tarea · capa", "- criterio que la cierra", "- quién la generó", "- quién la revisó · estado"], "persona": "revisa el orden y el criterio de cada una.", "asistente": "la genera: «The agent maintains its own task list; you supervise it».", "ancla": "temario, U-N8.0, fila 4 tareas; Trazado §5, Plantilla-Tasks.md"}
++            {"t": "artefacto", "id": "A-TASKS", "titulo": "tasks.md", "lineas": ["- id · tarea · capa", "- criterio que la cierra", "- quién la generó", "- quién la revisó · estado"], "persona": "revisa el orden y el criterio de cada una.", "asistente": "la genera: «The agent maintains its own task list; you supervise it».", "ancla": "temario, U-N8.0, fila 4 tareas; guía 5, Plantilla-Tasks.md"}
+           ],
+           "der": [
+             {"t": "ejemplo", "rotulo": "tasks.md de E1:", "estilo": "cita-mono", "cita": "T1 Application: regla del alta, con prueba unitaria · cierra CA-TRA-01-1\nT2 API: alta de tramo, en el contrato · cierra CA-TRA-01-2\nT3 Pantalla: formulario de alta · cierra CA-TRA-01-3", "marca": "ILUSTRATIVO"},
+@@ -293,7 +293,7 @@
+         },
+         {
+           "izq": [
+-            {"t": "tema", "id": "T-N8.3.3", "titulo": "Implementar con un asistente", "es": "Primero en un modo que no escribe; después tarea por tarea, cerrando cada una con su criterio. Las herramientas, con una condición del temario: datos inventados del caso, nunca reales.", "no_es": "delegar la decisión.", "ancla": "temario, N8, T-N8.3.3; N8 §4.3; Trazado §3 (temario, preguntas respondidas y abiertas, L-2)"}
++            {"t": "tema", "id": "T-N8.3.3", "titulo": "Implementar con un asistente", "es": "Primero en un modo que no escribe; después tarea por tarea, cerrando cada una con su criterio. Las herramientas, con una condición del temario: datos inventados del caso, nunca reales.", "no_es": "delegar la decisión.", "ancla": "temario, N8, T-N8.3.3; N8 §4.3; guía 5, T-N8.3.3"}
+           ],
+           "cen": [
+             {"t": "artefacto", "id": "A-COD", "titulo": "código de la tarea", "lineas": ["- rama corta, de 8 h o menos", "- cerrada con su criterio"], "persona": "confirma cada paso.", "asistente": "ejecuta.", "ancla": "temario, U-N8.0, fila 4 implementar; N8 §4.3 (PA:L280)"}
+@@ -310,8 +310,8 @@
+       "filas": [
+         {
+           "izq": [
+-            {"t": "paso", "id": "U-N8.4", "n": 5, "nombre": "Verificar contra la spec", "parte": "Parte 2, las pruebas", "pregunta": "¿Cómo sé que el código hace lo que la spec pide, y qué hago cuando no?", "ancla": "Trazado §2, capítulo 5"},
+-            {"t": "remisiones", "rotulo": "Antes:", "items": ["→ guía 2, U-N5.2 y U-N5.3", "→ guía 1, U-N3.2"], "ancla": "Trazado §1, prerrequisitos de U-N8.4"}
++            {"t": "paso", "id": "U-N8.4", "n": 5, "nombre": "Verificar contra la spec", "parte": "Parte 2, las pruebas", "pregunta": "¿Cómo sé que el código hace lo que la spec pide, y qué hago cuando no?", "ancla": "guía 5, U-N8.4"},
++            {"t": "remisiones", "rotulo": "Antes:", "items": ["→ guía 2, U-N5.2 y U-N5.3", "→ guía 1, U-N3.2"], "ancla": "lámina complementaria: lo que la variante pide antes de U-N8.4; la guía 5 da lo suyo en «Qué hay que saber antes»"}
+           ],
+           "der": [
+             {"t": "ejemplo", "rotulo": "Los dos escenarios del paso:", "cita": "«E1, alta de un tramo» deja el tramo; «E2, alta de un activo (bacheo) con valores de catálogo» lo reutiliza y cambia el comportamiento.", "fuente": "temario, §2.1; núcleo N8, §4.4", "ancla": "ART:L163-L164; N8 §4.4, T-N8.4.2"}
+@@ -320,10 +320,10 @@
+         {
+           "izq": [
+             {"t": "tema", "id": "T-N8.4.1", "titulo": "Verificación de conformidad", "es": "Un caso de prueba por criterio, y la matriz sin filas vacías. Se revisa contra los criterios, no contra el diff.", "no_es": "juzgar si el código es bueno: es condición necesaria, no suficiente.", "ancla": "temario, N8, T-N8.4.1; N8 §4.4"},
+-            {"t": "remisiones", "rotulo": "Opcional:", "items": ["contrato OpenAPI en el pipeline → Entorno, U-N6.6"], "ancla": "Trazado §4, Complemento de Entorno"}
++            {"t": "remisiones", "rotulo": "Opcional:", "items": ["contrato OpenAPI en el pipeline → Entorno, U-N6.6"], "ancla": "guía 5, T-N8.4.1: remite a U-N6.6 (complemento de entorno)"}
+           ],
+           "cen": [
+-            {"t": "artefacto", "id": "A-MATRIZ", "titulo": "matriz criterio → prueba", "lineas": ["- criterio", "- prueba", "- tipo, según la capa", "- resultado", "- fila vacía, marcada"], "persona": "revisa y firma.", "asistente": "corre las pruebas; un subagente revisor puede preparar la matriz.", "ancla": "temario, U-N8.0, fila 4 verificar; Trazado §5, «Sin archivo propio»"}
++            {"t": "artefacto", "id": "A-MATRIZ", "titulo": "matriz criterio → prueba", "lineas": ["- criterio", "- prueba", "- tipo, según la capa", "- resultado", "- fila vacía, marcada"], "persona": "revisa y firma.", "asistente": "corre las pruebas; un subagente revisor puede preparar la matriz.", "ancla": "temario, U-N8.0, fila 4 verificar; guía 5: sin plantilla propia (las de la guía son spec, plan y tareas)"}
+           ],
+           "der": [
+             {"t": "tabla", "titulo": "Matriz de E1:", "anchos": [0.3, 0.38, 0.32], "encabezado": ["Criterio", "Prueba", "Resultado"], "filas": [
+@@ -336,12 +336,12 @@
+         },
+         {
+           "izq": [
+-            {"t": "texto", "estilo": "tema", "texto": "Las pruebas de la guía 2, aplicadas a la matriz", "ancla": "Trazado §2, bloque sin id de U-N8.4"},
+-            {"t": "texto", "texto": "Bloque sin id: la guía 5 las aplica a su matriz; la dueña es la guía 2.", "ancla": "Trazado §4 (ENM-A B5)"},
++            {"t": "texto", "estilo": "tema", "texto": "Las pruebas de la guía 2, aplicadas a la matriz", "ancla": "guía 5, U-N8.4, «Las pruebas de la guía 2, pedidas desde la spec»"},
++            {"t": "texto", "texto": "Bloque sin id: la guía 5 las aplica a su matriz; la dueña es la guía 2.", "ancla": "guía 5, U-N8.4, «Las pruebas de la guía 2, pedidas desde la spec»"},
+             {"t": "remisiones", "items": ["→ guía 2, U-N5.2 unitarias", "U-N5.3 y U-N5.4 integración", "U-N5.5 E2E", "U-N5.8 verificar la spec", "contraste con la línea tradicional: U-N5.6 y U-N5.7"], "ancla": "temario, N8, «La guía 5 en dos partes»"}
+           ],
+           "der": [
+-            {"t": "nota", "titulo": "Una prueba generada con IA", "lineas": ["Se la ve fallar antes de aceptarla (T-N5.8.2, guía 2)."], "ancla": "Trazado §4, fila Guía 2"}
++            {"t": "nota", "titulo": "Una prueba generada con IA", "lineas": ["Se la ve fallar antes de aceptarla (T-N5.8.2, guía 2)."], "ancla": "guía 5, U-N8.4: remite a T-N5.8.2 (guía 2)"}
+           ]
+         },
+         {
+@@ -365,8 +365,8 @@
+           ],
+           "cen": [
+             {"t": "artefacto", "id": "A-VUELTA", "titulo": "spec actualizada", "lineas": ["- la spec corregida", "- o un ítem nuevo del backlog", "- o la constitución o la skill, corregidas"], "persona": "decide.", "asistente": "actualiza lo que se le pide.", "ancla": "temario, U-N8.0, filas ↺"},
+-            {"t": "texto", "estilo": "vuelta", "texto": "↺ se realimenta: primero la spec, después el código (vuelve a spec.md)", "ancla": "Trazado §6, elemento 17"},
+-            {"t": "texto", "estilo": "vuelta", "texto": "↺ se realimenta: constitución o skill corregida (vuelve a CLAUDE.md)", "ancla": "Trazado §6, elemento 18"}
++            {"t": "texto", "estilo": "vuelta", "texto": "↺ se realimenta: primero la spec, después el código (vuelve a spec.md)", "ancla": "guía 5, «La lámina de la guía», lámina complementaria"},
++            {"t": "texto", "estilo": "vuelta", "texto": "↺ se realimenta: constitución o skill corregida (vuelve a CLAUDE.md)", "ancla": "guía 5, «La lámina de la guía», lámina complementaria"}
+           ],
+           "der": [
+             {"t": "malobueno", "malo": "La spec de museo, o la corrección hecha sólo en el código.", "bueno": "Spec-Anchored: la spec vive con el código y se actualiza (terminado, punto 6).", "fuente": "guía de SDD de referencia, antipatrones", "ancla": "N8 §4.4, T-N8.4.2 (DOC-SDD:L392-L394)"},
+@@ -382,7 +382,7 @@
+     {"id": "V2", "desde": "A-VUELTA", "hasta": "A-CONST", "carril": 1, "desde_y": 0.7, "hasta_y": 0.5, "rotulo": "↺ se realimenta: constitución o skill corregida"}
+   ],
+   "pie": {
+-    "texto": "Fuentes: trazado de la guía 5 (§2, capítulos y temas; §6, concepto de la lámina) · temario 2.1, §5.5 · núcleo N8, §4 · molde: el mapa-simple. Glosas: Research = investigar · Specify = especificar · Clarify = aclarar · Build = construir · porción = una funcionalidad que atraviesa todas las capas (guía 3, T-N7.4.3) · SDD = desarrollo guiado por especificaciones.",
++    "texto": "Fuentes: guía 5 (capítulos U-N8.0 a U-N8.4 y sus temas) · temario 2.1, §5.5 · núcleo N8, §4 · molde: el mapa-simple. Glosas: Research = investigar · Specify = especificar · Clarify = aclarar · Build = construir · porción = una funcionalidad que atraviesa todas las capas (guía 3, T-N7.4.3) · SDD = desarrollo guiado por especificaciones.",
+     "rotulo": "LG-05 2.1 · pizarra · 2026-12-10",
+     "rotulo_ancho": 760
+   }
+--- a/Laminas/LG-05-Desarrollo-Con-SDD/LG-05.svg
++++ b/Laminas/LG-05-Desarrollo-Con-SDD/LG-05.svg
+@@ -718,8 +718,8 @@
+ <text x="1520" y="8646" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A" font-weight="bold">ILUSTRATIVO</text>
+ <text x="1518" y="8709.6" font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">En el mapa-simple</text>
+ <text x="1518" y="8744.5" font-family="DejaVu Sans" font-size="22" fill="#111111">Esta vuelta es el Backlog vivo y la Retrospective: «se realimenta».</text>
+-<text x="40" y="8891.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuentes: trazado de la guía 5 (§2, capítulos y temas; §6, concepto de la lámina) · temario 2.1, §5.5 · núcleo N8, §4 · molde: el</text>
+-<text x="40" y="8920.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">mapa-simple. Glosas: Research = investigar · Specify = especificar · Clarify = aclarar · Build = construir · porción = una</text>
+-<text x="40" y="8948.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">funcionalidad que atraviesa todas las capas (guía 3, T-N7.4.3) · SDD = desarrollo guiado por especificaciones.</text>
++<text x="40" y="8891.5" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuentes: guía 5 (capítulos U-N8.0 a U-N8.4 y sus temas) · temario 2.1, §5.5 · núcleo N8, §4 · molde: el mapa-simple. Glosas:</text>
++<text x="40" y="8920.1" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Research = investigar · Specify = especificar · Clarify = aclarar · Build = construir · porción = una funcionalidad que atraviesa todas</text>
++<text x="40" y="8948.7" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">las capas (guía 3, T-N7.4.3) · SDD = desarrollo guiado por especificaciones.</text>
+ <text x="1618" y="8907.5" font-family="DejaVu Sans" font-size="24" fill="#111111" font-weight="bold">LG-05 2.1 · pizarra · 2026-12-10</text>
+ </svg>
+--- a/Laminas/LG-06-Capa-IA/Generadores/verificar_lg06.py
++++ b/Laminas/LG-06-Capa-IA/Generadores/verificar_lg06.py
+@@ -23,6 +23,8 @@
+     (separados por comas; la lista no se escribe acá porque el material va a
+     un repositorio público). La única IP admitida es 127.0.0.1, la de la propia
+     máquina, que la zona del ecosistema nombra (2.1).
++13. Sin el trazado (D34): ni la definición ni el SVG citan el trazado; citan la
++    guía o el complemento publicado.
+ 
+ Desde la 2.1 (fase 1325):
+  - la cobertura suma lo que el capítulo U-N12.3 ya escribió por la errata 2.1.3
+@@ -364,6 +366,25 @@
+                   maq['y'] <= gw['y'] and gw['y'] + gw['h'] <= maq['y'] + maq['h']):
+             falla('12', 'el gateway queda fuera del recuadro «Tu máquina»')
+ 
++    # 13. Sin el trazado (D34): lo que se publica, la definición y el SVG, cita la guía o
++    # el complemento publicado, nunca el trazado, que el lector no tiene. Una ruta a
++    # Trazado.md es un metadato de la bitácora, que el armado poda.
++    def _citas_del_trazado(texto):
++        return re.findall(r'(?i)[^"\n]{0,40}\btrazado\b[^"\n]{0,40}', texto.replace('Trazado.md', ''))
++    def _valores(o):
++        if isinstance(o, dict):
++            return [v for x in o.values() for v in _valores(x)]
++        if isinstance(o, list):
++            return [v for x in o for v in _valores(x)]
++        return [o] if isinstance(o, str) else []
++    # los valores, no las claves: la clave «trazado» con su ruta es metadato que el armado poda
++    _citas = _citas_del_trazado('\n'.join(_valores(d)))
++    _svg = (sys.argv[1] if len(sys.argv) > 1 else lg06.DEF).replace('.def.json', '.svg')
++    if os.path.isfile(_svg):
++        _citas += _citas_del_trazado(open(_svg, encoding='utf-8').read())
++    for _c in _citas:
++        falla('13', 'cita el trazado: «%s»' % _c.strip())
++
+     print('%d unidades y %d temas del trazado · %d cajas · %d renglones · %d trazos' % (
+         len(tr), sum(len(v) for v in tr.values()), sum(1 for r in pz.rects if r['visible']),
+         len(pz.textos), len(pz.lineas)))
+@@ -372,7 +393,7 @@
+         for f in fallas[:80]:
+             print('  ' + f)
+         return 1
+-    print('VERDE: los doce controles · temas nuevos del capítulo: %s' % (', '.join(nuevos) or 'ninguno (T-N12.3.6 ya en el trazado)'))
++    print('VERDE: los trece controles · temas nuevos del capítulo: %s' % (', '.join(nuevos) or 'ninguno (T-N12.3.6 ya en el trazado)'))
+     return 0
+ 
+ 
+--- a/Laminas/LG-06-Capa-IA/LEEME.md
++++ b/Laminas/LG-06-Capa-IA/LEEME.md
+@@ -118,3 +118,7 @@
+ ## Cierre de la cohesión (armado de las láminas, vuelta 1)
+ 
+ 2026-12-10, armador (carta 037 §3.5; `Cohesion/Decisiones-Presidencia.md`). D14: la marca de E-3 dice «la historia del temario (N12)», sin «ART §». La docstring de `b_recuadro` deja de citar la nota del verificador. SVG y PNG regenerados.
++
++## Fase 1400 (D34: sin el trazado)
++
++2026-12-10, armador de láminas del retrabajo. La marca de E-7 cita «(T-N12.6.3)», donde la guía comenta la plantilla de la batería, y el cierre dice «Contenido: los capítulos y temas de la guía 6, …». Cambia el SVG en esas dos líneas (mismo alto). El verificador suma un control: ni la definición (sus valores; una ruta a `Trazado.md` es metadato que el armado poda) ni el SVG citan el trazado. Fallas plantadas en copias, en rojo; con la lista vacía, rojo.
+--- a/Laminas/LG-06-Capa-IA/LG-06.def.json
++++ b/Laminas/LG-06-Capa-IA/LG-06.def.json
+@@ -1208,7 +1208,7 @@
+       "Una fila de la batería: «¿Qué defectos abiertos tiene el tramo T-12?» · anillo 1 · esperada: la cifra que da la consulta · no respondible: no.",
+       "Otra, no respondible: «¿Cuándo se va a reparar el tramo?» · esperada: «No está en la ayuda»."
+      ],
+-     "marca": "ILUSTRATIVO · la forma de la fila es la de la plantilla de la batería (Trazado §5)"
++     "marca": "ILUSTRATIVO · la forma de la fila es la de la plantilla de la batería (T-N12.6.3)"
+     },
+     {
+      "tipo": "malobueno",
+@@ -1584,7 +1584,7 @@
+     "id": "N-rotulo-lamina",
+     "titulo": "LG-06 2.2 · pizarra · 2026-12-10",
+     "p": [
+-     "9 capítulos · 33 temas · 27 ejemplos. Contenido: el trazado de la guía 6 (§2 y §6), el temario 2.1.1 (§5.6.1) y, para T-N12.3.5 y T-N12.3.6 y la zona del ecosistema, el capítulo U-N12.3 (errata 2.1.3). Sin infraestructura propia: la IA local es el «servidor Ollama local», tu ecosistema de IA local."
++     "9 capítulos · 33 temas · 27 ejemplos. Contenido: los capítulos y temas de la guía 6, el temario 2.1.1 (§5.6.1) y, para T-N12.3.5 y T-N12.3.6 y la zona del ecosistema, el capítulo U-N12.3 (errata 2.1.3). Sin infraestructura propia: la IA local es el «servidor Ollama local», tu ecosistema de IA local."
+     ]
+    }
+   ]
+--- a/Laminas/LG-06-Capa-IA/LG-06.svg
++++ b/Laminas/LG-06-Capa-IA/LG-06.svg
+@@ -614,8 +614,8 @@
+ <text x="1544" y="5652.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="23" fill="#1A1A1A">respondible: no.</tspan></text>
+ <text x="1544" y="5690.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="23" fill="#1A1A1A">Otra, no respondible: «¿Cuándo se va a reparar el tramo?» ·</tspan></text>
+ <text x="1544" y="5721.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="23" fill="#1A1A1A">esperada: «No está en la ayuda».</tspan></text>
+-<text x="1544" y="5756.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="20" fill="#444444">ILUSTRATIVO · la forma de la fila es la de la plantilla de la batería (Trazado</tspan></text>
+-<text x="1544" y="5783" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="20" fill="#444444">§5)</tspan></text>
++<text x="1544" y="5756.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="20" fill="#444444">ILUSTRATIVO · la forma de la fila es la de la plantilla de la batería</tspan></text>
++<text x="1544" y="5783" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="20" fill="#444444">(T-N12.6.3)</tspan></text>
+ <text x="1520" y="5845.4" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="20" fill="#444444">Malo frente a bueno · T-N12.6.1</tspan></text>
+ <text x="1540" y="5886.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">Malo:</tspan><tspan font-family="DejaVu Sans" font-size="23" fill="#1A1A1A"> «el test pasó, el</tspan></text>
+ <text x="1540" y="5917.1" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="23" fill="#1A1A1A">asistente funciona».</tspan></text>
+@@ -836,8 +836,8 @@
+ <text x="936" y="10808.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="23" fill="#1A1A1A">contexto, la marca que dice sobre qué</tspan></text>
+ <text x="936" y="10839.3" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="23" fill="#1A1A1A">pantalla se pregunta.</tspan></text>
+ <text x="1536" y="10256.8" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="23" fill="#111111" font-weight="bold">LG-06 2.2 · pizarra · 2026-12-10</tspan></text>
+-<text x="1536" y="10293.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="23" fill="#1A1A1A">9 capítulos · 33 temas · 27 ejemplos. Contenido: el trazado de la</tspan></text>
+-<text x="1536" y="10323.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="23" fill="#1A1A1A">guía 6 (§2 y §6), el temario 2.1.1 (§5.6.1) y, para T-N12.3.5 y</tspan></text>
++<text x="1536" y="10293.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="23" fill="#1A1A1A">9 capítulos · 33 temas · 27 ejemplos. Contenido: los capítulos y</tspan></text>
++<text x="1536" y="10323.5" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="23" fill="#1A1A1A">temas de la guía 6, el temario 2.1.1 (§5.6.1) y, para T-N12.3.5 y</tspan></text>
+ <text x="1536" y="10353.9" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="23" fill="#1A1A1A">T-N12.3.6 y la zona del ecosistema, el capítulo U-N12.3 (errata</tspan></text>
+ <text x="1536" y="10384.2" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="23" fill="#1A1A1A">2.1.3). Sin infraestructura propia: la IA local es el «servidor</tspan></text>
+ <text x="1536" y="10414.6" xml:space="preserve"><tspan font-family="DejaVu Sans" font-size="23" fill="#1A1A1A">Ollama local», tu ecosistema de IA local.</tspan></text>
+--- a/Laminas/LG-08-SDD-En-Equipo/Generadores/verificar_lg08.py
++++ b/Laminas/LG-08-SDD-En-Equipo/Generadores/verificar_lg08.py
+@@ -54,12 +54,15 @@
+     vuelta, las dos zonas, las notas y el rótulo) está en la hoja.
+ 15. Claves: cada bloque de la definición lleva su ancla; cada clave de la
+     investigación que nombra un ancla está en IS/Fuentes.md o IS/Busquedas.md,
+-    y cada bloque de contenido nombra una clave, un tema o la §6 del trazado.
++    y cada bloque de contenido nombra una clave, un tema o «La lámina de la
++    guía» (la sección de la guía 8 que la presenta).
+ 16. La zona «Lo que no se sabe»: está, y cada línea dice «no aparece» o «sin
+     probar».
+ 17. El molde de la serie SDD: las columnas, la paleta y cada estilo de esta
+     lámina son los de LG-05E.def.json, que se lee y no se toca.
+ 18. El SVG de la carpeta es el que sale de la definición (sin --def).
++19. Sin el trazado (D34): ni la definición ni el SVG citan el trazado; citan la
++    guía o el complemento publicado.
+ """
+ import json
+ import os
+@@ -556,8 +559,8 @@
+             if tid not in tz_temas:
+                 falla('15 claves', 'el ancla de «%s» nombra %s, que no está en la §2 del trazado' % (nombre, tid))
+         if b.get('t') in ('tema', 'artefacto', 'nota', 'rama', 'tabla', 'capas', 'ejemplo', 'malobueno'):
+-            if not (re.search(CLAVE, anc) or re.search(TEMA, anc) or 'Trazado §6' in anc):
+-                falla('15 claves', 'el ancla de «%s» no nombra una clave, un tema ni la §6 del trazado' % nombre)
++            if not (re.search(CLAVE, anc) or re.search(TEMA, anc) or '«La lámina de la guía»' in anc):
++                falla('15 claves', 'el ancla de «%s» no nombra una clave, un tema ni «La lámina de la guía»' % nombre)
+ 
+     # 16. Lo que no se sabe ------------------------------------------------------
+     nss = [e['item'] for e in p.elementos if e['id'] == 'Z-NO-SE-SABE']
+@@ -598,6 +601,25 @@
+                 if fh.read() != p.svg():
+                     falla('18 svg', 'LG-08.svg no es el que sale de la definición: hay que regenerarlo')
+ 
++    # 19. Sin el trazado (D34): lo que se publica, la definición y el SVG, cita la guía o
++    # el complemento publicado, nunca el trazado, que el lector no tiene. Una ruta a
++    # Trazado.md es un metadato de la bitácora, que el armado poda.
++    def _citas_del_trazado(texto):
++        return re.findall(r'(?i)[^"\n]{0,40}\btrazado\b[^"\n]{0,40}', texto.replace('Trazado.md', ''))
++    def _valores(o):
++        if isinstance(o, dict):
++            return [v for x in o.values() for v in _valores(x)]
++        if isinstance(o, list):
++            return [v for x in o for v in _valores(x)]
++        return [o] if isinstance(o, str) else []
++    # los valores, no las claves: la clave «trazado» con su ruta es metadato que el armado poda
++    _citas = _citas_del_trazado('\n'.join(_valores(d)))
++    _svg = ruta.replace('.def.json', '.svg')
++    if os.path.isfile(_svg):
++        _citas += _citas_del_trazado(open(_svg, encoding='utf-8').read())
++    for _c in _citas:
++        falla('19 sin trazado', 'cita el trazado: «%s»' % _c.strip())
++
+     print('Lienzo %d x %d px · %d formas · %d renglones · %d trazos · %d bloques'
+           % (p.W, p.H, len(p.formas), len(p.textos), len(p.trazos), len(p.elementos)))
+     print('Cobertura: %d pasos de la §6 del trazado (%s a %s); %d conceptos; %d conexiones; contraste mínimo %.2f:1'
+@@ -611,7 +633,7 @@
+         for r in rojo[:60]:
+             print(' -', r)
+         return 1
+-    print('VERDE: los dieciocho controles')
++    print('VERDE: los diecinueve controles')
+     return 0
+ 
+ 
+--- a/Laminas/LG-08-SDD-En-Equipo/LEEME.md
++++ b/Laminas/LG-08-SDD-En-Equipo/LEEME.md
+@@ -215,3 +215,7 @@
+ ## Cierre de la cohesión (armado de las láminas, vuelta 1)
+ 
+ 2026-12-10, armador (carta 037 §3.5; `Cohesion/Decisiones-Presidencia.md`). D8: «Lo que no se sabe» sigue a U-N14.1 («En lo leído, un solo analista trata SDD dentro de Scrum»), y EQ-8 suma que el ruleset deja afuera los PR contra la rama de la spec (U-N14.6). El control 14 lo comprueba contra el capítulo. El rótulo no cambia, porque lo fija el trazado. SVG y PNG regenerados.
++
++## Fase 1400 (D34: sin el trazado)
++
++2026-12-10, armador de láminas del retrabajo. El pie cita «la guía 8 (U-N14.1 a U-N14.7)». Las 50 anclas: «Trazado §6…» → «guía 8, «La lámina de la guía»» (con su EQ-k, rama, vuelta o zona); las de §4 → el tema de la guía 8 que remite (T-N14.3.2, T-N14.5.3, T-N14.6.2, T-N14.6.4). El control 15 acepta «La lámina de la guía» en lugar de «Trazado §6». Cambia el SVG en el pie (mismo alto). La versión no sube. El verificador suma un control: ni la definición (sus valores; una ruta a `Trazado.md` es metadato que el armado poda) ni el SVG citan el trazado. Fallas plantadas en copias, en rojo; con la lista vacía, rojo.
+--- a/Laminas/LG-08-SDD-En-Equipo/LG-08.def.json
++++ b/Laminas/LG-08-SDD-En-Equipo/LG-08.def.json
+@@ -204,40 +204,40 @@
+    "id": "TITULO",
+    "estilo": "titulo",
+    "texto": "Guía 8 · C en equipo: el recorrido de un requerimiento",
+-   "ancla": "Trazado §6; carta 038, decisión 1"
++   "ancla": "guía 8, «La lámina de la guía»; carta 038, decisión 1"
+   },
+   {
+    "t": "texto",
+    "id": "ARCO",
+    "estilo": "arco",
+    "texto": "Cómo un pedido que llega a un equipo se vuelve un issue, el issue una spec con su dueño, y la spec un cambio revisado y fusionado: varias personas, cada una con su agente, sobre el mismo repositorio.",
+-   "ancla": "Trazado §6, «La frase del arco»"
++   "ancla": "guía 8, «La lámina de la guía»"
+   },
+   {
+    "t": "texto",
+    "id": "ENTRADA",
+    "estilo": "entrada",
+    "texto": "Llega un pedido y somos varios: ¿cómo lo llevamos, cada uno con su agente, hasta un cambio revisado y fusionado?",
+-   "ancla": "Trazado §6, «La pregunta que abre»"
++   "ancla": "guía 8, «La lámina de la guía»"
+   },
+   {
+    "t": "texto",
+    "id": "LECTURA",
+    "estilo": "lectura",
+    "texto": "Cómo se lee: De arriba abajo, un paso por fila: a la izquierda, el paso y su pregunta; en el centro, lo que deja; a la derecha, el caso. ★ marca lo que es convención de esta guía. En cada caja, quién hace el paso: la persona, su agente o GitHub.",
+-   "ancla": "Trazado §6, «Cómo se lee»"
++   "ancla": "guía 8, «La lámina de la guía»"
+   },
+   {
+    "t": "texto",
+    "id": "AVISO",
+    "estilo": "lectura",
+    "texto": "Borrador de la lámina. El caso es ILUSTRATIVO, con personas inventadas.",
+-   "ancla": "Trazado, ficha («Los ids N14 son propuesta») y §6; carta 038, decisión 9"
++   "ancla": "guía 8, «La lámina de la guía»; carta 038, decisión 9"
+   }
+  ],
+  "mapa": {
+   "titulo": "Quién pone qué · T-N14.1.1",
+-  "ancla": "Trazado §6, «Qué se ve primero»; T-N14.1.1",
++  "ancla": "guía 8, «La lámina de la guía»; T-N14.1.1",
+   "columnas": {
+    "a": [
+     40,
+@@ -279,7 +279,7 @@
+     "lineas": [
+      "Agente: el local de cada persona. Copilot, asignado a un issue, es otra cosa."
+     ],
+-    "ancla": "Trazado §6, «Notas»; T-N14.2.2; I4-G18; I4-G24; I4-G25"
++    "ancla": "guía 8, «La lámina de la guía»; T-N14.2.2; I4-G18; I4-G24; I4-G25"
+    }
+   ],
+   "b": [
+@@ -324,7 +324,7 @@
+  "bajada": {
+   "entrada": "A-ISSUE",
+   "texto": "La flecha sigue el camino más largo: el del pedido que se evalúa y llega a una spec. Las ramas de los pasos 2 y 3 dicen qué pedidos salen antes o saltean pasos. El ciclo de la spec (pasos 4 y 5) es el de la guía 5: acá no se vuelve a explicar.",
+-  "ancla": "Trazado §6, «Los pasos» y boceto; carta 038 §2, regla 6"
++  "ancla": "guía 8, «La lámina de la guía»; carta 038 §2, regla 6"
+  },
+  "pasos": [
+   {
+@@ -339,7 +339,7 @@
+        "nombre": "El pedido entra como issue",
+        "unidad": "U-N14.3 Relevar: del pedido al issue",
+        "pregunta": "¿Qué problema hay, para quién, y cómo sabremos que está resuelto?",
+-       "ancla": "Trazado §6, EQ-1; T-N14.3.2"
++       "ancla": "guía 8, «La lámina de la guía», EQ-1; T-N14.3.2"
+       },
+       {
+        "t": "tema",
+@@ -363,7 +363,7 @@
+        ],
+        "persona": "lo escribe.",
+        "github": "pone el tipo y la etiqueta.",
+-       "ancla": "Trazado §6, EQ-1; T-N14.3.2; I2-F3; T-N14.2.1; GE-F01"
++       "ancla": "guía 8, «La lámina de la guía», EQ-1; T-N14.3.2; I2-F3; T-N14.2.1; GE-F01"
+       }
+      ],
+      "der": [
+@@ -373,7 +373,7 @@
+        "malo": "«Hay que agregar los bacheos.»",
+        "bueno": "Problema: la persona de carga no puede registrar un bacheo sobre un tramo que ya existe.\nCasos de uso: dar de alta un bacheo con su progresiva y su área.\nCriterios: en el tramo RN99990020, un bacheo en el km 3,25 con 1,80 m² queda registrado como detectado; una progresiva fuera del tramo se rechaza.",
+        "marca": "ILUSTRATIVO · sale de la historia HC-5 del caso; los separan el problema, los casos de uso y los criterios",
+-       "ancla": "Trazado §6, «El caso de cada paso»; EJ-N14.3; Caso-De-Estudio.md, HC-5 (E2)"
++       "ancla": "guía 8, «La lámina de la guía»; EJ-N14.3; Caso-De-Estudio.md, HC-5 (E2)"
+       },
+       {
+        "t": "nota",
+@@ -381,7 +381,7 @@
+        "lineas": [
+         "Vista previa al 9/12/2026: formularios, estados y asignación a Copilot."
+        ],
+-       "ancla": "Trazado §6, «Notas», y §9.1, 9; U-N14.2; GE-F01; I4-G15; I4-G18"
++       "ancla": "guía 8, «La lámina de la guía»; U-N14.2; GE-F01; I4-G15; I4-G18"
+       },
+       {
+        "t": "remisiones",
+@@ -389,7 +389,7 @@
+        "items": [
+         "→ guía 3"
+        ],
+-       "ancla": "Trazado §4: T-N7.3.3 y T-N7.3.4, en T-N14.3.2"
++       "ancla": "guía 8, T-N14.3.2: remite a T-N7.3.3 y T-N7.3.4 (guía 3)"
+       }
+      ]
+     }
+@@ -407,7 +407,7 @@
+        "nombre": "Clasificar",
+        "unidad": "U-N14.4 El requerimiento nuevo",
+        "pregunta": "¿Es un defecto, un cambio chico, una idea a evaluar o un cambio de intención?",
+-       "ancla": "Trazado §6, EQ-2; T-N14.4.1"
++       "ancla": "guía 8, «La lámina de la guía», EQ-2; T-N14.4.1"
+       },
+       {
+        "t": "tema",
+@@ -437,7 +437,7 @@
+         "- cambio de intención"
+        ],
+        "persona": "clasifica y elige el camino.",
+-       "ancla": "Trazado §6, EQ-2; T-N14.4.1; I3-F1"
++       "ancla": "guía 8, «La lámina de la guía», EQ-2; T-N14.4.1; I3-F1"
+       }
+      ],
+      "der": [
+@@ -463,14 +463,14 @@
+          "texto": "al paso 4"
+         }
+        ],
+-       "ancla": "Trazado §6, «Rama de EQ-2»; T-N14.4.1; T-N14.4.2; I3-F1"
++       "ancla": "guía 8, «La lámina de la guía», rama de EQ-2; T-N14.4.1; T-N14.4.2; I3-F1"
+       },
+       {
+        "t": "ejemplo",
+        "rotulo": "El pedido del caso:",
+        "cita": "El alta de bacheos todavía no está en el sistema. Cambio de intención: a la spec.",
+        "marca": "ILUSTRATIVO",
+-       "ancla": "Trazado §6, «El caso de cada paso»; EJ-N14.5; Caso-De-Estudio.md, I3 (E2)"
++       "ancla": "guía 8, «La lámina de la guía»; EJ-N14.5; Caso-De-Estudio.md, I3 (E2)"
+       }
+      ]
+     }
+@@ -488,7 +488,7 @@
+        "nombre": "Evaluar · assess (opcional)",
+        "unidad": "U-N14.3 Relevar: del pedido al issue",
+        "pregunta": "¿Vale la pena especificarlo?",
+-       "ancla": "Trazado §6, EQ-3; T-N14.3.3"
++       "ancla": "guía 8, «La lámina de la guía», EQ-3; T-N14.3.3"
+       },
+       {
+        "t": "tema",
+@@ -503,7 +503,7 @@
+        "id": "T-N14.4.1",
+        "titulo": "Quién decide que un pedido se evalúa",
+        "es": "En el proyecto Spec Kit, los mantenedores deciden si se evalúa y qué se hace con el veredicto. En un equipo, quién lo decide no aparece en lo leído.",
+-       "ancla": "Trazado §6, EQ-3 («Quién»); T-N14.4.1; I2-F3; GE-L04"
++       "ancla": "guía 8, «La lámina de la guía», EQ-3; T-N14.4.1; I2-F3; GE-L04"
+       }
+      ],
+      "cen": [
+@@ -517,7 +517,7 @@
+         "kill"
+        ],
+        "agente": "da el veredicto.",
+-       "ancla": "Trazado §6, EQ-3; T-N14.3.3; I2-F4"
++       "ancla": "guía 8, «La lámina de la guía», EQ-3; T-N14.3.3; I2-F4"
+       }
+      ],
+      "der": [
+@@ -539,7 +539,7 @@
+          "texto": "se cierra, con su motivo"
+         }
+        ],
+-       "ancla": "Trazado §6, «Rama de EQ-3»; T-N14.3.3; I2-F4"
++       "ancla": "guía 8, «La lámina de la guía», rama de EQ-3; T-N14.3.3; I2-F4"
+       },
+       {
+        "t": "nota",
+@@ -548,7 +548,7 @@
+        "lineas": [
+         "La idea dudosa del caso y su veredicto salen de la corrida del ejemplo EJ-N14.4. Hasta que esté corrida, acá no se escribe un veredicto."
+        ],
+-       "ancla": "Trazado §6, «El caso de cada paso» («cuando esté corrida»), y §3, EJ-N14.4; carta 038 §2, regla 8 (M5)"
++       "ancla": "guía 8, «La lámina de la guía»; EJ-N14.4; carta 038 §2, regla 8 (M5)"
+       }
+      ]
+     }
+@@ -566,7 +566,7 @@
+        "nombre": "La spec, con su dueño y su rama ★",
+        "unidad": "U-N14.5 Repartir: una spec, un issue, un dueño con su agente",
+        "pregunta": "¿Quién responde por esta spec, y en qué rama vive?",
+-       "ancla": "Trazado §6, EQ-4; T-N14.5.1"
++       "ancla": "guía 8, «La lámina de la guía», EQ-4; T-N14.5.1"
+       },
+       {
+        "t": "tema",
+@@ -589,7 +589,7 @@
+        ],
+        "persona": "la dueña de la spec, con su agente.",
+        "agente": "el local de la dueña.",
+-       "ancla": "Trazado §6, EQ-4; T-N14.5.1; T-N11.2.1 (guía 4)"
++       "ancla": "guía 8, «La lámina de la guía», EQ-4; T-N14.5.1; T-N11.2.1 (guía 4)"
+       }
+      ],
+      "der": [
+@@ -598,7 +598,7 @@
+        "id": "V1-ROT",
+        "estilo": "vuelta",
+        "texto": "↺ Si cambia un requisito con el trabajo en curso, primero la spec.",
+-       "ancla": "Trazado §6, «Vuelta»; T-N14.4.3; I3-F1; T-N8.4.2 (guía 5)"
++       "ancla": "guía 8, «La lámina de la guía», vuelta ↺; T-N14.4.3; I3-F1; T-N8.4.2 (guía 5)"
+       },
+       {
+        "t": "tabla",
+@@ -631,7 +631,7 @@
+         ]
+        ],
+        "marca": "ILUSTRATIVO · personas, números y nombres de rama inventados",
+-       "ancla": "Trazado §6, «El caso de cada paso»; EJ-N14.6 (a); Caso-De-Estudio.md, I2 (E1) e I3 (E2)"
++       "ancla": "guía 8, «La lámina de la guía»; EJ-N14.6 (a); Caso-De-Estudio.md, I2 (E1) e I3 (E2)"
+       },
+       {
+        "t": "remisiones",
+@@ -640,7 +640,7 @@
+         "→ guía 5",
+         "→ LG-05E"
+        ],
+-       "ancla": "Trazado §6, «Remisiones», y §4: U-N8.1 a U-N8.4"
++       "ancla": "guía 8, «La lámina de la guía»: remite a U-N8.1 a U-N8.4 (guía 5)"
+       }
+      ]
+     }
+@@ -658,7 +658,7 @@
+        "nombre": "Plan y tareas",
+        "unidad": "U-N14.5 Repartir: una spec, un issue, un dueño con su agente",
+        "pregunta": "¿Qué tareas hay, y cuáles se reparten?",
+-       "ancla": "Trazado §6, EQ-5; T-N14.5.3"
++       "ancla": "guía 8, «La lámina de la guía», EQ-5; T-N14.5.3"
+       },
+       {
+        "t": "tema",
+@@ -683,7 +683,7 @@
+        ],
+        "agente": "arma el plan y las tareas.",
+        "persona": "revisa lo que arma su agente.",
+-       "ancla": "Trazado §6, EQ-5; T-N14.5.3; T-N14.5.1; GE-L05"
++       "ancla": "guía 8, «La lámina de la guía», EQ-5; T-N14.5.3; T-N14.5.1; GE-L05"
+       }
+      ],
+      "der": [
+@@ -692,7 +692,7 @@
+        "rotulo": "Las tareas de E2:",
+        "cita": "Las reglas del bacheo, el caso de uso del alta, el endpoint y sus pruebas. Bruno las lleva todas con su agente y las sigue en tasks.md: no se reparten, y no hay issues de tarea.",
+        "marca": "ILUSTRATIVO",
+-       "ancla": "Trazado §6, «El caso de cada paso»; Caso-De-Estudio.md, HC-5 («Estado del código»)"
++       "ancla": "guía 8, «La lámina de la guía»; Caso-De-Estudio.md, HC-5 («Estado del código»)"
+       },
+       {
+        "t": "remisiones",
+@@ -701,7 +701,7 @@
+         "→ guía 5",
+         "→ LG-05E"
+        ],
+-       "ancla": "Trazado §6, «Remisiones», y §4: T-N8.3.2"
++       "ancla": "guía 8, T-N14.5.3: remite a T-N8.3.2 (guía 5)"
+       }
+      ]
+     }
+@@ -719,7 +719,7 @@
+        "nombre": "El PR",
+        "unidad": "U-N14.6 El PR: de la rama de la spec a la fusión",
+        "pregunta": "¿Qué cambia, por qué, y qué issue cierra?",
+-       "ancla": "Trazado §6, EQ-6; T-N14.6.1; T-N14.6.2"
++       "ancla": "guía 8, «La lámina de la guía», EQ-6; T-N14.6.1; T-N14.6.2"
+       },
+       {
+        "t": "tema",
+@@ -750,7 +750,7 @@
+        "persona": "lo abre, ella o su agente.",
+        "agente": "puede abrirlo.",
+        "github": "pide la revisión.",
+-       "ancla": "Trazado §6, EQ-6; T-N14.6.1; T-N14.6.2; I4-G04"
++       "ancla": "guía 8, «La lámina de la guía», EQ-6; T-N14.6.1; T-N14.6.2; I4-G04"
+       }
+      ],
+      "der": [
+@@ -759,7 +759,7 @@
+        "rotulo": "El PR de E2:",
+        "cita": "Título: «Alta de bacheos sobre un tramo». En la descripción, qué cambia y por qué, y una línea: Closes #15.",
+        "marca": "ILUSTRATIVO",
+-       "ancla": "Trazado §6, «El caso de cada paso»; T-N14.6.2; I4-G04"
++       "ancla": "guía 8, «La lámina de la guía»; T-N14.6.2; I4-G04"
+       },
+       {
+        "t": "nota",
+@@ -767,7 +767,7 @@
+        "lineas": [
+         "Closes #n sólo vale contra la rama por defecto."
+        ],
+-       "ancla": "Trazado §6, «Notas»; T-N14.6.2; I4-G04"
++       "ancla": "guía 8, «La lámina de la guía»; T-N14.6.2; I4-G04"
+       },
+       {
+        "t": "remisiones",
+@@ -775,7 +775,7 @@
+        "items": [
+         "→ Entorno"
+        ],
+-       "ancla": "Trazado §6, «Remisiones», y §4: T-N6.1.2"
++       "ancla": "guía 8, T-N14.6.2: remite a T-N6.1.2 (complemento de entorno)"
+       }
+      ]
+     }
+@@ -793,7 +793,7 @@
+        "nombre": "La revisión",
+        "unidad": "U-N14.6 El PR: de la rama de la spec a la fusión",
+        "pregunta": "¿Otra persona entiende el cambio y lo aprueba?",
+-       "ancla": "Trazado §6, EQ-7; T-N14.6.3"
++       "ancla": "guía 8, «La lámina de la guía», EQ-7; T-N14.6.3"
+       },
+       {
+        "t": "tema",
+@@ -815,7 +815,7 @@
+         "Request changes"
+        ],
+        "persona": "otra, nunca el autor.",
+-       "ancla": "Trazado §6, EQ-7; T-N14.6.3; I4-G05; I4-G06"
++       "ancla": "guía 8, «La lámina de la guía», EQ-7; T-N14.6.3; I4-G05; I4-G06"
+       }
+      ],
+      "der": [
+@@ -824,7 +824,7 @@
+        "rotulo": "Quién revisa el PR de E2:",
+        "cita": "Ana revisa el PR de Bruno: pide un cambio (Request changes), Bruno lo corrige y Ana lo aprueba (Approve). Bruno, que es el autor, no aprueba su PR.",
+        "marca": "ILUSTRATIVO",
+-       "ancla": "Trazado §6, «El caso de cada paso»; T-N14.6.3; I4-G06"
++       "ancla": "guía 8, «La lámina de la guía»; T-N14.6.3; I4-G06"
+       }
+      ]
+     }
+@@ -842,7 +842,7 @@
+        "nombre": "La fusión",
+        "unidad": "U-N14.6 El PR: de la rama de la spec a la fusión",
+        "pregunta": "¿Se cumplen las reglas de la rama?",
+-       "ancla": "Trazado §6, EQ-8; T-N14.6.4"
++       "ancla": "guía 8, «La lámina de la guía», EQ-8; T-N14.6.4"
+       },
+       {
+        "t": "tema",
+@@ -865,7 +865,7 @@
+        ],
+        "persona": "fusiona.",
+        "github": "aplica el ruleset, si el plan de la cuenta lo permite.",
+-       "ancla": "Trazado §6, EQ-8; T-N14.6.4; I4-G04; I4-G09"
++       "ancla": "guía 8, «La lámina de la guía», EQ-8; T-N14.6.4; I4-G04; I4-G09"
+       }
+      ],
+      "der": [
+@@ -874,7 +874,7 @@
+        "rotulo": "La regla que deja fusionar el PR de E2:",
+        "cita": "El ruleset de la rama por defecto pide un PR y una aprobación. Con la de Ana, Bruno fusiona: el cambio queda en la rama por defecto y el issue #15 se cierra.",
+        "marca": "ILUSTRATIVO",
+-       "ancla": "Trazado §6, «El caso de cada paso»; T-N14.6.4; I4-G09; I4-G04"
++       "ancla": "guía 8, «La lámina de la guía»; T-N14.6.4; I4-G09; I4-G04"
+       },
+       {
+        "t": "nota",
+@@ -883,7 +883,7 @@
+         "En un repositorio privado, CODEOWNERS y el ruleset piden un plan pago de GitHub.",
+         "El ruleset de esta guía apunta sólo a la rama por defecto: los PR contra la rama de la spec entran sin regla, también con plan pago, y se revisan por acuerdo del equipo (Inf.)."
+        ],
+-       "ancla": "Trazado §6, «Notas», y §5, «El aviso de plan»; T-N14.6.4; T-N14.6.1; GE-F03; GE-F06"
++       "ancla": "guía 8, «La lámina de la guía»; T-N14.6.4, el aviso del plan; T-N14.6.1; GE-F03; GE-F06"
+       },
+       {
+        "t": "remisiones",
+@@ -891,7 +891,7 @@
+        "items": [
+         "→ Entorno"
+        ],
+-       "ancla": "Trazado §4: U-N6.6, en T-N14.6.4"
++       "ancla": "guía 8, T-N14.6.4: remite a U-N6.6 (complemento de entorno)"
+       }
+      ]
+     }
+@@ -907,13 +907,13 @@
+    "desde_y": 0.5,
+    "hasta_y": 0.5,
+    "rotulo": "↺ Si cambia un requisito con el trabajo en curso, primero la spec.",
+-   "ancla": "Trazado §6, «Vuelta»; T-N14.4.3; I3-F1"
++   "ancla": "guía 8, «La lámina de la guía», vuelta ↺; T-N14.4.3; I3-F1"
+   }
+  ],
+  "cierre": {
+   "titulo": "Lo que es de esta guía, y lo que no se sabe",
+   "id_titulo": "CIERRE-TITULO",
+-  "ancla": "Trazado §6, zonas «Convención de esta guía» y «Lo que no se sabe»; carta 038 §3.4",
++  "ancla": "guía 8, «La lámina de la guía», zonas «Convención de esta guía» y «Lo que no se sabe»; carta 038 §3.4",
+   "columnas": {
+    "a": [
+     40,
+@@ -932,7 +932,7 @@
+     "lineas": [
+      "Una spec = un issue padre, una rama, un PR y un dueño con su agente. No la prescriben Spec Kit ni GitHub. No está probada con un equipo."
+     ],
+-    "ancla": "Trazado §6, zona «Convención de esta guía»; T-N14.5.1; R-B06; I3-L3; carta 038 §2, regla 3"
++    "ancla": "guía 8, «La lámina de la guía», zona «Convención de esta guía»; T-N14.5.1; R-B06; I3-L3; carta 038 §2, regla 3"
+    },
+    {
+     "t": "remisiones",
+@@ -943,7 +943,7 @@
+      "→ guía 3: la historia, el backlog y el Sprint",
+      "→ guía 4: el agente"
+     ],
+-    "ancla": "Trazado §6, «Remisiones», y §4"
++    "ancla": "guía 8, «La lámina de la guía», remisiones"
+    }
+   ],
+   "b": [
+@@ -956,14 +956,14 @@
+      "Quién decide que un pedido entra, en un equipo de producto: en lo leído no aparece. En el proyecto Spec Kit, los mantenedores.",
+      "SDD dentro de Scrum: una lectura de esta guía, sin probar; en lo leído, la trata un solo analista."
+     ],
+-    "ancla": "Trazado §6, zona «Lo que no se sabe»; T-N14.7.2; T-N14.1.3; R-B13; R-B14; R-B15; GE-L04; I2-F3; I2-F23"
++    "ancla": "guía 8, «La lámina de la guía», zona «Lo que no se sabe»; T-N14.7.2; T-N14.1.3; R-B13; R-B14; R-B15; GE-L04; I2-F3; I2-F23"
+    }
+   ]
+  },
+  "pie": {
+-  "texto": "Fuentes: el trazado de la guía 8 (§6, el concepto de esta lámina) y la investigación del SDD de esta colección (9/12/2026), que leyó Spec Kit 1.4.9 (su documentación y las extensiones assess, bug y github), el curso de Spec Kit en Microsoft Learn y GitHub Docs (issues, sub-issues, Projects, pull requests, revisiones, rulesets y CODEOWNERS). Cada bloque lleva en la definición la clave de su fuente. Glosas: issue, la unidad de trabajo de GitHub · PR, el pedido de sumar un cambio, que otro revisa · ruleset, las reglas de una rama · CODEOWNERS, el archivo que dice a quién se le pide la revisión.",
++  "texto": "Fuentes: la guía 8 (U-N14.1 a U-N14.7) y la investigación del SDD de esta colección (9/12/2026), que leyó Spec Kit 1.4.9 (su documentación y las extensiones assess, bug y github), el curso de Spec Kit en Microsoft Learn y GitHub Docs (issues, sub-issues, Projects, pull requests, revisiones, rulesets y CODEOWNERS). Cada bloque lleva en la definición la clave de su fuente. Glosas: issue, la unidad de trabajo de GitHub · PR, el pedido de sumar un cambio, que otro revisa · ruleset, las reglas de una rama · CODEOWNERS, el archivo que dice a quién se le pide la revisión.",
+   "rotulo": "LG-08 1.0 · pizarra · borrador · 2026-12-09",
+   "rotulo_ancho": 760,
+-  "ancla": "IS/Fuentes.md e IS/Busquedas.md; T-N14.2.1; T-N14.6.4; Trazado §6, «Rótulo»"
++  "ancla": "IS/Fuentes.md e IS/Busquedas.md; T-N14.2.1; T-N14.6.4; guía 8, «La lámina de la guía»"
+  }
+ }
+--- a/Laminas/LG-08-SDD-En-Equipo/LG-08.svg
++++ b/Laminas/LG-08-SDD-En-Equipo/LG-08.svg
+@@ -399,10 +399,10 @@
+ <text x="1298" y="5075.2" font-family="DejaVu Sans" font-size="22" fill="#111111">proyecto Spec Kit, los mantenedores.</text>
+ <text x="1298" y="5105.8" font-family="DejaVu Sans" font-size="22" fill="#111111">SDD dentro de Scrum: una lectura de esta guía, sin probar; en lo leído, la trata un solo</text>
+ <text x="1298" y="5134.4" font-family="DejaVu Sans" font-size="22" fill="#111111">analista.</text>
+-<text x="40" y="5256.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuentes: el trazado de la guía 8 (§6, el concepto de esta lámina) y la investigación del SDD de esta colección (9/12/2026), que leyó</text>
+-<text x="40" y="5285" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Spec Kit 1.4.9 (su documentación y las extensiones assess, bug y github), el curso de Spec Kit en Microsoft Learn y GitHub Docs</text>
+-<text x="40" y="5313.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">(issues, sub-issues, Projects, pull requests, revisiones, rulesets y CODEOWNERS). Cada bloque lleva en la definición la clave de su</text>
+-<text x="40" y="5342.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">fuente. Glosas: issue, la unidad de trabajo de GitHub · PR, el pedido de sumar un cambio, que otro revisa · ruleset, las reglas de una</text>
+-<text x="40" y="5370.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">rama · CODEOWNERS, el archivo que dice a quién se le pide la revisión.</text>
++<text x="40" y="5256.4" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Fuentes: la guía 8 (U-N14.1 a U-N14.7) y la investigación del SDD de esta colección (9/12/2026), que leyó Spec Kit 1.4.9 (su</text>
++<text x="40" y="5285" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">documentación y las extensiones assess, bug y github), el curso de Spec Kit en Microsoft Learn y GitHub Docs (issues, sub-issues,</text>
++<text x="40" y="5313.6" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">Projects, pull requests, revisiones, rulesets y CODEOWNERS). Cada bloque lleva en la definición la clave de su fuente. Glosas: issue,</text>
++<text x="40" y="5342.2" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">la unidad de trabajo de GitHub · PR, el pedido de sumar un cambio, que otro revisa · ruleset, las reglas de una rama · CODEOWNERS,</text>
++<text x="40" y="5370.8" font-family="DejaVu Sans" font-size="22" fill="#4A4A4A">el archivo que dice a quién se le pide la revisión.</text>
+ <text x="1618" y="5272.4" font-family="DejaVu Sans" font-size="24" fill="#111111" font-weight="bold">LG-08 1.0 · pizarra · borrador · 2026-12-09</text>
+ </svg>

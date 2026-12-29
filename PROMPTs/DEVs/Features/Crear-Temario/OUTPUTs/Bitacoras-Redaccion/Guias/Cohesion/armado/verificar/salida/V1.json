@@ -1,0 +1,105 @@
+{
+ "archivos": 5206,
+ "por_clase": {},
+ "por_zona": {},
+ "hallazgos": [],
+ "excepciones": [
+  {
+   "archivo": "Ejemplos/04-Agentes/06-Agent-Skills/registrar-bacheo/SKILL.md",
+   "L": 18,
+   "clase": "quien pidió",
+   "donde": "prosa",
+   "cita": "ahora y `autorAlta` con el nombre de la cuenta de quien pidió. Si no sabés quién pidió, preguntalo. 5"
+  },
+  {
+   "archivo": "Ejemplos/04-Agentes/06-Agent-Skills/registrar-bacheo/references/formato-del-registro.md",
+   "L": 15,
+   "clase": "quien pidió",
+   "donde": "prosa",
+   "cita": "3:00` | | `autorAlta` | El nombre de la cuenta de quien pidió el alta | `carga.ejemplo` |  Para gener",
+   "posible_dominio": true
+  },
+  {
+   "archivo": "Ejemplos/05-SDD/EJ-N8.17-E2E-Desde-La-Spec/b/specs/001-alta-tramo/checklists/requirements.md",
+   "L": 35,
+   "clase": "quien pidió",
+   "donde": "prosa",
+   "cita": "n»: FR-015 nombra PostgreSQL con PostGIS   porque quien pidió la funcionalidad lo exige explícitament",
+   "posible_dominio": true
+  },
+  {
+   "archivo": "Ejemplos/05-SDD/EJ-N8.6-Spec-E1/specs/001-alta-tramo/checklists/requirements.md",
+   "L": 35,
+   "clase": "quien pidió",
+   "donde": "prosa",
+   "cita": "n»: FR-015 nombra PostgreSQL con PostGIS   porque quien pidió la funcionalidad lo exige explícitament",
+   "posible_dominio": true
+  },
+  {
+   "archivo": "Ejemplos/05-SDD/EJ-N8.7-Clarify-E1/specs/001-alta-tramo/checklists/requirements.md",
+   "L": 35,
+   "clase": "quien pidió",
+   "donde": "prosa",
+   "cita": "n»: FR-015 nombra PostgreSQL con PostGIS   porque quien pidió la funcionalidad lo exige explícitament",
+   "posible_dominio": true
+  },
+  {
+   "archivo": "Ejemplos/05-SDD/EJ-N8.8-Plan-Y-Tareas-E1/specs/001-alta-tramo/checklists/requirements.md",
+   "L": 35,
+   "clase": "quien pidió",
+   "donde": "prosa",
+   "cita": "n»: FR-015 nombra PostgreSQL con PostGIS   porque quien pidió la funcionalidad lo exige explícitament",
+   "posible_dominio": true
+  },
+  {
+   "archivo": "Ejemplos/05-SDD/EJ-N8.9-Converge-Y-Matriz-E1/specs/001-alta-tramo/checklists/requirements.md",
+   "L": 35,
+   "clase": "quien pidió",
+   "donde": "prosa",
+   "cita": "n»: FR-015 nombra PostgreSQL con PostGIS   porque quien pidió la funcionalidad lo exige explícitament",
+   "posible_dominio": true
+  },
+  {
+   "archivo": "Ejemplos/08-SDD-En-Equipo/EJ-N14.4-Assess/.specify/assessments/prioridad-de-reparacion/concept.md",
+   "L": 16,
+   "clase": "quien pidió",
+   "donde": "prosa",
+   "cita": "ma de Activos Viales por   ahora. Se identifica a quien pidió la funcionalidad, se observa cómo se pr",
+   "posible_dominio": true
+  },
+  {
+   "archivo": "Guias/04-Agentes/Agentes.md",
+   "L": 4038,
+   "clase": "quien pidió",
+   "donde": "código",
+   "cita": "ahora y `autorAlta` con el nombre de la cuenta de quien pidió. Si no sabés quién pidió, preguntalo. 5"
+  },
+  {
+   "archivo": "Guias/04-Agentes/Agentes.md",
+   "L": 4078,
+   "clase": "quien pidió",
+   "donde": "código",
+   "cita": "3:00` | | `autorAlta` | El nombre de la cuenta de quien pidió el alta | `carga.ejemplo` |  Para gener",
+   "posible_dominio": true
+  },
+  {
+   "archivo": "Guias/05-Desarrollo-Con-SDD/Desarrollo-Con-SDD.md",
+   "L": 1527,
+   "clase": "quien pidió",
+   "donde": "prosa",
+   "cita": "rol: «FR-015 nombra PostgreSQL con PostGIS porque quien pidió la funcionalidad lo exige explícitament",
+   "posible_dominio": true
+  },
+  {
+   "archivo": "Integracion/ID-2-Misma-Porcion-B-Y-C/C-Con-SDD/specs/001-alta-tramo/checklists/requirements.md",
+   "L": 35,
+   "clase": "quien pidió",
+   "donde": "prosa",
+   "cita": "n»: FR-015 nombra PostgreSQL con PostGIS   porque quien pidió la funcionalidad lo exige explícitament",
+   "posible_dominio": true
+  }
+ ],
+ "control": "V1",
+ "veredicto": "VERDE",
+ "resumen": "5206 archivos; 0 coincidencias (12 por excepción: despacho 1163 §3 y D11)"
+}

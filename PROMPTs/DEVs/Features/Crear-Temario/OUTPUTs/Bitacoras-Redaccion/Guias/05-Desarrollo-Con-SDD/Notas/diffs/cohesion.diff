@@ -1,0 +1,496 @@
+--- a/00-Frontmatter.md
++++ b/00-Frontmatter.md
+@@ -5,9 +5,9 @@
+ version: 0.1.0
+ status: borrador
+ origin: ai-assisted
+-confidence: "alta en lo citado de Spec Kit v1.4.9 (etiqueta y commit 37ab63b) y en lo capturado en SALIDA.md (EJ-N8.5 a EJ-N8.9 y EJ-N8.17, cada sesión con el agente copiada, no redactada); media en lo rotulado como criterio de esta guía y en las equivalencias entre B y C (EJ-N8.12), que son analogías; los datos del caso y las respuestas del practicante para clarify son ILUSTRATIVOS. Una corrida con un agente no es determinista: otra corrida con la misma consigna puede dar otro texto. SIN VERIFICAR: el ciclo con un modelo local (ningún ejemplo lo corre), la tabla de decisión de niveles de T-N8.1.2, el minuto del video del esquema SDLC ↔ SDD, si la constitución sola alcanza para que aparezcan tareas de prueba, si el gancho de una extensión puede correr pruebas, la versión de Python con que se armó la matriz de EJ-N8.9 y la causa de la corrida anómala anotada en U-N8.4. EJ-N8.4 tiene pendiente su SALIDA.md (el listado consta sólo en las notas), y EJ-N8.10 queda A CONSTRUIR con la integración ID-2"
++confidence: "alta en lo citado de Spec Kit v1.4.9 (etiqueta y commit 37ab63b) y en lo capturado en SALIDA.md (EJ-N8.5 a EJ-N8.9 y EJ-N8.17, cada sesión con el agente copiada, no redactada); media en lo rotulado como criterio de esta guía y en las equivalencias entre B y C (EJ-N8.12), que son analogías; los datos del caso y las respuestas del practicante para clarify son ILUSTRATIVOS. Una corrida con un agente no es determinista: otra corrida con la misma consigna puede dar otro texto. SIN VERIFICAR: el ciclo con un modelo local (ningún ejemplo lo corre), la tabla de decisión de niveles de T-N8.1.2, el minuto del video del esquema SDLC ↔ SDD, si la constitución sola alcanza para que aparezcan tareas de prueba, si el gancho de una extensión puede correr pruebas, la versión de Python con que se armó la matriz de EJ-N8.9 y la causa de la corrida anómala anotada en U-N8.4. EJ-N8.10, la comparación de la integración ID-2, se escribió con lo registrado en sus piezas: es un contraste y no mide cuál línea conviene"
+ owner: "<responsable del repo de guías>"
+-last_review: 2026-12-09
++last_review: 2026-12-10
+ audience: [practicante que ya construyó la arquitectura de la guía 1, leyó la guía 4 y va a construir una funcionalidad del caso con un agente de código]
+ prerequisites: ["Guía 1: U-N1.2, U-N1.4 a U-N1.6, U-N3.2", "Guía 2: U-N5.2, U-N5.3; U-N5.5 para la prueba E2E (EJ-N8.17)", "Guía 4: U-N11.1 a U-N11.3", "Complemento de Entorno: U-N6.1", "Para instalar Spec Kit (T-N8.0.5): Python 3.11+, uv, git y la clave de integración del agente", "Recomendadas para U-N8.1, no requisito: guía 3, U-N7.3 a U-N7.5"]
+ sdk_validado: "Spec Kit (specify-cli) 1.4.9, etiqueta v1.4.9, commit 37ab63b4bd3040d66dbdabfe212007500bf34b9d, instalado con uv 0.13.13 y git 2.47.3 sobre Python 3.13.18 (python:3.13.18-slim, sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7; EJ-N8.5); agente de código: Claude Code 2.1.310 con el modelo claude-opus-5-5, sin interfaz interactiva (claude -p), en todas las sesiones de EJ-N8.5 a EJ-N8.9 y en la parte b de EJ-N8.17; SDK 10.0.403 (global.json; mcr.microsoft.com/dotnet/sdk:10.0.403, sha256:212fe4cb74627d5adf9817a4088906ae3edff1bd853bb27565d4b46731efe61e; EJ-N8.9, EJ-N8.17); runtime mcr.microsoft.com/dotnet/aspnet:10.0.14 (sha256:1a48394b6f29d3a32c79d9edecd4abda0ecbe8776d567dbfc4590ed6979c740c; EJ-N8.17); base postgis/postgis:18-3.7 (sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269; EJ-N8.9, EJ-N8.17); navegador mcr.microsoft.com/playwright:v1.62.1-noble (sha256:dcc5531e97840b9b5e794f2814476b21571c5124a3fca2267d73041f56e7580e) con el servidor playwright@1.62.0 y el cliente Microsoft.Playwright.NUnit 1.62.0 (EJ-N8.17); Docker Engine 29.10.1 y Docker Compose v5.8.1 (EJ-N8.17); todo el 2026-12-09"
+@@ -19,7 +19,7 @@
+          T-N8.4.4, T-N8.4.1, T-N8.4.3, T-N8.4.2,
+          EJ-N8.4, EJ-N8.5, EJ-N8.6, EJ-N8.7, EJ-N8.8, EJ-N8.9, EJ-N8.10,
+          EJ-N8.12, EJ-N8.16, EJ-N8.17, EJ-N8.18]
+-related: [Guias/01-Arquitectura-NET-Clean/, Guias/02-Pruebas/, Guias/04-Agentes/, Guias/Complemento-Entorno-Contenedores-Git-CI/, Ejemplos/05-SDD/, Ejemplos/01-Clean/EJ-N1.11-Esqueleto/, Ejemplos/02-Pruebas/EJ-N5.11-E2E-Alta-Tramo/, 02-Mapa-Conceptual/Mapa-De-La-Estructura-SDD.md, 03-Metodos-Y-Marcos/Tradicional-Frente-A-SDD.md, "Integracion/ID-2-Misma-Porcion-B-Y-C/ (A CONSTRUIR, EJ-N8.10)", "Spec Kit en v1.4.9 (github/spec-kit, 37ab63b; EJ-N8.16)", "Lab-Documentos en 4510b22 (EJ-N8.4) y 82b2fe1 (T-N8.1.2)"]
++related: [Guias/01-Arquitectura-NET-Clean/, Guias/02-Pruebas/, Guias/04-Agentes/, Guias/08-SDD-En-Equipo/, Guias/Complemento-Entorno-Contenedores-Git-CI/, Ejemplos/05-SDD/, Ejemplos/01-Clean/EJ-N1.11-Esqueleto/, Ejemplos/02-Pruebas/EJ-N5.11-E2E-Alta-Tramo/, 02-Mapa-Conceptual/Mapa-De-La-Estructura-SDD.md, 03-Metodos-Y-Marcos/Tradicional-Frente-A-SDD.md, "Integracion/ID-2-Misma-Porcion-B-Y-C/Comparacion.md (EJ-N8.10)", "Spec Kit en v1.4.9 (github/spec-kit, 37ab63b; EJ-N8.16)", "Lab-Documentos en 4510b22 (EJ-N8.4) y 82b2fe1 (T-N8.1.2)"]
+ guia: 5
+ nucleos: [N8]
+ escenarios: [E1, E2]
+--- a/U-N8.0.md
++++ b/U-N8.0.md
+@@ -1,3 +1,22 @@
++<a id="g5-como-leer"></a>
++## Cómo leer esta guía
++
++Sin marca PPS: este apartado no enseña un tema; dice cómo está armada la guía. Se lee antes de U-N8.0.<!-- etapa 6: TR5 §2, «Apertura de la guía»; despacho de la 1163 §3 -->
++
++**Qué es.** La guía 5 enseña a construir una funcionalidad del caso con un agente de código y con Spec Kit, siguiendo el desarrollo guiado por especificaciones (SDD, *spec-driven development*): primero se escribe qué tiene que hacer la funcionalidad, la spec, y de ella salen el plan, las tareas y el código, que al final se contrasta con lo escrito. Spec Kit es la herramienta abierta (MIT) que GitHub publicó el 2/9/2025 y mantiene con su personal y la comunidad; no es una norma de un organismo ni un consenso de la industria ([T-N8.1.1](#t-n8-1-1)). Cómo trabaja un equipo con SDD está en la guía 8, [«SDD en equipo»](#u-n14-1).
++
++**Para quién.** El practicante de la PPS, de cualquiera de los tres perfiles (perfil A, B o C, los del [Marco de referencia, §4](#mr-actores)<!-- etapa 6 -->), que ya sabe la arquitectura de la guía 1, ya escribió a mano una skill y un agente con la guía 4 y va a construir una funcionalidad del caso con un agente de código. La guía 3 no hace falta: esta guía arranca de una funcionalidad en una frase («quiero que el sistema haga esto»), no de una historia.
++
++**Qué deja.** Al terminar, el lector ubica cada pieza y cada paso, y dice quién orquesta, qué artefacto falta y qué decide la persona ([U-N8.0](#u-n8-0)); explica en qué difiere SDD del pedido suelto, de la cascada y de la documentación generada, nombra los pasos del ciclo y elige el nivel de spec ([U-N8.1](#u-n8-1)); escribe la constitución del proyecto vial, especifica E1 en `spec.md` desde una frase y corre clarify ([U-N8.2](#u-n8-2)); deriva `plan.md` y `tasks.md`, ordena por capa, revisa los artefactos antes de implementar e implementa con un agente ([U-N8.3](#u-n8-3)); pide las pruebas desde la spec, corre converge, arma la matriz criterio → prueba sin filas vacías, distingue un defecto de implementación de un cambio de intención y actualiza la spec cuando E2 cambia el comportamiento ([U-N8.4](#u-n8-4)). Los artefactos que quedan son los de EJ-N8.5 a EJ-N8.9, EJ-N8.17 y EJ-N8.18, sobre la funcionalidad E1.
++
++**Qué hay que saber antes.** De la guía 1, [U-N1.2](#u-n1-2)<!-- etapa 6 -->, de [U-N1.4](#u-n1-4)<!-- etapa 6 --> a [U-N1.6](#u-n1-6)<!-- etapa 6 --> y [U-N3.2](#u-n3-2)<!-- etapa 6 -->; de la guía 2, [U-N5.2](#u-n5-2)<!-- etapa 6 --> y [U-N5.3](#u-n5-3)<!-- etapa 6 -->, y [U-N5.5](#u-n5-5)<!-- etapa 6 --> para la prueba de punta a punta; de la guía 4, de [U-N11.1](#u-n11-1)<!-- etapa 6 --> a [U-N11.3](#u-n11-3)<!-- etapa 6 -->; del complemento de Entorno, [U-N6.1](#u-n6-1)<!-- etapa 6 -->. Cada capítulo dice los suyos.
++
++**Cómo se lee.** La guía tiene dos partes. La parte 1, el diseño, va de U-N8.0 a U-N8.3 y cubre los pasos SK-0 a SK-8; la parte 2, las pruebas, es U-N8.4 y empieza en SK-9, converge. Las secciones van en orden de lectura, no por número, y la apertura de cada capítulo lo avisa. En esta guía, B y C son las líneas del método: la línea B es el desarrollo tradicional de la guía 3 y la línea C es SDD, esta guía ([Marco de referencia, §7](#mr-lineas)<!-- etapa 6 -->); los practicantes se nombran «perfil A, B o C».
++
++**Marcas de los ejemplos.** E: existe en un repositorio público, citado con ruta y revisión. E\*: existía sin salida; esta guía la capturó en su `SALIDA.md`. Er: sólo en el repositorio remoto, en el commit indicado. AC: construido para esta guía, con carpeta en `Ejemplos/` y `SALIDA.md`. Ext: externo, con su URL. **Marca PPS:** cuánto usa la práctica el tema: esencial, complementario, opcional o sin fuente en el Plan. Entre paréntesis, «ruta C» dice cuánto lo usa la ruta de la PPS (RL-4) cuando toma la línea C ([Marco de referencia, §8](#mr-lectura)<!-- etapa 6 -->).
++
++**La lámina y las plantillas.** La lámina de la guía, «C · SDD (Spec Kit)», dibuja el ciclo de SK-0 a SK-9 y corta las dos partes en el mismo lugar que la guía. La lámina complementaria, «Variante: SDD continuo», dibuja otra variante, que la guía no enseña. Las tres plantillas (spec, plan y tareas) son las de Spec Kit `v1.4.9`, comentadas en español, con el aviso de su licencia MIT al pie.
++
+ **Parte 1 · El diseño**
+ 
+ <a id="u-n8-0"></a>
+@@ -13,7 +32,7 @@
+ 
+ **Qué hay que saber antes.**
+ - [U-N11.2](#u-n11-2)<!-- etapa 6 --> (guía 4, «Agente, subagente y orquestación») y [U-N11.3](#u-n11-3)<!-- etapa 6 --> («Skills y memoria»), con su prerrequisito [U-N11.1](#u-n11-1)<!-- etapa 6 --> («Modelo, contexto y herramienta»). Allí escribiste a mano una skill y un agente; acá Spec Kit trae esas piezas hechas, una por paso.
+-- Para el paso 0 ([T-N8.0.5](#t-n8-0-5)): Python 3.11 o más, `uv`, tu agente de código instalado y un repositorio git con el esqueleto de la guía 1, EJ-N1.11 ([T-N1.2.1](#t-n1-2-1)<!-- etapa 6 -->). Git y las ramas se aprenden en [U-N6.1](#u-n6-1)<!-- etapa 6 --> (complemento de Entorno).
++- Para el paso 0 ([T-N8.0.5](#t-n8-0-5)): Python 3.11 o más, `uv`, tu agente de código instalado y un repositorio git con el esqueleto EJ-N1.11 (AC, guía 1; [T-N1.2.1](#t-n1-2-1)<!-- etapa 6 -->). Git y las ramas se aprenden en [U-N6.1](#u-n6-1)<!-- etapa 6 --> (complemento de Entorno).
+ - La guía 3 no hace falta: esta guía arranca de una funcionalidad en una frase, no de una historia que baja de un plan de equipo.
+ 
+ **Temas.** Van en orden de lectura, no por número: primero lo que se escribe antes del código; después las piezas, que se leen antes que el ciclo; luego quién hace qué en cada paso, y cierra cómo ubicarse. La cabecera de cada sección dice qué paso del ciclo enseña: SK-0 a SK-9 son los pasos 0 a 9 de Spec Kit, como los numera la lámina de la guía. [T-N8.0.1 De una funcionalidad a la spec](#t-n8-0-1) · [T-N8.0.5 Las capas de la estructura](#t-n8-0-5) · [T-N8.0.6 Quién orquesta: las variantes](#t-n8-0-6) · [T-N8.0.4 Quién hace qué en cada paso](#t-n8-0-4) · [T-N8.0.3 Ubicarse: qué paso aplico](#t-n8-0-3)
+@@ -33,7 +52,7 @@
+ 
+ #### 2. Definición
+ 
+-Cuatro términos de apoyo, que van al glosario común. Una **funcionalidad** (*feature*, en Spec Kit) es lo que se pide en una frase, «quiero que el sistema haga esto», y recibe su propia carpeta de trabajo. Un **artefacto** es un archivo que deja un paso del trabajo y que usa el paso siguiente: una especificación, un plan, una lista de tareas, el código. Un **agente de código** es un programa que, guiado por un modelo de lenguaje, lee el repositorio, escribe archivos y corre órdenes (Claude Code, GitHub Copilot y otros; [T-N11.2.1](#t-n11-2-1)<!-- etapa 6 -->). La **spec** es la forma corta de especificación, y así la llama esta guía.
++Cuatro términos de apoyo. Una **funcionalidad** (*feature*, en Spec Kit) es lo que se pide en una frase, «quiero que el sistema haga esto», y recibe su propia carpeta de trabajo. Un **artefacto** es un archivo que deja un paso del trabajo y que usa el paso siguiente: una especificación, un plan, una lista de tareas, el código. Un **agente de código** es un programa que, guiado por un modelo de lenguaje, lee el repositorio, escribe archivos y corre órdenes (Claude Code, GitHub Copilot y otros; [T-N11.2.1](#t-n11-2-1)<!-- etapa 6 -->). La **spec** es la forma corta de especificación, y así la llama esta guía.
+ 
+ **Tengo una funcionalidad en una frase: ¿qué escribo antes del código, y con quién?**
+ 
+@@ -140,7 +159,7 @@
+ 
+ #### 2. Definición
+ 
+-Cuatro términos de apoyo, que van al glosario común. Una **skill** es un paquete de instrucciones que el agente carga cuando se la pide por su nombre ([T-N11.3.1](#t-n11-3-1)<!-- etapa 6 -->). **Orquestar** es decidir qué paso va, en qué orden y cuándo se pasa al siguiente ([T-N11.2.3](#t-n11-2-3)<!-- etapa 6 -->). Una **integración** es la adaptación de Spec Kit a un agente de código, y su **clave** es el nombre con que se la elige: `claude` para Claude Code, `copilot` para GitHub Copilot; no es una contraseña. **`uv`** es un instalador de herramientas de Python; con él se instala `specify`, el programa de Spec Kit.
++Cuatro términos de apoyo. Una **skill** es un paquete de instrucciones que el agente carga cuando se la pide por su nombre ([T-N11.3.1](#t-n11-3-1)<!-- etapa 6 -->). **Orquestar** es decidir qué paso va, en qué orden y cuándo se pasa al siguiente ([T-N11.2.3](#t-n11-2-3)<!-- etapa 6 -->). Una **integración** es la adaptación de Spec Kit a un agente de código, y su **clave** es el nombre con que se la elige: `claude` para Claude Code, `copilot` para GitHub Copilot; no es una contraseña. **`uv`** es un instalador de herramientas de Python; con él se instala `specify`, el programa de Spec Kit.
+ 
+ **¿Qué piezas hay entre lo que pido y el código, y dónde vive cada una?**
+ 
+@@ -153,7 +172,7 @@
+ | **Quién orquesta** | La persona: corre los pasos en el chat del agente, de a uno, «reviewing each result before continuing» (`README.md`, línea 107). Las otras variantes, en [T-N8.0.6](#t-n8-0-6) | En la persona; o en `.specify/workflows/speckit/workflow.yml`, si se usa el flujo automático | [T-N11.2.3](#t-n11-2-3)<!-- etapa 6 -->, orquestación |
+ | La persona | Trae la funcionalidad, responde las preguntas y revisa cada artefacto antes de seguir | — | — |
+ | El agente | Uno solo, el que elegiste al preparar el repositorio | Tu editor o tu terminal | [T-N11.2.1](#t-n11-2-1)<!-- etapa 6 -->, agente |
+-| Prompts estructurados y skills | Cada paso del ciclo es un prompt empaquetado como comando o skill del agente | Con Claude Code, `.claude/skills/speckit-<comando>/SKILL.md` (`docs/integrations/claude.md`, línea 22); con otro agente, su carpeta | [T-N11.3.1](#t-n11-3-1)<!-- etapa 6 -->, skill |
++| Prompts estructurados y skills | Cada paso del ciclo es un prompt empaquetado como comando o skill del agente | Con Claude Code, `.claude/skills/speckit-<comando>/SKILL.md` (`docs/integrations/claude.md`, línea 22); con otro agente, su carpeta | [T-N11.3.1](#t-n11-3-1)<!-- etapa 6 -->, skill; el prompt estructurado suelto, T-N11.3.4, A CONSTRUIR |
+ | Memoria | La constitución: los principios del proyecto, una por proyecto | `.specify/memory/constitution.md` | [T-N11.3.2](#t-n11-3-2)<!-- etapa 6 -->, memoria |
+ | Artefactos en el repositorio | Una carpeta por funcionalidad, con la spec, el plan y las tareas; y el código | `specs/NNN-nombre/`; para E1, `specs/001-alta-tramo/` | — |
+ 
+@@ -179,7 +198,7 @@
+ 
+ **Respuesta: `specify init`, el paso 0: copia a `.specify/` las plantillas, los guiones y una constitución con marcadores para completar, y le instala al agente un comando o skill por paso.**
+ 
+-Resuelve que el agente sepa hacer cada paso del ciclo sin que se lo expliques: después de `specify init`, `/speckit-specify` ya es una instrucción que tu agente conoce. Se corre una vez por repositorio, desde su raíz. En un proyecto que ya tiene código lleva `--here` (en la carpeta actual) y `--force` (aunque no esté vacía): «`--force` allows initialization in a non-empty directory and may replace files at conflicting managed paths, so use it only after creating a reviewable baseline» (puede reemplazar archivos en las rutas que administra; usalo sólo después de confirmar el estado del repositorio; `docs/how-to/existing-projects.md`, líneas 19 y 20). En la corrida de EJ-N8.5 dejó 21 archivos en `.specify/` y 9 skills, una por paso; la constitución quedó copiada de la plantilla, con marcadores para completar en el paso 1, y no se creó ninguna rama (parte 4).
++Resuelve que el agente sepa hacer cada paso del ciclo sin que se lo expliques: después de `specify init`, `/speckit.specify` ya es una instrucción que tu agente conoce. Se corre una vez por repositorio, desde su raíz. En un proyecto que ya tiene código lleva `--here` (en la carpeta actual) y `--force` (aunque no esté vacía): «`--force` allows initialization in a non-empty directory and may replace files at conflicting managed paths, so use it only after creating a reviewable baseline» (puede reemplazar archivos en las rutas que administra; usalo sólo después de confirmar el estado del repositorio; `docs/how-to/existing-projects.md`, líneas 19 y 20). En la corrida de EJ-N8.5 dejó 21 archivos en `.specify/` y 9 skills, una por paso; la constitución quedó copiada de la plantilla, con marcadores para completar en el paso 1, y no se creó ninguna rama (parte 4).
+ 
+ **Qué no es:** instalar Spec Kit. La instalación pone el programa `specify` en tu computadora, una vez; `specify init` prepara cada repositorio. Y la orden corta de instalación, `uv tool install specify-cli`, no fija la versión: trae la última. La que la fija es la de `docs/installation.md`, línea 31, con la etiqueta de la versión (parte 4).
+ 
+@@ -263,7 +282,7 @@
+ * main
+ ```
+ 
+-Cómo se lee, capa por capa: las nueve skills son la capa de prompts, una por paso del ciclo, y en Claude Code se invocan con guion (`/speckit-specify`); `constitution.md` es la memoria, todavía con marcadores; `workflow.yml` es el flujo automático de [T-N8.0.6](#t-n8-0-6); `specs/` todavía no existe, porque ninguna funcionalidad pasó por el ciclo. Que no haya rama nueva tiene una explicación en la skill de especificar: «Branch creation is handled by the `before_specify` hook (git extension)» (la rama la crea la extensión `git`, que esta corrida no instaló; `.claude/skills/speckit-specify/SKILL.md`, línea 282). El paso 0 no llama al modelo: copia e instala archivos.
++Cómo se lee, capa por capa: las nueve skills son la capa de prompts, una por paso del ciclo, que el agente expone como comandos (`/speckit.specify`; la forma exacta en cada agente, en [T-N8.0.4](#t-n8-0-4)); `constitution.md` es la memoria, todavía con marcadores; `workflow.yml` es el flujo automático de [T-N8.0.6](#t-n8-0-6); `specs/` todavía no existe, porque ninguna funcionalidad pasó por el ciclo. Que no haya rama nueva tiene una explicación en la skill de especificar: «Branch creation is handled by the `before_specify` hook (git extension)» (la rama la crea la extensión `git`, que esta corrida no instaló; `.claude/skills/speckit-specify/SKILL.md`, línea 282). El paso 0 no llama al modelo: copia e instala archivos.
+ 
+ **EJ-N8.18 (AC).** Demuestra el mapa del capítulo en un solo documento, para tenerlo a mano frente a una funcionalidad: la tabla de capas, la de variantes, el ciclo con lo que hace la persona y lo que hace el agente, la tabla para ubicarse y un ejercicio con cinco artefactos de E1, con sus respuestas. No compila ni corre: su `SALIDA.md` es la comprobación de lo que cita. Precondiciones: ninguna para leerlo; para repetir la comprobación, git, `curl` y los clones de Spec Kit `v1.4.9` y BMAD `v7.2.1`. Resultado esperado: las 46 citas, rutas y órdenes que el documento da están, literales, en el archivo y la línea que nombra (46 de 46 el 9/12/2026). Dónde: `02-Mapa-Conceptual/Mapa-De-La-Estructura-SDD.md` y, al lado, `Mapa-De-La-Estructura-SDD.SALIDA.md`, con el guion de la comprobación. Lo usan también [T-N8.0.6](#t-n8-0-6) y [T-N8.0.3](#t-n8-0-3).
+ 
+@@ -348,7 +367,7 @@
+ 
+ Kiro también tiene un modo sin paradas, «Quick Spec»: «Generate requirements, design, and tasks in one pass without approval gates» (genera requisitos, diseño y tareas de una vez, sin compuertas de aprobación). BMAD no ordena sus actividades en una fila: «The activities are not a sequence» (`docs/start/how-bmad-works.md`, línea 39); BMAD se enseña en la guía 4, [T-N11.5.1](#t-n11-5-1)<!-- etapa 6 -->.
+ 
+-Un SDD propio, con su orquestador y sus reglas, es otra variante más: lo dibuja la lámina complementaria de esta guía, la LG-05, y la guía no lo enseña.
++Un SDD continuo, con su orquestador y sus reglas, es otra variante más: lo dibuja la lámina complementaria de esta guía, «Variante: SDD continuo», y la guía no lo enseña.
+ 
+ **Qué no es:** elegir herramienta. La tabla no dice cuál es mejor: dice quién decide en cada una. Tampoco es un equipo de agentes que decide solo: en los modos de la tabla hay un lugar donde la persona revisa, aunque no siempre aprueba (en Kiro puede revisar cada fase con el botón «Review»), y hay modos sin compuertas, como Quick Spec. Y no es la orquestación que construiste en la guía 4: allí la escribiste vos en código; acá la trae la herramienta, o la hacés vos a mano, paso a paso.
+ 
+@@ -394,7 +413,7 @@
+ - La pregunta que separa las variantes es una: ¿quién decide el paso siguiente?
+ - Con Spec Kit a mano, orquesta la persona; con su flujo automático, el programa, con dos compuertas que aprueba la persona.
+ - Kiro orquesta como producto; BMAD aconseja con un agente guía.
+-- Un SDD propio es otra variante; esta guía no lo enseña.
++- Un SDD continuo, el de la lámina «Variante: SDD continuo», es otra variante; esta guía no lo enseña.
+ 
+ #### 7. Anexo
+ 
+@@ -448,7 +467,7 @@
+ | 8 | implement (implementar) | El código, y `tasks.md` marcado | Revisa el resultado | Escribe el código y corre lo que pide cada tarea | [T-N8.3.3](#t-n8-3-3) |
+ | 9 | converge (contrastar y completar) | «Converged», o tareas nuevas al final de `tasks.md` | Decide si sigue | Compara el código con la spec, el plan y las tareas, y agrega tareas | [T-N8.4.4](#t-n8-4-4) |
+ 
+-El paso 0, preparar el repositorio, es de [T-N8.0.5](#t-n8-0-5): ahí la persona elige el agente. Los pasos 0 y 1 se hacen una vez por proyecto; del 2 al 9, por funcionalidad: «Create a constitution once per project and repeat the remaining steps for each feature» (`README.md`, líneas 105 y 106). El nombre del comando cambia con el agente: en Claude Code y en GitHub Copilot es `/speckit-plan`, con guion; en Codex, `$speckit-plan`. La forma con punto, `/speckit.plan`, es la notación que usa la documentación de referencia de Spec Kit, no un comando de un agente: «Dotted slash-command notation used in the references», y la regla es «Use the form exposed by your agent» (usá la forma que expone tu agente; `docs/integrations/cli.md`, líneas 21 a 31). En cada paso actúa la misma pieza de la guía 4, la skill del comando ([T-N11.3.1](#t-n11-3-1)<!-- etapa 6 -->), y la memoria, la constitución ([T-N11.3.2](#t-n11-3-2)<!-- etapa 6 -->), está presente en todos. Implement y converge se repiten: «Repeat implement and converge until convergence reports `Converged`» (`README.md`, línea 121). Converge no corre pruebas: contrasta el código con lo escrito y agrega lo que falta como tareas; las pruebas son de la parte 2 de la guía ([U-N8.4](#u-n8-4)).
++El paso 0, preparar el repositorio, es de [T-N8.0.5](#t-n8-0-5): ahí la persona elige el agente. Los pasos 0 y 1 se hacen una vez por proyecto; del 2 al 9, por funcionalidad ([T-N8.1.3](#t-n8-1-3)). Esta guía escribe los comandos con punto, `/speckit.plan`, la notación de la documentación de referencia de Spec Kit: «Dotted slash-command notation used in the references». En el chat se escribe la forma que expone cada agente, «Use the form exposed by your agent» (usá la forma que expone tu agente; `docs/integrations/cli.md`, líneas 21 a 31): en Claude Code y en GitHub Copilot, `/speckit-plan`, con guion; en Codex, `$speckit-plan`. El guion aparece en esta guía sólo en la carpeta de la skill (`.claude/skills/speckit-plan/`) y en las órdenes y salidas copiadas tal cual de los ejemplos. En cada paso actúa la misma pieza de la guía 4, la skill del comando ([T-N11.3.1](#t-n11-3-1)<!-- etapa 6 -->), y la memoria, la constitución ([T-N11.3.2](#t-n11-3-2)<!-- etapa 6 -->), está presente en todos. Implement y converge se repiten: «Repeat implement and converge until convergence reports `Converged`» (`README.md`, línea 121). Converge no corre pruebas: contrasta el código con lo escrito y agrega lo que falta como tareas; las pruebas son de la parte 2 de la guía ([U-N8.4](#u-n8-4)).
+ 
+ Cómo es un paso, de punta a punta, con el 2 como modelo:
+ 
+@@ -558,7 +577,7 @@
+ 
+ #### 2. Definición
+ 
+-Dos términos de apoyo, que van al glosario común. Un **issue** es un pedido registrado en el repositorio de GitHub: un error, una mejora, una pregunta. Un **PR** (*pull request*) es una propuesta de cambio que otro revisa antes de integrarla a la rama principal ([U-N6.1](#u-n6-1)<!-- etapa 6 -->).
++Dos términos de apoyo. Un **issue** es un pedido registrado en el repositorio de GitHub: un error, una mejora, una pregunta. Un **PR** (*pull request*) es una propuesta de cambio que otro revisa antes de integrarla a la rama principal ([U-N6.1](#u-n6-1)<!-- etapa 6 -->).
+ 
+ **Antes de elegir un paso: ¿este cambio necesita pasar por el ciclo entero, o alcanza con un issue y un PR?**
+ 
+@@ -566,7 +585,7 @@
+ 
+ Resuelve no gastar el ciclo donde no rinde. La guía de Spec Kit sobre cómo trabaja su propio proyecto lo dice así: «substantial implementation work can use SDD to specify and plan it […] A small change can stay in an issue and PR» (el trabajo de implementación sustancial puede usar SDD para especificarlo y planificarlo; un cambio chico puede quedarse en un issue y un PR; `docs/guides/agentic-sdlc.md`, líneas 282 a 284). Hay una medición publicada, con un rótulo que importa: es **autopublicada**, una consultora que mide su propio trabajo, sin revisión externa. Sobre 50 pedidos reales de proyectos en Python, una spec por pedido: «A spec paid for itself on feature and data-pipeline tickets and did not pay for itself on bug-fix, refactor, or test-writing tickets» (la spec rindió en funcionalidades nuevas y en flujos de datos, y no rindió en correcciones de errores, refactorizaciones ni en escribir pruebas; Uvik Software, 2/12/2026). La misma fuente declara su límite: «One team ran the benchmark» (lo corrió un solo equipo). Es un dato, no una regla.
+ 
+-**Qué no es:** una regla de tamaño. Ninguna de las dos fuentes da un número de líneas o de horas; la decisión la toma la persona, con el cambio delante.
++**Qué no es:** una regla de tamaño. Ninguna de las dos fuentes da un número de líneas o de horas; la decisión la toma la persona, con el cambio delante. En un equipo, cómo se clasifica el pedido (defecto, cambio chico, idea o cambio de intención) es de la guía 8, [T-N14.4.1](#t-n14-4-1).
+ 
+ **¿Qué artefacto de esta funcionalidad todavía no existe, o no está aprobado?**
+ 
+--- a/U-N8.1.md
++++ b/U-N8.1.md
+@@ -5,7 +5,7 @@
+ 
+ **Qué es.** En [U-N8.0](#u-n8-0) viste las piezas que hay entre lo que pedís y el código. Este capítulo dice qué es el método que las ordena, el desarrollo guiado por especificaciones (SDD, *Spec-Driven Development*), por qué apareció y en qué se diferencia de tres cosas con las que se confunde: pedirle código a un agente en una frase suelta, la cascada y la documentación que se escribe mirando el código. Después nombra los pasos del ciclo de Spec Kit y cierra con una decisión que el ciclo deja abierta: cuánto tiene que vivir una spec cuando la funcionalidad ya está hecha.
+ 
+-**Para quién.** El practicante de cualquiera de los tres perfiles (A, B y C, los del [Marco de referencia, §4](#mr-actores)<!-- etapa 6 -->) que va a construir una funcionalidad del caso con un agente de código. El escenario es E1 del marco, el alta de un tramo ([§2](#mr-escenarios)<!-- etapa 6 -->), y el contexto, C1: la misma arquitectura construida con el método tradicional (línea B, la guía 3) o con SDD (línea C, esta guía) ([§3](#mr-contextos) y [§7](#mr-lineas)<!-- etapa 6 -->). Le sirve también a quien ya trabaja con Scrum y quiere saber qué cambia y qué no.
++**Para quién.** El practicante de cualquiera de los tres perfiles (A, B y C, los del [Marco de referencia, §4](#mr-actores)<!-- etapa 6 -->) que va a construir una funcionalidad del caso con un agente de código. El escenario es E1 del marco, el alta de un tramo ([§2](#mr-escenarios)<!-- etapa 6 -->), y el contexto, C1: la misma arquitectura construida con el método tradicional (línea B, la guía 3) o con SDD (línea C, esta guía) ([§3](#mr-contextos) y [§7](#mr-lineas)<!-- etapa 6 -->). Cómo trabaja un equipo con SDD está en la guía 8, [«SDD en equipo»](#u-n14-1).
+ 
+ **Qué deja.** Al terminar, explicás con tus palabras en qué difiere SDD del pedido suelto, de la cascada y de la documentación generada desde el código; nombrás en orden los pasos del ciclo y decís cuáles son opcionales; y elegís, para una funcionalidad del caso, qué queda de su spec después de entregarla, con su motivo. Se comprueba con la prueba de identificación: ante la pregunta de [T-N8.1.1](#t-n8-1-1), nombrás «especificación» y su vecino, el «prompt suelto». Este capítulo todavía no ejercita puntos de la definición de terminado<!-- etapa 6: ART §5.5.2, U-N8.1, «identificación (P1)»; N8 §4.1 -->.
+ 
+@@ -14,7 +14,7 @@
+ - [U-N8.0](#u-n8-0) (esta guía): el mapa de la estructura, que se lee antes.
+ - Recomendadas, no obligatorias: [U-N7.3](#u-n7-3)<!-- etapa 6 -->, [U-N7.4](#u-n7-4)<!-- etapa 6 --> y [U-N7.5](#u-n7-5)<!-- etapa 6 --> (guía 3: historias con criterios, tareas por capa, backlog y terminado). Sin ellas se entiende el capítulo; con ellas, la tabla de [T-N8.1.1](#t-n8-1-1) se lee mejor.
+ 
+-**Temas.** Van en orden de lectura, no por número: primero qué es, después el ciclo y al final cuánto dura la spec. [T-N8.1.1 SDD y sus vecinos](#t-n8-1-1) · [T-N8.1.3 El ciclo estándar](#t-n8-1-3) · [T-N8.1.2 Los tres niveles](#t-n8-1-2)
++**Temas.** Van en orden de lectura, no por número: primero qué es, después el ciclo y al final cuánto dura la spec. [T-N8.1.1 SDD y sus vecinos](#t-n8-1-1) · [T-N8.1.3 El ciclo de Spec Kit](#t-n8-1-3) · [T-N8.1.2 Los tres niveles](#t-n8-1-2)
+ 
+ <a id="t-n8-1-1"></a>
+ ### T-N8.1.1 SDD y sus vecinos
+@@ -31,7 +31,7 @@
+ 
+ #### 2. Definición
+ 
+-Tres términos de apoyo, que van al glosario común. Un **artefacto** es un archivo que produce un paso del trabajo y que usa el paso siguiente (una spec, un plan, una lista de tareas, el código). Un **agente de código** es un programa que, guiado por un modelo de lenguaje, lee el repositorio, escribe archivos y corre órdenes; lo enseña la guía 4 ([T-N11.2.1](#t-n11-2-1)<!-- etapa 6 -->). Una **funcionalidad** (*feature*, en Spec Kit) es lo que se pide en una frase, «quiero que el sistema haga esto», y recibe su propia carpeta de trabajo.
++Los términos de apoyo (artefacto, agente de código y funcionalidad) se definen en [T-N8.0.1](#t-n8-0-1).
+ 
+ **¿Qué artefacto, escrito antes del código, fija qué debe hacer el sistema y por qué?**
+ 
+@@ -43,7 +43,7 @@
+ - **Documentación escrita mirando el código.** Documentar una aplicación que ya existe, con anclas al código, sirve a otro fin: ahí el código manda y el documento lo describe. EJ-N8.4, en la parte 4, es ese caso.
+ - **El fin de la revisión.** La persona revisa el resultado de cada paso antes de seguir: los comandos se corren «one at a time, reviewing each result before continuing». La revisión por criterios es tema de [T-N8.4.3](#t-n8-4-3).
+ - **La historia de usuario de la línea B.** También se escribe antes del código y fija qué y por qué, pero es la pieza de otro método, con su backlog y su equipo; la tabla de la parte 4 pone las dos lado a lado, en la fila «Qué fija el comportamiento».
+-- **Las pruebas.** La spec dice qué se espera; las pruebas comprueban que el código lo cumple. En Spec Kit no salen solas: el comando de tareas dice «Only generate test tasks if explicitly requested in the feature specification or if user requests TDD approach», es decir, genera tareas de prueba sólo si la spec las pide o si se pide TDD (desarrollo guiado por pruebas) ([T-N8.4.1](#t-n8-4-1)).
++- **Las pruebas.** La spec dice qué se espera; las pruebas comprueban que el código lo cumple. En Spec Kit no salen solas: el comando de tareas genera tareas de prueba sólo si la spec las pide o si se pide TDD, el desarrollo guiado por pruebas ([T-N8.2.2](#t-n8-2-2); [T-N8.4.1](#t-n8-4-1)).
+ 
+ **¿Quién publica la herramienta cuyo ciclo sigue esta guía, y qué autoridad tiene sobre el método?**
+ 
+@@ -61,7 +61,7 @@
+ | E2 | No aplica en este tema: el cambio que entra por la spec es de [T-N8.4.2](#t-n8-4-2) | — |
+ | E3 a E7 · No aplica | La guía 5 trabaja E1 y E2. E7, del problema a las tareas del equipo, es de la línea B: aparece sólo como columna de la tabla B ↔ C | — |
+ 
+-En C1 hay diferencia, y esta sección es su dueña. La línea B parte de un problema y baja, con Scrum, hasta la historia y sus tareas; la línea C parte de una funcionalidad en una frase y la lleva a una spec. Las dos apuntan a la misma funcionalidad sobre la misma arquitectura; si llegan al mismo resultado es lo que compara EJ-N8.10, A CONSTRUIR. La tabla de la parte 4 las pone lado a lado, eje por eje.
++En C1 hay diferencia, y esta sección es su dueña. La línea B parte de un problema y baja, con Scrum, hasta la historia y sus tareas; la línea C parte de una funcionalidad en una frase y la lleva a una spec. Las dos apuntan a la misma funcionalidad sobre la misma arquitectura; si llegan al mismo resultado es lo que compara EJ-N8.10. La tabla de la parte 4 las pone lado a lado, eje por eje.
+ 
+ #### 4. Ejemplos concretos
+ 
+@@ -146,7 +146,7 @@
+ 
+ Lo que enseña está en su §7, «El caso real: RN-LOC-01 y el 60/80». Al escribir la ayuda apareció que la pantalla promete «Entre 3 y 60 caracteres» y el campo deja escribir 80. La primera ficha copió la promesa de la pantalla y la compuerta dio rojo; la segunda «dice lo que el código hace y deja la decisión a una persona». Ahí está la diferencia con SDD: en la documentación escrita desde el código, el código es la referencia y el documento lo sigue. En SDD la referencia es la spec, escrita antes, y una divergencia como la del 60/80 se resuelve decidiendo qué se quiere y cambiando primero la spec ([T-N8.4.2](#t-n8-4-2)).
+ 
+-**EJ-N8.10 (AC).** La misma funcionalidad, el alta de un tramo, hecha con B y con C, y con C a mano (con las piezas de la guía 4) frente a C con Spec Kit. Es ILUSTRATIVO: muestra el recorrido, no mide cuál conviene, y usa los datos inventados del caso. Dónde: `Integracion/ID-2-Misma-Porcion-B-Y-C/Comparacion.md`, A CONSTRUIR.
++**EJ-N8.10 (AC).** La misma funcionalidad, el alta de un tramo, hecha con B y con C, y con C a mano (con las piezas de la guía 4) frente a C con Spec Kit. Es ILUSTRATIVO: muestra el recorrido, no mide cuál conviene, y usa los datos inventados del caso. Dónde: [`Integracion/ID-2-Misma-Porcion-B-Y-C/Comparacion.md`](../../Integracion/ID-2-Misma-Porcion-B-Y-C/Comparacion.md).
+ 
+ #### 5. Preguntas guía
+ 
+@@ -156,7 +156,7 @@
+   *Pista:* el segundo «qué no es» del primer bloque de la parte 2: la crítica, la respuesta y la inferencia rotulada.
+ - Te piden escribir en el informe que Spec Kit es «la norma» del SDD. ¿Qué podés afirmar de Spec Kit con fuente, y qué no?
+   *Pista:* el segundo bloque de la parte 2, con sus tres citas y su búsqueda.
+-- En EJ-N8.4, ¿por qué la ficha 1.1 no decide entre 60 y 80? ¿Qué haría SDD con esa misma divergencia?
++- En EJ-N8.4, ¿por qué la segunda ficha no decide entre 60 y 80? ¿Qué haría SDD con esa misma divergencia?
+   *Pista:* el último párrafo de EJ-N8.4 en la parte 4.
+ - En la tabla SDLC ↔ SDD, ¿qué fila choca con Spec Kit, y qué hace converge en lugar de lo que dice el esquema?
+   *Pista:* la fila «Testing / QA» de la segunda tabla de la parte 4.
+@@ -221,7 +221,7 @@
+ <!-- etapa 6: TR5 §3 (tabla SDLC ↔ SDD, ESQ, ajustes por tema de T-N8.1.1); RN8 §5; I1-F01, I1-F02, I1-F03, I1-F09, I1-F10 (IS/Fuentes.md); CURSO releído el 9/12/2026; EJ-N8.4: ART §6, N8 §5, TEM07:L81 -->
+ 
+ <a id="t-n8-1-3"></a>
+-### T-N8.1.3 El ciclo estándar
++### T-N8.1.3 El ciclo de Spec Kit
+ 
+ Paso: SK-1 a SK-9 · Marca PPS: sin fuente en el Plan (ruta C: opcional) · Escenarios: E1 · Ejemplos: EJ-N8.16 (Ext)
+ 
+@@ -231,11 +231,11 @@
+ 
+ **Qué se necesita.** Lo que es una spec ([T-N8.1.1](#t-n8-1-1)) y el mapa de piezas de [U-N8.0](#u-n8-0).
+ 
+-En este tema, «estándar» quiere decir el ciclo que documenta Spec Kit 1.4.9, el de la herramienta que sigue esta guía, y no una norma ([T-N8.1.1](#t-n8-1-1)). Ese ciclo es una cadena de comandos que la persona corre en el chat de su agente, de a uno, revisando cada resultado. La constitución se escribe una vez por proyecto; lo demás se repite por cada funcionalidad. Seis pasos forman el mínimo, tres son revisiones opcionales, y hay dos vueltas: la del código, que se repite hasta que converge dice que alcanzó lo escrito, y la del cambio, que empieza por la spec. Cada paso tiene su tema en esta guía; acá se ven todos juntos, para ubicarse.
++El ciclo de este tema es el que documenta Spec Kit 1.4.9, la herramienta que sigue esta guía; no es una norma ([T-N8.1.1](#t-n8-1-1)). Ese ciclo es una cadena de comandos que la persona corre en el chat de su agente, de a uno, revisando cada resultado. La constitución se escribe una vez por proyecto; lo demás se repite por cada funcionalidad. Seis pasos forman el mínimo, tres son revisiones opcionales, y hay dos vueltas: la del código, que se repite hasta que converge dice que alcanzó lo escrito, y la del cambio, que empieza por la spec. Cada paso tiene su tema en esta guía; acá se ven todos juntos, para ubicarse.
+ 
+ #### 2. Definición
+ 
+-Un término de apoyo, que va al glosario común. Un **comando** de Spec Kit es una instrucción que se escribe en el chat del agente, como `/speckit.plan`, y que el agente ejecuta con un prompt preparado por la herramienta. La forma exacta depende del agente: `/speckit.plan`, `/speckit-plan` o `$speckit-plan`. Esta guía los escribe con punto, como la referencia de Spec Kit.
++Un término de apoyo. Un **comando** de Spec Kit es una instrucción que se escribe en el chat del agente, como `/speckit.plan`, y que el agente ejecuta con un prompt preparado por la herramienta. La forma exacta depende del agente; esta guía los escribe con punto ([T-N8.0.4](#t-n8-0-4)).
+ 
+ **¿En qué orden se producen los artefactos, y por dónde vuelve el trabajo?**
+ 
+@@ -433,7 +433,7 @@
+ 
+ #### 4. Ejemplos concretos
+ 
+-Este tema no tiene ejemplo: el temario no le asigna ninguno y lo declara como hueco. No hay una corrida que mostrar, porque el nivel no lo produce un comando: lo decide el equipo. En su lugar, un ejercicio para hacer con un compañero (ILUSTRATIVO: los tres pedidos son redacción de esta guía, sobre los datos inventados del caso):
++Este tema no tiene ejemplo asignado, y queda declarado como hueco. No hay una corrida que mostrar, porque el nivel no lo produce un comando: lo decide el equipo. En su lugar, un ejercicio para hacer con un compañero (ILUSTRATIVO: los tres pedidos son redacción de esta guía, sobre los datos inventados del caso):
+ 
+ ```text
+ Clasificá cada pedido como pedido suelto, spec-first o spec-anchored, y decí qué
+--- a/U-N8.2.md
++++ b/U-N8.2.md
+@@ -41,13 +41,13 @@
+ 
+ #### 2. Definición
+ 
+-En los comandos, esta guía usa el punto, como la referencia de Spec Kit (`/speckit.constitution`); en Claude Code se escriben con guion (`/speckit-constitution`), y así aparecen en las órdenes de los ejemplos.
++En los comandos, esta guía usa el punto (`/speckit.constitution`); la forma de cada agente está en [T-N8.0.4](#t-n8-0-4).
+ 
+-**¿Qué reglas tiene que respetar el agente en toda sesión, sin que se las repitan?**
++**¿Qué principios valen para todas las funcionalidades y contra cuáles se evalúa cada fase?**
+ 
+ **Respuesta: las de la constitución del proyecto, el archivo `.specify/memory/constitution.md`, que escribe `/speckit.constitution` (constitución) y que leen los pasos siguientes.**
+ 
+-Resuelve que las decisiones del proyecto se escriban una sola vez y que cada paso se pueda contrastar con ellas. La referencia de Spec Kit la define como los principios rectores «that every later phase is evaluated against» (contra los que se evalúa cada fase posterior), y pide correrla «once up front and update it whenever your principles change» (una vez al principio, y de nuevo cuando cambian los principios). El `README.md` lo dice como regla del ciclo: «Create a constitution once per project and repeat the remaining steps for each feature». El plan trae una sección para contrastarse con ella, «Constitution Check», que se ve en [T-N8.3.1](#t-n8-3-1). En los ejemplos del capítulo, specify y clarify abren la constitución antes de escribir: sus sesiones la leen, y la spec del alta de tramo toma de ella quién pone la fecha y el autor. **Qué no es:**
++Resuelve que las decisiones del proyecto se escriban una sola vez y que cada paso se pueda contrastar con ellas. La referencia de Spec Kit la define como los principios rectores «that every later phase is evaluated against» (contra los que se evalúa cada fase posterior), y pide correrla «once up front and update it whenever your principles change» (una vez al principio, y de nuevo cuando cambian los principios). Es la regla del ciclo que cita [T-N8.1.3](#t-n8-1-3): la constitución, una vez por proyecto. El plan trae una sección para contrastarse con ella, «Constitution Check», que se ve en [T-N8.3.1](#t-n8-3-1). En los ejemplos del capítulo, specify y clarify abren la constitución antes de escribir: sus sesiones la leen, y la spec del alta de tramo toma de ella quién pone la fecha y el autor. **Qué no es:**
+ - **La spec de una funcionalidad.** «El código del tramo tiene diez caracteres» vale sólo para el alta de tramo: va en su spec ([T-N8.2.2](#t-n8-2-2)). La pregunta que separa una de otra: ¿esta regla vale para todas las funcionalidades, o sólo para una?
+ - **El archivo de memoria del agente.** `CLAUDE.md`, en Claude Code, es el mecanismo con que el agente carga instrucciones en cada sesión, y es tema de la guía 4 ([T-N11.3.2](#t-n11-3-2)<!-- etapa 6 -->). La constitución es un artefacto del método: la decide la persona, se versiona en el repositorio y la leen los comandos de Spec Kit. Cómo la carga cada agente junto a su archivo de memoria queda SIN VERIFICAR.
+ - **Una skill.** Una skill empaqueta un procedimiento que el agente usa cuando hace falta ([T-N11.3.1](#t-n11-3-1)<!-- etapa 6 -->). En Claude Code, los comandos de Spec Kit se instalan como skills (`.claude/skills/`); la constitución es lo que esas skills leen.
+@@ -72,11 +72,11 @@
+ | E2 | No aplica en este capítulo: el bacheo entra en [U-N8.3](#u-n8-3) y [U-N8.4](#u-n8-4), con la misma constitución; si pidiera una regla para todo el proyecto, se enmienda y sube la versión | — |
+ | E3 a E7 · No aplica | La guía 5 trabaja E1 y E2 | — |
+ 
+-En C1 hay diferencia. En la línea tradicional (B), las mismas decisiones están en el Plan de Trabajo y en la definición de terminado, que el equipo conoce; no hay un archivo que un agente lea antes de cada paso. El temario da B «no aplica» en este tema<!-- etapa 6: ART §5.5, T-N8.2.1 -->. La tabla B ↔ C de [T-N8.1.1](#t-n8-1-1) trae la fila «Reglas de siempre», rotulada allí como inferencia.
++En C1 hay diferencia. En la línea tradicional (B), las mismas decisiones están en el Plan de Trabajo y en la definición de terminado, que el equipo conoce; no hay un archivo que un agente lea antes de cada paso, y por eso este tema no tiene versión B<!-- etapa 6: ART §5.5, T-N8.2.1 -->. La tabla B ↔ C de [T-N8.1.1](#t-n8-1-1) trae la fila «Reglas de siempre», rotulada allí como inferencia.
+ 
+ #### 4. Ejemplos concretos
+ 
+-**EJ-N8.5 (AC).** Demuestra la constitución del proyecto vial, escrita por el agente a partir de diez principios. Precondiciones: el esqueleto EJ-N1.11 de la guía 1 en un repositorio git, preparado con Spec Kit (SK-0, [T-N8.0.5](#t-n8-0-5)); Claude Code instalado. Resultado esperado: `.specify/memory/constitution.md` con los principios, sin marcadores de la plantilla. Dónde: `Ejemplos/05-SDD/EJ-N8.5-Constitucion/`; la constitución, en `.specify/memory/constitution.md`, y las dos corridas, en `SALIDA.md`.
++**EJ-N8.5 (AC).** Demuestra la constitución del proyecto vial, escrita por el agente a partir de diez principios. Precondiciones: el esqueleto EJ-N1.11 (AC, guía 1) en un repositorio git, preparado con Spec Kit (SK-0, [T-N8.0.5](#t-n8-0-5)); Claude Code instalado. Resultado esperado: `.specify/memory/constitution.md` con los principios, sin marcadores de la plantilla. Dónde: `Ejemplos/05-SDD/EJ-N8.5-Constitucion/`; la constitución, en `.specify/memory/constitution.md`, y las dos corridas, en `SALIDA.md`.
+ 
+ **El entorno de los ejemplos del capítulo**, el 9/12/2026: Spec Kit 1.4.9 (`specify-cli`, etiqueta `v1.4.9`, commit `37ab63b`), instalado con `uv` 0.13.13 sobre Python 3.13.18; git 2.47.3; el agente, Claude Code 2.1.310 con el modelo `claude-opus-5-5`, corrido sin interfaz interactiva (`claude -p`). Una corrida con un agente no es determinista: la misma consigna puede dar otro texto. Los datos del caso son ILUSTRATIVOS.
+ 
+@@ -216,7 +216,7 @@
+ - **Una sección «fuera de alcance».** La plantilla no la trae: lo que queda afuera va en los supuestos.
+ - **Un requisito suelto.** Un `FR-###` dice una sola capacidad; la spec las reúne con las historias, los escenarios, los criterios de éxito y los supuestos de la funcionalidad.
+ 
+-Dos términos de apoyo, que van al glosario común. Un **criterio de aceptación** es una condición que la funcionalidad tiene que cumplir para darse por hecha; en la spec se escribe como escenario «dado (*Given*) una situación, cuando (*When*) pasa algo, entonces (*Then*) se ve un resultado». Un **requisito funcional** es una capacidad que el sistema DEBE tener, dicha sin tecnología; en la spec lleva un id, `FR-001`, `FR-002`…
++Dos términos de apoyo. Un **criterio de aceptación** es una condición que la funcionalidad tiene que cumplir para darse por hecha; en la spec se escribe como escenario «dado (*Given*) una situación, cuando (*When*) pasa algo, entonces (*Then*) se ve un resultado». Un **requisito funcional** es una capacidad que el sistema DEBE tener, dicha sin tecnología; en la spec lleva un id, `FR-001`, `FR-002`…
+ 
+ **Si la frase no dice algo, ¿qué hace el agente con ese hueco?**
+ 
+@@ -320,7 +320,7 @@
+   *Pista:* el primer «qué no es» del primer bloque de la parte 2.
+ - ¿Dónde anotás que el alta desde QGIS queda fuera de esta funcionalidad?
+   *Pista:* el último «qué no es» del primer bloque de la parte 2.
+-- ¿Cuándo no aplica? A un cambio chico que no cambia el comportamiento, como un texto o un nombre interno: ahí una spec sobra. Spec Kit dice que un cambio chico puede quedar en un issue y un PR (*pull request*, la propuesta de cambio que otro revisa antes de integrarla); cómo decidirlo es tema de [T-N8.0.3](#t-n8-0-3).
++- ¿Cuándo no aplica? A un cambio chico que no cambia el comportamiento, como un texto o un nombre interno: ahí una spec sobra. Spec Kit dice que un cambio chico puede quedar en un issue y un PR; qué son y cómo decidirlo es tema de [T-N8.0.3](#t-n8-0-3).
+   *Pista:* la cita de `agentic-sdlc.md` en [T-N8.0.3](#t-n8-0-3).
+ 
+ #### 6. Criterios de calidad
+@@ -412,7 +412,7 @@
+ | E2 | No aplica en este capítulo: el cambio del bacheo entra por la spec en [U-N8.4](#u-n8-4) | — |
+ | E3 a E7 · No aplica | La guía 5 trabaja E1 y E2 | — |
+ 
+-En C1 hay diferencia. El temario da B «no aplica» en este tema<!-- etapa 6: ART §5.5, T-N8.2.3 -->: en la línea tradicional no hay un agente que interrogue la historia. La tabla B ↔ C de [T-N8.1.1](#t-n8-1-1) pone clarify junto al refinamiento de la guía 3, como analogía: los dos cierran dudas antes de construir, pero en el refinamiento pregunta el equipo.
++En C1 hay diferencia. Este tema no tiene versión B<!-- etapa 6: ART §5.5, T-N8.2.3 -->: en la línea tradicional no hay un agente que interrogue la historia. La tabla B ↔ C de [T-N8.1.1](#t-n8-1-1) pone clarify junto al refinamiento de la guía 3, como analogía: los dos cierran dudas antes de construir, pero en el refinamiento pregunta el equipo.
+ 
+ #### 4. Ejemplos concretos
+ 
+--- a/U-N8.3.md
++++ b/U-N8.3.md
+@@ -83,7 +83,7 @@
+ | E2 | El alta de un bacheo es otra funcionalidad, con su propia carpeta `specs/` y su propio plan, sobre la misma constitución. Su modelo de datos se apoya en el tramo que dejó E1. En esta guía no se planificó: el bacheo entra como cambio por la spec en [U-N8.4](#u-n8-4) | — |
+ | E3 a E7 · No aplica | La guía 5 trabaja E1 y E2 | — |
+ 
+-En C1 hay diferencia. En la línea tradicional (B), las decisiones técnicas están en el Plan de Trabajo y en el diseño que hace el equipo; no hay un plan por funcionalidad que derive un agente. El temario da B «no aplica» en este tema<!-- etapa 6: ART §5.5, T-N8.3.1 -->. La comparación completa está en la tabla B ↔ C de [T-N8.1.1](#t-n8-1-1).
++En C1 hay diferencia. En la línea tradicional (B), las decisiones técnicas están en el Plan de Trabajo y en el diseño que hace el equipo; no hay un plan por funcionalidad que derive un agente, y por eso este tema no tiene versión B<!-- etapa 6: ART §5.5, T-N8.3.1 -->. La comparación completa está en la tabla B ↔ C de [T-N8.1.1](#t-n8-1-1).
+ 
+ #### 4. Ejemplos concretos
+ 
+@@ -93,7 +93,7 @@
+ 
+ **El entorno de los ejemplos del capítulo**, el 9/12/2026: Spec Kit 1.4.9 (`specify-cli`, etiqueta `v1.4.9`, commit `37ab63b`), sobre el mismo repositorio de EJ-N8.5 a EJ-N8.7; el agente, Claude Code 2.1.310 con el modelo `claude-opus-5-5`, corrido sin interfaz interactiva (`claude -p`). Para implement ([T-N8.3.3](#t-n8-3-3)), además, el SDK de .NET 10.0.403 (imagen `mcr.microsoft.com/dotnet/sdk:10.0.403`) y la base de pruebas en la imagen `postgis/postgis:18-3.7`. Una corrida con un agente no es determinista: la misma consigna puede dar otro texto y otras decisiones. Los datos del caso son ILUSTRATIVOS.
+ 
+-**Antes del plan, una segunda vuelta de clarify.** La primera vuelta (EJ-N8.7) dejó pendientes y el mismo comando recomendó otra antes de planificar. La segunda contestó cinco preguntas con respuestas escritas antes, desde la hoja de requisitos del caso (`respuestas-clarify-2.md`), y dejó cuatro pendientes del contrato de la API, que pasaron al plan. Cómo se corre clarify es tema de [T-N8.2.3](#t-n8-2-3).
++**Antes del plan, una segunda vuelta de clarify.** La primera vuelta (EJ-N8.7) dejó pendientes y el mismo comando recomendó otra antes de planificar. La segunda contestó cinco preguntas con respuestas escritas antes, desde la hoja de requisitos del caso (`respuestas-clarify-2.md`), y dejó cuatro pendientes del contrato de la API, que pasaron al plan. La spec llegó al plan con 23 criterios: la segunda vuelta sumó `CA-2.12`, `CA-3.5` y `CA-3.6` a los 20 de EJ-N8.6 y EJ-N8.7; el 24.º, `CA-2.13`, lo sumaron las decisiones sobre analyze ([T-N8.3.4](#t-n8-3-4)). Cómo se corre clarify es tema de [T-N8.2.3](#t-n8-2-3).
+ 
+ **SK-4, en el chat del agente.** La consigna es lo que escribe el lector; va entera. Da el stack de la constitución con sus versiones, y una sola restricción de entorno: cómo corren las pruebas de integración.
+ 
+@@ -141,7 +141,7 @@
+ 
+ #### 5. Preguntas guía
+ 
+-- Vas a planificar el alta de un bacheo (E2). ¿Qué ponés en la consigna después de `/speckit-plan`, y qué dejás que decida el agente?
++- Vas a planificar el alta de un bacheo (E2). ¿Qué ponés en la consigna después de `/speckit.plan`, y qué dejás que decida el agente?
+   *Pista:* la consigna de EJ-N8.8 en la parte 4, y el primer bloque de la parte 2.
+ - El plan que te devolvió el agente dice «Constitution Check: PASA». ¿Ya podés pedir las tareas? ¿Qué mirás antes?
+   *Pista:* los dos «qué no es» del segundo bloque de la parte 2.
+@@ -158,7 +158,7 @@
+ 
+ | Malo | Bueno |
+ | --- | --- |
+-| `/speckit-plan` sin argumentos: el agente elige el stack | El stack de la constitución con versiones, y de dónde salen los paquetes (la consigna de EJ-N8.8) |
++| `/speckit.plan` sin argumentos: el agente elige el stack | El stack de la constitución con versiones, y de dónde salen los paquetes (la consigna de EJ-N8.8) |
+ | Que el agente decida cómo corren las pruebas de integración | La restricción dicha: base ya levantada, variable `TRAMOS_PRUEBAS_DB`, sin Testcontainers |
+ | Aceptar `research.md` sin leerlo | Cada decisión leída; las que agregan algo (un punto de la API, un servicio), aceptadas o devueltas |
+ | «Constitution Check: PASA» como aprobación | Cada fila comparada con el diseño, y lo que el proyecto decidió y la constitución no dice, buscado aparte |
+@@ -221,14 +221,14 @@
+ 
+ Resuelve que el trabajo tenga un orden que se pueda seguir y comprobar por partes. La referencia de Spec Kit describe las fases: «Setup, Foundational (blocking prerequisites), then one phase per user story in priority order, and a final Polish phase» (preparación; lo que bloquea a todas las historias; una fase por historia, en orden de prioridad; y un cierre con lo que toca a varias). Cada tarea lleva el formato `[ID] [P?] [Story] Description`: el número (`T024`), la marca `[P]` si puede ir a la vez que otras porque toca archivos distintos y no depende de ellas, la historia a la que sirve (`[US1]`) y qué hacer, con la ruta del archivo. Cada fase de historia trae su `Independent Test`: cómo se prueba esa historia sola. **Qué no es:**
+ - **El plan.** El plan dice qué piezas hay y dónde ([T-N8.3.1](#t-n8-3-1)); la lista dice en qué orden se hacen y con qué prueba se cierra cada historia.
+-- **Un tablero del equipo.** No asigna personas ni estima horas. Spec Kit trae, opcional, la extensión `github`, «bundled, opt-in extension», cuyo comando `speckit.github.taskstoissues` pasa las tareas a issues de GitHub. Trabajar así en equipo es tema de otra guía, que todavía no está escrita.
++- **Un tablero del equipo.** No asigna personas ni estima horas. Spec Kit trae, opcional, la extensión `github`, «bundled, opt-in extension», cuyo comando `speckit.github.taskstoissues` pasa las tareas a issues de GitHub. Trabajar así en equipo es de la guía 8, [T-N14.5.3](#t-n14-5-3).
+ - **Un orden por capa garantizado.** Dentro de cada historia, la plantilla ordena modelos, después servicios y después puntos de la API. El orden regla → API → pantalla es un principio de la constitución del caso ([T-N8.2.1](#t-n8-2-1)): el agente lo sigue si lo lee, y la persona lo revisa.
+ 
+ **¿Por qué una lista de tareas puede salir sin ninguna prueba, y qué lo evita?**
+ 
+ **Respuesta: porque las tareas de prueba son opcionales en Spec Kit: se generan sólo si la spec las pide o si se pide desarrollo guiado por pruebas (TDD) al correr el comando.**
+ 
+-Resuelve que las pruebas no dependan de la suerte. La plantilla lo dice en su encabezado, «Tests are OPTIONAL - only include them if explicitly requested in the feature specification», y el comando lo repite: «Only generate test tasks if explicitly requested in the feature specification or if user requests TDD approach». Cuando se piden, cada historia trae primero sus pruebas, con una nota: «Write these tests FIRST, ensure they FAIL before implementation» (escribilas primero y verificá que fallen antes de implementar). En el caso las pidió la frase de E1, la spec las volvió requisitos (`FR-013` a `FR-016`) y la consigna de `/speckit-tasks` lo recordó. **Qué no es:**
++Resuelve que las pruebas no dependan de la suerte. La plantilla y el comando de tareas sólo generan pruebas si la spec las pide o si se pide TDD ([T-N8.2.2](#t-n8-2-2)). Cuando se piden, cada historia trae primero sus pruebas, con una nota: «Write these tests FIRST, ensure they FAIL before implementation» (escribilas primero y verificá que fallen antes de implementar). En el caso las pidió la frase de E1, la spec las volvió requisitos (`FR-013` a `FR-016`) y la consigna de `/speckit.tasks` lo recordó. **Qué no es:**
+ - **Algo que la constitución asegura sola.** La constitución del caso pide pruebas unitarias y de integración, pero el comando nombra sólo la spec y el pedido de TDD. Si con la constitución sola aparecen tareas de prueba, el caso no lo probó: queda SIN VERIFICAR.
+ - **La matriz criterio → prueba.** Que cada criterio tenga una tarea de prueba no dice que la prueba lo cubra ni que pase. Eso se arma y se comprueba en la parte 2 ([T-N8.4.1](#t-n8-4-1)).
+ 
+@@ -242,7 +242,7 @@
+ | E2 | El bacheo tendría su propia lista, con sus historias. Sus tareas dependen de lo que E1 dejó construido (el tramo y su repositorio), y eso se anota como dependencia. No se derivó en esta guía | — |
+ | E3 a E7 · No aplica | La guía 5 trabaja E1 y E2 | — |
+ 
+-En C1 hay diferencia. En la línea tradicional (B), las tareas por capa las escribe la persona a partir de la historia, y se aprenden en la guía 3 (EJ-N7.9). En C las deriva el agente y la persona las revisa. La tabla B ↔ C de [T-N8.1.1](#t-n8-1-1) pone las dos lado a lado, como analogía.
++En C1 hay diferencia. En la línea tradicional (B), las tareas por capa las escribe la persona a partir de la historia, y se aprenden en la guía 3, con EJ-N7.9 (AC, guía 3). En C las deriva el agente y la persona las revisa. La tabla B ↔ C de [T-N8.1.1](#t-n8-1-1) pone las dos lado a lado, como analogía.
+ 
+ #### 4. Ejemplos concretos
+ 
+@@ -313,7 +313,7 @@
+ 
+ | Malo | Bueno |
+ | --- | --- |
+-| `/speckit-tasks` sobre una spec que no pide pruebas | La spec las pide, y la consigna lo recuerda: «incluí las tareas de prueba de cada criterio» |
++| `/speckit.tasks` sobre una spec que no pide pruebas | La spec las pide, y la consigna lo recuerda: «incluí las tareas de prueba de cada criterio» |
+ | La pantalla del alta en la historia 1, antes de que la API pruebe sus rechazos | T062 a T066 esperan a T061, que corre las pruebas de la API |
+ | «Implementar el alta» | «Crear el objeto valor `CodigoDeTramo` en `src/…/CodigoDeTramo.cs`, con la normalización de `data-model.md`» |
+ | Una fase de pruebas al final de todo | Las pruebas de cada historia al principio de su fase, vistas fallar |
+@@ -406,7 +406,7 @@
+ | E2 | Antes de implementar el bacheo, el mismo análisis compara sus artefactos con la constitución, que es la misma de E1. No se corrió en esta guía | — |
+ | E3 a E7 · No aplica | La guía 5 trabaja E1 y E2 | — |
+ 
+-En C1 hay diferencia. En la línea tradicional (B), los huecos de la historia aparecen en el refinamiento, cuando el equipo la discute; no hay un comando que compare documentos. El temario no le da a este tema una versión B, y la tabla B ↔ C de [T-N8.1.1](#t-n8-1-1) trae el refinamiento sólo como analogía de clarify.
++En C1 hay diferencia. En la línea tradicional (B), los huecos de la historia aparecen en el refinamiento, cuando el equipo la discute; no hay un comando que compare documentos. Este tema no tiene versión B, y la tabla B ↔ C de [T-N8.1.1](#t-n8-1-1) trae el refinamiento sólo como analogía de clarify.
+ 
+ #### 4. Ejemplos concretos
+ 
+@@ -461,7 +461,7 @@
+ 
+ El agente aplicó las decisiones 1 a 5 en siete archivos, empezando por la spec: `FR-016` y `FR-006` cambiaron, y entró un criterio nuevo, `CA-2.13`. **La 6 no la aplicó:** «tu nota pide corregirlos "como dice el informe" y yo no tengo el informe». El informe estaba en otra sesión, la consigna no lo pasó, y las decisiones lo nombraban sólo por sus identificadores. Su informe entero, archivo por archivo, está en `SALIDA.md`, §6.
+ 
+-**SK-7, segunda corrida.** Con la misma consigna, 24 hallazgos: 1 crítico, 3 altos, 8 medios y 12 bajos. Los cuatro más graves no estaban así en la primera: tres son nuevos (los `GET` pueden responder 403 y el contrato no lo declara; ninguna prueba ejercita la restricción de fecha y autor obligatorios en la base; las pruebas corren con el SDK instalado fuera de un contenedor), y el cuarto es uno que la persona había dejado como estaba (C3, el registro de avance de la definición de terminado), que subió de medio a alto. La persona decidió implementar con esos cuatro abiertos, y lo dejó registrado. Lo que espera es que, si el código no los cumple, converge los devuelva como tareas; eso se comprueba en [T-N8.4.4](#t-n8-4-4), y hasta entonces queda SIN VERIFICAR.
++**SK-7, segunda corrida.** Con la misma consigna, 24 hallazgos: 1 crítico, 3 altos, 8 medios y 12 bajos. Los cuatro más graves no estaban así en la primera: tres son nuevos (los `GET` pueden responder 403 y el contrato no lo declara; ninguna prueba ejercita la restricción de fecha y autor obligatorios en la base; las pruebas corren con el SDK instalado fuera de un contenedor), y el cuarto es uno que la persona había dejado como estaba (C3, el registro de avance de la definición de terminado), que subió de medio a alto. La persona decidió implementar con esos cuatro abiertos, y lo dejó registrado. Lo que espera es que, si el código no los cumple, converge los devuelva como tareas. No los devolvió: el resultado está en [T-N8.4.4](#t-n8-4-4), en «Lo que converge no devolvió».
+ 
+ **Lo que se ve.**
+ - **Checklist encontró huecos de la spec que el plan había tapado.** CHK005 (qué responde una ruta que no existe) y CHK017 (403 o 400) son decisiones de comportamiento que el plan tomó o que nadie tomó.
+@@ -581,7 +581,7 @@
+ 
+ #### 4. Ejemplos concretos
+ 
+-**EJ-N8.9 (AC: implement; converge, la matriz y el cambio de E2, en la misma carpeta, son de [U-N8.4](#u-n8-4)).** Demuestra `/speckit-implement` sobre las 80 tareas de EJ-N8.8: el agente escribe el dominio, el caso de uso, la persistencia con su migración, la API, el panel y las pruebas, y corre `dotnet build` y `dotnet test` mientras avanza. Precondiciones: el repositorio de EJ-N8.8; el SDK de .NET 10 y una base PostGIS levantada. Resultado esperado: el código, las pruebas en verde y `tasks.md` marcado. Dónde: `Ejemplos/05-SDD/EJ-N8.9-Converge-Y-Matriz-E1/`; la consigna, el informe y una corrida de comprobación, en `SALIDA.md`; la sesión, en `sesiones/SK-8-implement.txt`. Versiones y entorno: los de los ejemplos del capítulo ([T-N8.3.1](#t-n8-3-1), parte 4).
++**EJ-N8.9 (AC: implement; converge, la matriz y el cambio de E2, en la misma carpeta, son de [U-N8.4](#u-n8-4)).** Demuestra `/speckit.implement` sobre las 80 tareas de EJ-N8.8: el agente escribe el dominio, el caso de uso, la persistencia con su migración, la API, el panel y las pruebas, y corre `dotnet build` y `dotnet test` mientras avanza. Precondiciones: el repositorio de EJ-N8.8; el SDK de .NET 10 y una base PostGIS levantada. Resultado esperado: el código, las pruebas en verde y `tasks.md` marcado. Dónde: `Ejemplos/05-SDD/EJ-N8.9-Converge-Y-Matriz-E1/`; la consigna, el informe y una corrida de comprobación, en `SALIDA.md`; la sesión, en `sesiones/SK-8-implement.txt`. Versiones y entorno: los de los ejemplos del capítulo ([T-N8.3.1](#t-n8-3-1), parte 4).
+ 
+ **Antes de implementar, en la terminal**, la base de pruebas, como dice `quickstart.md`:
+ 
+@@ -662,7 +662,7 @@
+ 
+ #### 5. Preguntas guía
+ 
+-- Vas a implementar una funcionalidad de cuatro historias. ¿Corrés `/speckit-implement` una vez o varias, y qué le escribís en cada corrida?
++- Vas a implementar una funcionalidad de cuatro historias. ¿Corrés `/speckit.implement` una vez o varias, y qué le escribís en cada corrida?
+   *Pista:* la cita de la referencia sobre las etapas, en el primer bloque de la parte 2.
+ - El agente terminó y dice «102 de 102 en verde». ¿Qué mirás del informe antes de aceptar?
+   *Pista:* el segundo bloque de la parte 2, y «Lo que dejó sin hacer» en la parte 4.
+--- a/U-N8.4.md
++++ b/U-N8.4.md
+@@ -12,7 +12,7 @@
+ **Qué deja.** Corrés `/speckit.converge` hasta que informe «Converged», corrés las pruebas que pidió la spec y armás la matriz criterio → prueba sin filas vacías, con cada prueba vista en rojo, pedís desde la spec la prueba de punta a punta de la historia P1, revisás por criterios antes de firmar, y distinguís un defecto de implementación de un cambio de intención, que entra primero por la spec. Se comprueba con la prueba de identificación (la pregunta de cada sección, con el término tapado) y con los puntos 1, 4 y 6 de la definición de terminado del Plan de Trabajo de la PPS: «criterios de aceptación demostrados ante un compañero»; «revisada (…), integrada, y el sistema levanta desde cero»; «documentación y registro de avance al día»<!-- etapa 6: ART §5.5.2, U-N8.4, «DoD 1, 4 y 6»; PA:L239 -->. Los puntos 1 y 4 piden un compañero: son una exigencia del Plan al pasante, fuera del ciclo de Spec Kit.
+ 
+ **Qué hay que saber antes.**
+-- [U-N8.3](#u-n8-3) (esta guía): implement, y el repositorio que deja. Los pasos del ciclo van numerados de SK-0 a SK-9, como en [T-N8.1.3](#t-n8-1-3). En los comandos, la guía usa el punto (`/speckit.converge`); en Claude Code se escriben con guion (`/speckit-converge`), como dice [U-N8.2](#u-n8-2).
++- [U-N8.3](#u-n8-3) (esta guía): implement, y el repositorio que deja. Los pasos del ciclo van numerados de SK-0 a SK-9, como en [T-N8.1.3](#t-n8-1-3). En los comandos, la guía usa el punto (`/speckit.converge`); la forma de cada agente está en [T-N8.0.4](#t-n8-0-4).
+ - [U-N5.2](#u-n5-2)<!-- etapa 6 --> y [U-N5.3](#u-n5-3)<!-- etapa 6 --> (guía 2): las pruebas unitarias y las de integración de la API en proceso; [T-N5.1.4](#t-n5-1-4)<!-- etapa 6 -->: qué prueba lleva cada capa.
+ - [T-N5.8.2](#t-n5-8-2)<!-- etapa 6 --> (guía 2): una prueba generada con IA se acepta después de verla en rojo.
+ - [U-N3.2](#u-n3-2)<!-- etapa 6 --> (guía 1): el contrato OpenAPI de la API.
+@@ -126,7 +126,7 @@
+ 
+ La `[X]` la puso después implement, en la vuelta 2; converge la escribió sin marcar. Las 102 pruebas estaban en verde: ninguna miraba el panel.
+ 
+-**Implement, otra vez.** Con la misma consigna de [T-N8.3.3](#t-n8-3-3), `/speckit-implement` hizo T081 y nada más: sacó el enlace, y las 102 pruebas siguieron en verde.
++**Implement, otra vez.** Con la misma consigna de [T-N8.3.3](#t-n8-3-3), `/speckit.implement` hizo T081 y nada más: sacó el enlace, y las 102 pruebas siguieron en verde.
+ 
+ **Vuelta 2: «Converged».** Del informe (literal, `SALIDA.md` §7):
+ 
+@@ -229,7 +229,7 @@
+ 
+ **Respuesta: corriendo las pruebas que la spec pidió y armando la matriz criterio → prueba: cada criterio de aceptación en una fila, con la prueba que lo cubre, la clase de prueba pedida, el resultado de la corrida y si se la vio en rojo; ninguna fila vacía.**
+ 
+-Resuelve que «hace lo que la spec pide» tenga una respuesta que se pueda mirar fila por fila. La matriz es **criterio de esta guía**. Su ancla en Spec Kit es la tabla de cobertura de analyze, «Coverage Summary Table», que cruza cada requisito con las tareas que lo cubren ([T-N8.3.4](#t-n8-3-4)); la matriz lleva esa idea de las tareas a las pruebas corridas. Para que haya pruebas, la spec las tiene que pedir: Spec Kit genera tareas de prueba «only (…) if explicitly requested in the feature specification or if user requests TDD approach» (sólo si la spec las pide, o si se pide TDD, el desarrollo guiado por pruebas). La spec del alta de tramo las pidió así (`FR-013`):
++Resuelve que «hace lo que la spec pide» tenga una respuesta que se pueda mirar fila por fila. La matriz es **criterio de esta guía**. Su ancla en Spec Kit es la tabla de cobertura de analyze, «Coverage Summary Table», que cruza cada requisito con las tareas que lo cubren ([T-N8.3.4](#t-n8-3-4)); la matriz lleva esa idea de las tareas a las pruebas corridas. Para que haya pruebas, la spec las tiene que pedir: Spec Kit genera tareas de prueba sólo si la spec las pide o si se pide TDD ([T-N8.2.2](#t-n8-2-2)). La spec del alta de tramo las pidió así (`FR-013`):
+ 
+ > Cada criterio de aceptación de esta especificación (`CA-1.1` a `CA-3.10`) DEBE quedar cubierto por al menos una prueba automatizada que se pueda ejecutar con un único comando, y cada prueba DEBE nombrar el criterio que cubre para poder trazarla.
+ 
+@@ -468,7 +468,7 @@
+ **Los temas dueños,** en la guía 2:
+ - [T-N5.1.4](#t-n5-1-4)<!-- etapa 6 -->: la prueba depende de la capa. Es la clase `[U]` o `[I]` de cada criterio de la matriz.
+ - [U-N5.2](#u-n5-2)<!-- etapa 6 -->, [U-N5.3](#u-n5-3)<!-- etapa 6 --> y [U-N5.4](#u-n5-4)<!-- etapa 6 -->: unitarias, integración de la API en proceso e integración contra PostGIS. Son las 118 de la matriz ([T-N8.4.1](#t-n8-4-1)).
+-- [U-N5.5](#u-n5-5)<!-- etapa 6 -->, con [T-N5.5.4](#t-n5-5-4)<!-- etapa 6 -->: la prueba E2E con Playwright en Blazor Server, y cómo se espera al circuito antes de escribir. Da la forma del caso de la parte a, que parte del de EJ-N5.11.
++- [U-N5.5](#u-n5-5)<!-- etapa 6 -->, con [T-N5.5.4](#t-n5-5-4)<!-- etapa 6 -->: la prueba E2E con Playwright en Blazor Server, y cómo se espera al circuito antes de escribir. Da la forma del caso de la parte a, que parte del de EJ-N5.11 (AC, guía 2).
+ - [U-N5.8](#u-n5-8)<!-- etapa 6 -->, con [T-N5.8.2](#t-n5-8-2)<!-- etapa 6 -->: qué suites corre la CI, y ver en rojo toda prueba generada con IA.
+ - [U-N5.6](#u-n5-6)<!-- etapa 6 --> y [U-N5.7](#u-n5-7)<!-- etapa 6 -->: del criterio de la historia al caso, y el plan de pruebas. Es el camino de la línea B, como contraste.
+ 
+@@ -651,7 +651,7 @@
+ 
+ Spec Kit tomó la funcionalidad: una spec con 10 criterios de punta a punta (`E2E-1.1` a `E2E-5.1`, cada uno con el criterio de la spec 001 del que sale) y 2 de demostración (`E2E-6.1` y `E2E-6.2`), que fijan cuándo la batería queda ignorada, un plan que justifica un proyecto de pruebas fuera de las capas, 36 tareas y 10 casos. Implement no cambió el sistema. Es una corrida, no una regla.
+ 
+-**La batería, contra el sistema.** La primera vez que se levantó el sistema para la parte b, la API terminó con el código 139 (una falla de segmentación), y la batería terminó así (§3.6, el final):
++**La batería, contra el sistema.** En la primera corrida de la batería, la parte b, el sistema se bajó y se levantó otra vez desde cero; en esa segunda vez que se levantó, la API terminó con el código 139 (una falla de segmentación), y la batería terminó así (§3.6, el final):
+ 
+ ```text
+ E2E_3_2_Formato_y_regla_se_muestran_a_la_vez: La API no responde en http://api:8080/
+@@ -738,7 +738,7 @@
+ 
+ 1. **CA-2.8, una fila llena que no protege su criterio en su capa.** M12 no pone en rojo ninguna prueba de CA-2.8 ([T-N8.4.1](#t-n8-4-1)).
+ 2. **Siete criterios sin mutante:** CA-1.1, CA-1.5, CA-2.12, CA-3.1, CA-3.2, CA-3.4 y CA-3.6. Tienen prueba en verde; nadie los vio fallar.
+-3. **Tres tareas sin marcar.** T066, T080 y T091 piden levantar el sistema con `docker compose`; las consignas del agente no lo dejaban. El sistema se levantó desde cero en EJ-N8.17, y la segunda vez que se levantó la API terminó con el código 139, sin causa conocida ([Las pruebas de la guía 2](#g5-pruebas)). El punto 4 de la definición de terminado pide que «el sistema levanta desde cero».
++3. **Tres tareas sin marcar.** T066, T080 y T091 piden levantar el sistema con `docker compose`; las consignas del agente no lo dejaban. El sistema se levantó desde cero en EJ-N8.17, y la segunda vez que se levantó, en la primera corrida de la batería, la API terminó con el código 139, sin causa conocida ([Las pruebas de la guía 2](#g5-pruebas)). El punto 4 de la definición de terminado pide que «el sistema levanta desde cero».
+ 4. **Textos atrasados.** `tasks.md` todavía dice «`CA-1.1` a `CA-3.6`» y «24 criterios»: son 28. Analyze lo informó (I1, I2) y nadie lo aplicó; converge lo vio y dijo que no puede corregirlo. El punto 6 pide la documentación al día.
+ 5. **Un `GET` que responde 403 sin que el contrato lo declare.** Lo había dejado abierto analyze (CO1, [T-N8.3.4](#t-n8-3-4)), y converge no lo devolvió ([T-N8.4.4](#t-n8-4-4)).
+ 6. **Las listas de control** (`checklists/`): `requirements.md` en 13 de 16 y `api.md` en 0 de 35, como quedaron antes de implement.
+@@ -856,7 +856,7 @@
+ 
+ **Respuesta: deriva: lo nota analyze entre los documentos y converge entre el código y los documentos, pero ninguno la arregla; la reconcilia la persona, a mano o con una extensión.**
+ 
+-Resuelve que la deriva no se acumule sin que nadie la vea. Spec Kit lo dice así: «Core has no dedicated command that automatically reconciles differences among `spec.md`, `plan.md`, and `tasks.md`. Analyze reports inconsistencies without editing artifacts» (el núcleo no tiene un comando que concilie solo las diferencias entre los tres; analyze informa las inconsistencias sin editar los artefactos). **Deriva** es el estado en que dos artefactos de la misma funcionalidad dicen cosas distintas; va al glosario común. **Qué no es:**
++Resuelve que la deriva no se acumule sin que nadie la vea. Spec Kit lo dice así: «Core has no dedicated command that automatically reconciles differences among `spec.md`, `plan.md`, and `tasks.md`. Analyze reports inconsistencies without editing artifacts» (el núcleo no tiene un comando que concilie solo las diferencias entre los tres; analyze informa las inconsistencias sin editar los artefactos). **Deriva** es el estado en que dos artefactos de la misma funcionalidad dicen cosas distintas. **Qué no es:**
+ - **Un cambio de intención.** El cambio es una decisión; la deriva es lo que queda cuando la decisión no llegó a todos los artefactos.
+ - **Un error del agente.** En EJ-N8.9 el agente avisó qué textos no tocó, y analyze los informó. Quedaron porque nadie los aplicó.
+ 
+@@ -918,7 +918,7 @@
+ /speckit-analyze Sin interfaz interactiva: no puedo contestarte en vivo. Es después de un cambio de intención (la consulta de un tramo por su código, fase 8 de tasks.md). No hagas commit.
+ ```
+ 
+-Ningún hallazgo crítico ni alto; dos medios, que son la deriva que había avisado el agente (literal, `SALIDA.md` §8.2):
++Ocho hallazgos, ninguno crítico ni alto: dos medios y seis bajos. Los dos medios son la deriva que había avisado el agente (literal, `SALIDA.md` §8.2):
+ 
+ ```markdown
+ | I1 | Inconsistencia | MEDIUM | tasks.md:L14-15 frente a spec.md:L262 (FR-013) y L296 (SC-001) | La cabecera **Tests** todavía dice «cada criterio `CA-1.1` a `CA-3.6` tiene al menos una tarea de prueba». Desde el cambio, el rango es `CA-1.1` a `CA-3.10`. | Cambiar el rango a `CA-3.10` y citar T082 y T083. |
+@@ -927,7 +927,7 @@
+ 
+ Los ocho hallazgos quedaron sin aplicar.
+ 
+-**Implement y converge.** Con la consigna de [T-N8.3.3](#t-n8-3-3), `/speckit-implement` hizo la fase 8: primero las pruebas de CA-3.7 a CA-3.10, que no compilaban porque el código no existía («ese fue el rojo esperado», dice el informe), y después el código; 118 pruebas, ninguna falla. T091 quedó sin marcar: pide levantar el sistema. Con la consigna de [T-N8.4.4](#t-n8-4-4), `/speckit-converge` informó «Converged», y avisó la deriva (literal, `SALIDA.md` §8.4):
++**Implement y converge.** Con la consigna de [T-N8.3.3](#t-n8-3-3), `/speckit.implement` hizo la fase 8: primero las pruebas de CA-3.7 a CA-3.10, que no compilaban porque el código no existía («ese fue el rojo esperado», dice el informe), y después el código; 118 pruebas, ninguna falla. T091 quedó sin marcar: pide levantar el sistema. Con la consigna de [T-N8.4.4](#t-n8-4-4), `/speckit.converge` informó «Converged», y avisó la deriva (literal, `SALIDA.md` §8.4):
+ 
+ ```markdown
+ ### Detalle de documentación, fuera del código

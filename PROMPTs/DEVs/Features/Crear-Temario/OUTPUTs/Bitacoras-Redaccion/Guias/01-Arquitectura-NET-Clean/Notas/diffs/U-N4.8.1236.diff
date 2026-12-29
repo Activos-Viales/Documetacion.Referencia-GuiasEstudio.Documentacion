@@ -1,0 +1,27 @@
+--- /vm/claude-tmp/claude-1000/-vm-ext-workspaces-workspace-dev/84068e68-0478-4c86-8e08-d96bc3fd8af3/scratchpad/g12/orig/U-N4.8.md	2026-12-09 11:38:01.219086135 -0300
++++ /vm_ext/workspaces/workspace-dev/GROUPs/Activo-Viales/Documentacion-Referencia/Documetacion.Referencia-GuiasEstudio.Documentacion/PROMPTs/DEVs/Features/Crear-Temario/OUTPUTs/Bitacoras-Redaccion/Guias/01-Arquitectura-NET-Clean/U-N4.8.md	2026-12-09 11:43:35.520201049 -0300
+@@ -146,12 +146,18 @@
+ 
+ #### 5. Preguntas guía
+ 
+-- ¿Qué propiedad del ViewModel enlaza la lista de localidades, y qué pasa en la pantalla cuando esa colección cambia? *Pista:* la tabla de EJ-N4.15 en la parte 4, fila de los enlaces, y en el segundo concepto de la parte 2, el párrafo de la colección.
+-- La persona escribe en el buscador: ¿qué método del ViewModel corre, y por qué el code-behind no se entera? *Pista:* `LocalidadesViewModel.cs`, L47, y el segundo concepto de la parte 2.
+-- ¿Qué cambia si la misma pantalla se escribe en Razor, como en el panel? *Pista:* el «Qué no es» del primer concepto y EJ-N4.16 en la parte 4.
+-- Te pasan una pantalla MAUI y no encontrás su ViewModel: ¿qué línea buscás primero, y en qué archivo? *Pista:* la tabla de EJ-N4.15, filas del contexto de enlace y de quién crea la página.
+-- En EJ-N4.15, ¿de dónde salen los datos de la lista? *Pista:* la fila E5 de la parte 3 y la fila «Datos» de la ficha del anexo.
+-- ¿Cuándo no aplica? *Pista:* la parte 3, filas E1 y E2, y lo que dice la guía 7 de sus pantallas en [T-N13.2.3](#t-n13-2-3)<!-- etapa 6 -->.
++- ¿Qué propiedad del ViewModel enlaza la lista de localidades, y qué pasa en la pantalla cuando esa colección cambia?
++  *Pista:* [T-N4.8.2](#t-n4-8-2): la tabla de EJ-N4.15 en la parte 4, fila de los enlaces, y en el segundo concepto de la parte 2, el párrafo de la colección.
++- La persona escribe en el buscador: ¿qué método del ViewModel corre, y por qué el code-behind no se entera?
++  *Pista:* [T-N4.8.2](#t-n4-8-2): `LocalidadesViewModel.cs`, L47, y el segundo concepto de la parte 2.
++- ¿Qué cambia si la misma pantalla se escribe en Razor, como en el panel?
++  *Pista:* [T-N4.8.2](#t-n4-8-2): el «Qué no es» del primer concepto y EJ-N4.16 en la parte 4.
++- Te pasan una pantalla MAUI y no encontrás su ViewModel: ¿qué línea buscás primero, y en qué archivo?
++  *Pista:* [T-N4.8.2](#t-n4-8-2): la tabla de EJ-N4.15, filas del contexto de enlace y de quién crea la página.
++- En EJ-N4.15, ¿de dónde salen los datos de la lista?
++  *Pista:* [T-N4.8.2](#t-n4-8-2): la fila E5 de la parte 3 y la fila «Datos» de la ficha del anexo.
++- ¿Cuándo no aplica?
++  *Pista:* [T-N4.8.2](#t-n4-8-2): la parte 3, filas E1 y E2, y lo que dice la guía 7 de sus pantallas en [T-N13.2.3](#t-n13-2-3)<!-- etapa 6 -->.
+ 
+ #### 6. Criterios de calidad
+ 
