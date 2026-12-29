@@ -9,6 +9,7 @@ Documentación pública de la construcción de las guías de estudio y los ejemp
   - [`ARTIFACTs/`](PROMPTs/DEVs/Features/Crear-Temario/ARTIFACTs/): el temario con la descripción del contenido y las metodologías, y sus temas.
   - [`OUTPUTs/`](PROMPTs/DEVs/Features/Crear-Temario/OUTPUTs/): el trabajo de la mesa que construyó las guías: el plan de desarrollo, las bitácoras de redacción (notas, revisiones, decisiones y diferencias por versión), los expedientes con sus actuaciones, las láminas con sus generadores y sus notas, los verificadores y las notas de avance.
 - [`PROMPTs/Indexado/`](PROMPTs/Indexado/): las indicaciones para indexar el material.
+- [`Mis-Devoluciones/`](Mis-Devoluciones/): las devoluciones del responsable del producto al trabajo de la mesa: el plan de desarrollo, las respuestas a las consultas y la discusión sobre SDD.
 
 Antes de cada publicación se corre un barrido de secretos, de accesos a la infraestructura y de datos de terceros. Un dato privado de un tercero no se publica: se cita como `REF-NNNN` y el dato queda en el repositorio privado de respaldo.
 
